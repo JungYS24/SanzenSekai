@@ -1,47 +1,48 @@
-// 캐릭터 시트 — 목록 + 상세(프로필, HP/MP, 능력치, 스킬/특성/소지품, 장비 12칸)
+// 캐릭터 시트 — 인물 삽화, 가호, 기초 스탯, 레거시, 장비
 import { store } from '../store.js';
-import { EQUIP_SLOTS } from '../config.js';
-import { escapeHtml, rarityBadge, gradeColor, percent } from '../utils.js';
+import { EQUIP_SLOTS, STAT_KEYS } from '../config.js';
+import { escapeHtml, rarityBadge, gradeColor } from '../utils.js';
 
-function gaugeBlock(c, field, label, fillClass) {
-  const maxField = field === 'hp' ? 'maxHp' : 'maxMp';
-  if (c[field] == null || c[maxField] == null) {
-    return `<div class="bar-row unknown-gauge"><span>${label}</span><span>미등록</span></div>`;
-  }
-  return `
-    <div>
-      <div class="bar-row">
-        <span>${label}</span>
-        <div class="bar-track"><div class="${fillClass}" style="width:${percent(c[field], c[maxField])}%"></div></div>
-        <span>${c[field]}/${c[maxField]}</span>
-      </div>
-    </div>`;
-}
-
-function textPanel(c, key, label) {
+function textPanel(value, label) {
   return `
     <div class="sub-panel">
       <h4 class="sub-panel-label">${label}</h4>
-      <div class="record-text">${escapeHtml(c[key] || '미등록')}</div>
+      <div class="record-text">${escapeHtml(value || '미등록')}</div>
     </div>`;
 }
 
-function equipSlot(slot, eq) {
+function equipSlot(slot, eq = {}, locked = false) {
   return `
-    <div class="equip-slot" style="border-left-color:${gradeColor(eq.grade)};">
+    <div class="equip-slot ${locked ? 'equip-locked' : ''}"${eq.grade ? ` style="border-left-color:${gradeColor(eq.grade)};"` : ''}>
       <div class="equip-slot-head">
         <span>${escapeHtml(slot.label)}</span>
-        ${rarityBadge(eq.prefix, eq.grade)}
+        ${locked ? '<span class="lock-label">🔒 잠김</span>' : eq.grade ? rarityBadge(eq.prefix, eq.grade) : ''}
       </div>
-      <strong class="record-value">${escapeHtml(eq.name || '미착용')}</strong>
-      ${eq.effect ? `<div class="record-text">${escapeHtml(eq.effect)}</div>` : ''}
+      <strong class="record-value">${escapeHtml(locked ? '잠금 상태' : eq.name || '미등록')}</strong>
+      ${!locked && eq.effect ? `<div class="record-text">${escapeHtml(eq.effect)}</div>` : ''}
     </div>`;
+}
+
+function portrait(c, full = false) {
+  return c.avatar
+    ? `<img class="${full ? 'profile-portrait' : 'sheet-portrait'}" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.name)} 프로필 삽화" />`
+    : '<p class="empty">프로필 삽화 미등록</p>';
+}
+
+function legacyRecord(entry) {
+  const labels = [entry.kind, entry.grade, entry.type ? '타입: ' + entry.type : ''].filter(Boolean);
+  return `
+    <article class="legacy-card">
+      <div class="legacy-meta">${labels.map(label => `<span>${escapeHtml(label)}</span>`).join('')}${entry.locked ? '<span class="lock-label">🔒 잠김</span>' : ''}</div>
+      <h4>${escapeHtml(entry.name)}</h4>
+      ${entry.description ? `<div class="record-text">${escapeHtml(entry.description)}</div>` : ''}
+    </article>`;
 }
 
 export function renderSheets(q) {
   const { characters, activeCharId } = store.state;
   const list = characters.filter(c =>
-    !q || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q)
+    !q || [c.name, c.alias, c.role, c.blessings].some(v => String(v || '').toLowerCase().includes(q))
   );
 
   document.getElementById('charList').innerHTML = list.map(c => `
@@ -61,10 +62,8 @@ export function renderSheets(q) {
     return;
   }
   detail.dataset.charId = c.id;
-
-  // 이름과 삽화만 등록된 인물은 완성된 능력치가 있는 것처럼 표시하지 않습니다.
-  const hasSheetData = [c.hp, c.maxHp, c.mp, c.maxMp, ...Object.values(c.stats || {})].some(v => v != null)
-    || Boolean(c.skills || c.traits || c.inventory)
+  const hasSheetData = Object.values(c.stats || {}).some(v => v != null)
+    || Boolean(c.blessings || c.purpose || c.skills || c.traits || c.inventory || c.legacy?.length || c.lockedSlots?.length)
     || Object.values(c.equipment || {}).some(eq => eq.name || eq.effect);
   if (!hasSheetData) {
     detail.innerHTML = `
@@ -73,61 +72,53 @@ export function renderSheets(q) {
           <h2>${escapeHtml(c.name)}</h2>
           <p>${escapeHtml(c.role)}</p>
         </header>
-        ${c.avatar ? `<img class="profile-portrait" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.name)} 프로필 삽화" />` : '<p class="empty">프로필 삽화 미등록</p>'}
+        ${portrait(c, true)}
         <p class="profile-pending">세부 정보 미등록</p>
       </article>`;
     return;
   }
 
   detail.innerHTML = `
-    <div class="char-header-grid">
-      <div>
-        <div class="avatar-box">
-          ${c.avatar
-            ? `<img src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.name)} 프로필" />`
-            : '<div class="avatar-placeholder">프로필 사진<br/>미등록</div>'}
+    <article class="character-record">
+      <div class="sheet-identity">
+        <div class="sheet-art">${portrait(c)}</div>
+        <div class="sheet-summary">
+          <header class="sheet-heading">
+            <p class="sheet-role">${escapeHtml(c.role)}</p>
+            <h2>${escapeHtml(c.name)}</h2>
+            ${c.alias ? `<p class="sheet-alias">${escapeHtml(c.alias)}</p>` : ''}
+          </header>
+          <div class="sheet-facts">
+            <div><span class="field-label">가호 / 신탁</span><strong class="record-value">${escapeHtml(c.blessings || '미등록')}</strong></div>
+            <div><span class="field-label">주무기</span><strong class="record-value">${escapeHtml(c.equipment?.mainWeapon?.name || '미등록')}</strong></div>
+          </div>
+          <h3 class="section-subtitle stats-heading">기초 스탯${c.statMethod ? ` <small>${escapeHtml(c.statMethod)}</small>` : ''}</h3>
+          <div class="stat-grid first-stats">
+            ${STAT_KEYS.map(k => `
+              <div class="stat-box">
+                <span class="stat-label">${escapeHtml(k)}</span>
+                <strong class="stat-value">${c.stats?.[k] == null ? '—' : escapeHtml(c.stats[k])}</strong>
+              </div>
+            `).join('')}
+          </div>
         </div>
       </div>
 
-      <div>
-        <div class="two-col" style="margin-bottom:14px;">
-          <div>
-            <div class="field-label">이름</div>
-            <strong class="record-value">${escapeHtml(c.name)}</strong>
-          </div>
-          <div>
-            <div class="field-label">역할 / 칭호</div>
-            <strong class="record-value">${escapeHtml(c.role)}</strong>
-          </div>
-        </div>
+      <div class="section-subtitle">목적</div>
+      <div class="sub-panel record-text purpose-record">${escapeHtml(c.purpose || '미등록')}</div>
 
-        <div class="two-col" style="gap:14px;">
-          ${gaugeBlock(c, 'hp', 'HP', 'bar-fill-hp')}
-          ${gaugeBlock(c, 'mp', 'MP', 'bar-fill-mp')}
-        </div>
+      ${c.legacy?.length ? `<div class="section-subtitle">레거시</div><div class="legacy-list">${c.legacy.map(legacyRecord).join('')}</div>` : ''}
 
-        <div class="stat-grid">
-          ${Object.entries(c.stats || {}).map(([k, v]) => `
-            <div class="stat-box">
-              <span class="stat-label">${escapeHtml(k)}</span>
-              <strong class="stat-value">${v == null ? '—' : escapeHtml(v)}</strong>
-            </div>
-          `).join('')}
-        </div>
+      <div class="section-subtitle">보유 스킬 · 특성 · 보유 아이템</div>
+      <div class="triple-grid">
+        ${textPanel(c.skills, '보유 스킬')}
+        ${textPanel(c.traits, '특성')}
+        ${textPanel(c.inventory, '보유 아이템')}
       </div>
-    </div>
 
-    <div class="section-subtitle">보유 스킬 · 특성 · 보유 아이템</div>
-    <div class="triple-grid">
-      ${textPanel(c, 'skills', '보유 스킬')}
-      ${textPanel(c, 'traits', '특성')}
-      ${textPanel(c, 'inventory', '보유 아이템')}
-    </div>
-
-    <div class="section-subtitle">장비 세트 (12칸)</div>
-    <div class="equip-grid">
-      ${EQUIP_SLOTS.map(slot => equipSlot(slot, c.equipment[slot.key])).join('')}
-    </div>
-
-  `;
+      <div class="section-subtitle">장비 세트 (12칸)</div>
+      <div class="equip-grid">
+        ${EQUIP_SLOTS.map(slot => equipSlot(slot, c.equipment?.[slot.key], c.lockedSlots?.includes(slot.key))).join('')}
+      </div>
+    </article>`;
 }

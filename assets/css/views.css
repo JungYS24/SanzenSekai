@@ -158,3 +158,37 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 @media (max-width: 380px) {
   #charList { grid-template-columns: 1fr; }
 }
+
+/* 등록된 퍼스트 귀인 상세 카드 */
+.sheet-identity { display:grid; grid-template-columns:minmax(155px, 0.8fr) minmax(0, 1.2fr); gap:24px; align-items:start; }
+.sheet-art { min-width:0; }
+.sheet-portrait { display:block; width:100%; max-height:440px; object-fit:contain; object-position:center; background:#0d0709; border:1px solid var(--border); border-radius:8px; }
+.sheet-heading { margin-bottom:16px; }
+.sheet-heading h2 { font-family:var(--font-serif); font-size:clamp(1.5rem, 2.5vw, 2rem); overflow-wrap:anywhere; }
+.sheet-role { color:var(--crimson-bright); font-size:.8rem; margin-bottom:5px; }
+.sheet-alias { color:var(--text-muted); font-size:.88rem; margin-top:4px; }
+.sheet-facts { display:grid; gap:12px; }
+.sheet-facts .field-label { display:block; }
+.sheet-facts .record-value { line-height:1.55; }
+.stats-heading { margin-bottom:8px; }
+.stats-heading small { color:var(--text-dim); font-size:.75rem; font-weight:400; }
+.first-stats { grid-template-columns:repeat(3, minmax(0,1fr)); margin:0; gap:8px; }
+.first-stats .stat-label { letter-spacing:0; font-family:inherit; white-space:nowrap; }
+.legacy-list { display:grid; gap:12px; }
+.legacy-card { border:1px solid var(--border); border-left:3px solid #d9a441; border-radius:7px; padding:16px; background:var(--bg-well); }
+.legacy-card h4 { font-family:var(--font-serif); font-size:1.15rem; color:#e6c77e; margin:8px 0 10px; }
+.legacy-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; font-size:.75rem; color:var(--text-muted); }
+.legacy-meta > span { border:1px solid var(--border); border-radius:4px; padding:2px 7px; }
+.legacy-card .record-text { line-height:1.7; }
+.lock-label { color:#e6c77e; white-space:nowrap; }
+.equip-locked { border-left:3px solid #a9843b; background:rgba(120,85,26,.08); }
+.purpose-record { line-height:1.7; }
+@media(max-width: 1100px) and (min-width: 861px) {
+  .sheet-identity { grid-template-columns:1fr; }
+  .sheet-portrait { width:auto; max-width:100%; margin:auto; max-height:400px; }
+}
+@media(max-width: 620px) {
+  .sheet-identity { grid-template-columns:1fr; gap:18px; }
+  .sheet-portrait { width:auto; max-width:100%; margin:auto; max-height:420px; }
+  .sheet-heading { text-align:center; }
+}

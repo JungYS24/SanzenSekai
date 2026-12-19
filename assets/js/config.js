@@ -35,4 +35,4 @@ export const GRADE_COLORS = {
   '신화': '#fb7185'
 };
 
-export const STAT_KEYS = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
+export const STAT_KEYS = ['체력', '공격력', '마력', '민첩', '행운', '지능'];
