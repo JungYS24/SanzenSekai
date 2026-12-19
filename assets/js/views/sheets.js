@@ -5,6 +5,9 @@ import { escapeHtml, rarityBadge, gradeColor, percent } from '../utils.js';
 
 function gaugeBlock(c, field, label, fillClass) {
   const maxField = field === 'hp' ? 'maxHp' : 'maxMp';
+  if (c[field] == null || c[maxField] == null) {
+    return `<div class="bar-row unknown-gauge"><span>${label}</span><span>미등록</span></div>`;
+  }
   return `
     <div>
       <div class="bar-row">
@@ -43,8 +46,11 @@ export function renderSheets(q) {
 
   document.getElementById('charList').innerHTML = list.map(c => `
     <button type="button" class="char-list-item record-select ${c.id === activeCharId ? 'active' : ''}" data-action="select-char" data-id="${escapeHtml(c.id)}" aria-pressed="${c.id === activeCharId}">
-      <span class="name">${escapeHtml(c.name)}</span>
-      <span class="role">${escapeHtml(c.role)}</span>
+      ${c.avatar ? `<img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />` : ''}
+      <span class="roster-label">
+        <span class="name">${escapeHtml(c.name)}</span>
+        <span class="role">${escapeHtml(c.role)}</span>
+      </span>
     </button>
   `).join('') || '<p class="empty">캐릭터가 없습니다.</p>';
 
@@ -55,6 +61,23 @@ export function renderSheets(q) {
     return;
   }
   detail.dataset.charId = c.id;
+
+  // 이름과 삽화만 등록된 인물은 완성된 능력치가 있는 것처럼 표시하지 않습니다.
+  const hasSheetData = [c.hp, c.maxHp, c.mp, c.maxMp, ...Object.values(c.stats || {})].some(v => v != null)
+    || Boolean(c.skills || c.traits || c.inventory)
+    || Object.values(c.equipment || {}).some(eq => eq.name || eq.effect);
+  if (!hasSheetData) {
+    detail.innerHTML = `
+      <article class="portrait-profile">
+        <header class="portrait-heading">
+          <h2>${escapeHtml(c.name)}</h2>
+          <p>${escapeHtml(c.role)}</p>
+        </header>
+        ${c.avatar ? `<img class="profile-portrait" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.name)} 프로필 삽화" />` : '<p class="empty">프로필 삽화 미등록</p>'}
+        <p class="profile-pending">세부 정보 미등록</p>
+      </article>`;
+    return;
+  }
 
   detail.innerHTML = `
     <div class="char-header-grid">
@@ -84,10 +107,10 @@ export function renderSheets(q) {
         </div>
 
         <div class="stat-grid">
-          ${Object.entries(c.stats).map(([k, v]) => `
+          ${Object.entries(c.stats || {}).map(([k, v]) => `
             <div class="stat-box">
               <span class="stat-label">${escapeHtml(k)}</span>
-              <strong class="stat-value">${Number(v) || 0}</strong>
+              <strong class="stat-value">${v == null ? '—' : escapeHtml(v)}</strong>
             </div>
           `).join('')}
         </div>

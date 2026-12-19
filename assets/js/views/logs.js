@@ -17,5 +17,5 @@ export function renderLogs(q) {
       </div>
       ${l.lines.map(x => `<div class="log-line ${escapeHtml(x.type)}">${escapeHtml(x.text)}</div>`).join('')}
     </article>
-  `).join('') || '<p class="empty">일치하는 로그가 없습니다.</p>';
+  `).join('') || (q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>');
 }

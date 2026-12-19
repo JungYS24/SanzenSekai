@@ -15,8 +15,11 @@ export function renderHome() {
 
   document.getElementById('homeCharList').innerHTML = characters.map(c => `
     <button type="button" class="timeline-item record-select" data-action="open-char" data-id="${escapeHtml(c.id)}">
-      <span class="timeline-title">${escapeHtml(c.name)} <small>· ${escapeHtml(c.role)}</small></span>
-      <span class="timeline-desc">HP ${c.hp}/${c.maxHp} · MP ${c.mp}/${c.maxMp}</span>
+      ${c.avatar ? `<img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />` : ''}
+      <span class="roster-label">
+        <span class="timeline-title">${escapeHtml(c.name)}</span>
+        <span class="timeline-desc">${escapeHtml(c.role)}${c.hp != null && c.maxHp != null ? ` · HP ${c.hp}/${c.maxHp}` : ''}${c.mp != null && c.maxMp != null ? ` · MP ${c.mp}/${c.maxMp}` : ''}</span>
+      </span>
     </button>
   `).join('') || '<p class="empty">등록된 캐릭터가 없습니다.</p>';
 }
