@@ -211,6 +211,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('mephista', '메피스타'),
       createFirstPlayer('aslan', '아스란', {
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.",
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
         "weapon": GOLDEN_APOCALYPSE,
@@ -297,7 +298,7 @@ export function createDefaultState() {
         "category": "main",
         "chapter": "0장 0막 튜토리얼",
         "date": "2026-12-19",
-        "session": "열 개의 별이 떨어진 밤 — 서사침식과 첫 번째 밤",
+        "session": "열 개의 별이 떨어진 밤",
         "participants": [
           "주빈",
           "아스란",
