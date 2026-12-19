@@ -271,3 +271,15 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 .log-disclosure[open] > .log-summary { border-bottom:1px solid var(--border); border-radius:8px 8px 0 0; }
 .log-title { font-family:var(--font-serif); font-weight:700; font-size:clamp(1rem,2.4vw,1.4rem); line-height:1.5; overflow-wrap:anywhere; min-width:0; }
 .log-expanded { padding:clamp(15px,3vw,28px); }
+
+.log-category { --log-category-accent: #e6c77e; }
+.log-category-side { --log-category-accent: #c1afdf; }
+.log-category + .log-category { margin-top: 32px; }
+.log-category-title {
+  color: var(--log-category-accent);
+  font: 700 1.15rem var(--font-serif);
+  margin: 0 0 12px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+.log-category .log-disclosure { border-inline-start: 3px solid var(--log-category-accent); }

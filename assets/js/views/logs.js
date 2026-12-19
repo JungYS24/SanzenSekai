@@ -18,25 +18,45 @@ function renderLine(line) {
   return `<div class="log-line ${escapeHtml(line.type)}">${body}</div>`;
 }
 
-export function renderLogs(q = '') {
-  const filtered = store.state.logs.filter(l =>
-    !q || [l.session, l.chapter, l.date, formatGoddessDate(l.date), l.summary, ...(l.participants || []), ...(l.cast || []), ...l.lines.map(x => x.text)]
-      .some(value => String(value || '').toLowerCase().includes(q))
-  );
-
-  document.getElementById('logContainer').innerHTML = filtered.map(l => `
+function renderLog(l) {
+  return `
     <details class="log-entry chronicle-entry log-disclosure">
       <summary class="log-summary"><span class="log-title">${escapeHtml(l.session)}</span></summary>
       <div class="log-expanded">
         <header class="log-entry-head">
           <div class="log-heading">
             ${l.chapter ? `<div class="log-chapter">${escapeHtml(l.chapter)}</div>` : ''}
-            <div class="timeline-meta log-date">${escapeHtml(formatGoddessDate(l.date))}</div>
+            ${l.date ? `<div class="timeline-meta log-date">${escapeHtml(formatGoddessDate(l.date))}</div>` : ''}
           </div>
         </header>
         ${l.participants?.length || l.cast?.length ? `<div class="log-cast">${castRow('참여 귀인', l.participants)}${castRow('등장 인물', l.cast)}</div>` : ''}
         <div class="log-body">${l.lines.map(renderLine).join('')}</div>
       </div>
     </details>
-  `).join('') || (q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>');
+  `;
+}
+
+const LOG_CATEGORIES = [
+  { id: 'main', title: '메인스토리' },
+  { id: 'side', title: '여담' }
+];
+
+export function renderLogs(q = '') {
+  const sections = LOG_CATEGORIES.map(({ id, title }) => {
+    const logs = store.state.logs.filter(l =>
+      (l.category || 'main') === id &&
+      (!q || [title, l.session, l.chapter, l.date, l.date && formatGoddessDate(l.date), l.summary,
+        ...(l.participants || []), ...(l.cast || []), ...l.lines.map(x => x.text)]
+        .some(value => String(value || '').toLowerCase().includes(q)))
+    );
+    if (!logs.length) return '';
+    return `
+      <section class="log-category log-category-${id}" aria-labelledby="log-category-${id}">
+        <h2 id="log-category-${id}" class="log-category-title">${title}</h2>
+        ${logs.map(renderLog).join('')}
+      </section>
+    `;
+  }).join('');
+  document.getElementById('logContainer').innerHTML = sections ||
+    (q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>');
 }

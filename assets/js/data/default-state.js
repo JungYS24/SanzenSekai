@@ -294,6 +294,7 @@ export function createDefaultState() {
     logs: [
       {
         "id": "chapter-0-act-0-tutorial",
+        "category": "main",
         "chapter": "0장 0막 튜토리얼",
         "date": "2026-12-19",
         "session": "열 개의 별이 떨어진 밤 — 서사침식과 첫 번째 밤",
@@ -422,6 +423,69 @@ export function createDefaultState() {
           {
             "type": "closing",
             "text": "(0장 0막 튜토리얼 종료)"
+          }
+        ]
+      },
+      {
+        "id": "aslan-library-voice",
+        "category": "side",
+        "chapter": "아스란 개인 세션 — 옮겨간 각인과 뇌성의 꿈",
+        "session": "서고에서 들린 소리",
+        "participants": [
+          "아스란"
+        ],
+        "lines": [
+          {
+            "type": "heading",
+            "text": "배경"
+          },
+          {
+            "type": "narration",
+            "text": "보호 숙소에서 잠든 아스란이 검은 대리석의 서고로 빨려 들어갔다."
+          },
+          {
+            "type": "heading",
+            "text": "조우 및 이상 현상"
+          },
+          {
+            "type": "narration",
+            "text": "볼로 옮겨간 흉터(각인)와 손등의 검은 인장이 반응했다. 정체불명의 목소리가 ‘서사침식’으로 인한 기억과 흔적의 왜곡을 경고했다."
+          },
+          {
+            "type": "heading",
+            "text": "판정 및 전개"
+          },
+          {
+            "type": "narration",
+            "text": "아스란은 『금제의 묵시록』의 보조를 받아 ‘붉은 류’를 일깨웠다."
+          },
+          {
+            "type": "dice",
+            "text": "기류 공명 판정 19 (대성공)"
+          },
+          {
+            "type": "heading",
+            "text": "결과 및 보상"
+          },
+          {
+            "type": "result",
+            "text": "간섭의 서고와 빈 석판을 파괴하고 귀환했다."
+          },
+          {
+            "type": "narration",
+            "text": "볼의 각인이 안정화되어, 이후 서사침식의 간섭이 일어나면 경고하고 저항한다."
+          },
+          {
+            "type": "loot",
+            "text": "1회용 영창 「붉은 류의 뇌격」 획득. 적중 시 마력 보정 +3, 감전 및 경직 부여."
+          },
+          {
+            "type": "heading",
+            "text": "복선"
+          },
+          {
+            "type": "narration",
+            "text": "사라져 간 목소리는 남부 간다르의 뇌성이 울리는 전장에서의 재회를 예고했다."
           }
         ]
       }
