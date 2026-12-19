@@ -89,11 +89,12 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, stats, ...rest } = details;
+  const { weapon, subWeapon, accessory, stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = typeof weapon === 'string' ? { ...createEmptySlot(), name: weapon } : { ...createEmptySlot(), ...weapon };
   if (subWeapon) equipment.subWeapon = { ...createEmptySlot(), name: subWeapon };
+  if (accessory) equipment.acc1 = { ...createEmptySlot(), name: accessory };
   return createCharacter({
     id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
     avatar: `assets/img/characters/portraits/${id}.webp`,
@@ -164,7 +165,12 @@ export function createDefaultState() {
           "familiar"
         ]
       }),
-      createFirstPlayer('phillips-prio', '필립스 프리오'),
+      createFirstPlayer('phillips-prio', '필립스 프리오', {
+        "blessings": "정복왕과 화신의 가호",
+        "weapon": "지팡이",
+        "accessory": "불의 심장",
+        "stats": [11, 9, 14, null, 8, 14]
+      }),
       createFirstPlayer('bloesar', '블뢰사르', {
         "avatar": "assets/img/characters/portraits/cocytus-frost.webp",
         "blessings": "천왕과 검신의 가호",
@@ -240,7 +246,7 @@ export function createDefaultState() {
       createFirstPlayer('raphaela', '라파엘라', {
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": "지팡이",
-        "stats": [7, 3, 12, 0, 8, 13]
+        "stats": [14, 3, 12, 0, 8, 13]
       })
     ],
     items: [
