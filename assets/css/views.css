@@ -1,0 +1,106 @@
+/* ==========================================================
+   views.css — 화면별 스타일 (캐릭터 시트, 위키, 로그, 규칙)
+   ========================================================== */
+
+/* 캐릭터 시트 */
+.char-list-item {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.char-list-item:hover { background: var(--bg-card-hover); }
+.char-list-item.active {
+  border-color: var(--crimson-bright);
+  background: linear-gradient(90deg, rgba(185, 28, 52, 0.24), var(--bg-card));
+}
+.char-list-item .name { font-weight: 600; }
+.char-list-item .role { font-size: 11.5px; color: var(--text-dim); }
+
+.avatar-box {
+  width: 160px;
+  height: 190px;
+  background: #0d0709;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-placeholder { font-size: 12px; color: var(--text-dim); text-align: center; padding: 10px; }
+.avatar-actions { display: flex; gap: 6px; margin-top: 8px; width: 160px; }
+.avatar-actions label, .avatar-actions button {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  padding: 5px 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.avatar-actions label:hover, .avatar-actions button:hover { color: #fff; border-color: var(--crimson-bright); }
+
+.bar-track { height: 6px; background: #0a0507; border-radius: 99px; overflow: hidden; }
+.bar-fill-hp { height: 100%; background: linear-gradient(90deg, #881337, #e11d48); }
+.bar-fill-mp { height: 100%; background: linear-gradient(90deg, #4c1d95, #a855f7); }
+.bar-row { display: grid; grid-template-columns: 30px 1fr 52px; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-muted); }
+.gauge-controls { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.gauge-max { display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: 11px; color: var(--text-dim); }
+.gauge-max input { width: 52px; padding: 3px 6px; }
+
+.stat-box { background: #0d0709; border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center; }
+.stat-box label { display: block; font-size: 11px; letter-spacing: 0.12em; color: var(--crimson-bright); margin-bottom: 4px; font-family: var(--font-display); }
+.stat-box input { width: 100%; background: transparent; border: none; color: #fff; font-family: var(--font-display); font-size: 20px; text-align: center; outline: none; }
+
+.equip-slot {
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--rarity-common);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.equip-slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--crimson-bright); font-weight: 600; }
+.equip-row { display: flex; gap: 6px; }
+.sheet-footer { display: flex; justify-content: flex-end; margin-top: 22px; }
+
+/* 아이템 위키 */
+.wiki-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--rarity-common);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wiki-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wiki-card-name { font-family: var(--font-serif); font-size: 16px; font-weight: 700; }
+.wiki-card-desc { font-size: 13px; color: var(--text-muted); white-space: pre-wrap; }
+.wiki-card-foot { margin-top: auto; display: flex; justify-content: flex-end; }
+.wiki-card-foot button { font-size: 11px; padding: 3px 8px; }
+
+/* 세션 로그 */
+.log-entry { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+.log-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.log-entry h3 { font-family: var(--font-serif); margin-bottom: 12px; }
+.log-line { margin: 8px 0; padding: 8px 12px; border-radius: 4px; font-size: 14px; }
+.log-line.narration { color: var(--text-muted); font-style: italic; background: rgba(255, 255, 255, 0.02); }
+.log-line.dialogue { color: #fff; border-left: 3px solid var(--crimson-bright); background: rgba(185, 28, 52, 0.08); }
+.log-line.dice { font-family: monospace; color: #fda4af; background: #1d090f; border: 1px dashed var(--crimson); }
+
+/* 규칙 */
+.rules-text { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+.rules-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 13.5px; }
+.rules-table th, .rules-table td { border: 1px solid var(--border-subtle); padding: 10px 12px; text-align: left; }
+.rules-table th { background: rgba(185, 28, 52, 0.16); color: #fff; font-weight: 600; }
+.grade-ladder { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
