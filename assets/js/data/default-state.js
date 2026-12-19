@@ -53,9 +53,13 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
   yaldabaoth: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
   'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
-  imis: { shillings: 10, items: [FRESH_BREAD] },
+  imis: { shillings: 2, items: [
+    FRESH_BREAD,
+    { id: 'spice-powder', name: '향신가루' },
+    { id: 'old-treasure-chest', name: '낡은 보물상자' }
+  ] },
   aslan: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
-  jubin: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  jubin: { experience: 50, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
   raphaela: { shillings: 10, items: [FRESH_BREAD] }
 };
 
@@ -94,7 +98,7 @@ function createFirstPlayer(id, name, details = {}) {
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = typeof weapon === 'string' ? { ...createEmptySlot(), name: weapon } : { ...createEmptySlot(), ...weapon };
   if (subWeapon) equipment.subWeapon = { ...createEmptySlot(), name: subWeapon };
-  if (accessory) equipment.acc1 = { ...createEmptySlot(), name: accessory };
+  if (accessory) equipment.acc1 = { ...createEmptySlot(), ...(typeof accessory === 'string' ? { name: accessory } : accessory) };
   return createCharacter({
     id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
     avatar: `assets/img/characters/portraits/${id}.webp`,
@@ -213,6 +217,12 @@ export function createDefaultState() {
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": "건틀릿",
+        "accessory": {
+          "name": "밤올빼미 뱃지",
+          "prefix": "준",
+          "grade": "희귀",
+          "effect": "탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)"
+        },
         "stats": [
           20,
           15,
