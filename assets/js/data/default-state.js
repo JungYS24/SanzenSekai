@@ -103,8 +103,18 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오'),
-      createFirstPlayer('cocytus-frost', '코퀴토스 프로스트'),
-      createFirstPlayer('imis', '이미스'),
+      createFirstPlayer('bloesar', '블뢰사르', {
+        "avatar": "assets/img/characters/cocytus-frost.webp",
+        "blessings": "천왕과 검신의 가호",
+        "weapon": "장검",
+        "stats": [38, 5, 16, 0, 3, 20],
+        "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
+      }),
+      createFirstPlayer('imis', '이미스', {
+        "blessings": "뇌왕과 마신의 가호",
+        "weapon": "태도",
+        "stats": [26, 18, 0, 17, null, 9]
+      }),
       createFirstPlayer('mephista', '메피스타'),
       createFirstPlayer('aslan', '아스란', {
         "blessings": "뇌왕과 기신의 지정 가호",
@@ -160,13 +170,6 @@ export function createDefaultState() {
             "description": "전투 중 상대 턴에 사용 가능: 상대의 정신을 괴이히 뒤틀거나 신체 일부를 괴이히 뒤틀리도록 합니다.\n[전투당 최대 4~6회 사용 가능]\n[기절한 네임드를 대상으로 발동 가능한 기백]\n\n“기백 — 괴이의 존속이 되어라 [ ラスガル ]” D2\n1 — 해당 네임드의 가육 가혼을 휘하 권속에 둡니다.\n2 — 해당 네임드는 본주의 사역마 권속이 됨과 동시에 완전 충성을 맹약합니다."
           }
         ]
-      }),
-      createFirstPlayer('bloesar', '블뢰사르', {
-        "avatar": "",
-        "blessings": "천왕과 검신의 가호",
-        "weapon": "장검",
-        "stats": [38, 5, 16, 0, 3, 20],
-        "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       })
     ],
     items: [
