@@ -18,7 +18,7 @@ export function renderHome() {
       ${c.avatar ? `<img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />` : ''}
       <span class="roster-label">
         <span class="timeline-title">${escapeHtml(c.name)}</span>
-        <span class="timeline-desc">${escapeHtml(c.role)}${c.blessings ? ` · ${escapeHtml(c.blessings)}` : ''}</span>
+        <span class="timeline-desc">${escapeHtml(c.role)} · LV ${escapeHtml(c.level)}${c.blessings ? ` · ${escapeHtml(c.blessings)}` : ''}</span>
       </span>
     </button>
   `).join('') || '<p class="empty">등록된 캐릭터가 없습니다.</p>';

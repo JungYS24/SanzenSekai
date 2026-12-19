@@ -1,7 +1,7 @@
 // ==========================================================
 // default-state.js — 공개 아카이브 데이터
 // ==========================================================
-import { EQUIP_SLOTS, STAT_KEYS } from '../config.js';
+import { EQUIP_SLOTS, STAT_KEYS, DEFAULT_INVENTORY_CAPACITY, DEFAULT_EXPERIENCE_MAX } from '../config.js';
 
 export function createEmptySlot() {
   return { name: '', prefix: '', grade: '', effect: '' };
@@ -28,15 +28,38 @@ export function createCharacter(overrides = {}) {
     alias: '',
     skills: '',
     traits: '',
-    inventory: '',
+    level: 1,
+    experience: 0,
+    experienceMax: DEFAULT_EXPERIENCE_MAX,
+    shillings: 0,
+    inventoryCapacity: DEFAULT_INVENTORY_CAPACITY,
+    inventory: [],
     equipment: createEmptyEquip(),
     ...overrides
   };
 }
 
+// 아이템 위키와 지급된 인벤토리가 같은 빵의 효과를 참조합니다.
+const FRESH_BREAD = { id: 'fresh-bread', name: '갓구운 빵', prefix: '', grade: '', slot: '소모품', desc: 'HP 8 회복.' };
+const SHARED_CLUE = { id: 'narrative-erosion-ash', name: '서사침식의 잿가루', slot: '단서', desc: '“나락의 문이 조금씩 열리고 있다”' };
+const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', source: '행운 갈무리 4' };
+const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', source: '행운 갈무리 4' };
+
+// 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
+const FIRST_PLAYER_REWARDS = {
+  hermes: { experience: 50, items: [SHARED_CLUE] },
+  yaldabaoth: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
+  'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
+  imis: { shillings: 10, items: [FRESH_BREAD] },
+  aslan: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
+  jubin: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  raphaela: { shillings: 10, items: [FRESH_BREAD] }
+};
+
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
   const { weapon, stats, ...rest } = details;
+  const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = { ...createEmptySlot(), name: weapon };
   return createCharacter({
@@ -44,6 +67,8 @@ function createFirstPlayer(id, name, details = {}) {
     avatar: `assets/img/characters/${id}.webp`,
     stats: Object.fromEntries(STAT_KEYS.map((key, i) => [key, stats?.[i] ?? null])),
     equipment,
+    ...rewards,
+    inventory: items.map(item => ({ ...item, quantity: 1 })),
     ...rest
   });
 }
@@ -52,7 +77,7 @@ export function createDefaultState() {
   return {
     activeCharId: 'hermes',
     itemFilter: '전체',
-    rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
+    rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
         "blessings": "투신의 가호 / 운왕 신탁",
@@ -183,7 +208,8 @@ export function createDefaultState() {
       { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
       { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
-      { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' }
+      { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
+      { ...FRESH_BREAD }
     ],
     logs: []
   };

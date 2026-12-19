@@ -1,7 +1,7 @@
 // 캐릭터 시트 — 인물 삽화, 가호, 기초 스탯, 레거시, 장비
 import { store } from '../store.js';
-import { EQUIP_SLOTS, STAT_KEYS } from '../config.js';
-import { escapeHtml, rarityBadge, gradeColor } from '../utils.js';
+import { EQUIP_SLOTS, STAT_KEYS, SHEET_TABS } from '../config.js';
+import { escapeHtml, rarityBadge, gradeColor, percent } from '../utils.js';
 
 function textPanel(value, label) {
   return `
@@ -39,8 +39,84 @@ function legacyRecord(entry) {
     </article>`;
 }
 
+
+const TAB_LABELS = { equipment: '장비', skills: '스킬', inventory: '아이템' };
+
+function progression(c) {
+  return `
+    <div class="progression-box">
+      <div class="progression-head"><strong>LV ${escapeHtml(c.level)}</strong><span>경험치 ${escapeHtml(c.experience)}/${escapeHtml(c.experienceMax)}</span></div>
+      <div class="progress-track" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="${escapeHtml(c.experienceMax)}" aria-valuenow="${escapeHtml(c.experience)}">
+        <div class="progress-fill" style="width:${percent(c.experience, c.experienceMax)}%"></div>
+      </div>
+    </div>`;
+}
+
+function inventoryCard(item) {
+  return `
+    <article class="inventory-card">
+      <div class="inventory-card-head">
+        <strong class="inventory-name">${escapeHtml(item.name)}</strong>
+        <span class="item-quantity">×${escapeHtml(item.quantity)}</span>
+      </div>
+      <div class="inventory-meta">
+        ${item.grade ? rarityBadge(item.prefix, item.grade) : ''}
+        ${item.slot ? `<span class="inventory-tag">${escapeHtml(item.slot)}</span>` : ''}
+        ${item.source ? `<span class="inventory-tag">${escapeHtml(item.source)}</span>` : ''}
+      </div>
+      ${item.desc ? `<p class="record-text">${escapeHtml(item.desc)}</p>` : ''}
+    </article>`;
+}
+
+function inventoryPanel(c) {
+  const inventory = Array.isArray(c.inventory) ? c.inventory : [];
+  const legacyItems = (c.legacy || []).filter(e => e.kind === '아이템');
+  const count = inventory.reduce((sum, item) => sum + item.quantity, 0) + legacyItems.length;
+  return `
+    <div class="inventory-summary">
+      <div class="coin-balance"><span class="field-label">소지금</span><strong>${escapeHtml(c.shillings)} <small>실링</small></strong></div>
+      <div class="inventory-capacity"><div class="progression-head"><span>인벤토리</span><strong>${count}/${escapeHtml(c.inventoryCapacity)}개</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="인벤토리 사용량" aria-valuemin="0" aria-valuemax="${escapeHtml(c.inventoryCapacity)}" aria-valuenow="${count}"><div class="progress-fill inventory-fill" style="width:${percent(count, c.inventoryCapacity)}%"></div></div>
+      </div>
+    </div>
+    ${inventory.length ? `<div class="inventory-grid">${inventory.map(inventoryCard).join('')}</div>` : ''}
+    ${legacyItems.length ? `<h3 class="section-subtitle">레거시 아이템</h3><div class="legacy-list">${legacyItems.map(legacyRecord).join('')}</div>` : ''}
+    ${!count ? '<p class="empty">보유 아이템이 없습니다.</p>' : ''}`;
+}
+
+function sheetTabs(c, tab) {
+  const legacy = c.legacy || [];
+  let content;
+  if (tab === 'skills') {
+    const skills = legacy.filter(e => e.kind === '스킬');
+    content = `
+      ${c.skills ? textPanel(c.skills, '보유 스킬') : ''}
+      ${skills.length ? `<h3 class="section-subtitle first">레거시 스킬</h3><div class="legacy-list">${skills.map(legacyRecord).join('')}</div>` : ''}
+      ${c.traits ? textPanel(c.traits, '특성') : ''}
+      ${!c.skills && !skills.length && !c.traits ? '<p class="empty">등록된 스킬이 없습니다.</p>' : ''}`;
+  } else if (tab === 'inventory') {
+    content = inventoryPanel(c);
+  } else {
+    const equippedLegacy = legacy.filter(e => e.kind !== '스킬' && e.kind !== '아이템');
+    content = `
+      <h3 class="section-subtitle first">장비 세트 (12칸)</h3>
+      <div class="equip-grid">
+        ${EQUIP_SLOTS.map(slot => equipSlot(slot, c.equipment?.[slot.key], c.lockedSlots?.includes(slot.key))).join('')}
+      </div>
+      ${equippedLegacy.length ? `<h3 class="section-subtitle">레거시</h3><div class="legacy-list">${equippedLegacy.map(legacyRecord).join('')}</div>` : ''}`;
+  }
+  return `
+    <div class="sheet-tablist" role="tablist" aria-label="캐릭터 세부 정보">
+      ${SHEET_TABS.map(t => `
+        <button type="button" class="sheet-tab ${t === tab ? 'active' : ''}" role="tab" id="sheet-tab-${t}"
+          aria-selected="${t === tab}" aria-controls="sheet-tabpanel" tabindex="${t === tab ? 0 : -1}" data-action="select-sheet-tab" data-value="${t}">${TAB_LABELS[t]}</button>
+      `).join('')}
+    </div>
+    <section class="sheet-tabpanel" role="tabpanel" id="sheet-tabpanel" aria-labelledby="sheet-tab-${tab}" tabindex="0">${content}</section>`;
+}
+
 export function renderSheets(q) {
-  const { characters, activeCharId } = store.state;
+  const { characters, activeCharId, sheetTab } = store.state;
   const list = characters.filter(c =>
     !q || [c.name, c.alias, c.role, c.blessings].some(v => String(v || '').toLowerCase().includes(q))
   );
@@ -62,22 +138,6 @@ export function renderSheets(q) {
     return;
   }
   detail.dataset.charId = c.id;
-  const hasSheetData = Object.values(c.stats || {}).some(v => v != null)
-    || Boolean(c.blessings || c.purpose || c.skills || c.traits || c.inventory || c.legacy?.length || c.lockedSlots?.length)
-    || Object.values(c.equipment || {}).some(eq => eq.name || eq.effect);
-  if (!hasSheetData) {
-    detail.innerHTML = `
-      <article class="portrait-profile">
-        <header class="portrait-heading">
-          <h2>${escapeHtml(c.name)}</h2>
-          <p>${escapeHtml(c.role)}</p>
-        </header>
-        ${portrait(c, true)}
-        <p class="profile-pending">세부 정보 미등록</p>
-      </article>`;
-    return;
-  }
-
   detail.innerHTML = `
     <article class="character-record">
       <div class="sheet-identity">
@@ -88,6 +148,7 @@ export function renderSheets(q) {
             <h2>${escapeHtml(c.name)}</h2>
             ${c.alias ? `<p class="sheet-alias">${escapeHtml(c.alias)}</p>` : ''}
           </header>
+          ${progression(c)}
           <div class="sheet-facts">
             <div><span class="field-label">가호 / 신탁</span><strong class="record-value">${escapeHtml(c.blessings || '미등록')}</strong></div>
             <div><span class="field-label">주무기</span><strong class="record-value">${escapeHtml(c.equipment?.mainWeapon?.name || '미등록')}</strong></div>
@@ -107,18 +168,6 @@ export function renderSheets(q) {
       <div class="section-subtitle">목적</div>
       <div class="sub-panel record-text purpose-record">${escapeHtml(c.purpose || '미등록')}</div>
 
-      ${c.legacy?.length ? `<div class="section-subtitle">레거시</div><div class="legacy-list">${c.legacy.map(legacyRecord).join('')}</div>` : ''}
-
-      <div class="section-subtitle">보유 스킬 · 특성 · 보유 아이템</div>
-      <div class="triple-grid">
-        ${textPanel(c.skills, '보유 스킬')}
-        ${textPanel(c.traits, '특성')}
-        ${textPanel(c.inventory, '보유 아이템')}
-      </div>
-
-      <div class="section-subtitle">장비 세트 (12칸)</div>
-      <div class="equip-grid">
-        ${EQUIP_SLOTS.map(slot => equipSlot(slot, c.equipment?.[slot.key], c.lockedSlots?.includes(slot.key))).join('')}
-      </div>
+      ${sheetTabs(c, sheetTab)}
     </article>`;
 }

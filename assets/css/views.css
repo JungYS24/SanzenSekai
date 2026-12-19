@@ -192,3 +192,33 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
   .sheet-portrait { width:auto; max-width:100%; margin:auto; max-height:420px; }
   .sheet-heading { text-align:center; }
 }
+
+/* 캐릭터 시트 — 진행도, 읽기 전용 탭, 인벤토리 */
+.progression-box { padding:10px 12px; border:1px solid var(--border); border-radius:6px; background:var(--bg-well); margin:0 0 14px; }
+.progression-head { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--text-muted); font-size:.78rem; margin-bottom:7px; }
+.progression-head strong { color:var(--text-main); font-size:.9rem; font-weight:700; }
+.progress-track { height:7px; background:#0a0507; border-radius:99px; overflow:hidden; border:1px solid var(--border-subtle); }
+.progress-fill { height:100%; background:linear-gradient(90deg,#8c1534,#e24965); border-radius:99px; }
+.sheet-tablist { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; border-bottom:1px solid var(--border); margin:24px 0 16px; }
+.sheet-tab { border:1px solid transparent; border-bottom:2px solid transparent; border-radius:6px 6px 0 0; padding:13px 10px; font:inherit; font-size:.9rem; font-weight:600; background:var(--bg-card); color:var(--text-muted); cursor:pointer; }
+.sheet-tab:hover { background:var(--bg-card-hover); color:var(--text-main); }
+.sheet-tab.active { background:linear-gradient(180deg,rgba(185,28,52,.16),rgba(185,28,52,.04)); border-color:var(--border); border-bottom-color:var(--crimson-bright); color:var(--text-main); }
+.sheet-tab:focus-visible,.sheet-tabpanel:focus-visible { outline:2px solid var(--crimson-bright); outline-offset:2px; }
+.sheet-tabpanel { min-width:0; padding:2px 0 8px; }
+.inventory-summary { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); align-items:stretch; gap:12px; margin-bottom:16px; }
+.coin-balance,.inventory-capacity { border:1px solid var(--border); border-radius:7px; padding:12px 15px; background:var(--bg-well); min-width:0; }
+.coin-balance .field-label { display:block; margin-bottom:4px; }
+.coin-balance strong { color:#e6c77e; font-size:1.5rem; font-family:var(--font-display); }
+.coin-balance small { font-family:var(--font-sans); font-size:.8rem; font-weight:500; }
+.inventory-capacity { display:flex; flex-direction:column; justify-content:center; }
+.inventory-fill { background:linear-gradient(90deg,#9c6d28,#e6c77e); }
+.inventory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.inventory-card { min-width:0; border:1px solid var(--border-subtle); border-radius:7px; padding:14px; background:var(--bg-card); }
+.inventory-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.inventory-name { color:var(--text-main); font-family:var(--font-serif); font-size:1rem; overflow-wrap:anywhere; }
+.item-quantity { flex-shrink:0; color:var(--text-muted); font-weight:700; font-size:.8rem; border:1px solid var(--border); border-radius:4px; padding:1px 6px; }
+.inventory-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:7px; }
+.inventory-tag { font-size:.72rem; color:var(--text-muted); background:var(--bg-well); border:1px solid var(--border-subtle); border-radius:4px; padding:2px 6px; }
+.inventory-card .record-text { margin-top:8px; line-height:1.6; }
+.sheet-art .empty { min-height:180px; display:grid; place-items:center; background:var(--bg-well); border:1px solid var(--border); border-radius:8px; }
+@media(max-width:620px) { .inventory-grid { grid-template-columns:1fr; } .inventory-summary { gap:8px; } .coin-balance,.inventory-capacity { padding:10px; } .sheet-tab { padding:11px 6px; } }

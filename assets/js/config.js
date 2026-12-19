@@ -36,3 +36,8 @@ export const GRADE_COLORS = {
 };
 
 export const STAT_KEYS = ['체력', '공격력', '마력', '민첩', '행운', '지능'];
+
+// 캐릭터 상세 화면의 열람 탭 및 기본 인벤토리 설정
+export const SHEET_TABS = ['equipment', 'skills', 'inventory'];
+export const DEFAULT_INVENTORY_CAPACITY = 20;
+export const DEFAULT_EXPERIENCE_MAX = 100;

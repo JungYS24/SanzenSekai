@@ -18,7 +18,7 @@ export function renderItems(q) {
   document.getElementById('itemWikiGrid').innerHTML = filtered.map(item => `
     <article class="wiki-card" style="border-top-color:${gradeColor(item.grade)};">
       <div class="wiki-card-head">
-        ${rarityBadge(item.prefix, item.grade)}
+        ${item.grade ? rarityBadge(item.prefix, item.grade) : '<span class="rarity-badge dim">등급 미등록</span>'}
         <span class="dim" style="font-size:11.5px;">${escapeHtml(item.slot)}</span>
       </div>
       <div class="wiki-card-name">${escapeHtml(item.name)}</div>
