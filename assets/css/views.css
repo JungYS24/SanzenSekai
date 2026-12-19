@@ -222,3 +222,28 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 .inventory-card .record-text { margin-top:8px; line-height:1.6; }
 .sheet-art .empty { min-height:180px; display:grid; place-items:center; background:var(--bg-well); border:1px solid var(--border); border-radius:8px; }
 @media(max-width:620px) { .inventory-grid { grid-template-columns:1fr; } .inventory-summary { gap:8px; } .coin-balance,.inventory-capacity { padding:10px; } .sheet-tab { padding:11px 6px; } }
+
+/* 세션 연대기 — 세계관 날짜, 등장 인물 및 사건별 본문 */
+.chronicle-entry { padding:clamp(16px,3vw,28px); }
+.chronicle-entry .log-entry-head { border-bottom:1px solid var(--border); padding-bottom:16px; }
+.log-heading { min-width:0; }
+.log-chapter { color:#e6c77e; font-family:var(--font-serif); font-weight:700; font-size:.88rem; margin-bottom:6px; }
+.log-date { font-size:.82rem; margin-bottom:6px; }
+.chronicle-entry h3 { font-size:clamp(1.35rem,3vw,2rem); line-height:1.4; margin:3px 0 0; overflow-wrap:anywhere; }
+.log-cast { display:grid; gap:12px; padding:16px 0 18px; border-bottom:1px solid var(--border-subtle); }
+.log-cast-row { display:flex; align-items:flex-start; gap:12px; }
+.log-cast-label { color:var(--text-muted); font-size:.8rem; flex:0 0 68px; padding-top:4px; }
+.log-cast-names { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.log-cast-names span { background:var(--bg-well); border:1px solid var(--border); color:var(--text-main); border-radius:6px; padding:4px 9px; font-size:.82rem; }
+.log-body { margin-top:18px; }
+.log-section-heading { font-family:var(--font-serif); font-size:clamp(1.08rem,2vw,1.25rem); color:var(--text-main); border-left:3px solid var(--crimson-bright); padding-left:11px; margin:28px 0 14px; }
+.log-body > .log-section-heading:first-child { margin-top:0; }
+.log-paragraph { color:var(--text-muted); font-size:.92rem; line-height:1.9; margin:0 0 13px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.chronicle-entry .log-line { font-size:.9rem; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; }
+.chronicle-entry .dialogue { margin:10px 0; padding:12px 15px; }
+.log-result-heading { color:#e6c77e; font-family:var(--font-serif); font-size:1rem; margin:20px 0 8px; }
+.log-line.combat { border:1px solid var(--border); background:var(--bg-well); color:var(--text-main); padding:12px 15px; }
+.log-line.result { color:#e6c77e; background:rgba(150,105,30,.10); border:1px solid #725828; padding:10px 14px; }
+.log-line.loot { background:var(--bg-well); border-left:3px solid #a9843b; color:var(--text-muted); }
+.log-closing { border-top:1px solid var(--border-subtle); margin-top:24px; padding-top:16px; text-align:center; color:var(--text-dim); font-size:.85rem; }
+@media(max-width:480px) { .log-cast-row { display:block; } .log-cast-label { display:block; padding:0; margin-bottom:6px; } }

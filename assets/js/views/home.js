@@ -1,15 +1,15 @@
 // 대시보드 — 최근 로그 3개, 등록 캐릭터
 import { store } from '../store.js';
-import { escapeHtml } from '../utils.js';
+import { escapeHtml, formatGoddessDate } from '../utils.js';
 
 export function renderHome() {
   const { logs, characters } = store.state;
 
   document.getElementById('homeLogList').innerHTML = logs.slice(0, 3).map(l => `
     <a class="timeline-item" href="#/logs">
-      <div class="timeline-meta">${escapeHtml(l.date)}</div>
+      <div class="timeline-meta">${escapeHtml(formatGoddessDate(l.date))}${l.chapter ? ' · ' + escapeHtml(l.chapter) : ''}</div>
       <div class="timeline-title">${escapeHtml(l.session)}</div>
-      <div class="timeline-desc">${escapeHtml(l.lines[0]?.text || '')}</div>
+      <div class="timeline-desc">${escapeHtml(l.summary || l.lines.find(x=>x.type==='narration')?.text || l.lines[0]?.text || '')}</div>
     </a>
   `).join('') || '<p class="empty">아직 기록된 세션이 없습니다.</p>';
 

@@ -1,21 +1,40 @@
-// 세션 로그 아카이브
+// 세션 로그 아카이브 — 여신력 날짜 및 사건별 기록
 import { store } from '../store.js';
-import { escapeHtml } from '../utils.js';
+import { escapeHtml, formatGoddessDate } from '../utils.js';
 
-export function renderLogs(q) {
+function castRow(label, names) {
+  if (!names?.length) return '';
+  return `<div class="log-cast-row"><span class="log-cast-label">${label}</span><div class="log-cast-names">${names.map(n => `<span>${escapeHtml(n)}</span>`).join('')}</div></div>`;
+}
+
+function renderLine(line) {
+  const body = escapeHtml(line.text);
+  if (line.type === 'heading') return `<h4 class="log-section-heading">${body}</h4>`;
+  if (line.type === 'subheading') return `<h5 class="log-result-heading">${body}</h5>`;
+  if (line.type === 'dialogue') return `<blockquote class="log-line dialogue">${body}</blockquote>`;
+  if (line.type === 'narration') return `<p class="log-paragraph">${body}</p>`;
+  if (line.type === 'closing') return `<p class="log-closing">${body}</p>`;
+  if (line.type === 'combat' || line.type === 'result' || line.type === 'loot') return `<div class="log-line ${escapeHtml(line.type)}">${body}</div>`;
+  return `<div class="log-line ${escapeHtml(line.type)}">${body}</div>`;
+}
+
+export function renderLogs(q = '') {
   const filtered = store.state.logs.filter(l =>
-    !q || l.session.toLowerCase().includes(q) || l.lines.some(x => x.text.toLowerCase().includes(q))
+    !q || [l.session, l.chapter, l.date, formatGoddessDate(l.date), l.summary, ...(l.participants || []), ...(l.cast || []), ...l.lines.map(x => x.text)]
+      .some(value => String(value || '').toLowerCase().includes(q))
   );
 
   document.getElementById('logContainer').innerHTML = filtered.map(l => `
-    <article class="log-entry">
-      <div class="log-entry-head">
-        <div>
-          <div class="timeline-meta">${escapeHtml(l.date)}</div>
+    <article class="log-entry chronicle-entry">
+      <header class="log-entry-head">
+        <div class="log-heading">
+          ${l.chapter ? `<div class="log-chapter">${escapeHtml(l.chapter)}</div>` : ''}
+          <div class="timeline-meta log-date">${escapeHtml(formatGoddessDate(l.date))}</div>
           <h3>${escapeHtml(l.session)}</h3>
         </div>
-      </div>
-      ${l.lines.map(x => `<div class="log-line ${escapeHtml(x.type)}">${escapeHtml(x.text)}</div>`).join('')}
+      </header>
+      ${l.participants?.length || l.cast?.length ? `<div class="log-cast">${castRow('참여 귀인', l.participants)}${castRow('등장 인물', l.cast)}</div>` : ''}
+      <div class="log-body">${l.lines.map(renderLine).join('')}</div>
     </article>
   `).join('') || (q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>');
 }

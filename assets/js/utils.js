@@ -51,3 +51,18 @@ export function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
+
+// 여신력: 현실의 2023-06-10(한국 기준 날짜) = 여신력 500년 1월 1일.
+// 현실의 날짜가 하루 지날 때마다 여신력의 새해가 시작됩니다.
+const GODDESS_ANCHOR = Date.UTC(2023, 5, 10);
+const GODDESS_YEAR = 500;
+export function formatGoddessDate(date) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ''));
+  if (!match) return String(date || '');
+  const [, y, m, d] = match;
+  const value = Date.UTC(Number(y), Number(m) - 1, Number(d));
+  const parsed = new Date(value);
+  if (parsed.getUTCFullYear() !== Number(y) || parsed.getUTCMonth() !== Number(m) - 1 || parsed.getUTCDate() !== Number(d)) return String(date);
+  const years = (value - GODDESS_ANCHOR) / 86400000;
+  return `여신력 ${GODDESS_YEAR + years}년 1월 1일`;
+}
