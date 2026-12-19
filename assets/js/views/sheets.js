@@ -25,12 +25,13 @@ function equipSlot(slot, eq = {}, locked = false) {
 
 function portrait(c, full = false) {
   return c.avatar
-    ? `<img class="${full ? 'profile-portrait' : 'sheet-portrait'}" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.name)} 프로필 삽화" />`
+    ? `<img class="${full ? 'profile-portrait' : 'sheet-portrait'}" width="640" height="800" src="${escapeHtml(c.avatar)}" alt="${escapeHtml(c.name)} 프로필 삽화" />`
     : '<p class="empty">프로필 삽화 미등록</p>';
 }
 
 function legacyRecord(entry) {
-  const labels = [entry.kind, entry.grade, entry.type ? '타입: ' + entry.type : ''].filter(Boolean);
+  const equippedLabel = EQUIP_SLOTS.find(slot => slot.key === entry.equippedSlot)?.label;
+  const labels = [entry.kind, entry.grade, entry.type ? '타입: ' + entry.type : '', equippedLabel ? equippedLabel + ' 장착' : ''].filter(Boolean);
   return `
     <article class="legacy-card">
       <div class="legacy-meta">${labels.map(label => `<span>${escapeHtml(label)}</span>`).join('')}${entry.locked ? '<span class="lock-label">🔒 잠김</span>' : ''}</div>
@@ -70,7 +71,7 @@ function inventoryCard(item) {
 
 function inventoryPanel(c) {
   const inventory = Array.isArray(c.inventory) ? c.inventory : [];
-  const legacyItems = (c.legacy || []).filter(e => e.kind === '아이템');
+  const legacyItems = (c.legacy || []).filter(e => e.kind === '아이템' && !e.equippedSlot);
   const count = inventory.reduce((sum, item) => sum + item.quantity, 0) + legacyItems.length;
   return `
     <div class="inventory-summary">
@@ -97,7 +98,7 @@ function sheetTabs(c, tab) {
   } else if (tab === 'inventory') {
     content = inventoryPanel(c);
   } else {
-    const equippedLegacy = legacy.filter(e => e.kind !== '스킬' && e.kind !== '아이템');
+    const equippedLegacy = legacy.filter(e => e.equippedSlot || (e.kind !== '스킬' && e.kind !== '아이템'));
     content = `
       <h3 class="section-subtitle first">장비 세트 (12칸)</h3>
       <div class="equip-grid">

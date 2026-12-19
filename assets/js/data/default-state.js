@@ -56,15 +56,29 @@ const FIRST_PLAYER_REWARDS = {
   raphaela: { shillings: 10, items: [FRESH_BREAD] }
 };
 
+// GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
+const FIRST_PLAYER_TITLES = {
+  "aslan": "류를 깨우친 사내",
+  "jubin": "도넛을 문 사내",
+  "yaldabaoth": "핏빛 남작",
+  "imis": "콧수염 남작",
+  "hermes": "소녀 기계공",
+  "lapis-aquila": "금갑의 용기사",
+  "phillips-prio": "불타버린 시체",
+  "clovis": "꽃향기의 여인",
+  "raphaela": "귀인을 안내해주는 천사"
+};
+
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, stats, ...rest } = details;
+  const { weapon, subWeapon, stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
-  if (weapon) equipment.mainWeapon = { ...createEmptySlot(), name: weapon };
+  if (weapon) equipment.mainWeapon = typeof weapon === 'string' ? { ...createEmptySlot(), name: weapon } : { ...createEmptySlot(), ...weapon };
+  if (subWeapon) equipment.subWeapon = { ...createEmptySlot(), name: subWeapon };
   return createCharacter({
-    id, name, role: '퍼스트 귀인',
-    avatar: `assets/img/characters/${id}.webp`,
+    id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
+    avatar: `assets/img/characters/portraits/${id}.webp`,
     stats: Object.fromEntries(STAT_KEYS.map((key, i) => [key, stats?.[i] ?? null])),
     equipment,
     ...rewards,
@@ -129,7 +143,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오'),
       createFirstPlayer('bloesar', '블뢰사르', {
-        "avatar": "assets/img/characters/cocytus-frost.webp",
+        "avatar": "assets/img/characters/portraits/cocytus-frost.webp",
         "blessings": "천왕과 검신의 가호",
         "weapon": "장검",
         "stats": [38, 5, 16, 0, 3, 20],
@@ -143,7 +157,8 @@ export function createDefaultState() {
       createFirstPlayer('mephista', '메피스타'),
       createFirstPlayer('aslan', '아스란', {
         "blessings": "뇌왕과 기신의 지정 가호",
-        "weapon": "마도서",
+        "weapon": { "name": "금제의 묵시록", "grade": "전설" },
+        "subWeapon": "마도서",
         "stats": [
           12,
           10,
@@ -157,6 +172,7 @@ export function createDefaultState() {
           {
             "kind": "아이템",
             "name": "📚 금제의 묵시록",
+            "equippedSlot": "mainWeapon",
             "grade": "전설급 유물",
             "type": "목",
             "description": "고대신 만라의 신관사도에 의해 집필된 3권으로 이루어진 두꺼운 책꾸러미이다. 소유주는 이 책을 읽어 상상하는 무슨 마법 주문이든 영창 가능하다. 시전 가능성은 소유주의 마력, 정기에 비례한다."
@@ -197,7 +213,6 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
-        "avatar": "",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": "지팡이",
         "stats": [7, 3, 12, 0, 8, 13]
