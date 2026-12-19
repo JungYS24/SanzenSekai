@@ -14,9 +14,9 @@ export function renderHome() {
   `).join('') || '<p class="empty">아직 기록된 세션이 없습니다.</p>';
 
   document.getElementById('homeCharList').innerHTML = characters.map(c => `
-    <div class="timeline-item" data-action="open-char" data-id="${escapeHtml(c.id)}">
-      <div class="timeline-title">${escapeHtml(c.name)} <small>· ${escapeHtml(c.role)}</small></div>
-      <div class="timeline-desc">HP ${c.hp}/${c.maxHp} · MP ${c.mp}/${c.maxMp}</div>
-    </div>
+    <button type="button" class="timeline-item record-select" data-action="open-char" data-id="${escapeHtml(c.id)}">
+      <span class="timeline-title">${escapeHtml(c.name)} <small>· ${escapeHtml(c.role)}</small></span>
+      <span class="timeline-desc">HP ${c.hp}/${c.maxHp} · MP ${c.mp}/${c.maxMp}</span>
+    </button>
   `).join('') || '<p class="empty">등록된 캐릭터가 없습니다.</p>';
 }

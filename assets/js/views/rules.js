@@ -9,5 +9,5 @@ export function renderRules() {
     ladder.innerHTML = BASE_GRADES.flatMap(g => GRADE_PREFIXES.map(p => rarityBadge(p, g))).join('<span class="dim">›</span>');
   }
   const memo = document.getElementById('rulesMemo');
-  if (memo && document.activeElement !== memo) memo.value = store.state.rulesMemo || '';
+  if (memo) memo.textContent = store.state.rulesMemo || '등록된 메모가 없습니다.';
 }

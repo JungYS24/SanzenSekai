@@ -14,7 +14,6 @@ export function renderLogs(q) {
           <div class="timeline-meta">${escapeHtml(l.date)}</div>
           <h3>${escapeHtml(l.session)}</h3>
         </div>
-        <button class="btn btn-danger" data-action="delete-log" data-id="${escapeHtml(l.id)}">삭제</button>
       </div>
       ${l.lines.map(x => `<div class="log-line ${escapeHtml(x.type)}">${escapeHtml(x.text)}</div>`).join('')}
     </article>
