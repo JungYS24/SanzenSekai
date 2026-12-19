@@ -1,6 +1,6 @@
 // 대시보드 — 최근 로그 3개, 등록 캐릭터
 import { store } from '../store.js';
-import { escapeHtml, formatGoddessDate } from '../utils.js';
+import { escapeHtml, formatGoddessDate, formatCombatStats } from '../utils.js';
 
 export function renderHome() {
   const { logs, characters } = store.state;
@@ -18,6 +18,7 @@ export function renderHome() {
       ${c.avatar ? `<img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />` : ''}
       <span class="roster-label">
         <span class="timeline-title">${escapeHtml(c.name)}</span>
+        <span class="combat-statline home-combat-statline">${escapeHtml(formatCombatStats(c))}</span>
         <span class="timeline-desc">${escapeHtml(c.role)} · LV ${escapeHtml(c.level)}${c.blessings ? ` · ${escapeHtml(c.blessings)}` : ''}</span>
       </span>
     </button>

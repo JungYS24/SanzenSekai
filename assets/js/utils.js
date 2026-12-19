@@ -66,3 +66,11 @@ export function formatGoddessDate(date) {
   const years = (value - GODDESS_ANCHOR) / 86400000;
   return `여신력 ${GODDESS_YEAR + years}년 1월 1일`;
 }
+
+// 공개 캐릭터 시트의 현재 전투 상태. HP·MP 최대치는 기초 스탯을 참조합니다.
+export function formatCombatStats(c) {
+  const value = n => n == null ? '—' : String(n);
+  const hp = value(c.currentHP) + '/' + value(c.stats?.['체력']);
+  const mp = value(c.currentMP) + '/' + value(c.stats?.['마력']);
+  return [c.symbol, 'HP' + hp + ' · A' + value(c.stats?.['공격력']) + ' · M' + mp].filter(Boolean).join(' ');
+}

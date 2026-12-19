@@ -1,7 +1,7 @@
 // 캐릭터 시트 — 인물 삽화, 가호, 기초 스탯, 레거시, 장비
 import { store } from '../store.js';
 import { EQUIP_SLOTS, STAT_KEYS, SHEET_TABS } from '../config.js';
-import { escapeHtml, rarityBadge, gradeColor, percent } from '../utils.js';
+import { escapeHtml, rarityBadge, gradeColor, percent, formatCombatStats } from '../utils.js';
 
 function textPanel(value, label) {
   return `
@@ -123,8 +123,8 @@ export function renderSheets(q) {
   );
 
   document.getElementById('charList').innerHTML = list.map(c => `
-    <button type="button" class="char-list-item record-select ${c.id === activeCharId ? 'active' : ''}" data-action="select-char" data-id="${escapeHtml(c.id)}" aria-pressed="${c.id === activeCharId}">
-      ${c.avatar ? `<img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />` : ''}
+    <button type="button" class="char-list-item record-select ${c.id === activeCharId ? 'active' : ''}" data-action="select-char" data-id="${escapeHtml(c.id)}" aria-pressed="${c.id === activeCharId}" aria-label="${escapeHtml(c.name + ' · ' + c.role + ' · ' + formatCombatStats(c))}">
+      ${c.avatar ? `<span class="roster-art"><img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />${c.symbol ? `<span class="roster-symbol" aria-hidden="true">${escapeHtml(c.symbol)}</span>` : ''}</span>` : ''}
       <span class="roster-label">
         <span class="name">${escapeHtml(c.name)}</span>
         <span class="role">${escapeHtml(c.role)}</span>
@@ -147,6 +147,7 @@ export function renderSheets(q) {
           <header class="sheet-heading">
             <p class="sheet-role">${escapeHtml(c.role)}</p>
             <h2>${escapeHtml(c.name)}</h2>
+            <p class="combat-statline">${escapeHtml(formatCombatStats(c))}</p>
             ${c.alias ? `<p class="sheet-alias">${escapeHtml(c.alias)}</p>` : ''}
           </header>
           ${progression(c)}

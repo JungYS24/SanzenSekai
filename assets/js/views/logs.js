@@ -25,16 +25,18 @@ export function renderLogs(q = '') {
   );
 
   document.getElementById('logContainer').innerHTML = filtered.map(l => `
-    <article class="log-entry chronicle-entry">
-      <header class="log-entry-head">
-        <div class="log-heading">
-          ${l.chapter ? `<div class="log-chapter">${escapeHtml(l.chapter)}</div>` : ''}
-          <div class="timeline-meta log-date">${escapeHtml(formatGoddessDate(l.date))}</div>
-          <h3>${escapeHtml(l.session)}</h3>
-        </div>
-      </header>
-      ${l.participants?.length || l.cast?.length ? `<div class="log-cast">${castRow('참여 귀인', l.participants)}${castRow('등장 인물', l.cast)}</div>` : ''}
-      <div class="log-body">${l.lines.map(renderLine).join('')}</div>
-    </article>
+    <details class="log-entry chronicle-entry log-disclosure">
+      <summary class="log-summary"><span class="log-title">${escapeHtml(l.session)}</span></summary>
+      <div class="log-expanded">
+        <header class="log-entry-head">
+          <div class="log-heading">
+            ${l.chapter ? `<div class="log-chapter">${escapeHtml(l.chapter)}</div>` : ''}
+            <div class="timeline-meta log-date">${escapeHtml(formatGoddessDate(l.date))}</div>
+          </div>
+        </header>
+        ${l.participants?.length || l.cast?.length ? `<div class="log-cast">${castRow('참여 귀인', l.participants)}${castRow('등장 인물', l.cast)}</div>` : ''}
+        <div class="log-body">${l.lines.map(renderLine).join('')}</div>
+      </div>
+    </details>
   `).join('') || (q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>');
 }

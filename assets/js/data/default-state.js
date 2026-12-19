@@ -19,6 +19,9 @@ export function createCharacter(overrides = {}) {
     name: '새 캐릭터',
     role: '직업/역할',
     avatar: '',
+    symbol: '',
+    currentHP: null,
+    currentMP: null,
     blessings: '',
     purpose: '',
     statMethod: '',
@@ -69,6 +72,21 @@ const FIRST_PLAYER_TITLES = {
   "raphaela": "귀인을 안내해주는 천사"
 };
 
+// 인물 고유 상징. 상태 수치와 독립적으로 유지합니다.
+const FIRST_PLAYER_SYMBOLS = {
+  "hermes": "⚙️",
+  "yaldabaoth": "🩸",
+  "lapis-aquila": "🦅",
+  "phillips-prio": "🔥",
+  "bloesar": "☁️",
+  "imis": "🌪️",
+  "mephista": "🔯",
+  "aslan": "🔨",
+  "jubin": "🍩",
+  "clovis": "🪻",
+  "raphaela": "🪽"
+};
+
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
   const { weapon, subWeapon, stats, ...rest } = details;
@@ -79,6 +97,10 @@ function createFirstPlayer(id, name, details = {}) {
   return createCharacter({
     id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
     avatar: `assets/img/characters/portraits/${id}.webp`,
+    symbol: FIRST_PLAYER_SYMBOLS[id] || '',
+    // 별도 소모 기록이 없으면 처음 등록된 체력·마력을 현재치로 설정합니다.
+    currentHP: stats?.[0] ?? null,
+    currentMP: stats?.[2] ?? null,
     stats: Object.fromEntries(STAT_KEYS.map((key, i) => [key, stats?.[i] ?? null])),
     equipment,
     ...rewards,
@@ -106,6 +128,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
         "weapon": "죽음의 낫",
         "stats": [
@@ -156,6 +179,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('mephista', '메피스타'),
       createFirstPlayer('aslan', '아스란', {
+        "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
         "weapon": { "name": "금제의 묵시록", "grade": "전설" },
         "subWeapon": "마도서",
@@ -180,6 +204,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": "건틀릿",
         "stats": [
