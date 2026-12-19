@@ -42,11 +42,31 @@ export function createCharacter(overrides = {}) {
   };
 }
 
-// 아이템 위키와 지급된 인벤토리가 같은 빵의 효과를 참조합니다.
+// 아이템 위키와 캐릭터 시트가 같은 아이템 정보를 참조합니다.
 const FRESH_BREAD = { id: 'fresh-bread', name: '갓구운 빵', prefix: '', grade: '', slot: '소모품', desc: 'HP 8 회복.' };
 const SHARED_CLUE = { id: 'narrative-erosion-ash', name: '서사침식의 잿가루', slot: '단서', desc: '“나락의 문이 조금씩 열리고 있다”' };
 const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', desc: '공격력 +1', source: '행운 갈무리 4' };
 const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', desc: '마력 +1', source: '행운 갈무리 4' };
+
+const FIRE_HEART = { id: 'fire-heart', name: '불의 심장', grade: '서사', slot: '장신구', desc: '불꽃을 품은 심장 모양의 장신구.' };
+const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: '상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서.' };
+const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: '탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)' };
+const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: '용사가 어깨에 걸치는 장신구.' };
+
+const COMMON_WEAPONS = [
+  { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
+  { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
+  { id: 'spear', name: '창', slot: '주무기', desc: '긴 자루로 거리를 두고 찌르는 무기.' },
+  { id: 'staff', name: '지팡이', slot: '주무기', desc: '마력을 모아 주문을 시전하는 데 쓰는 지팡이.' },
+  { id: 'longsword', name: '장검', slot: '주무기', desc: '긴 칼날로 베거나 찌르는 검.' },
+  { id: 'tachi', name: '태도', slot: '주무기', desc: '굽은 칼날을 길게 뽑아 쓰는 검.' },
+  { id: 'grimoire', name: '마도서', slot: '주무기 또는 보조무기', desc: '주문을 기록하고 영창에 활용하는 책.' },
+  { id: 'gauntlet', name: '건틀릿', slot: '주무기', desc: '손을 보호하며 주먹으로 타격하는 격투 장비.' }
+].map(item => ({ ...item, prefix: '', grade: '일반' }));
+
+function toEquipmentSlot({ name, prefix = '', grade = '', desc = '' }) {
+  return { name, prefix, grade, effect: desc };
+}
 
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
@@ -55,8 +75,8 @@ const FIRST_PLAYER_REWARDS = {
   'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
   imis: { shillings: 2, items: [
     FRESH_BREAD,
-    { id: 'spice-powder', name: '향신가루' },
-    { id: 'old-treasure-chest', name: '낡은 보물상자' }
+    { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
+    { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
   jubin: { experience: 50, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
@@ -93,12 +113,14 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, accessory, stats, ...rest } = details;
+  const { weapon, subWeapon, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
-  if (weapon) equipment.mainWeapon = typeof weapon === 'string' ? { ...createEmptySlot(), name: weapon } : { ...createEmptySlot(), ...weapon };
-  if (subWeapon) equipment.subWeapon = { ...createEmptySlot(), name: subWeapon };
-  if (accessory) equipment.acc1 = { ...createEmptySlot(), ...(typeof accessory === 'string' ? { name: accessory } : accessory) };
+  if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
+  if (subWeapon) equipment.subWeapon = toEquipmentSlot(subWeapon);
+  accessories.forEach((item, index) => {
+    equipment[`acc${index + 1}`] = toEquipmentSlot(item);
+  });
   return createCharacter({
     id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
     avatar: `assets/img/characters/portraits/${id}.webp`,
@@ -122,7 +144,7 @@ export function createDefaultState() {
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
         "blessings": "투신의 가호 / 운왕 신탁",
-        "weapon": "마도총",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
         "stats": [
           34,
           17,
@@ -135,7 +157,7 @@ export function createDefaultState() {
       createFirstPlayer('yaldabaoth', '얄다바오트', {
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
-        "weapon": "죽음의 낫",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '죽음의 낫'),
         "stats": [
           20,
           16,
@@ -149,7 +171,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
         "blessings": "뇌왕과 환신의 가호",
-        "weapon": "창",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '창'),
         "stats": [
           30,
           16,
@@ -171,28 +193,28 @@ export function createDefaultState() {
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
         "blessings": "정복왕과 화신의 가호",
-        "weapon": "지팡이",
-        "accessory": "불의 심장",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
+        "accessories": [FIRE_HEART],
         "stats": [11, 9, 14, null, 8, 14]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         "avatar": "assets/img/characters/portraits/cocytus-frost.webp",
         "blessings": "천왕과 검신의 가호",
-        "weapon": "장검",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
         "stats": [38, 5, 16, 0, 3, 20],
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
         "blessings": "뇌왕과 마신의 가호",
-        "weapon": "태도",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
         "stats": [26, 18, 0, 17, null, 9]
       }),
       createFirstPlayer('mephista', '메피스타'),
       createFirstPlayer('aslan', '아스란', {
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
-        "weapon": { "name": "금제의 묵시록", "grade": "전설" },
-        "subWeapon": "마도서",
+        "weapon": GOLDEN_APOCALYPSE,
+        "subWeapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
         "stats": [
           12,
           10,
@@ -216,13 +238,9 @@ export function createDefaultState() {
       createFirstPlayer('jubin', '주빈', {
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
-        "weapon": "건틀릿",
-        "accessory": {
-          "name": "밤올빼미 뱃지",
-          "prefix": "준",
-          "grade": "희귀",
-          "effect": "탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)"
-        },
+        "weapon": COMMON_WEAPONS.find(item => item.name === '건틀릿'),
+        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
+        "skills": "용사의 냄새 (패시브)",
         "stats": [
           20,
           15,
@@ -235,7 +253,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('clovis', '클로비스', {
         "blessings": "운왕 신탁 / 투신 신탁",
-        "weapon": "마도서",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
         "stats": [
           12,
           2,
@@ -255,7 +273,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('raphaela', '라파엘라', {
         "blessings": "천왕 신탁 / 투신 신탁",
-        "weapon": "지팡이",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 12, 0, 8, 13]
       })
     ],
@@ -265,7 +283,13 @@ export function createDefaultState() {
       { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
-      { ...FRESH_BREAD }
+      ...COMMON_WEAPONS,
+      FIRE_HEART,
+      GOLDEN_APOCALYPSE,
+      NIGHT_OWL_BADGE,
+      HERO_SHOULDER,
+      ...new Map(Object.values(FIRST_PLAYER_REWARDS)
+        .flatMap(({ items }) => items.map(item => [item.id, item]))).values()
     ],
     logs: [
       {
