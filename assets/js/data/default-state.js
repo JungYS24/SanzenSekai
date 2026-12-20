@@ -86,18 +86,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 3, experience: 30, remainingStatPoints: 4, shillings: 35, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
-  'lapis-aquila': { shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD] },
-  imis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 27, items: [OFFICIAL_PASS, 
+  yaldabaoth: { level: 3, experience: 90, remainingStatPoints: 4, shillings: 35, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  'lapis-aquila': { experience: 60, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD] },
+  imis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 27, items: [OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 2, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
-  clovis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  aslan: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 4, experience: 30, remainingStatPoints: 6, shillings: 2, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  clovis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
-  'phillips-prio': { experience: 90, shillings: 25, items: [OFFICIAL_PASS, RED_FANG] },
+  'phillips-prio': { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [OFFICIAL_PASS, RED_FANG] },
   raphaela: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD] }
 };
 
@@ -763,6 +763,83 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "주요 사건 — 보호 숙소의 암행패 분실, 깨진 찻잔, 메피스타 습격의 흔적 발견."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-0-road-to-karbin",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 0,
+        "chapter": "제1막 0장",
+        "date": "여신력 1788년 1월 3일",
+        "session": "카르빈으로 향하는 길",
+        "participants": [
+          "클로비스",
+          "이미스",
+          "필립스",
+          "라피스",
+          "주빈",
+          "아스란",
+          "얄타퀴드(얄다바오트)"
+        ],
+        "cast": [
+          "상왕 파르바티 살사",
+          "금창의 엔젤릭버스터들(54명)",
+          "애꾸눈의 늙은 마부"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 참백궁(상첩실) → 서부 가도 → 제7번대 서부 카르빈 성채 외곽"
+          },
+          {
+            "type": "heading",
+            "text": "1. 상첩실 알현과 파르바티 살사"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁 상첩실 앞에서 금창의 엔젤릭버스터들이 출입을 막았으나, 안쪽의 전언을 듣고 창을 거두자 석문이 열렸다."
+          },
+          {
+            "type": "narration",
+            "text": "일행은 옥좌에서 졸고 있던 상왕 파르바티 살사를 알현했다. 상왕은 라피스의 생존을 확인하며 세계를 구해 달라고 부탁하고, 정식통행패와 백금갑옷을 내어줬다."
+          },
+          {
+            "type": "narration",
+            "text": "일행이 ‘귀인 살해’를 언급하자, 상왕은 광대의 악마에게 부탁한 12개의 구슬이 모두 불타고 있다고 반박한 뒤 그대로 곯아떨어졌다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 서부 가도와 애꾸눈 마부"
+          },
+          {
+            "type": "narration",
+            "text": "일행은 제7번대 서부 카르빈 성채로 향하기 위해 마부 5명 중 애꾸눈의 늙은 마부를 고용했다."
+          },
+          {
+            "type": "narration",
+            "text": "마부는 갑골왕 바란사가가 이름만 들어도 뼛속까지 시린 존재이며, 나락에서 나오는 새를 토벌한 적이 있다고 했다. 또한 서사침식이 삼천세계를 장악한 지 약 3개월이 됐다는 사실과 푸른 오니 가면을 쓰는 8번대 마허라 군사들에 관한 소문을 전했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 카르빈 성채 도착"
+          },
+          {
+            "type": "narration",
+            "text": "안개가 걷히자 해골과 부서진 갑옷이 엉겨 붙은 카르빈 성채가 모습을 드러냈다. 비명과 절명의 신음이 울려 퍼졌고, 서사침식의 균열이 성채 첨탑까지 번져 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "정산 내역"
+          },
+          {
+            "type": "loot",
+            "text": "참여 귀인 7명에게 각각 60 XP 지급."
+          },
+          {
+            "type": "loot",
+            "text": "클로비스 9실링 차감 (마차 삯 등)."
           }
         ]
       },

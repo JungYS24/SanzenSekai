@@ -21,7 +21,7 @@ function renderLine(line) {
 function renderLog(l) {
   return `
     <details class="log-entry chronicle-entry log-disclosure">
-      <summary class="log-summary"><span class="log-title">${l.chapterNumber ? `<span class="log-chapter">${escapeHtml(l.chapterNumber)}장 · </span>` : ''}${escapeHtml(l.session)}</span></summary>
+      <summary class="log-summary"><span class="log-title">${l.chapterNumber != null ? `<span class="log-chapter">${escapeHtml(l.chapterNumber)}장 · </span>` : ''}${escapeHtml(l.session)}</span></summary>
       <div class="log-expanded">
         <header class="log-entry-head">
           <div class="log-heading">
@@ -58,7 +58,7 @@ export function renderLogs(q = '') {
   const sections = LOG_CATEGORIES.map(({ id, title }) => {
     const logs = store.state.logs.filter(l =>
       (l.category || 'main') === id &&
-      (!q || [title, l.act, l.chapterNumber && `${l.chapterNumber}장`, l.session, l.chapter, l.date, l.date && formatGoddessDate(l.date), l.summary,
+      (!q || [title, l.act, l.chapterNumber != null && `${l.chapterNumber}장`, l.session, l.chapter, l.date, l.date && formatGoddessDate(l.date), l.summary,
         ...(l.participants || []), ...(l.cast || []), ...l.lines.map(x => x.text)]
         .some(value => String(value || '').toLowerCase().includes(q)))
     );
