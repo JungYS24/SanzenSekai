@@ -32,6 +32,7 @@ export function createCharacter(overrides = {}) {
     skills: '',
     traits: '',
     level: 1,
+    remainingStatPoints: 0,
     experience: 0,
     experienceMax: DEFAULT_EXPERIENCE_MAX,
     shillings: 0,
@@ -75,7 +76,7 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '' }) {
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
+  yaldabaoth: { experience: 60, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
   'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
   imis: { shillings: 2, items: [
     FRESH_BREAD,
@@ -83,7 +84,9 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
-  jubin: { experience: 50, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  jubin: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  clovis: { experience: 20, items: [] },
+  bloesar: { experience: 5, items: [] },
   raphaela: { shillings: 10, items: [FRESH_BREAD] }
 };
 

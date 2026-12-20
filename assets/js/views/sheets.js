@@ -155,7 +155,7 @@ export function renderSheets(q) {
             <div><span class="field-label">가호 / 신탁</span><strong class="record-value">${escapeHtml(c.blessings || '미등록')}</strong></div>
             <div><span class="field-label">주무기</span><strong class="record-value">${escapeHtml(c.equipment?.mainWeapon?.name || '미등록')}</strong></div>
           </div>
-          <h3 class="section-subtitle stats-heading">기초 스탯${c.statMethod ? ` <small>${escapeHtml(c.statMethod)}</small>` : ''}</h3>
+          <h3 class="section-subtitle stats-heading">기초 스탯${c.remainingStatPoints > 0 ? ` <small>잔여 스탯 ${escapeHtml(c.remainingStatPoints)}</small>` : ''}${c.statMethod ? ` <small>${escapeHtml(c.statMethod)}</small>` : ''}</h3>
           <div class="stat-grid first-stats">
             ${STAT_KEYS.map(k => `
               <div class="stat-box">
