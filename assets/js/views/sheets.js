@@ -157,12 +157,18 @@ export function renderSheets(q) {
           </div>
           <h3 class="section-subtitle stats-heading">기초 스탯${c.remainingStatPoints > 0 ? ` <small>잔여 스탯 ${escapeHtml(c.remainingStatPoints)}</small>` : ''}${c.statMethod ? ` <small>${escapeHtml(c.statMethod)}</small>` : ''}</h3>
           <div class="stat-grid first-stats">
-            ${STAT_KEYS.map(k => `
-              <div class="stat-box">
-                <span class="stat-label">${escapeHtml(k)}</span>
-                <strong class="stat-value">${c.stats?.[k] == null ? '—' : escapeHtml(c.stats[k])}</strong>
-              </div>
-            `).join('')}
+            ${STAT_KEYS.map(k => {
+              const base = c.stats?.[k];
+              const bonus = c.equipment?.mainWeapon?.statBonuses?.[k] ?? 0;
+              const total = base == null ? '—' : base + bonus;
+              return `
+                <div class="stat-box">
+                  <span class="stat-label">${escapeHtml(k)}</span>
+                  <strong class="stat-value">${escapeHtml(total)}</strong>
+                  ${base != null && bonus > 0 ? `<small>${escapeHtml(base)} + ${escapeHtml(bonus)} (무기)</small>` : ''}
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       </div>

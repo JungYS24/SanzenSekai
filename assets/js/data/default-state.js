@@ -54,7 +54,7 @@ const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록'
 const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: '탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)' };
 const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: '용사가 어깨에 걸치는 장신구.' };
 
-const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
+const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', statBonuses: { 공격력: 7, 민첩: 3 }, slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
 const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: '얼굴을 가리는 흰 가면. 지능 +1.' };
 const SMOKE_BOMB = { id: 'smoke-bomb', name: '연막탄', slot: '소모품', desc: '연기를 퍼뜨려 시야를 가리는 소모품.' };
 
@@ -69,8 +69,8 @@ const COMMON_WEAPONS = [
   { id: 'gauntlet', name: '건틀릿', slot: '주무기', desc: '손을 보호하며 주먹으로 타격하는 격투 장비.' }
 ].map(item => ({ ...item, prefix: '', grade: '일반' }));
 
-function toEquipmentSlot({ name, prefix = '', grade = '', desc = '' }) {
-  return { name, prefix, grade, effect: desc };
+function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses }) {
+  return { name, prefix, grade, effect: desc, ...(statBonuses ? { statBonuses } : {}) };
 }
 
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
@@ -521,7 +521,7 @@ export function createDefaultState() {
       {
         "id": "jubin-morning-walk",
         "category": "side",
-        "date": "2026-12-20",
+        "date": "여신력 1788년 1월 2일",
         "session": "주빈의 아침 산책",
         "participants": [
           "주빈(건틀릿)",
