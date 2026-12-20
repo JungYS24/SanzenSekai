@@ -53,6 +53,10 @@ const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록'
 const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: '탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)' };
 const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: '용사가 어깨에 걸치는 장신구.' };
 
+const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
+const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: '얼굴을 가리는 흰 가면. 지능 +1.' };
+const SMOKE_BOMB = { id: 'smoke-bomb', name: '연막탄', slot: '소모품', desc: '연기를 퍼뜨려 시야를 가리는 소모품.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -276,6 +280,23 @@ export function createDefaultState() {
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 12, 0, 8, 13]
+      }),
+      createCharacter({
+        id: 'getsou',
+        name: '겟소우',
+        role: '마허라 8번대 제 7석',
+        symbol: '🏐',
+        currentHP: 28,
+        currentMP: 20,
+        stats: { 체력: 28, 공격력: 16, 마력: 20, 민첩: 16, 행운: 3, 지능: 9 },
+        purpose: '호인 레이바라의 심복으로서 그녀의 임무를 수행하기 위하여.',
+        equipment: {
+          ...createEmptyEquip(),
+          mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
+          helmet: toEquipmentSlot(WHITE_MASK)
+        },
+        shillings: 50,
+        inventory: [{ ...SMOKE_BOMB, quantity: 2 }]
       })
     ],
     items: [
@@ -285,6 +306,9 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      JAEWOL_SWORD,
+      WHITE_MASK,
+      SMOKE_BOMB,
       FIRE_HEART,
       GOLDEN_APOCALYPSE,
       NIGHT_OWL_BADGE,
