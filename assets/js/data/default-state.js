@@ -58,6 +58,11 @@ const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서
 const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: '얼굴을 가리는 흰 가면. 지능 +1.' };
 const SMOKE_BOMB = { id: 'smoke-bomb', name: '연막탄', slot: '소모품', desc: '연기를 퍼뜨려 시야를 가리는 소모품.' };
 
+const RED_FANG = { id: 'one-eyed-wolf-red-fang', name: '외눈 늑대의 붉은 송곳니', slot: '재료', desc: '나락의 눈 근처에서 쓰러뜨린 외눈 늑대의 붉은 송곳니.' };
+const COOLED_VOID = { id: 'cooled-void-remnant', name: '식은 공허의 잔해', slot: '재료', desc: '나락의 눈 근처에서 갈무리한 공허의 잔해.' };
+const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: '오래 사용해 손때가 묻은 지팡이.' };
+const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '손에 끼워 주먹으로 타격하는 무기.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -76,18 +81,19 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 2, experience: 30, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
+  yaldabaoth: { level: 3, experience: 30, remainingStatPoints: 4, shillings: 35, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
   'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
-  imis: { experience: 70, shillings: 2, items: [
-    FRESH_BREAD,
+  imis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 27, items: [
+    FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 2, experience: 20, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 2, experience: 70, remainingStatPoints: 2, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
-  clovis: { experience: 90, items: [] },
-  bloesar: { experience: 75, items: [] },
-  raphaela: { shillings: 10, items: [FRESH_BREAD] }
+  aslan: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  clovis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [RED_FANG, COOLED_VOID] },
+  bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
+  'phillips-prio': { experience: 90, shillings: 25, items: [RED_FANG] },
+  raphaela: { experience: 60, shillings: 10, items: [FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -205,6 +211,7 @@ export function createDefaultState() {
         "stats": [11, 9, 14, null, 8, 14]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
+        "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/cocytus-frost.webp",
         "blessings": "천왕과 검신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
@@ -244,6 +251,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        "subWeapon": KNUCKLE,
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '건틀릿'),
@@ -311,6 +319,8 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      WORN_STAFF,
+      KNUCKLE,
       JAEWOL_SWORD,
       WHITE_MASK,
       SMOKE_BOMB,
@@ -325,7 +335,9 @@ export function createDefaultState() {
       {
         "id": "chapter-0-act-0-tutorial",
         "category": "main",
-        "chapter": "0장 0막 튜토리얼",
+        "chapter": "0장 1막",
+        "act": "0막 깨진 찻잔",
+        "chapterNumber": 1,
         "date": "2026-12-19",
         "session": "열 개의 별이 떨어진 밤",
         "participants": [
@@ -460,6 +472,8 @@ export function createDefaultState() {
         "id": "act-0-chapter-1-west-alley-ashes",
         "category": "main",
         "chapter": "0장 2막",
+        "act": "0막 깨진 찻잔",
+        "chapterNumber": 2,
         "date": "여신력 1788년 1월 2일",
         "session": "서쪽 골목의 재",
         "participants": [
@@ -589,6 +603,128 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "정문 돌파가 막힌 상황에서 동부 마허라 성채 내부로 진입해 겟쇼와 혈명검의 행방을 확인한다."
+          }
+        ]
+      },
+      {
+        "id": "act-0-chapter-3-blue-rose",
+        "category": "main",
+        "act": "0막 깨진 찻잔",
+        "chapterNumber": 3,
+        "chapter": "제0막 3장",
+        "date": "여신력 1788년 1월 2일",
+        "session": "푸른 장미와 호위",
+        "participants": [
+          "이미스",
+          "클로비스",
+          "얄다바오트(얄타퀴드)",
+          "필립스",
+          "주빈",
+          "아스란",
+          "블뢰사르",
+          "라파엘라 (동행)"
+        ],
+        "cast": [
+          "라크네시온(카게히메)",
+          "감독 트롤(2인)",
+          "사로나이트 광부들(16명)",
+          "슈가 요시히로(팔부신군 제5번대 아수라 신장)",
+          "호인 레이바라(제8번대 마허라 신장)",
+          "샹그리아 부관",
+          "푸른 오니 가면 문지기(5인)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "동굴·나락의 눈 조 — 이미스, 클로비스, 얄다바오트(얄타퀴드), 필립스\n마허라 성채 조 — 주빈, 아스란, 블뢰사르 (라파엘라 동행)\n도란(겟쇼)·렌카쿠라의 개별 이동 경로는 이 기록에서 제외."
+          },
+          {
+            "type": "heading",
+            "text": "1. 이미스 일행 — 어둠의 지하 채굴장과 금발 소녀 서큐버스"
+          },
+          {
+            "type": "narration",
+            "text": "주빈이 그린 삐뚤빼둘한 마호진의 어음(陰) 주력에 휘말린 네 사람은 한 치 앞도 보이지 않는 컴컴한 동굴 안에서 눈을 떴다. 차갑게 식은 마법진 잔해와 쇠 냄새가 배어 나오는 외풍 속에서 아랫녘의 바위를 쪼개는 소리(탕… 탕… 탕…)가 울려 올라왔다."
+          },
+          {
+            "type": "narration",
+            "text": "지하 채굴장에서는 쾡한 눈으로 중얼거리는 트롤형 광부 16명이 검푸른 사로나이트를 채굴하고 있었다. 채굴장 뒤편에서 앙칼진 목소리가 울렸다. 감독 트롤 둘을 양옆에 두고 의자에 앉아 케이크를 먹던 금발 소녀 서큐버스 라크네시온(카게히메)이 일행을 요시히로가 보낸 용병으로 오해하고 반말로 자기소개를 요구했다. 얄타퀴드는 본래 검을 썼으나 개인적 사정으로 대낫을 들게 되었다고 응수했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 이미스 일행 — 나락의 눈, 외눈 늑대 호위, 그리고 슈가 요시히로"
+          },
+          {
+            "type": "narration",
+            "text": "라크네시온을 따라 동굴 밖으로 나선 일행은 붉은 균열 ‘나락의 눈’이 세간을 어둠과 공허로 휘감는 광경을 목격했다. 외눈 늑대 두 마리가 기습하자 라크네시온은 우산을 펼친 채 뒤로 물러나 용병들의 실력을 시험했다."
+          },
+          {
+            "type": "result",
+            "text": "이미스, 클로비스, 얄다바오트, 필립스의 협공으로 외눈 늑대 2마리를 단숨에 처치했다."
+          },
+          {
+            "type": "loot",
+            "text": "갈무리 — 클로비스(행운 9)는 외눈 늑대의 붉은 송곳니 1개와 식은 공허의 잔해 1개를 얻었다. 필립스(행운 2)는 실패해 건진 것이 없었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“그래도 요시히로가 뜨내기를 고용한 건 아닌 모양이네?”"
+          },
+          {
+            "type": "narration",
+            "text": "라크네시온이 나락의 눈에 들어서려는 찰나, 균열이 갈라지고 검은 까마귀(크로우) 무리를 대동한 분홍색 장발의 엘프를 닮은 자가 나타났다. 그는 팔부신군 제5번대 아수라 신장 슈가 요시히로였다."
+          },
+          {
+            "type": "loot",
+            "text": "요시히로는 카게히메를 무사히 호위한 대가로 금닢 1개(100 실링 상당)를 지급했다."
+          },
+          {
+            "type": "narration",
+            "text": "요시히로는 제7번대 緊那羅(카르빈) 서부의 신장 갑골왕(바란사가)이 모든 뼈의 주인이자 죽음의 소멸을 담당한다고 밝혔다. 제1번대 상왕은 생명의 윤회를 담당한다. 라크네시온은 일행을 다음에도 불러도 되겠다고 평했고, 요시히로는 평안한 밤을 기원했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 주빈 일행 — 동부 마허라 성채와 «혈요도» 대여"
+          },
+          {
+            "type": "narration",
+            "text": "주빈, 아스란, 블뢰사르는 푸른 오니 가면 문지기 5명에게 통행을 거부당했다. 아스란이 급조한 조잡한 패는 문지기들의 비웃음을 샀고 일행은 쫓겨났다. 이후 라파엘라와 함께 제1번대 데바 분대의 암행패로 성문을 통과했다."
+          },
+          {
+            "type": "narration",
+            "text": "일행은 뱀 문장과 푸른 도깨비불이 드리워진 회랑을 지나 호인 레이바라의 집무실에 들어섰다. 새하얀 피부와 창백한 푸른 눈빛, 단정한 검청 도복에 가녀린 체구를 지닌 제8번대 마허라 신장 레이바라는 샹그리아 부관이 지켜보는 가운데 불의 마도사(주빈 일행)의 태도를 보고 서늘한 미소를 지었다."
+          },
+          {
+            "type": "result",
+            "text": "레이바라는 서사침식을 막는 데 도움이 된다는 조건으로 금제무기 «혈요도» 대여를 허락했다. 일행은 마허라가 부를 때 대가를 치르기로 약조했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 에필로그 — 0막 깨진 찻잔 종료"
+          },
+          {
+            "type": "narration",
+            "text": "나락의 눈에서 돌아온 이미스, 클로비스, 얄다바오트, 필립스가 보호 숙소의 문을 열자 차갑게 식은 혈흔과 비릿한 쇠 냄새가 가득했다. 문틀에 걸려 있던 라파엘라의 암행패는 사라졌고, 깨진 찻잔과 함께 메피스타의 장비들이 바닥에 나뒹굴었다."
+          },
+          {
+            "type": "closing",
+            "text": "기억의 습작을 공유받은 필립스는 주인을 잃은 메피스타의 건틀릿을 부여잡은 채 서글프게 흐느꼈다. 이렇게 제0막 「깨진 찻잔」의 막이 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "제0막 3장 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "획득 보상 — 금닢 1개(100 실링 상당), «혈요도» 대여.\n나락의 눈 조 4인에게 25실링과 외눈 늑대의 붉은 송곳니 1개씩 분배. 식은 공허의 잔해 1개는 클로비스가 보유."
+          },
+          {
+            "type": "narration",
+            "text": "확보 단서 — 사로나이트 채굴 정황, 아수라 신장 슈가 요시히로와 카게히메, 죽음의 소멸을 담당하는 카르빈의 갑골왕, 마허라 신장 호인 레이바라의 대여 조건."
+          },
+          {
+            "type": "narration",
+            "text": "주요 사건 — 보호 숙소의 암행패 분실, 깨진 찻잔, 메피스타 습격의 흔적 발견."
           }
         ]
       },
