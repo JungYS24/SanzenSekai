@@ -206,6 +206,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]",
         "blessings": "정복왕과 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "accessories": [FIRE_HEART],
@@ -220,12 +221,16 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.",
         "blessings": "뇌왕과 마신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
         "stats": [26, 18, 0, 17, null, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         role: '만월의 계약자',
+        level: 2,
+        experience: 10,
+        remainingStatPoints: 2,
         avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
         blessings: '만월의 아르카나',
         weapon: ARCANA_DECK,
@@ -280,6 +285,7 @@ export function createDefaultState() {
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.",
         "blessings": "운왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
         "stats": [
@@ -300,13 +306,16 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 12, 0, 8, 13]
       }),
       createCharacter({
         id: 'getsou',
-        experience: 70,
+        level: 2,
+        experience: 80,
+        remainingStatPoints: 2,
         avatar: 'assets/img/characters/portraits/getsou.jpg',
         name: '겟소우',
         role: '마허라 8번대 제 7석',
