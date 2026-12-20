@@ -1,7 +1,7 @@
 // 캐릭터 시트 — 인물 삽화, 가호, 기초 스탯, 레거시, 장비
 import { store } from '../store.js';
 import { EQUIP_SLOTS, STAT_KEYS, SHEET_TABS } from '../config.js';
-import { escapeHtml, rarityBadge, gradeColor, percent, formatCombatStats } from '../utils.js';
+import { escapeHtml, rarityBadge, gradeColor, percent, formatCombatStats, equipmentStatBonus } from '../utils.js';
 
 function textPanel(value, label) {
   return `
@@ -159,7 +159,7 @@ export function renderSheets(q) {
           <div class="stat-grid first-stats">
             ${STAT_KEYS.map(k => {
               const base = c.stats?.[k];
-              const bonus = c.equipment?.mainWeapon?.statBonuses?.[k] ?? 0;
+              const bonus = equipmentStatBonus(c, k);
               const total = base == null ? '—' : base + bonus;
               return `
                 <div class="stat-box">

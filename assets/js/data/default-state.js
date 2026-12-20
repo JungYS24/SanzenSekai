@@ -65,6 +65,9 @@ const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '�
 
 const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: '렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱.' };
 
+const PLATINUM_ARMOR = { id: 'platinum-armor', name: '백금갑옷', prefix: '준', grade: '서사', slot: '갑옷', desc: 'HP +9.', statBonuses: { 체력: 9 } };
+const OFFICIAL_PASS = { id: 'official-pass', name: '정식통행패', slot: '증표', desc: '[ 1번대 데바 발급 ]' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -83,18 +86,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 3, experience: 30, remainingStatPoints: 4, shillings: 35, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
-  'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
-  imis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 27, items: [
+  yaldabaoth: { level: 3, experience: 30, remainingStatPoints: 4, shillings: 35, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  'lapis-aquila': { shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD] },
+  imis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 27, items: [OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
-  clovis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [RED_FANG, COOLED_VOID] },
+  aslan: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 2, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  clovis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
-  'phillips-prio': { experience: 90, shillings: 25, items: [RED_FANG] },
+  'phillips-prio': { experience: 90, shillings: 25, items: [OFFICIAL_PASS, RED_FANG] },
   raphaela: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD] }
 };
 
@@ -127,11 +130,12 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, accessories = [], stats, ...rest } = details;
+  const { weapon, subWeapon, armor, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
   if (subWeapon) equipment.subWeapon = toEquipmentSlot(subWeapon);
+  if (armor) equipment.armor = toEquipmentSlot(armor);
   accessories.forEach((item, index) => {
     equipment[`acc${index + 1}`] = toEquipmentSlot(item);
   });
@@ -169,6 +173,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        armor: PLATINUM_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide.jpg",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
         "currentHP": 16,
@@ -186,6 +191,7 @@ export function createDefaultState() {
         "statMethod": "D20 굴리기"
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
+        armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '창'),
         "stats": [
@@ -208,6 +214,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        armor: PLATINUM_ARMOR,
         "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]",
         "blessings": "정복왕과 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
@@ -225,6 +232,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        armor: PLATINUM_ARMOR,
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.",
         "blessings": "뇌왕과 마신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
@@ -246,6 +254,7 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
+        armor: PLATINUM_ARMOR,
         "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.",
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
@@ -272,6 +281,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        armor: PLATINUM_ARMOR,
         "subWeapon": KNUCKLE,
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
@@ -289,6 +299,7 @@ export function createDefaultState() {
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
+        armor: PLATINUM_ARMOR,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.",
         "blessings": "운왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
@@ -349,6 +360,7 @@ export function createDefaultState() {
       KNUCKLE,
       JAEWOL_SWORD,
       WHITE_MASK,
+      PLATINUM_ARMOR,
       SMOKE_BOMB,
       FIRE_HEART,
       GOLDEN_APOCALYPSE,

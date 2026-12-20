@@ -68,9 +68,19 @@ export function formatGoddessDate(date) {
 }
 
 // 공개 캐릭터 시트의 현재 전투 상태. HP·MP 최대치는 기초 스탯을 참조합니다.
+export function equipmentStatBonus(character, stat) {
+  return Object.values(character.equipment || {}).reduce(
+    (total, item) => total + (item?.statBonuses?.[stat] ?? 0), 0
+  );
+}
+
 export function formatCombatStats(c) {
   const value = n => n == null ? '—' : String(n);
-  const hp = value(c.currentHP) + '/' + value(c.stats?.['체력']);
+  const hpBonus = equipmentStatBonus(c, '체력');
+  const baseHP = c.stats?.['체력'];
+  const currentHP = c.currentHP == null ? c.currentHP : c.currentHP + hpBonus;
+  const maxHP = baseHP == null ? baseHP : baseHP + hpBonus;
+  const hp = value(currentHP) + '/' + value(maxHP);
   const mp = value(c.currentMP) + '/' + value(c.stats?.['마력']);
   return [c.symbol, 'HP' + hp + ' · A' + value(c.stats?.['공격력']) + ' · M' + mp].filter(Boolean).join(' ');
 }
