@@ -63,6 +63,8 @@ const COOLED_VOID = { id: 'cooled-void-remnant', name: '식은 공허의 잔해'
 const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: '오래 사용해 손때가 묻은 지팡이.' };
 const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '손에 끼워 주먹으로 타격하는 무기.' };
 
+const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: '렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -117,7 +119,6 @@ const FIRST_PLAYER_SYMBOLS = {
   "phillips-prio": "🔥",
   "bloesar": "☁️",
   "imis": "🌪️",
-  "mephista": "🔯",
   "aslan": "🔨",
   "jubin": "🍩",
   "clovis": "🪻",
@@ -223,7 +224,18 @@ export function createDefaultState() {
         "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
         "stats": [26, 18, 0, 17, null, 9]
       }),
-      createFirstPlayer('mephista', '메피스타'),
+      createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        role: '만월의 계약자',
+        avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
+        blessings: '만월의 아르카나',
+        weapon: ARCANA_DECK,
+        stats: [9, 5, 9, 0, 4, 4],
+        legacy: [{
+          kind: '스킬',
+          name: '걷히지 않는 장막',
+          description: '만월 계약 레거시 스킬\n계약자의 존재를 감추는 강력한 은폐 마법이다. 또한, 일정 시간 동안 탐지 마법이나 예지(預知) 능력조차 무력화할 수 있어 기습과 회피에 유리하다. 다만, 장막이 걷히기 전까지 공격을 시도할 수 없다.'
+        }]
+      }),
       createFirstPlayer('aslan', '아스란', {
         "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.",
         "currentHP": 10,
@@ -319,6 +331,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      ARCANA_DECK,
       WORN_STAFF,
       KNUCKLE,
       JAEWOL_SWORD,
