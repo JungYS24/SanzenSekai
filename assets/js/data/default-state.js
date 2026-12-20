@@ -283,6 +283,7 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
+        avatar: 'assets/img/characters/portraits/getsou.jpg',
         name: '겟소우',
         role: '마허라 8번대 제 7석',
         symbol: '🏐',
