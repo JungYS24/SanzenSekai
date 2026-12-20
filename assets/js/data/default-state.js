@@ -169,6 +169,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '죽음의 낫'),
@@ -213,6 +214,8 @@ export function createDefaultState() {
         "stats": [11, 9, 14, null, 8, 14]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
+        role: '꿈꾸는 학자',
+        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.",
         "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/cocytus-frost.webp",
         "blessings": "천왕과 검신의 가호",
@@ -221,7 +224,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
-        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.",
+        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.",
         "blessings": "뇌왕과 마신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
         "stats": [26, 18, 0, 17, null, 9]
@@ -242,7 +245,7 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
-        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.",
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.",
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
         "weapon": GOLDEN_APOCALYPSE,
@@ -273,7 +276,7 @@ export function createDefaultState() {
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '건틀릿'),
         "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
-        "skills": "용사의 냄새 (패시브)",
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.",
         "stats": [
           20,
           15,
@@ -306,7 +309,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
-        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.",
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 12, 0, 8, 13]
