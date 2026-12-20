@@ -95,7 +95,7 @@ const FIRST_PLAYER_REWARDS = {
   clovis: { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [RED_FANG, COOLED_VOID] },
   bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
   'phillips-prio': { experience: 90, shillings: 25, items: [RED_FANG] },
-  raphaela: { experience: 60, shillings: 10, items: [FRESH_BREAD] }
+  raphaela: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
