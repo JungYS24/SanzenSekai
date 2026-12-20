@@ -76,17 +76,17 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { experience: 60, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
+  yaldabaoth: { level: 2, experience: 30, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD] },
   'lapis-aquila': { shillings: 10, items: [FRESH_BREAD] },
-  imis: { shillings: 2, items: [
+  imis: { experience: 70, shillings: 2, items: [
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { experience: 50, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
-  clovis: { experience: 20, items: [] },
-  bloesar: { experience: 5, items: [] },
+  aslan: { level: 2, experience: 20, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 2, experience: 70, remainingStatPoints: 2, shillings: 2, items: [FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  clovis: { experience: 90, items: [] },
+  bloesar: { experience: 75, items: [] },
   raphaela: { shillings: 10, items: [FRESH_BREAD] }
 };
 
@@ -286,6 +286,7 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
+        experience: 70,
         avatar: 'assets/img/characters/portraits/getsou.jpg',
         name: '겟소우',
         role: '마허라 8번대 제 7석',
