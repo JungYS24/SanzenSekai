@@ -165,7 +165,6 @@ export function renderSheets(q) {
                 <div class="stat-box">
                   <span class="stat-label">${escapeHtml(k)}</span>
                   <strong class="stat-value">${escapeHtml(total)}</strong>
-                  ${base != null && bonus > 0 ? `<small>${escapeHtml(base)} + ${escapeHtml(bonus)} (무기)</small>` : ''}
                 </div>
               `;
             }).join('')}

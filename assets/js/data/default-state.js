@@ -459,7 +459,7 @@ export function createDefaultState() {
       {
         "id": "act-0-chapter-1-west-alley-ashes",
         "category": "main",
-        "chapter": "제0막 1장",
+        "chapter": "0장 2막",
         "date": "여신력 1788년 1월 2일",
         "session": "서쪽 골목의 재",
         "participants": [
