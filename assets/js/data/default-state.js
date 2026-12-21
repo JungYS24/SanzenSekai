@@ -73,6 +73,9 @@ const MAGPIE_WIRE = { id: 'magpie-wire', name: '까치 만능철사', slot: '도
 
 const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적', grade: '희귀', slot: '장신구', desc: '까치가 어디선가 물어온 진홍빛 깃털. 전투·도주 시 선공을 잡기 유리해지며 민첩 판정에 +1~2 보정을 받는다. [민첩 +2]', statBonuses: { 민첩: 2 } };
 
+const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬던트', prefix: '준', grade: '서사', slot: '장신구', desc: '메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2.', statBonuses: { 지능: 2, 민첩: 2 } };
+const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -102,7 +105,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 4, experience: 30, remainingStatPoints: 6, shillings: 4, items: [OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
   clovis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
-  'phillips-prio': { level: 2, experience: 50, remainingStatPoints: 2, shillings: 7, items: [OFFICIAL_PASS, RED_FANG] },
+  'phillips-prio': { level: 2, experience: 50, remainingStatPoints: 2, shillings: 7, items: [OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
   raphaela: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD] }
 };
 
@@ -245,6 +248,7 @@ export function createDefaultState() {
         "stats": [26, 18, 0, 17, null, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         level: 2,
         experience: 10,
@@ -327,6 +331,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
+        armor: PLATINUM_ARMOR,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
@@ -1020,6 +1025,108 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "등에 가로로 깊은 자상을 입었음에도 겟쇼는 민첩한 몸놀림으로 얄다바오트의 하얀 물건을 챙겨 안개 너머로 자취를 감춘다."
+          }
+        ]
+      },
+      {
+        "id": "phillips-missing-star",
+        "category": "side",
+        "session": "사라진 별의 고독 — 사라진 암행의 별",
+        "participants": [
+          "필립스"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "시점 및 배경 — 보호 숙소의 비극 이후, 서부 카르빈 성채로 향하는 가도의 밤\n주요 테마 — 상실과 고독, 꺼지지 않은 불씨, 재회의 의지"
+          },
+          {
+            "type": "heading",
+            "text": "1. 빈자리의 온기"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁의 상첩실에서도, 서부 카르빈으로 향하는 낡은 마차 안에서도 유독 필립스의 등 뒤가 서늘하게 비어 있었다. 도도하고 깐깐하게 굴면서도 위험이 닥치면 가장 먼저 앞을 가로막아 주던 귀인 메피스타. 그녀의 부재가 낯선 차원의 찬 바람을 타고 뼛속까지 시리게 파고들었다."
+          },
+          {
+            "type": "narration",
+            "text": "보호 숙소의 검붉은 바닥 위에서 부여잡았던 그녀의 건틀릿은 아직도 차갑다. 상왕 파르바티 살사가 손아귀에 띄워 보였던 불타는 12개의 구슬이 분명 죽지 않았다는 증거처럼 눈앞에 어른거렸지만, 정작 등 뒤는 공허하기만 했다."
+          },
+          {
+            "type": "narration",
+            "text": "탐욕스럽고 오만한 내면을 단정한 외모와 화려한 화술로 감추던 예전과 달리, 모든 것이 타 버린 재이자 불타 버린 시체처럼 필립스는 그저 상황을 담담히 받아들일 뿐이었다. 언젠가 아내를 죽인 그들을 완전히 잿더미로 만들기 위해."
+          },
+          {
+            "type": "narration",
+            "text": "그는 메피스타의 차가운 건틀릿을 양팔에 찬 채, 마치 그녀가 곁에 있는 것처럼 빈자리를 묵묵히 버텨 냈다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 식지 않은 잔향과 그을린 양피지"
+          },
+          {
+            "type": "narration",
+            "text": "바로 그 순간, 차가운 쇳덩이에 불과했던 건틀릿 안쪽에서 미세하지만 분명한 온기와 낮은 공명이 팔목을 타고 스며들었다. 손등의 검은 인장이 화답하듯 희미한 붉은빛을 토해 냈고, 창밖의 바람이 숨을 죽인 듯 멎었다."
+          },
+          {
+            "type": "narration",
+            "text": "짙은 쇠 냄새와 피비린내를 밀어내는 따뜻하고 맑은 홍차의 잔향이 코끝을 스치며, 텅 빈 허공에서 익숙하고 도도한 목소리가 들려왔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“……여전히, 참 못나게도 혼자 서 있군요.”"
+          },
+          {
+            "type": "narration",
+            "text": "환청처럼 스쳐 간 목소리가 밤안개 속으로 흩어지고 건틀릿이 다시 식었을 때, 금속 틈새로 타지 않고 남은 얇은 양피지 조각 하나가 필립스의 손바닥 위로 떨어졌다. 상왕의 손아귀에서 타오르던 구슬의 빛깔과 닮은 그을음 위로, 익숙한 필체가 단 한 줄을 남기고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」"
+          },
+          {
+            "type": "heading",
+            "text": "3. 다시 뛰기 시작하는 심장"
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스: “으음···, 이게 뭐지.”"
+          },
+          {
+            "type": "narration",
+            "text": "스스로가 미쳤다고 자조하며 낙담한 채 양피지 조각을 내려다보는 필립스. 과거의 과오를 청산하라는 말인지, 현재의 의지를 다시 불태우라는 것인지, 아니면 모든 것을 잊고 미래로 나아가라는 것인지 알 수 없었다."
+          },
+          {
+            "type": "narration",
+            "text": "그러나 조각 가장자리에 마지막으로 남아 있던 홍차의 잔향이 희미한 불씨의 온기처럼 손끝을 찔렀다. 망설이는 남편을 향해 똑바로 보라고 다그치는 듯한 감각이었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스: “흐흐···.”"
+          },
+          {
+            "type": "narration",
+            "text": "이내 일행들 사이에서 예전 특유의 의미심장한 미소가 필립스의 입가에 번졌다. 그는 그을린 양피지 조각을 품속 가장 깊은 안주머니에 밀어 넣었다. 멈춰 버렸던 줄만 알았던 시체의 심장이 다시 뛰기 시작했다."
+          },
+          {
+            "type": "narration",
+            "text": "아내를 다시 만나러 가는 길에 꽃단장을 안 할 수는 없는 노릇이다. 그때는 닿지 못했던 완전한 마염존속(魔炎尊屬)이 되어, 자신을 이겼던 스틱스 아이루스를 뛰어넘겠다는 의지가 다시금 필립스의 온몸을 감쌌다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 획득 내역"
+          },
+          {
+            "type": "loot",
+            "text": "은갈퀴 팬던트 [준서사] — 메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2."
+          },
+          {
+            "type": "loot",
+            "text": "유지 단서 — 그을린 양피지 조각 (「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」)"
+          },
+          {
+            "type": "result",
+            "text": "서사 변화 — 상실과 체념에서 벗어나 완전한 마염존속으로 도약하고 스틱스 아이루스를 뛰어넘겠다고 다짐하며, 재회의 의지를 다시 불태운다."
           }
         ]
       }
