@@ -71,6 +71,8 @@ const OFFICIAL_PASS = { id: 'official-pass', name: '정식통행패', slot: '증
 const OLD_INFORMANT_SEAL = { id: 'old-informant-seal', name: '묵은 소식통인장', slot: '증표', desc: '오래된 소식통의 인장.' };
 const MAGPIE_WIRE = { id: 'magpie-wire', name: '까치 만능철사', slot: '도구', desc: '여러 용도로 쓸 수 있는 철사.' };
 
+const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적', grade: '희귀', slot: '장신구', desc: '까치가 어디선가 물어온 진홍빛 깃털. 전투·도주 시 선공을 잡기 유리해지며 민첩 판정에 +1~2 보정을 받는다. [민첩 +2]', statBonuses: { 민첩: 2 } };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -89,7 +91,7 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 3, experience: 90, remainingStatPoints: 4, shillings: 35, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  yaldabaoth: { level: 3, experience: 90, remainingStatPoints: 4, shillings: 17, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
   'lapis-aquila': { experience: 60, shillings: 3, items: [OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 27, items: [OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -97,10 +99,10 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 4, experience: 30, remainingStatPoints: 6, shillings: 2, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, JUBIN_REWARD] },
+  jubin: { level: 4, experience: 30, remainingStatPoints: 6, shillings: 4, items: [OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
   clovis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
-  'phillips-prio': { level: 2, experience: 50, remainingStatPoints: 2, shillings: 25, items: [OFFICIAL_PASS, RED_FANG] },
+  'phillips-prio': { level: 2, experience: 50, remainingStatPoints: 2, shillings: 7, items: [OFFICIAL_PASS, RED_FANG] },
   raphaela: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD] }
 };
 
@@ -176,6 +178,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        "accessories": [RED_FEATHER_CHARM],
         armor: PLATINUM_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide.jpg",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
@@ -221,7 +224,7 @@ export function createDefaultState() {
         "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]",
         "blessings": "정복왕과 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "accessories": [FIRE_HEART],
+        "accessories": [FIRE_HEART, RED_FEATHER_CHARM],
         "stats": [11, 9, 14, null, 8, 14]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
@@ -360,6 +363,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      RED_FEATHER_CHARM,
       OLD_INFORMANT_SEAL,
       MAGPIE_WIRE,
       ARCANA_DECK,
@@ -533,7 +537,7 @@ export function createDefaultState() {
         ],
         "cast": [
           "여급들",
-          "재의 아이(필림스 / 은발 장발 하이엘프)",
+          "재의 아이(필립스 / 은발 장발 하이엘프)",
           "겟쇼",
           "트롤을 닮은 광부들",
           "푸른 오니 가면 문지기(5인)"
@@ -561,7 +565,7 @@ export function createDefaultState() {
           },
           {
             "type": "heading",
-            "text": "2. 재의 아이(필림스)와의 교전 및 구출"
+            "text": "2. 재의 아이(필립스)와의 교전 및 구출"
           },
           {
             "type": "combat",
@@ -577,7 +581,7 @@ export function createDefaultState() {
           },
           {
             "type": "result",
-            "text": "클로비스의 힐링이 닿자, 검은 안대로 한쪽 눈(영웅왕 전운에게 잃은 눈)을 가린 은발 장발의 하이엘프 남성 필림스가 깨어났다."
+            "text": "클로비스의 힐링이 닿자, 검은 안대로 한쪽 눈(영웅왕 전운에게 잃은 눈)을 가린 은발 장발의 하이엘프 남성 필립스가 깨어났다."
           },
           {
             "type": "heading",
@@ -641,7 +645,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "• 샹그리아 부관이 겟쇼를 성채 내부로 데려갔다.\n• 마허라 8번대 제7석은 원래 공석으로 알려져 있다.\n• 지하 채굴장에서는 발목에 쇠사슬 흔적이 남은 트롤형 광부들이 사로나이트를 채굴 중이다. 안쪽에는 수레 레일과 감시초소가 있다.\n• 필림스의 안대와 영웅왕 전운에 얽힌 과거가 남아 있다."
+            "text": "• 샹그리아 부관이 겟쇼를 성채 내부로 데려갔다.\n• 마허라 8번대 제7석은 원래 공석으로 알려져 있다.\n• 지하 채굴장에서는 발목에 쇠사슬 흔적이 남은 트롤형 광부들이 사로나이트를 채굴 중이다. 안쪽에는 수레 레일과 감시초소가 있다.\n• 필립스의 안대와 영웅왕 전운에 얽힌 과거가 남아 있다."
           },
           {
             "type": "subheading",
