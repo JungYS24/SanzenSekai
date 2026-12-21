@@ -94,19 +94,19 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 3, experience: 90, remainingStatPoints: 4, shillings: 17, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
-  'lapis-aquila': { experience: 60, shillings: 3, items: [OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 27, items: [OFFICIAL_PASS, 
+  yaldabaoth: { level: 5, experience: 0, remainingStatPoints: 8, shillings: 17, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  'lapis-aquila': { level: 2, experience: 60, remainingStatPoints: 2, shillings: 3, items: [OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 27, items: [OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 3, experience: 70, remainingStatPoints: 4, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 4, experience: 30, remainingStatPoints: 6, shillings: 4, items: [OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
-  clovis: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 2, experience: 45, remainingStatPoints: 2, shillings: -3, items: [] },
-  'phillips-prio': { level: 2, experience: 50, remainingStatPoints: 2, shillings: 7, items: [OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
-  raphaela: { level: 2, experience: 0, remainingStatPoints: 2, shillings: 10, items: [FRESH_BREAD] }
+  aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
+  clovis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [] },
+  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 4, shillings: 7, items: [OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
+  raphaela: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 10, items: [FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -251,7 +251,7 @@ export function createDefaultState() {
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         level: 2,
-        experience: 10,
+        experience: 75,
         remainingStatPoints: 2,
         avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
         blessings: '만월의 아르카나',
@@ -339,9 +339,9 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
-        level: 2,
-        experience: 80,
-        remainingStatPoints: 2,
+        level: 3,
+        experience: 70,
+        remainingStatPoints: 4,
         avatar: 'assets/img/characters/portraits/getsou.jpg',
         name: '겟소우',
         role: '마허라 8번대 제 7석',
@@ -859,6 +859,112 @@ export function createDefaultState() {
           {
             "type": "loot",
             "text": "클로비스 9실링 차감 (마차 삯 등)."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-1-empty-bone-throne",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 1,
+        "chapter": "제1막 1장",
+        "session": "빈 골좌와 남겨진 사명",
+        "participants": [
+          "귀인 9인 (필립스, 얄타퀴드(얄다바오트), 아스란, 라파엘라 등)"
+        ],
+        "cast": [
+          "알고르 펫사",
+          "갑골왕 바란사가 반 프라임 닷치",
+          "영면기사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 서부 카르빈 성채 (해골길 → 알현실 → 회랑금고 입구)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 서사침식에서 깨어난 수문장"
+          },
+          {
+            "type": "narration",
+            "text": "서부 카르빈 성채의 해골길에서 아홉 귀인에게 패배한 수문장 알고르 펫사는 지독한 두통과 함께 이성을 되찾고, 서사침식에 당해 폭주했음을 자각했다."
+          },
+          {
+            "type": "narration",
+            "text": "펫사는 얄타퀴드의 입에서 갑골왕의 진명이 흘러나오자 경악하고 분노해 청검을 뽑았다. 침식의 기억에 망설이던 찰나, 성채 안에서 갑골왕의 전언이 울렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "« 귀인들이여…… 해골의 축조성에 온 걸 환영한다……. 펫사여, 그들을 짐에게 대동시키고라……. 긴히 해야 할 전언이 있으니…… »"
+          },
+          {
+            "type": "heading",
+            "text": "2. 갑골옥좌의 알현과 ‘종막’의 진실"
+          },
+          {
+            "type": "narration",
+            "text": "펫사의 안내로 아스란, 얄다바오트, 라파엘라가 앞장서 내부 회랑을 지나 알현실에 도착했다. 수천 개의 뼈와 검은 석재로 솟아오른 갑골옥좌 위에서 갑골왕 바란사가 반 프라임 닷치가 내뿜는 중압감이 일행의 폐를 짓눌렀으나, 갑골왕은 곧 기운을 거두고 갑문 밖 일행까지 불러들여 귀인 9명을 정중히 맞이했다."
+          },
+          {
+            "type": "narration",
+            "text": "봉멸의 여파로 피부와 살갗이 깎여 창백한 인두골만 남은 갑골왕은 계단 아래까지 내려와 헛기침을 토하며 천 년의 과오와 삼천세계의 위기를 털어놓았다."
+          },
+          {
+            "type": "narration",
+            "text": "• 삼천세계의 구도 — 유희에 빠진 노인이 천 년을 불태우고 망각과 씨름하는 상왕이 천 년을 허송했다. 이제 침식의 씨앗을 흩뿌리는 최후의 ‘종막’이 마지막 천 년을 쥐려 한다.\n• 신뢰할 수 있는 조력자 — 백익의 금창을 보유한 상왕 파르바티 살사와 이미 실마리를 잡았을지도 모르는 뇌신 쿠지야 아쿠사베.\n• 종막의 위치 — 그 근원이 다른 차원의 신격이나 악마일 가능성도 있으나, 지금 이 삼천 안에 존재한다.\n• 귀인들의 사명 — 종막의 심장을 꿰뚫고 역공할 수 있는 유일한 열쇠는 전 차원에서 몇 되지 않는 혈류를 타고난 9명 귀인의 혼이다."
+          },
+          {
+            "type": "dialogue",
+            "text": "« 내가 친애하는 나의 혈족들이여…… 그리고 얄다바오트여…… 똑똑히 기억해라……. 종막의 심장을 꿰뚫을 수 있는 힘은…… 오직…… 그대들의 귀한 혼뿐이란 것을!!!!! »"
+          },
+          {
+            "type": "heading",
+            "text": "3. 갑골왕의 산화와 수문장의 맹세"
+          },
+          {
+            "type": "narration",
+            "text": "마지막 유언과 뜨거운 분식을 토해낸 갑골왕은 발끝부터 푸른 빛가루로 분식되어 투명해지다 완전히 산화했다. 갑골옥좌는 텅 비었고 죽음의 무게도 함께 흩어졌다."
+          },
+          {
+            "type": "narration",
+            "text": "알고르 펫사는 침식에서 자신을 구해준 귀인들 앞에 깊이 무릎을 꿇어 무례를 사죄했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "얄다바오트: “타락하시기 전의 아버지는 어떤 분이셨습니까?”"
+          },
+          {
+            "type": "narration",
+            "text": "펫사는 바란사가가 누구보다 삼천의 질서와 인륜을 사랑하고 고독하게 무게를 짊어진 왕이었다고 전했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 남겨진 인연과 국고 개방"
+          },
+          {
+            "type": "narration",
+            "text": "펫사는 수속 원소의 원념색을 불꽃에 담아 영혼과 궁합이 좋은 자신의 힘 「청염(靑炎)」을 추후 전수하겠다고 약속했다. 이어 갑골왕의 서거를 전하러 해골마를 타고 백궁을 향해 떠났다."
+          },
+          {
+            "type": "narration",
+            "text": "텅 빈 알현실에 남은 영면기사는 일행에게 묵례한 뒤 갑골옥좌 뒤편에 봉인된 카르빈 회랑금고의 무거운 석문을 열었다."
+          },
+          {
+            "type": "heading",
+            "text": "세션 종료 시점 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "서부 카르빈 성채의 카르빈 회랑금고(국고) 입구에서 아이템 분배를 앞두고 있다."
+          },
+          {
+            "type": "narration",
+            "text": "신규 전수 가능 능력 — 알고르 펫사의 「청염(靑炎)」."
+          },
+          {
+            "type": "narration",
+            "text": "핵심 단서 — 삼천 내부에서 침식의 씨앗을 뿌리는 ‘종막’을 추적한다. 백익의 금창을 지닌 상왕과 실마리를 보유한 것으로 추정되는 뇌신 아쿠사베는 신뢰할 수 있다."
           }
         ]
       },
