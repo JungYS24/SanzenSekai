@@ -76,8 +76,8 @@ const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적
 const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬던트', prefix: '준', grade: '서사', slot: '장신구', desc: '메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2.', statBonuses: { 지능: 2, 민첩: 2 } };
 const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
 
-const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 인장","prefix":"준","grade":"전설","slot":"장신구","desc":"전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제하거나 정신·공포 판정 1회에 +4를 부여한다."};
-const BLUE_RELIQUARY = {"id":"unfinished-blue-reliquary","name":"청염의 사리함 (미완성)","prefix":"","grade":"서사","slot":"보조무기 또는 장신구","desc":"턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 청염 전수 판정 +2."};
+const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구","desc":"전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제하거나 정신·공포 판정 1회에 +4를 부여한다."};
+const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 청염 전수 판정 +2."};
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"물리 또는 죽음 속성 피해를 타격당 2만큼 줄인다. 두 속성이 겹쳐도 중복 경감하지 않으며 민첩 판정 −1."};
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
 const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","desc":"창으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
@@ -93,6 +93,8 @@ const KING_HEIRLOOM_CHEST = {"id":"bone-king-heirloom-chest","name":"갑골왕�
 const BONE_SCROLL = {"id":"oracle-bone-scroll","name":"갑골 두루마기","prefix":"","grade":"","slot":"소모품","desc":"1개를 소모해 갑골 문자 해독 또는 고대 기록 조사 판정 1회에 +2를 받는다."};
 const BONE_ELIXIR = {"id":"oracle-bone-elixir","name":"갑골영약","prefix":"","grade":"","slot":"소모품","desc":"1개를 복용해 HP 6을 회복하고 다음 공포 저항 판정 1회에 +2를 받는다."};
 const SOUL_LEDGER = {"id":"pre-extinction-soul-ledger","name":"봉멸 이전의 영혼 장부 (일부 훼손)","prefix":"","grade":"","slot":"공용 기록","desc":"삼천세계의 영혼이 소멸하는 대신 누군가에게 강제로 빼앗겨 왔다는 물증. 귀인 협력파의 근거로 활용할 수 있다."};
+
+const KURING_DIAL = { id: 'kuring-kururu-dial', name: '쿠링 쿠르르의 다이얼', slot: '도구', desc: '쿠링 쿠르르와 소통할 수 있는 다이얼.' };
 
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
@@ -112,18 +114,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 5, experience: 0, remainingStatPoints: 8, shillings: 17, items: [BONE_SEAL, INCENSE_ROBE, BONE_CLOAK, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  yaldabaoth: { level: 5, experience: 0, remainingStatPoints: 0, shillings: 17, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
   'lapis-aquila': { level: 2, experience: 60, remainingStatPoints: 2, shillings: 3, items: [KARBIN_SPEAR, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 677, items: [KARBIN_SWORD, OFFICIAL_PASS, 
+  imis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 677, items: [KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 10, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [KARBIN_GAUNTLETS, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
-  clovis: { level: 4, experience: 20, remainingStatPoints: 0, shillings: 16, items: [OATH_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 4, experience: 20, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 4, shillings: 7, items: [BLUE_RELIQUARY, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 7, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 10, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -156,12 +158,13 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, armor, accessories = [], stats, ...rest } = details;
+  const { weapon, subWeapon, armor, familiar, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
   if (subWeapon) equipment.subWeapon = toEquipmentSlot(subWeapon);
   if (armor) equipment.armor = toEquipmentSlot(armor);
+  if (familiar) equipment.familiar = toEquipmentSlot(familiar);
   accessories.forEach((item, index) => {
     equipment[`acc${index + 1}`] = toEquipmentSlot(item);
   });
@@ -187,7 +190,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
-        "blessings": "투신의 가호 / 운왕 신탁",
+        "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
         "stats": [
           34,
@@ -199,21 +202,14 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
-        "accessories": [RED_FEATHER_CHARM],
+        "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
         armor: PLATINUM_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide.jpg",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '죽음의 낫'),
-        "stats": [
-          20,
-          16,
-          16,
-          0,
-          5,
-          14
-        ],
+        "stats": [20, 20, 16, 0, 5, 21],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
@@ -242,11 +238,12 @@ export function createDefaultState() {
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
         armor: PLATINUM_ARMOR,
+        subWeapon: BLUE_RELIQUARY_DAGGER,
         "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]",
         "blessings": "정복왕과 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "accessories": [FIRE_HEART, RED_FEATHER_CHARM],
-        "stats": [11, 9, 14, null, 8, 14]
+        "accessories": [FIRE_HEART, RED_FEATHER_CHARM, SILVER_TALON_PENDANT],
+        "stats": [11, 10, 15, null, 10, 14]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         role: '꿈꾸는 학자',
@@ -261,8 +258,8 @@ export function createDefaultState() {
       createFirstPlayer('imis', '이미스', {
         armor: PLATINUM_ARMOR,
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
-        "blessings": "뇌왕과 마신의 가호",
-        "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
+        "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
+        "weapon": KARBIN_SWORD,
         "stats": [26, 18, 0, 17, null, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
@@ -329,9 +326,10 @@ export function createDefaultState() {
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
-        armor: PLATINUM_ARMOR,
+        armor: OATH_ARMOR,
+        familiar: SKELETAL_REINS,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.",
-        "blessings": "운왕 신탁 / 투신 신탁",
+        "blessings": "운왕 신탁 / 투신 신탁 / 아기곰자리의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
         "stats": [
           12,
@@ -388,6 +386,13 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      OATH_ARMOR,
+      SKELETAL_REINS,
+      BONE_CLOAK,
+      BONE_SEAL,
+      BLUE_RELIQUARY_DAGGER,
+      SILVER_TALON_PENDANT,
+      KARBIN_SWORD,
       KARBIN_CHEST,
       SOUL_LEDGER,
       RED_FEATHER_CHARM,
@@ -406,6 +411,7 @@ export function createDefaultState() {
       HERO_SHOULDER,
       ...new Map(Object.values(FIRST_PLAYER_REWARDS)
         .flatMap(({ items }) => items.map(item => [item.id, item]))).values()
+        .filter(item => item !== PLATINUM_ARMOR && !COMMON_WEAPONS.includes(item))
     ],
     logs: [
       {
@@ -1354,6 +1360,178 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "남겨진 단서 — 운해 정원 가장자리에 스며든 서사침식의 안개."
+          }
+        ]
+      },
+      {
+        "id": "karbin-ivory-tower",
+        "category": "side",
+        "session": "지하 상아탑",
+        "date": "여신력 1788년 1월 4일 밤",
+        "participants": [
+          "라피스(아기룡 에리스 동행)",
+          "얄다바오트(얄타퀴드)",
+          "역왕"
+        ],
+        "cast": [
+          "청사신 알고르 펫사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 제7번대 서부 카르빈 성채 내부 → 지하 「금단의 상아탑」 최하층"
+          },
+          {
+            "type": "heading",
+            "text": "1. 카르빈 성채 재회와 상아탑 개방"
+          },
+          {
+            "type": "narration",
+            "text": "가루다 공중성채에서 돌아온 라피스와 얄다바오트 앞에 백궁 보고를 마친 청사신 알고르 펫사가 나타났다. 펫사는 얄다바오트의 이름을 ‘얄티오 바우트’로 헷갈렸으나 곧 바로잡았고 라피스를 동료로 확인했다."
+          },
+          {
+            "type": "narration",
+            "text": "갑골왕 바란사가의 유언에 따라 국고의 일부인 지하 「금단의 상아탑」 열람을 허락받은 일행은 펫사의 청염 등불을 따라 최하층 서고로 내려갔다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 도서 탐색과 서사침식의 진실"
+          },
+          {
+            "type": "dice",
+            "text": "역왕의 탐색 — 지능 12/20 성공."
+          },
+          {
+            "type": "result",
+            "text": "역왕은 서사침식의 본질이 세계의 파괴가 아니라 모든 이야기에 ‘완결된 결말’을 강제하려는 명(冥)의 지배자의 의지임을 확인했다. 「열 개의 열쇠(검은 인장)」와 「나락의 옥좌」가 핵심 단서로 떠올랐다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스는 사계·명계·암·혈계의 금서가 의도적으로 한곳에 묶여 봉인된 사실을 알아냈다. 혈계의 잔향은 동부의 달빛 아래에, 암의 그림자는 나락의 옥좌에 이어져 있었다. 열 개의 열쇠(검은 인장) 중 하나가 공명하면 중앙 기록보관함이 열린다는 기록도 발견했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 심층 독파와 남은 과제"
+          },
+          {
+            "type": "narration",
+            "text": "고서와 갑골 석판을 독파한 라피스는 서사침식의 목적이 자유 의지를 꺾는 ‘만상종결(萬象終結)’이며, 이를 거부할 수 있는 것은 열 개의 미완성된 열쇠(검은 인장)뿐이라는 결론에 이르렀다."
+          },
+          {
+            "type": "narration",
+            "text": "펫사가 서사침식의 잔향을 우려해 만류하는 가운데 일행의 시선은 중앙 대리석 탁자 위의 「푸른 빛의 기록보관함」으로 향했다."
+          },
+          {
+            "type": "heading",
+            "text": "현재 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "위치 — 서부 카르빈 성채 지하 「금단의 상아탑」 최하층."
+          },
+          {
+            "type": "narration",
+            "text": "핵심 단서 — 만상종결(강제된 결말), 열 개의 열쇠(검은 인장), 나락의 옥좌, 동부의 달빛 아래 혈계의 잔향."
+          },
+          {
+            "type": "result",
+            "text": "다음 목표 — 중앙 대리석 탁자 위의 푸른 빛의 기록보관함을 조사한다."
+          }
+        ]
+      },
+      {
+        "id": "dreaming-one",
+        "category": "extra-dimensional",
+        "session": "꿈꾸는 자",
+        "date": "여신력 1788년 1월 4일 새벽녘",
+        "participants": [
+          "이미스",
+          "클로비스",
+          "헤르메스"
+        ],
+        "cast": [
+          "쿠링 쿠르르"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 꿈결(유화선파) → 거대한 눈보라의 설산 → 설산 꼭대기(오로라의 중심)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 유화선파와 설산의 혹한"
+          },
+          {
+            "type": "narration",
+            "text": "차가운 현실의 감각이 멀어지고 몽환적인 꿈결 한가운데에서 이미스, 클로비스, 헤르메스가 조우했다. 어둠 너머로 눈이 시릴 만큼 밝은 유화선파(油畫線波)가 일렁였으나, 찰나의 파동과 함께 꿈에서 억지로 깨어난 듯한 서늘함이 전신을 감쌌다."
+          },
+          {
+            "type": "narration",
+            "text": "거대한 눈보라의 설산이 펼쳐졌고 눈발을 헤치고 나타난 눈보라 늑대(서리발 자칼) 두 마리가 세 사람을 에워쌌다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 설원의 교전과 오로라의 현현"
+          },
+          {
+            "type": "combat",
+            "text": "헤르메스의 마도총 사격에 서리발 자칼 A가 비명을 지르며 무너졌다. 이미스가 순식간에 파고들어 발도로 처치했다."
+          },
+          {
+            "type": "narration",
+            "text": "죽은 자칼의 서린 피가 눈밭 위로 흩뿌려지자 눈보라가 잦아들고 유화선파를 닮은 오로라가 펼쳐졌다. 남은 서리발 자칼 B는 그 틈을 타 설원 너머로 도주했다."
+          },
+          {
+            "type": "narration",
+            "text": "세 사람의 검은 인장은 설산 꼭대기에서 솟구친 오로라에 공명했다. 정상에 도착하자 연보랏빛 향취를 품은 구르미(구름)가 피어올랐다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 쿠링 쿠르르와의 조우와 조사"
+          },
+          {
+            "type": "narration",
+            "text": "구르미 속에서 복슬한 귀를 지닌 신격 쿠링 쿠르르가 나타났다. 그는 ‘변경백’을 언급하며 네임드가 귀인의 혼으로 수육한 우연에 흥미를 보였다. 이미스와 악수하며 그녀가 자신을 기억하는 이미스 본인임을 확인했다."
+          },
+          {
+            "type": "narration",
+            "text": "이미스는 기억이 조금 끊겨 있다고 털어놓았다. 아버지가 다루었던 사계(四季) 계열의 힘과 명계, 암(暗), 혈계(血界)를 살피고 특이하다는 감상을 남겼다. 쿠링 쿠르르는 이미스에게 깃든 기운을 살피며 끊어진 실마리는 언젠가 다시 이어질 것이라고 위로했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 종막에 대한 경고와 가호"
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 지고(갑골왕 바란사가)의 산화를 씁쓸해하며 그의 진언을 신뢰할 수 있다고 말했다. 청염(靑炎)의 악마 코사키가 삼천세계 내부로 흘러들었으며, 그 악마가 종막일 가능성이 있다고 경고했다."
+          },
+          {
+            "type": "loot",
+            "text": "쿠링 쿠르르는 이미스에게 소통용 다이얼을 건넸다. 화룡 역시 많은 경험이 있을 터이니 귀인 일행이 산으로 가는 것을 막아 달라고 당부했다."
+          },
+          {
+            "type": "narration",
+            "text": "세 사람에게 아기곰자리의 가호를 내린 쿠링 쿠르르는 끝이 아무리 험하더라도 당당히 걸어가라고 응원한 뒤 현실의 삼천세계로 배웅했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "획득 아이템 — 쿠링 쿠르르의 다이얼 (이미스, 쿠링 쿠르르와 소통 가능)."
+          },
+          {
+            "type": "result",
+            "text": "적용 버프 — 아기곰자리의 가호 (이미스, 클로비스, 헤르메스)."
+          },
+          {
+            "type": "narration",
+            "text": "핵심 단서 — 지고의 진언은 신뢰할 수 있다. 코사키는 삼천세계로 흘러들었으며 종막일 가능성이 있다. 이미스에게서 사계·명계·암·혈계와는 결이 다른 특이한 파동이 느껴졌다."
+          },
+          {
+            "type": "combat",
+            "text": "전투 기록 — 서리발 자칼 A 처치(헤르메스 사격과 이미스 발도), 서리발 자칼 B 도주."
           }
         ]
       }

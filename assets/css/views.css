@@ -299,3 +299,15 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 .log-tab[aria-pressed="true"] { color: #e6c77e; border-color: #e6c77e; }
 .log-tab:focus-visible { outline: 2px solid #e6c77e; outline-offset: 3px; }
 .log-tabs ~ .log-category { margin-top: 0; }
+
+.log-category-extra-dimensional { --log-category-accent: #743bb0; }
+.log-tab-extra-dimensional {
+  color: #e3cdfa;
+  background: #35154f;
+  border-color: #743bb0;
+}
+.log-tab-extra-dimensional[aria-pressed="true"] {
+  color: #fff;
+  background: #582483;
+  border-color: #ac72da;
+}

@@ -45,7 +45,12 @@ function actNumber(title) {
 export function renderLogs(q = '') {
   const main = new Map();
   const side = [];
+  const extraDimensional = [];
   for (const log of store.state.logs) {
+    if (log.category === 'extra-dimensional') {
+      extraDimensional.push(log);
+      continue;
+    }
     if (log.category === 'side') {
       side.push(log);
       continue;
@@ -58,6 +63,10 @@ export function renderLogs(q = '') {
   const groups = [...main].sort(([a], [b]) => actNumber(b) - actNumber(a))
     .map(([title, logs]) => ({ title, label: /^\d+막/.exec(title)?.[0] || title, logs, category: 'main' }));
   if (side.length) groups.push({ title: '여담', label: '여담', logs: side, category: 'side' });
+
+  if (extraDimensional.length) groups.push({
+    title: '비차원', label: '비차원', logs: extraDimensional, category: 'extra-dimensional'
+  });
 
   const visibleGroups = groups.map(group => ({
     ...group,
@@ -79,7 +88,7 @@ export function renderLogs(q = '') {
   container.innerHTML = `
     <div class="log-tabs" role="group" aria-label="세션 로그 분류">
       ${visibleGroups.map((group, index) => `
-        <button type="button" class="log-tab" aria-pressed="${group === selected}"
+        <button type="button" class="log-tab log-tab-${group.category}" aria-pressed="${group === selected}"
           aria-controls="log-group-${index}">${escapeHtml(group.label)}</button>
       `).join('')}
     </div>
