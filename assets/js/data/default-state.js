@@ -68,6 +68,9 @@ const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무
 const PLATINUM_ARMOR = { id: 'platinum-armor', name: '백금갑옷', prefix: '준', grade: '서사', slot: '갑옷', desc: 'HP +9.', statBonuses: { 체력: 9 } };
 const OFFICIAL_PASS = { id: 'official-pass', name: '정식통행패', slot: '증표', desc: '[ 1번대 데바 발급 ]' };
 
+const OLD_INFORMANT_SEAL = { id: 'old-informant-seal', name: '묵은 소식통인장', slot: '증표', desc: '오래된 소식통의 인장.' };
+const MAGPIE_WIRE = { id: 'magpie-wire', name: '까치 만능철사', slot: '도구', desc: '여러 용도로 쓸 수 있는 철사.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -344,8 +347,10 @@ export function createDefaultState() {
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
           helmet: toEquipmentSlot(WHITE_MASK)
         },
-        shillings: 50,
-        inventory: [{ ...SMOKE_BOMB, quantity: 2 }]
+        skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.",
+        shillings: 1,
+        inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE]
+          .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       })
     ],
     items: [
@@ -355,6 +360,8 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      OLD_INFORMANT_SEAL,
+      MAGPIE_WIRE,
       ARCANA_DECK,
       WORN_STAFF,
       KNUCKLE,
