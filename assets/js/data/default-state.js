@@ -113,17 +113,17 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
-  hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 5, experience: 0, remainingStatPoints: 0, shillings: 17, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
-  'lapis-aquila': { level: 2, experience: 60, remainingStatPoints: 2, shillings: 3, items: [KARBIN_SPEAR, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 677, items: [KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
+  yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 17, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: 3, items: [KARBIN_SPEAR, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 5, experience: 20, remainingStatPoints: 2, shillings: 677, items: [KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 10, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [KARBIN_GAUNTLETS, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
-  clovis: { level: 4, experience: 20, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 4, experience: 90, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 7, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 10, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -260,7 +260,7 @@ export function createDefaultState() {
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
-        "stats": [26, 18, 0, 17, null, 9]
+        "stats": [26, 18, 6, 17, 2, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
