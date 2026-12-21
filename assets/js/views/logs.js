@@ -36,67 +36,71 @@ function renderLog(l) {
   `;
 }
 
-const LOG_CATEGORIES = [
-  { id: 'main', title: '메인스토리' },
-  { id: 'side', title: '여담' }
-];
-
-function renderArchiveGroup(title, cards, open = false) {
-  return `
-    <details class="log-entry log-disclosure"${open ? ' open' : ''}>
-      <summary class="log-summary"><span class="log-title">${escapeHtml(title)}</span></summary>
-      <div class="log-expanded">${cards}</div>
-    </details>
-  `;
-}
+let activeLogGroup;
 
 function actNumber(title) {
   return Number(/^(\d+)막/.exec(title)?.[1] ?? -1);
 }
 
-function renderLogGroups(logs, searching) {
-  const groups = new Map();
-  for (const log of logs) {
-    const act = log.act || '';
-    if (!groups.has(act)) groups.set(act, []);
-    groups.get(act).push(log);
-  }
-  return [...groups].sort(([a], [b]) => actNumber(b) - actNumber(a))
-    .map(([act, entries]) => {
-      const cards = entries.map(renderLog).join('');
-      if (!act) return cards;
-      if (entries.some(log => log.actComplete)) {
-        const number = actNumber(act);
-        const label = number < 0 ? act : `${number}막`;
-        const title = act.slice(label.length).trim() || act;
-        return `<section class="completed-act">
-          <h3 class="log-category-title">${escapeHtml(label)}</h3>
-          ${renderArchiveGroup(title, cards, searching)}
-        </section>`;
-      }
-      return `<section><h3 class="log-category-title">${escapeHtml(act)}</h3>${cards}</section>`;
-    }).join('');
-}
-
 export function renderLogs(q = '') {
-  const sections = LOG_CATEGORIES.map(({ id, title }) => {
-    const logs = store.state.logs.filter(l =>
-      (l.category || 'main') === id &&
-      (!q || [title, l.act, l.chapterNumber != null && `${l.chapterNumber}장`, l.session, l.chapter, l.date, l.date && formatGoddessDate(l.date), l.summary,
-        ...(l.participants || []), ...(l.cast || []), ...l.lines.map(x => x.text)]
-        .some(value => String(value || '').toLowerCase().includes(q)))
-    );
-    if (!logs.length) return '';
-    if (id === 'side') {
-      return `<section class="log-category log-category-side">${renderArchiveGroup(title, logs.map(renderLog).join(''), Boolean(q))}</section>`;
+  const main = new Map();
+  const side = [];
+  for (const log of store.state.logs) {
+    if (log.category === 'side') {
+      side.push(log);
+      continue;
     }
-    return `
-      <section class="log-category log-category-${id}" aria-labelledby="log-category-${id}">
-        <h2 id="log-category-${id}" class="log-category-title">${title}</h2>
-        ${renderLogGroups(logs, Boolean(q))}
+    const act = log.act || '기타 기록';
+    if (!main.has(act)) main.set(act, []);
+    main.get(act).push(log);
+  }
+
+  const groups = [...main].sort(([a], [b]) => actNumber(b) - actNumber(a))
+    .map(([title, logs]) => ({ title, label: /^\d+막/.exec(title)?.[0] || title, logs, category: 'main' }));
+  if (side.length) groups.push({ title: '여담', label: '여담', logs: side, category: 'side' });
+
+  const visibleGroups = groups.map(group => ({
+    ...group,
+    logs: group.logs.filter(l =>
+      !q || [group.title, group.label, group.category === 'main' ? '메인스토리' : '',
+        l.session, l.chapter, l.chapterNumber != null && `${l.chapterNumber}장`, l.date,
+        l.date && formatGoddessDate(l.date), l.summary, ...(l.participants || []),
+        ...(l.cast || []), ...l.lines.map(x => x.text)]
+        .some(value => String(value || '').toLowerCase().includes(q)))
+  })).filter(group => group.logs.length);
+
+  const container = document.getElementById('logContainer');
+  if (!visibleGroups.length) {
+    container.innerHTML = q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>';
+    return;
+  }
+
+  const selected = visibleGroups.find(group => group.title === activeLogGroup) || visibleGroups[0];
+  container.innerHTML = `
+    <div class="log-tabs" role="group" aria-label="세션 로그 분류">
+      ${visibleGroups.map((group, index) => `
+        <button type="button" class="log-tab" aria-pressed="${group === selected}"
+          aria-controls="log-group-${index}">${escapeHtml(group.label)}</button>
+      `).join('')}
+    </div>
+    ${visibleGroups.map((group, index) => `
+      <section id="log-group-${index}" class="log-category log-category-${group.category}"
+        aria-label="${escapeHtml(group.title)}"${group === selected ? '' : ' hidden'}>
+        ${group.category === 'main' ? `<h3 class="log-category-title">${escapeHtml(group.title)}</h3>` : ''}
+        ${group.logs.map(renderLog).join('')}
       </section>
-    `;
-  }).join('');
-  document.getElementById('logContainer').innerHTML = sections ||
-    (q ? '<p class="empty">일치하는 로그가 없습니다.</p>' : '<p class="empty">아직 기록된 세션이 없습니다.</p>');
+    `).join('')}
+  `;
+
+  const buttons = container.querySelectorAll('.log-tab');
+  const panels = container.querySelectorAll('.log-category');
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      activeLogGroup = visibleGroups[index].title;
+      buttons.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', String(i === index));
+        panels[i].hidden = i !== index;
+      });
+    });
+  });
 }

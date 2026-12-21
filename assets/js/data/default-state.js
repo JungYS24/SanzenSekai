@@ -106,7 +106,7 @@ const FIRST_PLAYER_REWARDS = {
   clovis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [] },
   'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 4, shillings: 7, items: [OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
-  raphaela: { level: 3, experience: 10, remainingStatPoints: 4, shillings: 10, items: [FRESH_BREAD] }
+  raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 10, items: [FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -336,7 +336,7 @@ export function createDefaultState() {
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "stats": [14, 3, 12, 0, 8, 13]
+        "stats": [14, 3, 12, 0, 14, 13]
       }),
       createCharacter({
         id: 'getsou',
