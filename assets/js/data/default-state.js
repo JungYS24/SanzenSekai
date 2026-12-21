@@ -76,6 +76,24 @@ const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적
 const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬던트', prefix: '준', grade: '서사', slot: '장신구', desc: '메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2.', statBonuses: { 지능: 2, 민첩: 2 } };
 const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
 
+const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 인장","prefix":"준","grade":"전설","slot":"장신구","desc":"전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제하거나 정신·공포 판정 1회에 +4를 부여한다."};
+const BLUE_RELIQUARY = {"id":"unfinished-blue-reliquary","name":"청염의 사리함 (미완성)","prefix":"","grade":"서사","slot":"보조무기 또는 장신구","desc":"턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 청염 전수 판정 +2."};
+const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"물리 또는 죽음 속성 피해를 타격당 2만큼 줄인다. 두 속성이 겹쳐도 중복 경감하지 않으며 민첩 판정 −1."};
+const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","desc":"창으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","desc":"건틀릿으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const SKELETAL_REINS = {"id":"skeletal-horse-reins","name":"해골마의 고삐","prefix":"","grade":"희귀","slot":"사역마/탈것 보조","desc":"해골마를 탈 때 필드 이동·추격·도주 판정 +2."};
+const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
+const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구","desc":"안개·향기로 인한 환각 저항 판정 +2. 같은 원인에 침향의 로브와 중복 적용하지 않는다."};
+const INCENSE_PILLS = {"id":"dry-incense-pill","name":"메마른 침향 환약","prefix":"","grade":"희귀","slot":"소모품","desc":"전투 밖에서 1알을 복용하면 최대 HP와 마력의 40%를 각각 회복하고, 가벼운 피로 또는 출혈 1개를 해소한다. 회복량은 내림한다."};
+const WISP_BOTTLES = {"id":"cold-wisp-bottle","name":"도깨비불 유리병","prefix":"","grade":"일반~희귀","slot":"소모품","desc":"1개를 소모해 좁은 범위를 3턴 동안 밝히거나 그 범위의 서사침식 기운을 1턴 동안 밀어낸다."};
+const KARBIN_CHEST = {"id":"old-karbin-chest","name":"카르빈의 낡은 궤짝","prefix":"","grade":"희귀","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 일반~희귀 보상 1개를 얻는다."};
+const BLUE_BONE_CHEST = {"id":"blue-flame-bone-chest","name":"청염이 스민 뼈 상자","prefix":"준","grade":"서사","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 희귀~준서사 보상 1개를 얻는다."};
+const KING_HEIRLOOM_CHEST = {"id":"bone-king-heirloom-chest","name":"갑골왕의 유품 함","prefix":"","grade":"서사","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 희귀~서사 보상 1개를 얻는다."};
+const BONE_SCROLL = {"id":"oracle-bone-scroll","name":"갑골 두루마기","prefix":"","grade":"","slot":"소모품","desc":"1개를 소모해 갑골 문자 해독 또는 고대 기록 조사 판정 1회에 +2를 받는다."};
+const BONE_ELIXIR = {"id":"oracle-bone-elixir","name":"갑골영약","prefix":"","grade":"","slot":"소모품","desc":"1개를 복용해 HP 6을 회복하고 다음 공포 저항 판정 1회에 +2를 받는다."};
+const SOUL_LEDGER = {"id":"pre-extinction-soul-ledger","name":"봉멸 이전의 영혼 장부 (일부 훼손)","prefix":"","grade":"","slot":"공용 기록","desc":"삼천세계의 영혼이 소멸하는 대신 누군가에게 강제로 빼앗겨 왔다는 물증. 귀인 협력파의 근거로 활용할 수 있다."};
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -94,19 +112,19 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { experience: 50, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 5, experience: 0, remainingStatPoints: 8, shillings: 17, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
-  'lapis-aquila': { level: 2, experience: 60, remainingStatPoints: 2, shillings: 3, items: [OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 27, items: [OFFICIAL_PASS, 
+  yaldabaoth: { level: 5, experience: 0, remainingStatPoints: 8, shillings: 17, items: [BONE_SEAL, INCENSE_ROBE, BONE_CLOAK, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  'lapis-aquila': { level: 2, experience: 60, remainingStatPoints: 2, shillings: 3, items: [KARBIN_SPEAR, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 677, items: [KARBIN_SWORD, OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 10, items: [OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
-  clovis: { level: 4, experience: 20, remainingStatPoints: 6, shillings: 16, items: [OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [] },
-  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 4, shillings: 7, items: [OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
-  raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 10, items: [FRESH_BREAD] }
+  aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 10, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [KARBIN_GAUNTLETS, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
+  clovis: { level: 4, experience: 20, remainingStatPoints: 0, shillings: 16, items: [OATH_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
+  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 4, shillings: 7, items: [BLUE_RELIQUARY, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SILVER_TALON_PENDANT, SCORCHED_PARCHMENT] },
+  raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 10, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -157,7 +175,7 @@ function createFirstPlayer(id, name, details = {}) {
     stats: Object.fromEntries(STAT_KEYS.map((key, i) => [key, stats?.[i] ?? null])),
     equipment,
     ...rewards,
-    inventory: items.map(item => ({ ...item, quantity: 1 })),
+    inventory: items.map(item => ({ ...item, quantity: item.quantity ?? 1 })),
     ...rest
   });
 }
@@ -242,12 +260,13 @@ export function createDefaultState() {
       }),
       createFirstPlayer('imis', '이미스', {
         armor: PLATINUM_ARMOR,
-        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.",
+        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '태도'),
         "stats": [26, 18, 0, 17, null, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         symbol: '🌌',
@@ -320,7 +339,7 @@ export function createDefaultState() {
           9,
           0,
           14,
-          14
+          22
         ],
         "purpose": "그저 이 세계가 굴러가는 모습을 보고 싶어서.",
         "legacy": [
@@ -369,6 +388,8 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      KARBIN_CHEST,
+      SOUL_LEDGER,
       RED_FEATHER_CHARM,
       OLD_INFORMANT_SEAL,
       MAGPIE_WIRE,
