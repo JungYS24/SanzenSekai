@@ -283,3 +283,18 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
   border-bottom: 1px solid var(--border);
 }
 .log-category .log-disclosure { border-inline-start: 3px solid var(--log-category-accent); }
+
+.completed-act {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.completed-act > .log-category-title {
+  margin: 0;
+  padding: clamp(15px, 3vw, 23px) 0 0;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+.completed-act > .log-entry { margin-bottom: 0; }

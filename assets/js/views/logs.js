@@ -65,7 +65,15 @@ function renderLogGroups(logs, searching) {
     .map(([act, entries]) => {
       const cards = entries.map(renderLog).join('');
       if (!act) return cards;
-      if (entries.some(log => log.actComplete)) return renderArchiveGroup(act, cards, searching);
+      if (entries.some(log => log.actComplete)) {
+        const number = actNumber(act);
+        const label = number < 0 ? act : `${number}막`;
+        const title = act.slice(label.length).trim() || act;
+        return `<section class="completed-act">
+          <h3 class="log-category-title">${escapeHtml(label)}</h3>
+          ${renderArchiveGroup(title, cards, searching)}
+        </section>`;
+      }
       return `<section><h3 class="log-category-title">${escapeHtml(act)}</h3>${cards}</section>`;
     }).join('');
 }

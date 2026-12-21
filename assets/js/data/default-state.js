@@ -250,6 +250,7 @@ export function createDefaultState() {
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
+        symbol: '🌌',
         level: 2,
         experience: 75,
         remainingStatPoints: 2,
