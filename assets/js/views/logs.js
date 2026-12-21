@@ -41,17 +41,33 @@ const LOG_CATEGORIES = [
   { id: 'side', title: '여담' }
 ];
 
-function renderLogGroups(logs) {
+function renderArchiveGroup(title, cards, open = false) {
+  return `
+    <details class="log-entry log-disclosure"${open ? ' open' : ''}>
+      <summary class="log-summary"><span class="log-title">${escapeHtml(title)}</span></summary>
+      <div class="log-expanded">${cards}</div>
+    </details>
+  `;
+}
+
+function actNumber(title) {
+  return Number(/^(\d+)막/.exec(title)?.[1] ?? -1);
+}
+
+function renderLogGroups(logs, searching) {
   const groups = new Map();
   for (const log of logs) {
     const act = log.act || '';
     if (!groups.has(act)) groups.set(act, []);
     groups.get(act).push(log);
   }
-  return Array.from(groups, ([act, entries]) => {
-    const cards = entries.map(renderLog).join('');
-    return act ? `<section><h3 class="log-category-title">${escapeHtml(act)}</h3>${cards}</section>` : cards;
-  }).join('');
+  return [...groups].sort(([a], [b]) => actNumber(b) - actNumber(a))
+    .map(([act, entries]) => {
+      const cards = entries.map(renderLog).join('');
+      if (!act) return cards;
+      if (entries.some(log => log.actComplete)) return renderArchiveGroup(act, cards, searching);
+      return `<section><h3 class="log-category-title">${escapeHtml(act)}</h3>${cards}</section>`;
+    }).join('');
 }
 
 export function renderLogs(q = '') {
@@ -63,10 +79,13 @@ export function renderLogs(q = '') {
         .some(value => String(value || '').toLowerCase().includes(q)))
     );
     if (!logs.length) return '';
+    if (id === 'side') {
+      return `<section class="log-category log-category-side">${renderArchiveGroup(title, logs.map(renderLog).join(''), Boolean(q))}</section>`;
+    }
     return `
       <section class="log-category log-category-${id}" aria-labelledby="log-category-${id}">
         <h2 id="log-category-${id}" class="log-category-title">${title}</h2>
-        ${renderLogGroups(logs)}
+        ${renderLogGroups(logs, Boolean(q))}
       </section>
     `;
   }).join('');
