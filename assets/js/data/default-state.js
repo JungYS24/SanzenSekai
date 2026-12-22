@@ -46,7 +46,7 @@ export function createCharacter(overrides = {}) {
 // 아이템 위키와 캐릭터 시트가 같은 아이템 정보를 참조합니다.
 const FRESH_BREAD = { id: 'fresh-bread', name: '갓구운 빵', prefix: '', grade: '', slot: '소모품', desc: 'HP 8 회복.' };
 const SHARED_CLUE = { id: 'narrative-erosion-ash', name: '서사침식의 잿가루', slot: '단서', desc: '“나락의 문이 조금씩 열리고 있다”' };
-const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', desc: '공격력 +1', source: '행운 갈무리 4' };
+const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', desc: '공격력 +1', statBonuses: { 공격력: 1 }, source: '행운 갈무리 4' };
 const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', desc: '마력 +1', source: '행운 갈무리 4' };
 
 const FIRE_HEART = { id: 'fire-heart', name: '불의 심장', grade: '서사', slot: '장신구', desc: '불꽃을 품은 심장 모양의 장신구.' };
@@ -82,7 +82,7 @@ const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","pref
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
 const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 망령·영체·침식 파편 상대 피해 +4."};
 const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', prefix: '준', grade: '희귀', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
-const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","desc":"건틀릿으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":3},"desc":"공격력 +3. 망령·영체·침식 파편 상대 피해 +4."};
 const SKELETAL_REINS = {"id":"skeletal-horse-reins","name":"해골마의 고삐","prefix":"","grade":"희귀","slot":"사역마/탈것 보조","desc":"해골마를 탈 때 필드 이동·추격·도주 판정 +2."};
 const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
 const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구","desc":"안개·향기로 인한 환각 저항 판정 +2. 같은 원인에 침향의 로브와 중복 적용하지 않는다."};
@@ -129,7 +129,7 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 40, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [KARBIN_GAUNTLETS, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
+  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 4, experience: 90, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -315,10 +315,10 @@ export function createDefaultState() {
       }),
       createFirstPlayer('jubin', '주빈', {
         armor: PLATINUM_ARMOR,
-        "subWeapon": KNUCKLE,
+        "subWeapon": JUBIN_REWARD,
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
-        "weapon": COMMON_WEAPONS.find(item => item.name === '건틀릿'),
+        "weapon": KARBIN_GAUNTLETS,
         "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.",
         "stats": [
@@ -410,6 +410,8 @@ export function createDefaultState() {
       ARCANA_DECK,
       WORN_STAFF,
       KNUCKLE,
+      KARBIN_GAUNTLETS,
+      JUBIN_REWARD,
       JAEWOL_SWORD,
       WHITE_MASK,
       PLATINUM_ARMOR,
@@ -420,7 +422,7 @@ export function createDefaultState() {
       HERO_SHOULDER,
       ...new Map(Object.values(FIRST_PLAYER_REWARDS)
         .flatMap(({ items }) => items.map(item => [item.id, item]))).values()
-        .filter(item => item !== PLATINUM_ARMOR && !COMMON_WEAPONS.includes(item))
+        .filter(item => item !== PLATINUM_ARMOR && item !== KNUCKLE && !COMMON_WEAPONS.includes(item))
     ],
     logs: [
       {
