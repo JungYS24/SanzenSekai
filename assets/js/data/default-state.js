@@ -131,7 +131,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 40, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 4, experience: 90, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 4, experience: 90, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 40, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -228,7 +228,7 @@ export function createDefaultState() {
         "blessings": "뇌왕과 환신의 가호",
         "weapon": KARBIN_SPEAR,
         "accessories": [BLUE_FEATHER_EARRING],
-        familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10' },
+        familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
         "stats": [
           30,
           16,
@@ -336,9 +336,9 @@ export function createDefaultState() {
       }),
       createFirstPlayer('clovis', '클로비스', {
         armor: OATH_ARMOR,
-        familiar: SKELETAL_REINS,
+        familiar: { name: '황금 풍뎅이', grade: '서사', desc: '고대신 만라가 클로비스의 머리 위에 내려앉힌 황금 풍뎅이.' },
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.",
-        "blessings": "운왕 신탁 / 투신 신탁 / 아기곰자리의 가호",
+        "blessings": "운왕 신탁 / 투신 신탁 / 아기곰자리의 가호 / 고대신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
         "stats": [
           12,
@@ -400,7 +400,6 @@ export function createDefaultState() {
       KARBIN_SPEAR,
       BLUE_FEATHER_EARRING,
       OATH_ARMOR,
-      SKELETAL_REINS,
       BONE_CLOAK,
       BONE_SEAL,
       BLUE_RELIQUARY_DAGGER,
@@ -1632,6 +1631,76 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "판정 — 의족 시술 14 성공, 연구소 기억 더듬기 17 성공, 1차 이음새 제련 실패, 2차 재제련 20 대성공.\n결말 — 시술 및 특화를 마친 직후 빛가루가 되어 삼천세계 본편으로 복귀했다."
+          }
+        ]
+      },
+      {
+        "id": "desert-creator-sand-castle",
+        "category": "extra-dimensional",
+        "session": "사막의 조물주 (모래의 성)",
+        "participants": [
+          "클로비스(클로비스 트리아)",
+          "금갑 용기사 라피스 (아기룡 에리스 동행)"
+        ],
+        "cast": [
+          "만라 (고대신이자 장난꾸러기 신)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 그라니칸의 사막, 아지랑이 너머의 ‘모래의 성’."
+          },
+          {
+            "type": "heading",
+            "text": "1. 그라니칸의 사막에서의 재회"
+          },
+          {
+            "type": "narration",
+            "text": "화기로운 꽃향기를 머금은 클로비스가 끝없는 황금빛 모래 사막에서 눈을 떴다. 뒤이어 깨어난 금갑 용기사 라피스와 함께 그리운 그라니칸의 사막임을 알아차렸다."
+          },
+          {
+            "type": "narration",
+            "text": "정오의 태양빛이 걷히며 명랑한 꼬마 모습의 고대신 만라가 등장했다. 클로비스는 망설임 없이 무릎을 굽혀 예를 갖추고 라피스와 오랜 재회의 인사를 나눴다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 여신의 직함과 새로운 이름 ‘클로비스 트리아’"
+          },
+          {
+            "type": "narration",
+            "text": "만라는 의지를 꺾는 존재의 이름조차 모르는 상황에 혀를 찼다. 악마에게 봉인당한 착하고 무른 여신 샤리아의 자리를 대신해 ‘여신님’이 되어 보지 않겠느냐고 클로비스에게 제안했다."
+          },
+          {
+            "type": "narration",
+            "text": "만라는 가문명이 없던 클로비스에게 「클로비스 트리아」라는 이름을 붙여 주며 흡족해했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 부두교의 손과의 약조 및 가호 부여"
+          },
+          {
+            "type": "narration",
+            "text": "만라가 부두교의 손이 어떻게 도울 것인지 묻자, 클로비스는 위기나 필요한 순간에 아군이 되어 주고 지루한 생활 속 작은 여흥을 함께하자고 제안했다."
+          },
+          {
+            "type": "narration",
+            "text": "제안이 마음에 든 만라는 손바닥에서 황금 풍뎅이를 날려 클로비스의 머리 위에 안착시켰다. 클로비스에게 「고대신의 가호」를, 라피스의 품에 안긴 아기룡 에리스에게 「대지의 가호」를 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "결과 요약"
+          },
+          {
+            "type": "loot",
+            "text": "클로비스 — 「고대신의 가호」 획득. 서사급 사역마 황금 풍뎅이 등록. 여신 직함과 ‘클로비스 트리아’라는 이름을 제안받았다."
+          },
+          {
+            "type": "result",
+            "text": "아기룡 에리스 — 「대지의 가호」 획득."
+          },
+          {
+            "type": "result",
+            "text": "성립 약조 — 위기나 필요한 순간에 부두교의 손이 아군으로 합류해 여흥을 돕기로 했다."
           }
         ]
       }
