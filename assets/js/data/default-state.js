@@ -1338,7 +1338,7 @@ export function createDefaultState() {
       {
         "id": "phillips-missing-star",
         "category": "side",
-        "session": "사라진 별의 고독 — 사라진 암행의 별",
+        "session": "사라진 별과 고독",
         "participants": [
           "필립스"
         ],
@@ -1793,7 +1793,7 @@ export function createDefaultState() {
       {
         "id": "desert-creator-sand-castle",
         "category": "extra-dimensional",
-        "session": "사막의 조물주 (모래의 성)",
+        "session": "사막의 조물주",
         "participants": [
           "클로비스(클로비스 트리아)",
           "금갑 용기사 라피스 (아기룡 에리스 동행)"
