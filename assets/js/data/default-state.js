@@ -102,6 +102,8 @@ const GOLDEN_CROW_DIE = { id: 'golden-crow-die', name: '황금 까마귀 주사�
 
 const SILENT_WAX_ENVELOPE = { id: 'silent-wax-envelope', name: '침묵의 밀랍봉투', prefix: '초', grade: '희귀', slot: '문서', desc: '밀랍으로 봉인된 봉투.' };
 
+const STEAM_BOOSTER_LEG = { id: 'steam-booster-leg', name: '스팀부스터 레그', grade: '서사', slot: '하의', desc: '완성형 오토파츠 레그. 고압 증기로 순간 공중 기동과 급회피, 측면·배후 사격을 돕는다.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -164,12 +166,13 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, armor, familiar, accessories = [], stats, ...rest } = details;
+  const { weapon, subWeapon, armor, legs, familiar, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
   if (subWeapon) equipment.subWeapon = toEquipmentSlot(subWeapon);
   if (armor) equipment.armor = toEquipmentSlot(armor);
+  if (legs) equipment.legs = toEquipmentSlot(legs);
   if (familiar) equipment.familiar = toEquipmentSlot(familiar);
   accessories.forEach((item, index) => {
     equipment[`acc${index + 1}`] = toEquipmentSlot(item);
@@ -196,6 +199,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
+        legs: STEAM_BOOSTER_LEG,
         "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
         "stats": [
@@ -391,6 +395,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      STEAM_BOOSTER_LEG,
       YALDABAOTH_REWARD,
       KARBIN_SPEAR,
       BLUE_FEATHER_EARRING,
@@ -1545,6 +1550,88 @@ export function createDefaultState() {
           {
             "type": "combat",
             "text": "전투 기록 — 서리발 자칼 A 처치(헤르메스 사격과 이미스 발도), 서리발 자칼 B 도주."
+          }
+        ]
+      },
+      {
+        "id": "hermes-destruction-device-surgery",
+        "category": "extra-dimensional",
+        "session": "파괴장치 수술",
+        "participants": [
+          "헤르메스",
+          "로던"
+        ],
+        "cast": [
+          "강철 팔 수리공"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 우버 클래스 부둣바다판 (「녹슨 닻과 톱니」 야매 의체 공방 → 방파제 끝 로던의 연구소)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 고향에서의 각성과 야매 의체 시술"
+          },
+          {
+            "type": "narration",
+            "text": "연보랏빛 향취의 꿈결에서 깨어난 헤르메스는 파돗바람과 돛, 낭만 럼주의 도시이자 고향인 우버 클래스 부둣바다판에서 눈을 떴다. 약한 생살로는 삼천세계의 위협을 버티기 어렵다고 판단한 그는 기계장치를 이식하기 위해 부두 뒤편 야매 의체 공방 「녹슨 닻과 톱니」로 향했다."
+          },
+          {
+            "type": "narration",
+            "text": "강철 팔 수리공에게 마취제 대신 공짜 럼주 한 병을 받고 외상으로 오토파츠 레그(기공 의족) 시술을 받았다."
+          },
+          {
+            "type": "dice",
+            "text": "파괴장치 시술 14 성공 — 투박하지만 튼튼한 기공 의족을 다리에 장착했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 스승 로던과의 재회와 이음새 제련 실패"
+          },
+          {
+            "type": "narration",
+            "text": "헤르메스는 새 다리로 기억을 더듬어(17 성공), 옛날 파괴장피술을 가르쳐 준 스승 로던의 연구소를 찾아갔다. 툴툴거리면서도 반가워하는 스승에게 오토파츠 레그의 정밀 조율을 맡겼으나, 공방에서 조잡하게 엮어 둔 내부 배선이 문제를 일으켰다."
+          },
+          {
+            "type": "dice",
+            "text": "1차 이음새 제련(D20) 실패 — 마력 회로가 과부하되어 불꽃과 증기가 튀었다. 정밀 조율은 중단됐고 그을음이 남았다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 재제련 대성공과 스팀 부스터 특화"
+          },
+          {
+            "type": "narration",
+            "text": "회로를 통째로 갈아엎자는 헤르메스의 능청스러운 제안에 로던이 흔쾌히 응해 재제련에 돌입했다."
+          },
+          {
+            "type": "dice",
+            "text": "2차 이음새 재제련 D20 20 대성공 — 최상급 청동 코일과 절연 배선이 맞물려 기동력·내구도·파괴장피술 순환이 크게 강화된 완성형 오토파츠 레그가 탄생했다."
+          },
+          {
+            "type": "loot",
+            "text": "특화형 — 스팀 부스터(Steam Booster). 종아리 뒤쪽의 고압 증기 배기관을 이용해 순간 공중 기동, 급회피, 변칙적인 측면·배후 사격에 특화했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 가루가 되어 흩어지는 귀환"
+          },
+          {
+            "type": "narration",
+            "text": "특화형을 결정한 순간 헤르메스의 몸과 의족 끝에서 균열이 번졌다. 로던이 다급히 손을 뻗었으나 헤르메스는 고향의 짭조름한 바닷바람과 함께 고운 빛가루로 흩어져 현실의 삼천세계로 돌아왔다."
+          },
+          {
+            "type": "heading",
+            "text": "개인 여담 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "획득·강화 장비 — 오토파츠 레그(대완성), 스팀 부스터 특화. 캐릭터 시트에는 서사급 스팀부스터 레그로 장착."
+          },
+          {
+            "type": "result",
+            "text": "판정 — 의족 시술 14 성공, 연구소 기억 더듬기 17 성공, 1차 이음새 제련 실패, 2차 재제련 20 대성공.\n결말 — 시술 및 특화를 마친 직후 빛가루가 되어 삼천세계 본편으로 복귀했다."
           }
         ]
       }
