@@ -81,7 +81,7 @@ const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"물리 또는 죽음 속성 피해를 타격당 2만큼 줄인다. 두 속성이 겹쳐도 중복 경감하지 않으며 민첩 판정 −1."};
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
 const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 망령·영체·침식 파편 상대 피해 +4."};
-const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
+const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', prefix: '준', grade: '희귀', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
 const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","desc":"건틀릿으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
 const SKELETAL_REINS = {"id":"skeletal-horse-reins","name":"해골마의 고삐","prefix":"","grade":"희귀","slot":"사역마/탈것 보조","desc":"해골마를 탈 때 필드 이동·추격·도주 판정 +2."};
 const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
@@ -120,7 +120,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 24, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 5, experience: 20, remainingStatPoints: 2, shillings: 597, items: [MOONLIGHT_PARCHMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 5, experience: 20, remainingStatPoints: 0, shillings: 597, items: [MOONLIGHT_PARCHMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
@@ -222,6 +222,7 @@ export function createDefaultState() {
         "blessings": "뇌왕과 환신의 가호",
         "weapon": KARBIN_SPEAR,
         "accessories": [BLUE_FEATHER_EARRING],
+        familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10' },
         "stats": [
           30,
           16,
@@ -233,12 +234,9 @@ export function createDefaultState() {
         "legacy": [
           {
             "kind": "사역마",
-            "name": "푸르른 아기용 에리스",
-            "locked": true
+            "name": "푸르른 아기룡 에리스",
+            "equippedSlot": "familiar"
           }
-        ],
-        "lockedSlots": [
-          "familiar"
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
@@ -265,7 +263,7 @@ export function createDefaultState() {
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
-        "stats": [26, 18, 8, 17, 2, 9]
+        "stats": [26, 18, 8, 17, 4, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
