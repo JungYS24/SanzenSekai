@@ -104,6 +104,8 @@ const SILENT_WAX_ENVELOPE = { id: 'silent-wax-envelope', name: '침묵의 밀랍
 
 const STEAM_BOOSTER_LEG = { id: 'steam-booster-leg', name: '스팀부스터 레그', grade: '서사', slot: '하의', desc: '완성형 오토파츠 레그. 고압 증기로 순간 공중 기동과 급회피, 측면·배후 사격을 돕는다.' };
 
+const RED_KEY_FRAGMENT = { id: 'red-key-fragment', name: '붉은 열쇠조각', slot: '단서', desc: '붉은빛을 띠는 열쇠의 조각.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -124,7 +126,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 495, items: [SILENT_WAX_ENVELOPE, { ...MOONLIGHT_PARCHMENT, quantity: 2 }, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 495, items: [RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
@@ -266,10 +268,10 @@ export function createDefaultState() {
       }),
       createFirstPlayer('imis', '이미스', {
         armor: PLATINUM_ARMOR,
-        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
+        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
-        "stats": [26, 18, 8, 17, 4, 9]
+        "stats": [26, 21, 8, 17, 4, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
@@ -396,6 +398,8 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      SILENT_WAX_ENVELOPE,
+      MOONLIGHT_PARCHMENT,
       STEAM_BOOSTER_LEG,
       YALDABAOTH_REWARD,
       KARBIN_SPEAR,
