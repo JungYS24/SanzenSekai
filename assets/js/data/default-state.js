@@ -111,6 +111,17 @@ const THUNDER_CORE = { id: 'charred-thunder-core', name: '그을린 우레의 �
 const RED_EROSION_ASH = { id: 'red-narrative-erosion-ash', name: '서사침식의 붉은 재', grade: '일반', slot: '재료·단서', desc: '텐파오니 토벌 뒤 수습한 붉은 서사침식의 재.' };
 const GOLDEN_ROD_SHARD = { id: 'charred-golden-rod-shard', name: '타다 남은 금쇄봉 파편', grade: '일반', slot: '재료', desc: '화산 전투 뒤 수습한 그을린 금쇄봉 조각.' };
 
+const GOLDEN_ROD = {"id":"tenpaoni-golden-rod","name":"금쇄봉","prefix":"초","grade":"희귀","slot":"주무기","desc":"오니가 휘두르던 금빛 봉. 공격력 +3.","statBonuses":{"공격력":3}};
+const NASAL_STONE = {"id":"tenpaoni-nasal-stone","name":"비강석","prefix":"","grade":"일반","slot":"재료","desc":"텐파오니에게서 수습한 광물질 결정."};
+const ONI_LIGAMENT = {"id":"tenpaoni-ligament","name":"오니의 인대","prefix":"","grade":"일반","slot":"재료","desc":"탄성이 강해 장비 이음새 보강에 쓰이는 인대."};
+const ASHEN_PETAL_PLUME = {"id":"ashen-cherry-thunder-plume","name":"잿빛 벚꽃 벼락깃","prefix":"","grade":"희귀","slot":"재료","desc":"붉은 벼락의 잔류 전류가 깃든 잿빛 벚꽃잎."};
+const LAVA_SHELL = {"id":"lava-tortoise-shell-fragment","name":"용암 귀갑편","prefix":"","grade":"희귀","slot":"재료","desc":"화산열에 견디는 귀갑 조각. 내열 장비의 재료로 쓸 수 있다."};
+const RED_EYE_ORB = {"id":"oni-red-eye-orb","name":"적안(赤眼)의 구슬","prefix":"","grade":"희귀","slot":"도구","desc":"전투 외 사용 시 한 장면 동안 희미한 열원 탐지 판정 +1."};
+const EMBER_FLINT = {"id":"ember-flint","name":"불씨 부싯돌","prefix":"","grade":"일반","slot":"도구","desc":"작은 불씨를 피워 등불이나 모닥불을 점화한다."};
+const TIGER_SASH = {"id":"tenpaoni-tiger-sash","name":"텐파오니 호피(虎皮) 전대","prefix":"준","grade":"서사","slot":"장신구","desc":"텐파오니의 호피 전대. 화염 저항 판정 +2."};
+const CHARRED_PARCHMENT = {"id":"tenpaoni-charred-parchment","name":"그을린 양피지","prefix":"","grade":"희귀","slot":"스킬 강화","desc":"1회 사용해 상급 이하 공격 스킬 하나를 강화한다. 강화된 스킬은 전투당 첫 적중에 화염 추가 피해 +2를 준다."};
+const ONI_EYEPATCH = {"id":"tenpaoni-eye-patch","name":"오니의 안대","prefix":"","grade":"희귀","slot":"장신구","desc":"착용 시 섬광이나 눈부심에 저항하는 판정 +2."};
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -129,19 +140,19 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [RED_EROSION_ASH, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [THUNDER_CORE, ONI_HORN, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 495, items: [GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [GOLDEN_ROD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 535, items: [RED_EROSION_ASH, CHARRED_PARCHMENT, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 40, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 40, items: [THUNDER_CORE, TIGER_SASH, KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 16, items: [PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 16, items: [{ ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -403,6 +414,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      ONI_EYEPATCH,
       SILENT_WAX_ENVELOPE,
       MOONLIGHT_PARCHMENT,
       STEAM_BOOSTER_LEG,
@@ -1145,7 +1157,11 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "라파엘라 — 수습 대기 중."
+            "text": "라파엘라 — 최초 수습 때는 대기 중이었다."
+          },
+          {
+            "type": "loot",
+            "text": "최종 전리품 분배 — 얄다바오트: 부러진 적각, 적안의 구슬 / 아스란: 그을린 우레의 핵, 호피 전대 / 이미스: 서사침식의 붉은 재, 그을린 양피지, 40실링 (기존 금쇄봉 파편 보유) / 라피스: 금쇄봉, 용암 귀갑편 / 클로비스: 비강석 4개 / 라파엘라: 오니의 인대, 잿빛 벚꽃 벼락깃, 불씨 부싯돌."
           },
           {
             "type": "closing",
