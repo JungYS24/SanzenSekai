@@ -122,19 +122,19 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 54, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 5, experience: 20, remainingStatPoints: 0, shillings: 495, items: [SILENT_WAX_ENVELOPE, { ...MOONLIGHT_PARCHMENT, quantity: 2 }, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 495, items: [SILENT_WAX_ENVELOPE, { ...MOONLIGHT_PARCHMENT, quantity: 2 }, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 40, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 40, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 4, experience: 90, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 16, items: [PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 40, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -366,9 +366,10 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
-        level: 3,
-        experience: 70,
-        remainingStatPoints: 4,
+        level: 4,
+        experience: 40,
+        remainingStatPoints: 6,
+        blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou.jpg',
         name: '겟소우',
         role: '마허라 8번대 제 7석',
@@ -1010,6 +1011,137 @@ export function createDefaultState() {
           {
             "type": "loot",
             "text": "출석 보상 — 필립스, 얄다바오트, 아스란, 라파엘라에게 각 30실링 지급."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-2-gandar-red-lightning",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 2,
+        "chapter": "제1막 2장",
+        "date": "여신력 1788년 1월 5일",
+        "session": "간다르의 붉은 벼락",
+        "participants": [
+          "아스란",
+          "라파엘라",
+          "이미스",
+          "클로비스 (전투 중 이탈)",
+          "라피스",
+          "얄다바오트 (화산에서 합류)"
+        ],
+        "cast": [
+          "비파꾼 문지기들",
+          "호권(보좌)",
+          "오토파츠 호령무인(오토매틱)",
+          "핏빛 남작(카이저 콧수염)",
+          "뇌신 쿠지야 아쿠사베",
+          "텐파오니(붉은 오니)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 남부 제4번대 간다르, 뇌옥(雷獄) 정문 → 서쪽 화산 내부"
+          },
+          {
+            "type": "heading",
+            "text": "1. 간다르 뇌옥 성문 앞 — 천사의 노래"
+          },
+          {
+            "type": "narration",
+            "text": "붉은 벼락이 내려치고 벚꽃잎이 잿가루로 타오르는 정문 앞에서 삿갓을 쓴 비파꾼들이 일행을 막았다. 그들은 이미스의 노래에 이어 라파엘라의 ‘천사의 노래’를 듣고 싶다고 요청했다."
+          },
+          {
+            "type": "result",
+            "text": "천사의 노래 판정 대성공. 라파엘라의 첫 소절에 전장의 굉음과 열기가 멀어졌다. 비파꾼들은 천상의 목소리에 넋을 잃었고, 굳게 닫혔던 뇌옥의 철문이 스스로 활짝 열렸다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 뇌옥 내부 — 호권과 오토매틱 호령무인"
+          },
+          {
+            "type": "narration",
+            "text": "어두운 복도에서 오토파츠를 찬 호령무인들이 한 치의 오차도 없이 행군해 일행 앞에 멈췄다. 황색 재킷에 흐린 눈의 호권은 라파엘라의 백궁 패를 확인했다. 처음에는 일행을 ‘부랑자’라 부르며 경계했으나, 라피스의 태도에 마음을 누그러뜨리고 무거운 피로감을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“그렇습니다. 저는 뇌신님의 분부를 받아 뇌옥을 지키고 있습니다…… 오토마틱들을 대동하지요…… 길을 안내할 겁니다. 부디…… 이 간다르의 침식을…… 제어해 주소서.”"
+          },
+          {
+            "type": "narration",
+            "text": "호권의 안내와 오토매틱의 호위를 받아 서쪽 화산 초입에 도착했다. 끝이 날카롭게 말린 카이저 콧수염의 핏빛 남작이 미리 와서 기다리고 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 서쪽 화산 내부 — 뇌신 쿠지야 아쿠사베와 얄다바오트의 합류"
+          },
+          {
+            "type": "narration",
+            "text": "검은 암반을 타고 흐르는 전류에 일행의 다리가 떨렸다. 마그마와 뇌전이 뒤엉킨 공동에는 미동도 없는 거대한 붉은 도깨비 텐파오니와, 선글라스와 풍도복 차림으로 명상하던 뇌신 쿠지야 아쿠사베가 있었다. 그곳에서 얄다바오트가 합류했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“이짝이 뇌신이 아니고서야 이 우레를 감당할 수가 있을까구마이?”"
+          },
+          {
+            "type": "narration",
+            "text": "갑골왕의 전언을 지닌 귀인임을 확인한 아쿠사베는 자리에서 일어나 침식악귀 토벌을 부탁했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“그라믄 빨리 해치워 버려 달라구마이! 이 침식악귀들을 퇴치할 수 있는 긴…… 귀한 혼을 지닌 자들 뿐이랑께에!”"
+          },
+          {
+            "type": "heading",
+            "text": "4. 보스 전투 — 텐파오니(붉은 오니) 토벌"
+          },
+          {
+            "type": "combat",
+            "text": "뇌신의 억제가 풀리자 텐파오니(HP 180 / ATK 16 / AGI 4)가 우레 같은 분노를 토하며 깨어났다. 공방이 이어지던 중 클로비스가 전장에서 이탈했다."
+          },
+          {
+            "type": "combat",
+            "text": "폭주한 붉은 류가 아스란의 콧속에 침투한 듯했으나 착각이었다. 전류는 텐파오니 자신의 비강으로 전이됐고, 오니는 얼굴을 감싸 쥔 채 방어 태세가 무너졌다."
+          },
+          {
+            "type": "combat",
+            "text": "인대가 잘려 검은 암반에 쓰러진 텐파오니의 첫 붉은 벼락은 바닥에 빗나갔다. 두 번째 벼락을 쥐어짜려는 찰나, 이미스가 자세를 낮추고 마력을 응축했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“자아, 다시 한번 베어 내 주마.”"
+          },
+          {
+            "type": "result",
+            "text": "「풍검류 4형 · 참풍발도」가 화산을 가르며, 벼락이 떨어지기 직전 텐파오니의 상체를 양단했다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 시체 수습 및 전리품 정산"
+          },
+          {
+            "type": "narration",
+            "text": "폭주한 전류와 붉은 벼락이 잦아든 뒤 일행은 텐파오니의 사체를 수습했다."
+          },
+          {
+            "type": "loot",
+            "text": "라피스(행운 5) — 텐파오니의 부러진 적각(赤角) [희귀 / 재료·장비], 그을린 우레의 핵 [희귀 / 소모품]."
+          },
+          {
+            "type": "loot",
+            "text": "얄다바오트·얄타퀴드(행운 3) — 서사침식의 붉은 재 [일반 / 재료·단서]."
+          },
+          {
+            "type": "loot",
+            "text": "이미스(행운 2) — 타다 남은 금쇄봉 파편 [일반 / 재료]."
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라 — 수습 대기 중."
+          },
+          {
+            "type": "closing",
+            "text": "아쿠사베는 일행에게 감사를 표하고 갑골왕의 유언과 ‘종막’ 이야기를 시작하자고 했다. (제1막 2장 완료)"
           }
         ]
       },
@@ -1701,6 +1833,71 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "성립 약조 — 위기나 필요한 순간에 부두교의 손이 아군으로 합류해 여흥을 돕기로 했다."
+          }
+        ]
+      },
+      {
+        "id": "getsou-moonlight-under-white-mask",
+        "category": "side",
+        "session": "백면(白面) 아래의 달빛",
+        "participants": [
+          "겟쇼우 (도란 / 팔부신군 제8번대 마허라 분대 제7석)"
+        ],
+        "cast": [
+          "호인 레이바라(제8번대 신장)",
+          "샹그리아 사사라키(부관)",
+          "어떤 소녀",
+          "라파엘라 및 1번대 일행",
+          "푸른 오니 가면 문지기"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 배경 — 백궁 뒷골목 → 동부 마허라 성채 → 나락의 틈 · 나락의 눈"
+          },
+          {
+            "type": "heading",
+            "text": "1. 검신의 가호, 그리고 ‘겟쇼우’라는 이름"
+          },
+          {
+            "type": "narration",
+            "text": "아직 이름 없던 그림자 도란은 검신의 가호를 받으며 동부 마허라의 문을 두드렸다. 샹그리아 사사라키의 인도로 묵향과 서늘한 공기가 감도는 집무 장소에 들어선 그는 어린 나이에 동부 마허라를 이끄는 호인 레이바라와 마주했다. 새하얀 피부, 창백한 푸른 눈빛, 검청 도복 차림의 가녀린 신장은 서늘한 위압감 속에서 백면(白面)의 가면과 제8번대 제7석 ‘겟쇼우’라는 이름을 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 백궁의 밤과 어떤 소녀와의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "겟쇼우는 백궁 근처 보호 숙소에서 한 귀인의 붉은 칼날을 되찾아 오는 임무를 마치고 돌아오는 길에 어떤 소녀와 스쳐 지나갔다. 동부 마허라 성채로 복귀하자 문지기들은 그가 정식으로 제8번대 제7석에 임명됐다고 전했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 호인 레이바라의 질책과 처소의 명상"
+          },
+          {
+            "type": "narration",
+            "text": "1번대 일행이 당주 집무실로 향했다는 전언을 들은 겟쇼우는 레이바라에게 나아갔다. 레이바라는 임무 완수를 인정하면서도 “덜미를 너무 내주었다”며 질책했다. 겟쇼우는 변명 없이 사과하고 대기 명령을 받았다. 석조 처소로 돌아온 그는 재월천검 위로 피어난 푸른 월령(月靈)을 다듬으며 명상에 잠겼다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 청염(靑炎)의 음양술사와 새로운 밀명"
+          },
+          {
+            "type": "narration",
+            "text": "샹그리아 사사라키는 붉은 인장이 찍힌 서찰을 건네며 백궁 뒷골목과 동부 일대의 소문을 전했다. 영혼을 태우거나 환각으로 껍데기를 빚는다는 ‘청염의 음양술사’가 이번 사건과 5번대 손님들 사이에 얽혀 있을지 모른다며, 실마리를 확인하러 5번대 나락으로 향하라고 했다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 배신자의 오명과 나락의 탑"
+          },
+          {
+            "type": "narration",
+            "text": "월령의 창백한 빛을 따라 걷던 겟쇼우는 귀인들의 숙소에 잠입했을 때 들은 ‘배신자’라는 말을 떠올렸다. 정식 제7석이 됐어도 그들의 동료가 될 수 없을지 모른다는 고독이 월령의 빛을 더 시리게 했다."
+          },
+          {
+            "type": "closing",
+            "text": "겟쇼우는 걸음을 멈추지 않고 매캐한 쇠 냄새가 감도는 나락의 틈으로 들어섰다. 빛과 소리가 끊긴 공허 너머에서 월령은 나락의 눈 한가운데 하늘 끝까지 솟은 기괴한 탑을 서늘하게 비췄다."
           }
         ]
       }
