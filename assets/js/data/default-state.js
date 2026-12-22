@@ -106,6 +106,11 @@ const STEAM_BOOSTER_LEG = { id: 'steam-booster-leg', name: '스팀부스터 레�
 
 const RED_KEY_FRAGMENT = { id: 'red-key-fragment', name: '붉은 열쇠조각', slot: '단서', desc: '붉은빛을 띠는 열쇠의 조각.' };
 
+const ONI_HORN = { id: 'tenpaoni-broken-red-horn', name: '텐파오니의 부러진 적각(赤角)', grade: '희귀', slot: '재료·장비', desc: '텐파오니에게서 수습한 부러진 붉은 뿔.' };
+const THUNDER_CORE = { id: 'charred-thunder-core', name: '그을린 우레의 핵', grade: '희귀', slot: '소모품', desc: '텐파오니의 전류가 깃든 그을린 핵.' };
+const RED_EROSION_ASH = { id: 'red-narrative-erosion-ash', name: '서사침식의 붉은 재', grade: '일반', slot: '재료·단서', desc: '텐파오니 토벌 뒤 수습한 붉은 서사침식의 재.' };
+const GOLDEN_ROD_SHARD = { id: 'charred-golden-rod-shard', name: '타다 남은 금쇄봉 파편', grade: '일반', slot: '재료', desc: '화산 전투 뒤 수습한 그을린 금쇄봉 조각.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -124,9 +129,9 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 495, items: [RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [RED_EROSION_ASH, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [THUNDER_CORE, ONI_HORN, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 495, items: [GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
