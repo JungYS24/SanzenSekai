@@ -121,19 +121,19 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 24, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 54, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 5, experience: 20, remainingStatPoints: 0, shillings: 495, items: [SILENT_WAX_ENVELOPE, OLD_PARCHMENT, MOONLIGHT_PARCHMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 10, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 4, experience: 80, remainingStatPoints: 6, shillings: 40, items: [KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [KARBIN_GAUNTLETS, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD, JUBIN_REWARD] },
   clovis: { level: 4, experience: 90, remainingStatPoints: 0, shillings: 16, items: [PLATINUM_ARMOR, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 7, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 10, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 3, experience: 60, remainingStatPoints: 0, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 3, experience: 10, remainingStatPoints: 0, shillings: 40, items: [{ ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -1001,7 +1001,10 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "핵심 단서 — 삼천 내부에서 침식의 씨앗을 뿌리는 ‘종막’을 추적한다. 백익의 금창을 지닌 상왕과 실마리를 보유한 것으로 추정되는 뇌신 아쿠사베는 신뢰할 수 있다."
+            "text": "핵심 단서 — 삼천 내부에서 침식의 씨앗을 뿌리는 ‘종막’을 추적한다. 백익의 금창을 지닌 상왕과 실마리를 보유한 것으로 추정되는 뇌신 아쿠사베는 신뢰할 수 있다."          },
+          {
+            "type": "loot",
+            "text": "출석 보상 — 필립스, 얄다바오트, 아스란, 라파엘라에게 각 30실링 지급."
           }
         ]
       },
