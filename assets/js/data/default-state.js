@@ -100,6 +100,9 @@ const KURING_DIAL = { id: 'kuring-kururu-dial', name: '쿠링 쿠르르의 다�
 const MOONLIGHT_PARCHMENT = { id: 'worn-moonlight-parchment', name: '낡은 달빛 양피지', prefix: '초', grade: '희귀', slot: '마법서', desc: '자신의 상급 이하 스킬에 월속성을 가미한다. 마력 영구 증가 +2.' };
 const GOLDEN_CROW_DIE = { id: 'golden-crow-die', name: '황금 까마귀 주사위', prefix: '준', grade: '희귀', slot: '소모품', desc: '주사위 판정 시 이 주사위를 굴릴 수 있다. 해당 굴림에 월속 계율 100%와 행운 보너스 70%를 가중한다.' };
 
+const SILENT_WAX_ENVELOPE = { id: 'silent-wax-envelope', name: '침묵의 밀랍봉투', prefix: '초', grade: '희귀', slot: '문서', desc: '밀랍으로 봉인된 봉투.' };
+const OLD_PARCHMENT = { id: 'old-parchment', name: '낡은 양피지', prefix: '준', grade: '서사', slot: '문서', desc: '세월의 흔적이 남은 양피지.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -120,7 +123,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 24, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 5, experience: 20, remainingStatPoints: 0, shillings: 597, items: [MOONLIGHT_PARCHMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 5, experience: 20, remainingStatPoints: 0, shillings: 495, items: [SILENT_WAX_ENVELOPE, OLD_PARCHMENT, MOONLIGHT_PARCHMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
