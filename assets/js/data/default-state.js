@@ -97,6 +97,9 @@ const SOUL_LEDGER = {"id":"pre-extinction-soul-ledger","name":"봉멸 이전의 
 
 const KURING_DIAL = { id: 'kuring-kururu-dial', name: '쿠링 쿠르르의 다이얼', slot: '도구', desc: '쿠링 쿠르르와 소통할 수 있는 다이얼.' };
 
+const MOONLIGHT_PARCHMENT = { id: 'worn-moonlight-parchment', name: '낡은 달빛 양피지', prefix: '초', grade: '희귀', slot: '마법서', desc: '자신의 상급 이하 스킬에 월속성을 가미한다. 마력 영구 증가 +2.' };
+const GOLDEN_CROW_DIE = { id: 'golden-crow-die', name: '황금 까마귀 주사위', prefix: '준', grade: '희귀', slot: '소모품', desc: '주사위 판정 시 이 주사위를 굴릴 수 있다. 해당 굴림에 월속 계율 100%와 행운 보너스 70%를 가중한다.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -115,9 +118,9 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 17, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
+  yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 17, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 5, experience: 20, remainingStatPoints: 2, shillings: 677, items: [KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 5, experience: 20, remainingStatPoints: 2, shillings: 597, items: [MOONLIGHT_PARCHMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
@@ -262,7 +265,7 @@ export function createDefaultState() {
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
-        "stats": [26, 18, 6, 17, 2, 9]
+        "stats": [26, 18, 8, 17, 2, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
@@ -388,6 +391,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      YALDABAOTH_REWARD,
       KARBIN_SPEAR,
       BLUE_FEATHER_EARRING,
       OATH_ARMOR,
