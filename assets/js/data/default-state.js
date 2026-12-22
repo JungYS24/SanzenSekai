@@ -80,7 +80,8 @@ const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문�
 const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 청염 전수 판정 +2."};
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"물리 또는 죽음 속성 피해를 타격당 2만큼 줄인다. 두 속성이 겹쳐도 중복 경감하지 않으며 민첩 판정 −1."};
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
-const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","desc":"창으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 망령·영체·침식 파편 상대 피해 +4."};
+const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
 const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","desc":"건틀릿으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
 const SKELETAL_REINS = {"id":"skeletal-horse-reins","name":"해골마의 고삐","prefix":"","grade":"희귀","slot":"사역마/탈것 보조","desc":"해골마를 탈 때 필드 이동·추격·도주 판정 +2."};
 const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
@@ -115,7 +116,7 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 0, remainingStatPoints: 2, shillings: 17, items: [INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, YALDABAOTH_REWARD, RED_FANG] },
-  'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: 3, items: [KARBIN_SPEAR, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 3, experience: 30, remainingStatPoints: 4, shillings: -11, items: [COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 5, experience: 20, remainingStatPoints: 2, shillings: 677, items: [KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
@@ -216,7 +217,8 @@ export function createDefaultState() {
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
-        "weapon": COMMON_WEAPONS.find(item => item.name === '창'),
+        "weapon": KARBIN_SPEAR,
+        "accessories": [BLUE_FEATHER_EARRING],
         "stats": [
           30,
           16,
@@ -386,6 +388,8 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      KARBIN_SPEAR,
+      BLUE_FEATHER_EARRING,
       OATH_ARMOR,
       SKELETAL_REINS,
       BONE_CLOAK,

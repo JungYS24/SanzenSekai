@@ -81,6 +81,12 @@ export function formatCombatStats(c) {
   const currentHP = c.currentHP == null ? c.currentHP : c.currentHP + hpBonus;
   const maxHP = baseHP == null ? baseHP : baseHP + hpBonus;
   const hp = value(currentHP) + '/' + value(maxHP);
-  const mp = value(c.currentMP) + '/' + value(c.stats?.['마력']);
-  return [c.symbol, 'HP' + hp + ' · A' + value(c.stats?.['공격력']) + ' · M' + mp].filter(Boolean).join(' ');
+  const mpBonus = equipmentStatBonus(c, '마력');
+  const baseMP = c.stats?.['마력'];
+  const currentMP = c.currentMP == null ? c.currentMP : c.currentMP + mpBonus;
+  const maxMP = baseMP == null ? baseMP : baseMP + mpBonus;
+  const mp = value(currentMP) + '/' + value(maxMP);
+  const baseAttack = c.stats?.['공격력'];
+  const attack = baseAttack == null ? baseAttack : baseAttack + equipmentStatBonus(c, '공격력');
+  return [c.symbol, 'HP' + hp + ' · A' + value(attack) + ' · M' + mp].filter(Boolean).join(' ');
 }
