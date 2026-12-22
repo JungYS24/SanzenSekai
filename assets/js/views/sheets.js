@@ -160,7 +160,7 @@ export function renderSheets(q) {
             ${STAT_KEYS.map(k => {
               const base = c.stats?.[k];
               const bonus = equipmentStatBonus(c, k);
-              const total = base == null ? '—' : base + bonus;
+              const total = base == null && bonus === 0 ? '—' : (base ?? 0) + bonus;
               return `
                 <div class="stat-box">
                   <span class="stat-label">${escapeHtml(k)}</span>
