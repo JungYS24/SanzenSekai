@@ -122,6 +122,9 @@ const TIGER_SASH = {"id":"tenpaoni-tiger-sash","name":"텐파오니 호피(虎�
 const CHARRED_PARCHMENT = {"id":"tenpaoni-charred-parchment","name":"그을린 양피지","prefix":"","grade":"희귀","slot":"스킬 강화","desc":"1회 사용해 상급 이하 공격 스킬 하나를 강화한다. 강화된 스킬은 전투당 첫 적중에 화염 추가 피해 +2를 준다."};
 const ONI_EYEPATCH = {"id":"tenpaoni-eye-patch","name":"오니의 안대","prefix":"","grade":"희귀","slot":"장신구","desc":"착용 시 섬광이나 눈부심에 저항하는 판정 +2."};
 
+const RED_INK_BOTTLE = { id: 'red-ink-bottle', name: '붉은 잉크병', grade: '희귀', slot: '소모품·재료', desc: '서늘한 쇠 냄새가 배어 있는 진홍빛 잉크. 마법진이나 부적, 밀서를 작성할 때 사용하면 술식의 지속력이나 판정 성공률이 소폭 올라간다.' };
+const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시판 (甲骨의 啓示板)', prefix: '준', grade: '서사', slot: '보조 · 특수', desc: '거북의 등껍질과 짐승의 뼈를 정교하게 깎아 만든 작은 명판. 표면에는 알 수 없는 고대의 쐐기문자와 불에 그을린 균열이 촘촘히 새겨져 있으며, 손에 쥐면 미세하게 맥동한다. 뼈에 새긴 예조 — 전투나 탐색 전 1회, 곧 닥쳐올 위험(함정·기습·약점 등)이나 숨겨진 단서의 방향을 흐릿하게 감지할 수 있다. 해당 판정에 행운·지능 +2.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -140,8 +143,8 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: -11, items: [KING_HEIRLOOM_CHEST, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: -11, items: [ORACLE_BONE_TABLET, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 557, items: [RED_EROSION_ASH, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
@@ -242,6 +245,7 @@ export function createDefaultState() {
         "statMethod": "D20 굴리기"
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
+        skills: '의지좌표고정 (패시브)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         "weapon": KARBIN_SPEAR,
@@ -416,6 +420,7 @@ export function createDefaultState() {
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
       GOLDEN_ROD,
+      KING_HEIRLOOM_CHEST,
       ONI_EYEPATCH,
       SILENT_WAX_ENVELOPE,
       MOONLIGHT_PARCHMENT,
