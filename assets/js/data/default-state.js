@@ -144,16 +144,16 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: -11, items: [ORACLE_BONE_TABLET, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 557, items: [RED_EROSION_ASH, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 19, items: [ORACLE_BONE_TABLET, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 587, items: [RED_EROSION_ASH, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
   aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 40, items: [THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 16, items: [{ ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
+  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 34, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 46, items: [{ ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 27, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 37, items: [CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -295,6 +295,7 @@ export function createDefaultState() {
         "stats": [26, 21, 8, 17, 4, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        shillings: 30,
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
@@ -1038,7 +1039,7 @@ export function createDefaultState() {
             "text": "핵심 단서 — 삼천 내부에서 침식의 씨앗을 뿌리는 ‘종막’을 추적한다. 백익의 금창을 지닌 상왕과 실마리를 보유한 것으로 추정되는 뇌신 아쿠사베는 신뢰할 수 있다."          },
           {
             "type": "loot",
-            "text": "출석 보상 — 필립스, 얄다바오트, 아스란, 라파엘라에게 각 30실링 지급."
+            "text": "출석 보상 — 필립스, 얄다바오트, 아스란, 라파엘라에게 각 30실링 지급. 추가 지급 — 라피스, 주빈, 렌 카쿠라, 클로비스, 블뢰사르, 이미스에게 각 30실링 지급."
           }
         ]
       },
