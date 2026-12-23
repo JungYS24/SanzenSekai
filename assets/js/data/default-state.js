@@ -137,7 +137,7 @@ const WHITE_JADE_NOTEBOOK = {"id":"white-jade-mana-notebook","name":"백옥(白�
 const SMOKE_CENSER = {"id":"smoke-censer","name":"연막 향로","slot":"도구","source":"참백궁 부관 잡무실 창고"};
 const THREAD_AND_NEEDLE = {"id":"thread-and-needle","name":"실타래와 바늘","slot":"도구","source":"참백궁 부관 잡무실 창고"};
 const GOLDEN_PASS = {"id":"golden-sphere-pass","name":"금빛 구형 통행패","slot":"증표","source":"참백궁 부관 잡무실 창고"};
-const RESIDUAL_OIL = {"id":"congealed-residual-oil","name":"응고된 잔유(殘油) 병","slot":"재료","source":"참백궁 부관 잡무실 창고"};
+const RESIDUAL_OIL = {"id":"congealed-residual-oil","name":"응고된 잔유(殘油) 병","prefix":"초","grade":"서사","slot":"재료","source":"참백궁 부관 잡무실 창고"};
 const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","slot":"상자","source":"참백궁 부관 잡무실 창고"};
 
 const COMMON_WEAPONS = [
