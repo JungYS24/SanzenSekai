@@ -158,18 +158,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [OMINOUS_CHEST, THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 39, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 491, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, MAGPIE_OATH_RING, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 205, items: [OMINOUS_CHEST, THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 20, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 34, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 46, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 27, items: [BLUE_BONE_CHEST] },
+  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 15, items: [RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -302,7 +302,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
-        accessories: [STARLIGHT_SILVER_GLOVES],
+        accessories: [STARLIGHT_SILVER_GLOVES, MAGPIE_OATH_RING],
         armor: PLATINUM_ARMOR,
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
@@ -436,6 +436,7 @@ export function createDefaultState() {
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
       GOLDEN_ROD,
+      MAGPIE_OATH_RING,
       STARLIGHT_SILVER_GLOVES,
       KING_HEIRLOOM_CHEST,
       ORACLE_BONE_TABLET,
@@ -2204,6 +2205,106 @@ export function createDefaultState() {
           {
             "type": "closing",
             "text": "라파엘라는 여신의 온기와 당부를 품고, 귀인들과 삼천세계를 비추는 안내자의 사명을 다시 다잡았다."
+          }
+        ]
+      },
+      {
+        "id": "dreaming-one-ii",
+        "category": "extra-dimensional",
+        "session": "꿈꾸는 자 II",
+        "participants": [
+          "라피스 아퀼라",
+          "아스란",
+          "이미스"
+        ],
+        "cast": [
+          "쿠링 쿠르르",
+          "서리발 자칼 두 마리"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 오로라가 흩날리는 설산 중턱 → 오로라가 번지는 설산 정상."
+          },
+          {
+            "type": "heading",
+            "text": "1. 오로라가 흩날리는 설산"
+          },
+          {
+            "type": "narration",
+            "text": "찬란한 오로라가 흩날리는 설산 중턱에서 라피스 아퀼라와 아스란이 눈을 떴다. 두 사람은 오로라가 빛나는 설산 위쪽으로 올라 상부의 작은 설원 공터에 이르렀다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 다이얼의 응답과 서리발 자칼 습격"
+          },
+          {
+            "type": "narration",
+            "text": "손끝의 다이얼이 맑은 파동으로 응답하는 찰나, 설산 중턱에서 얼음 결정을 털 끝에 매단 서리발 자칼 두 마리가 내려왔다."
+          },
+          {
+            "type": "combat",
+            "text": "라피스가 창을 휘둘러 서리발 자칼 A(피의 늑대)의 목덜미를 꿰뚫었다. 때마침 나타난 이미스도 발도로 마무리를 도왔다. 겁에 질린 자칼 B는 눈안개 속으로 달아났다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스의 창술과 피 냄새를 감지한 마환수들은 경계를 조금 풀고 푸른 눈으로 일행과 다이얼을 응시했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 꿈결 오로라와 쿠링 쿠르르의 격노"
+          },
+          {
+            "type": "narration",
+            "text": "정상 부근에 이르자 꿈결의 오로라가 사방으로 번지며 신격 쿠링 쿠르르의 거대한 흉상이 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "붉은 섬광에 휩싸인 쿠링 쿠르르는 마환수가 금지된 영약이며 검신의 아이를 살해하는 일도 불허한다고 호통쳤다. 힘을 합쳐도 모자랄 때 귀인들이 서로의 이익을 좇아 칼을 겨누고, 지금도 왕을 자처하는 두 귀인이 칼을 맞대고 있다고 질타했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 아퀼라의 서약과 마지막 진언"
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 독수리의 의지를 타고난 호인으로서 답하자 쿠링 쿠르르는 격노를 거두었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“사람은 속일지라도 신을 속일 순 없을지어다.”"
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 금지된 영약인 마환수에 손대지 말라고 거듭 당부했다. 라피스가 그의 계획에 중차대한 도움이 필요할 때 손을 내밀겠다고 약조하자 신격은 흡족해하며 신뢰를 보였다."
+          },
+          {
+            "type": "result",
+            "text": "사명 — 삼천의 종막을 부르는 원흉 ‘아지랑이’의 불온한 불을 잠재울 것."
+          },
+          {
+            "type": "result",
+            "text": "핵심 병기 — 백궁(白宮)에 잠든 금합(金合)의 창. 불온한 불을 깨뜨릴 이 창을 다룰 적임자는 라피스다."
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 창을 얻을 방도를 스스로 찾고 귀인들이 반드시 힘을 합쳐야 한다고 당부했다."
+          },
+          {
+            "type": "closing",
+            "text": "마지막 진언이 끝나자 설산 정상을 감싸던 오로라와 연보랏빛 구르미가 걷혔다. 다이얼의 황금빛 잔열이 사그라들면서 현실의 삼천세계로 복귀하기 시작했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "combat",
+            "text": "서리발 자칼 A 처치(라피스 창격, 이미스 마무리 지원) / 자칼 B 도주 / 마환수 비적대 유지."
+          },
+          {
+            "type": "narration",
+            "text": "금기 — 마환수(금지된 영약)에 손을 대지 말 것.\n주요 계시 — 아지랑이를 잠재우기 위해 백궁에 잠든 금합의 창을 확보할 것.\n당부 및 기약 — 귀인들은 힘을 합쳐야 하며, 라피스는 쿠링 쿠르르의 중차대한 계획에 조력하기로 약조했다."
           }
         ]
       }
