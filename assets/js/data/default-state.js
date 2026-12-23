@@ -297,7 +297,7 @@ export function createDefaultState() {
         role: '꿈꾸는 학자',
         "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.",
         "subWeapon": WORN_STAFF,
-        "avatar": "assets/img/characters/portraits/cocytus-frost.webp",
+        "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "천왕과 검신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
         "stats": [38, 5, 16, 0, 3, 20],
@@ -358,6 +358,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        avatar: 'assets/img/characters/portraits/jubin-renew.webp',
         armor: PLATINUM_ARMOR,
         "subWeapon": JUBIN_REWARD,
         "currentHP": 14,
@@ -2309,7 +2310,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "쿠링 쿠르르는 금지된 영약인 마환수에 손대지 말라고 거듭 당부했다. 라피스가 그의 계획에 중차대한 도움이 필요할 때 손을 내밀겠다고 약조하자 신격은 흡족해하며 신뢰를 보였다."
+            "text": "쿠링 쿠르르는 금지된 영약인 마환수에 손대지 말라고 거듭 당부했다. 쿠링 쿠르르는 라피스에게 중차대한 도움이 필요할 때 손을 내밀어 조력하겠다고 약조했다."
           },
           {
             "type": "result",
@@ -2333,11 +2334,11 @@ export function createDefaultState() {
           },
           {
             "type": "combat",
-            "text": "서리발 자칼 A 처치(라피스 창격, 이미스 마무리 지원) / 자칼 B 도주 / 마환수 비적대 유지."
+            "text": "서리발 자칼 A 처치(라피스 창격, 이미스 마무리 지원) / 자칼 B 도주."
           },
           {
             "type": "narration",
-            "text": "금기 — 마환수(금지된 영약)에 손을 대지 말 것.\n주요 계시 — 아지랑이를 잠재우기 위해 백궁에 잠든 금합의 창을 확보할 것.\n당부 및 기약 — 귀인들은 힘을 합쳐야 하며, 라피스는 쿠링 쿠르르의 중차대한 계획에 조력하기로 약조했다."
+            "text": "금기 — 마환수(금지된 영약)에 손을 대지 말 것.\n주요 계시 — 아지랑이를 잠재우기 위해 백궁에 잠든 금합의 창을 확보할 것.\n당부 및 기약 — 귀인들은 힘을 합쳐야 하며, 쿠링 쿠르르는 라피스를 조력하기로 약조했다."
           }
         ]
       },
