@@ -140,6 +140,8 @@ const GOLDEN_PASS = {"id":"golden-sphere-pass","name":"금빛 구형 통행패",
 const RESIDUAL_OIL = {"id":"congealed-residual-oil","name":"응고된 잔유(殘油) 병","prefix":"초","grade":"서사","slot":"재료","source":"참백궁 부관 잡무실 창고"};
 const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","slot":"상자","source":"참백궁 부관 잡무실 창고"};
 
+const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', grade: '전설', slot: '주무기', desc: '공격력 +14. 혈속계수 1.4배. 혈의포식.', statBonuses: { 공격력: 14 } };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -158,18 +160,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 205, items: [OMINOUS_CHEST, THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 5, experience: 30, remainingStatPoints: 3, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 7, experience: 0, remainingStatPoints: 4, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 4, shillings: 205, items: [COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), OMINOUS_CHEST, THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 8, experience: 10, remainingStatPoints: 6, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 6, experience: 50, remainingStatPoints: 10, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  aslan: { level: 7, experience: 60, remainingStatPoints: 12, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 6, experience: 50, remainingStatPoints: 10, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 15, items: [RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 5, experience: 90, remainingStatPoints: 4, shillings: 15, items: [RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 5, experience: 30, remainingStatPoints: 4, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -253,7 +255,7 @@ export function createDefaultState() {
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
-        "weapon": COMMON_WEAPONS.find(item => item.name === '죽음의 낫'),
+        "weapon": SCARRED_AKASHAR,
         "stats": [20, 20, 16, 0, 5, 21],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
@@ -426,6 +428,31 @@ export function createDefaultState() {
         shillings: 1,
         inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
+      }),
+      createFirstPlayer('beatrice', '베아트리체', {
+        avatar: 'assets/img/characters/portraits/beatrice.webp',
+        role: '아수라 5번대 제 5석',
+        symbol: '🎀',
+        currentHP: 26,
+        maxHP: 26,
+        combatAttack: 9,
+        level: 2,
+        experience: 50,
+        remainingStatPoints: 2,
+        stats: [13, 7, 20, 16, 13, 16],
+        weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
+      }),
+      createFirstPlayer('ragnis', '라그니스', {
+        avatar: 'assets/img/characters/portraits/ragnis.webp',
+        role: '푸른 아지랑이',
+        symbol: '🔷',
+        currentHP: 6,
+        maxHP: 26,
+        combatAttack: 24,
+        level: 3,
+        experience: 50,
+        remainingStatPoints: 4,
+        stats: [13, 12, 13, 12, 3, 18]
       })
     ],
     items: [
@@ -435,6 +462,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      SCARRED_AKASHAR,
       GOLDEN_ROD,
       MAGPIE_OATH_RING,
       STARLIGHT_SILVER_GLOVES,

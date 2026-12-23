@@ -77,7 +77,7 @@ export function equipmentStatBonus(character, stat) {
 export function formatCombatStats(c) {
   const value = n => n == null ? '—' : String(n);
   const hpBonus = equipmentStatBonus(c, '체력');
-  const baseHP = c.stats?.['체력'];
+  const baseHP = c.maxHP ?? c.stats?.['체력'];
   const currentHP = c.currentHP == null ? c.currentHP : c.currentHP + hpBonus;
   const maxHP = baseHP == null ? baseHP : baseHP + hpBonus;
   const hp = value(currentHP) + '/' + value(maxHP);
@@ -86,7 +86,7 @@ export function formatCombatStats(c) {
   const currentMP = c.currentMP == null ? c.currentMP : c.currentMP + mpBonus;
   const maxMP = baseMP == null ? baseMP : baseMP + mpBonus;
   const mp = value(currentMP) + '/' + value(maxMP);
-  const baseAttack = c.stats?.['공격력'];
+  const baseAttack = c.combatAttack ?? c.stats?.['공격력'];
   const attack = baseAttack == null ? baseAttack : baseAttack + equipmentStatBonus(c, '공격력');
   return [c.symbol, 'HP' + hp + ' · A' + value(attack) + ' · M' + mp].filter(Boolean).join(' ');
 }
