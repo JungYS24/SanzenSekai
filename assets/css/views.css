@@ -300,17 +300,16 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 .log-tab:focus-visible { outline: 2px solid #e6c77e; outline-offset: 3px; }
 .log-tabs ~ .log-category { margin-top: 0; }
 
-.log-category-extra-dimensional { --log-category-accent: #743bb0; }
-.log-tab-extra-dimensional {
-  background: #35154f;
-  border-color: #743bb0;
-}
-.log-tab-extra-dimensional[aria-pressed="true"] {
-  background: #582483;
-  border-color: #ac72da;
-}
 
 .skill-card { border-inline-start: 3px solid var(--skill-element); }
 .skill-card h4 { color: var(--skill-rank); margin: 0 0 6px; }
 .skill-card .legacy-meta { margin-bottom: 8px; }
 .skill-card .legacy-meta span { color: var(--skill-rank); }
+
+.log-category-special-committee { --log-category-accent: #6daeff; }
+.log-tab-special-committee { border-color: #456c9c; }
+.log-tab-special-committee[aria-pressed="true"] {
+  color: #a7d1ff;
+  background: #172e4e;
+  border-color: #6daeff;
+}

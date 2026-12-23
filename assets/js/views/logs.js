@@ -46,7 +46,12 @@ export function renderLogs(q = '') {
   const main = new Map();
   const side = [];
   const extraDimensional = [];
+  const specialCommittee = [];
   for (const log of store.state.logs) {
+    if (log.category === 'special-committee') {
+      specialCommittee.push(log);
+      continue;
+    }
     if (log.category === 'extra-dimensional') {
       extraDimensional.push(log);
       continue;
@@ -66,6 +71,10 @@ export function renderLogs(q = '') {
 
   if (extraDimensional.length) groups.push({
     title: '비차원', label: '비차원', logs: extraDimensional, category: 'extra-dimensional'
+  });
+
+  if (specialCommittee.length) groups.push({
+    title: '특위', label: '특위', logs: specialCommittee, category: 'special-committee'
   });
 
   const visibleGroups = groups.map(group => ({
