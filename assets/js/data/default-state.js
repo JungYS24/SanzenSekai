@@ -111,7 +111,7 @@ const THUNDER_CORE = { id: 'charred-thunder-core', name: '그을린 우레의 �
 const RED_EROSION_ASH = { id: 'red-narrative-erosion-ash', name: '서사침식의 붉은 재', grade: '일반', slot: '재료·단서', desc: '텐파오니 토벌 뒤 수습한 붉은 서사침식의 재.' };
 const GOLDEN_ROD_SHARD = { id: 'charred-golden-rod-shard', name: '타다 남은 금쇄봉 파편', grade: '일반', slot: '재료', desc: '화산 전투 뒤 수습한 그을린 금쇄봉 조각.' };
 
-const GOLDEN_ROD = {"id":"tenpaoni-golden-rod","name":"금쇄봉","prefix":"초","grade":"희귀","slot":"주무기","desc":"오니가 휘두르던 금빛 봉. 공격력 +3.","statBonuses":{"공격력":3}};
+const GOLDEN_ROD = {"id":"tenpaoni-golden-rod","name":"금쇄봉","prefix":"초","grade":"희귀","slot":"주무기 또는 보조무기","desc":"오니가 휘두르던 금빛 봉. 공격력 +3.","statBonuses":{"공격력":3}};
 const NASAL_STONE = {"id":"tenpaoni-nasal-stone","name":"비강석","prefix":"","grade":"일반","slot":"재료","desc":"텐파오니에게서 수습한 광물질 결정."};
 const ONI_LIGAMENT = {"id":"tenpaoni-ligament","name":"오니의 인대","prefix":"","grade":"일반","slot":"재료","desc":"탄성이 강해 장비 이음새 보강에 쓰이는 인대."};
 const ASHEN_PETAL_PLUME = {"id":"ashen-cherry-thunder-plume","name":"잿빛 벚꽃 벼락깃","prefix":"","grade":"희귀","slot":"재료","desc":"붉은 벼락의 잔류 전류가 깃든 잿빛 벚꽃잎."};
@@ -141,17 +141,17 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 54, items: [ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 6, shillings: -11, items: [GOLDEN_ROD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 535, items: [RED_EROSION_ASH, CHARRED_PARCHMENT, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: -11, items: [KING_HEIRLOOM_CHEST, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 557, items: [RED_EROSION_ASH, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, KURING_DIAL, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' },
     { id: 'old-treasure-chest', name: '낡은 보물상자', slot: '보관함', desc: '오랜 세월의 흔적이 남은 보물상자.' }
   ] },
-  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 40, items: [THUNDER_CORE, TIGER_SASH, KING_HEIRLOOM_CHEST, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 40, items: [THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 4, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 16, items: [{ ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: -3, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 37, items: [{ ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 37, items: [CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -245,13 +245,14 @@ export function createDefaultState() {
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         "weapon": KARBIN_SPEAR,
+        subWeapon: GOLDEN_ROD,
         "accessories": [BLUE_FEATHER_EARRING],
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
         "stats": [
           30,
           16,
           11,
-          13,
+          18,
           16,
           0
         ],
@@ -414,6 +415,7 @@ export function createDefaultState() {
       { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
       { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
       ...COMMON_WEAPONS,
+      GOLDEN_ROD,
       ONI_EYEPATCH,
       SILENT_WAX_ENVELOPE,
       MOONLIGHT_PARCHMENT,
