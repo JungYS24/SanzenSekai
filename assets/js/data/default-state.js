@@ -251,7 +251,7 @@ export function createDefaultState() {
       createFirstPlayer('yaldabaoth', '얄다바오트', {
         "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
         armor: PLATINUM_ARMOR,
-        "avatar": "assets/img/characters/portraits/yaltaquide.jpg",
+        "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
