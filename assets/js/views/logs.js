@@ -42,49 +42,38 @@ function actNumber(title) {
   return Number(/^(\d+)막/.exec(title)?.[1] ?? -1);
 }
 
-export function renderLogs(q = '') {
-  const main = new Map();
-  const side = [];
-  const extraDimensional = [];
-  const specialCommittee = [];
-  for (const log of store.state.logs) {
-    if (log.category === 'special-committee') {
-      specialCommittee.push(log);
-      continue;
-    }
-    if (log.category === 'extra-dimensional') {
-      extraDimensional.push(log);
-      continue;
-    }
-    if (log.category === 'side') {
-      side.push(log);
-      continue;
-    }
-    const act = log.act || '기타 기록';
-    if (!main.has(act)) main.set(act, []);
-    main.get(act).push(log);
+function renderMainActs(logs) {
+  const acts = new Map();
+  for (const log of logs) {
+    const title = log.act || '기타 기록';
+    if (!acts.has(title)) acts.set(title, []);
+    acts.get(title).push(log);
   }
+  return [...acts].sort(([a], [b]) => actNumber(b) - actNumber(a))
+    .map(([title, chapters]) => `
+      <section aria-label="${escapeHtml(title)}">
+        <h3 class="log-category-title">${escapeHtml(title)}</h3>
+        ${chapters.map(renderLog).join('')}
+      </section>
+    `).join('');
+}
 
-  const groups = [...main].sort(([a], [b]) => actNumber(b) - actNumber(a))
-    .map(([title, logs]) => ({ title, label: /^\d+막/.exec(title)?.[0] || title, logs, category: 'main' }));
-  if (side.length) groups.push({ title: '여담', label: '여담', logs: side, category: 'side' });
-
-  if (extraDimensional.length) groups.push({
-    title: '비차원', label: '비차원', logs: extraDimensional, category: 'extra-dimensional'
-  });
-
-  if (specialCommittee.length) groups.push({
-    title: '특위', label: '특위', logs: specialCommittee, category: 'special-committee'
-  });
+export function renderLogs(q = '') {
+  const groups = [
+    { title: '메인', label: '메인', category: 'main' },
+    { title: '특위', label: '특위', category: 'special-committee' },
+    { title: '여담', label: '여담', category: 'side' },
+    { title: '비차원', label: '비차원', category: 'extra-dimensional' }
+  ];
 
   const visibleGroups = groups.map(group => ({
     ...group,
-    logs: group.logs.filter(l =>
-      !q || [group.title, group.label, group.category === 'main' ? '메인스토리' : '',
+    logs: store.state.logs.filter(l => (l.category || 'main') === group.category &&
+      (!q || [group.title, l.act, group.category === 'main' ? '메인스토리' : '',
         l.session, l.chapter, l.chapterNumber != null && `${l.chapterNumber}장`, l.date,
         l.date && formatGoddessDate(l.date), l.summary, ...(l.participants || []),
         ...(l.cast || []), ...l.lines.map(x => x.text)]
-        .some(value => String(value || '').toLowerCase().includes(q)))
+        .some(value => String(value || '').toLowerCase().includes(q))))
   })).filter(group => group.logs.length);
 
   const container = document.getElementById('logContainer');
@@ -104,8 +93,7 @@ export function renderLogs(q = '') {
     ${visibleGroups.map((group, index) => `
       <section id="log-group-${index}" class="log-category log-category-${group.category}"
         aria-label="${escapeHtml(group.title)}"${group === selected ? '' : ' hidden'}>
-        ${group.category === 'main' ? `<h3 class="log-category-title">${escapeHtml(group.title)}</h3>` : ''}
-        ${group.logs.map(renderLog).join('')}
+        ${group.category === 'main' ? renderMainActs(group.logs) : group.logs.map(renderLog).join('')}
       </section>
     `).join('')}
   `;
