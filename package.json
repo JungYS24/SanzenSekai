@@ -1,0 +1,7 @@
+{
+  "name": "sanzen-sekai-archive",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server/index.js", "codes": "node server/codes.js" }
+}

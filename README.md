@@ -66,3 +66,14 @@ npx serve .
 
 `main` 브랜치에 푸시하면 GitHub Actions(`deploy.yml`)가 사이트 파일을 `gh-pages` 브랜치로 올립니다.
 처음 한 번은 저장소 **Settings → Pages → Build and deployment**에서 Source를 **Deploy from a branch**, Branch를 **gh-pages / (root)** 로 지정해야 할 수 있습니다.
+
+## 플레이어별 비공개 열람
+
+이 버전은 Node.js 22 이상에서 서버로 실행합니다. GitHub Pages 같은 정적 호스팅에는 배포하지 않습니다.
+
+- `npm run codes`는 GM과 현재 등록된 플레이어 모두의 새 코드를 발급합니다. 한 명만 재발급할 때는 `npm run codes -- lapis-aquila`처럼 ID를 지정합니다.
+- 기본 저장 위치는 `.archive-private/`입니다. `accounts.json`에는 코드 해시만, `issued-*.json`에는 전달용 원본 코드가 있습니다. 두 파일은 모두 서버 비밀로 관리하고 저장소에 넣지 않습니다. 재발급 후 서버를 재시작하면 기존 코드와 세션이 무효화됩니다.
+- 개발 실행은 `ARCHIVE_LOCAL_HTTP=1 npm start`입니다. 로컬 테스트 전용이며 운영 배포에서는 이 변수를 설정하지 않습니다.
+- 운영은 HTTPS를 제공하는 Node 호스팅에 배포하고 `HOST=0.0.0.0`을 설정합니다. 시작 명령은 `npm start`입니다. 호스팅의 비밀 파일 기능으로 `accounts.json`을 공급하고, 그 파일이 들어 있는 디렉터리를 `ARCHIVE_PRIVATE_DIR`로 지정합니다. 세션은 최대 30일 유지되며 서버 재시작 시 다시 로그인해야 합니다.
+- 새 로그나 참가자 정정은 `server/access.js`의 로그 ID별 열람자 목록에 반영합니다. 목록에 없는 로그는 GM에게만 표시됩니다. 1막 1장의 경우 본문에서 이름이 확인된 4명만 우선 지정했습니다. 베아트리체와 라그니스는 이름만 등록되어 있습니다.
+- 비공개 주소에서 정상 작동을 확인한 뒤, 기존 공개 GitHub Pages를 중단하고 소스 저장소를 비공개로 전환해야 합니다. 이미 복사된 공개 기록은 되돌릴 수 없습니다.
