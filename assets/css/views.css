@@ -302,12 +302,15 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 
 .log-category-extra-dimensional { --log-category-accent: #743bb0; }
 .log-tab-extra-dimensional {
-  color: #e3cdfa;
   background: #35154f;
   border-color: #743bb0;
 }
 .log-tab-extra-dimensional[aria-pressed="true"] {
-  color: #fff;
   background: #582483;
   border-color: #ac72da;
 }
+
+.skill-card { border-inline-start: 3px solid var(--skill-element); }
+.skill-card h4 { color: var(--skill-rank); margin: 0 0 6px; }
+.skill-card .legacy-meta { margin-bottom: 8px; }
+.skill-card .legacy-meta span { color: var(--skill-rank); }

@@ -85,14 +85,53 @@ function inventoryPanel(c) {
     ${!count ? '<p class="empty">보유 아이템이 없습니다.</p>' : ''}`;
 }
 
+const SKILL_RANK_COLORS = {
+  '성급': '#7ab8ff', '왕급': '#c4a0ff', '제급': '#ffae6b', '신급': '#ffa6cf'
+};
+
+const SKILL_ELEMENTS = [
+  [/풍속성|풍검류/, '바람', '#72d2b1'],
+  [/화염|화상|불꽃 로드/, '화염', '#ff8a65'],
+  [/혈속성/, '혈', '#ed7891'],
+  [/월속|월계속성|월검류/, '월', '#a8a6ff'],
+  [/차원이동형/, '차원 이동', '#bf9ded'],
+  [/천사의 노래|스타더스트/, '천상', '#e4c786'],
+  [/엑스트라 힐링/, '회복', '#81ce94']
+];
+
+function skillCard({ name, description = '', grade, type }) {
+  const record = name + '\n' + description;
+  const rank = grade || record.match(/(?:초급|하급|중급|상급|성급|왕급|제급|신급)/)?.[0];
+  const elements = SKILL_ELEMENTS.filter(([pattern]) => pattern.test(record));
+  const primary = elements[0];
+  const color = SKILL_RANK_COLORS[rank] || '#fff';
+  const labels = [rank, type, ...elements.map(([, label]) => label)].filter(Boolean);
+  return `
+    <article class="legacy-card skill-card" style="--skill-rank:${color};--skill-element:${primary?.[2] || '#a5a0af'}">
+      <h4>${escapeHtml(name)}</h4>
+      ${labels.length ? `<div class="legacy-meta">${labels.map(label => `<span>${escapeHtml(label)}</span>`).join('')}</div>` : ''}
+      ${description ? `<div class="record-text">${escapeHtml(description)}</div>` : ''}
+    </article>`;
+}
+
+function parseSkillRecords(value) {
+  return (value || '').split(/\n\s*\n/).filter(block => block.trim()).map(block => {
+    const lines = block.trim().split('\n');
+    const requirement = lines[0].startsWith('[') && lines.length > 1 ? lines.shift() : '';
+    const name = lines.shift();
+    return { name, description: [requirement, ...lines].filter(Boolean).join('\n') };
+  });
+}
+
 function sheetTabs(c, tab) {
   const legacy = c.legacy || [];
   let content;
   if (tab === 'skills') {
     const skills = legacy.filter(e => e.kind === '스킬');
+    const records = parseSkillRecords(c.skills);
     content = `
-      ${c.skills ? textPanel(c.skills, '보유 스킬') : ''}
-      ${skills.length ? `<h3 class="section-subtitle first">레거시 스킬</h3><div class="legacy-list">${skills.map(legacyRecord).join('')}</div>` : ''}
+      ${records.length ? `<h3 class="section-subtitle first">보유 스킬</h3><div class="legacy-list skill-list">${records.map(skillCard).join('')}</div>` : ''}
+      ${skills.length ? `<h3 class="section-subtitle first">레거시 스킬</h3><div class="legacy-list">${skills.map(skillCard).join('')}</div>` : ''}
       ${c.traits ? textPanel(c.traits, '특성') : ''}
       ${!c.skills && !skills.length && !c.traits ? '<p class="empty">등록된 스킬이 없습니다.</p>' : ''}`;
   } else if (tab === 'inventory') {

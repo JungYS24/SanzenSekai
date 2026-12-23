@@ -130,6 +130,16 @@ const STARLIGHT_SILVER_GLOVES = { id: 'starlight-silver-gloves', name: '별빛�
 const HALF_BURNT_TALISMANS = { id: 'half-burnt-talisman-bundle', name: '반쯤 탄 부적 뭉치', slot: '재료', desc: '가장자리가 그을렸지만 일부 문양이 남아 있는 부적 묶음.' };
 const MAGPIE_OATH_RING = { id: 'magpie-oath-ring', name: '까치의 맹세 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양이 새겨진 반지. 착용 시 세션당 1회, 상대와 직접 맺은 약속의 이행을 협상하거나 위반의 단서를 조사하는 판정에 +3을 받는다.' };
 
+const FADED_BROOCH = {"id":"faded-silver-brooch","name":"빛바랜 백은 브로치","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
+const GUARDIAN_CLOAK = {"id":"worn-guardian-cloak","name":"수호자의 낡은 망토","slot":"장비","source":"참백궁 부관 잡무실 창고"};
+const SEALSTONE_RING = {"id":"sealstone-ring","name":"봉인석 반지","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
+const WHITE_JADE_NOTEBOOK = {"id":"white-jade-mana-notebook","name":"백옥(白玉) 마력 수첩","slot":"기록물","source":"참백궁 부관 잡무실 창고"};
+const SMOKE_CENSER = {"id":"smoke-censer","name":"연막 향로","slot":"도구","source":"참백궁 부관 잡무실 창고"};
+const THREAD_AND_NEEDLE = {"id":"thread-and-needle","name":"실타래와 바늘","slot":"도구","source":"참백궁 부관 잡무실 창고"};
+const GOLDEN_PASS = {"id":"golden-sphere-pass","name":"금빛 구형 통행패","slot":"증표","source":"참백궁 부관 잡무실 창고"};
+const RESIDUAL_OIL = {"id":"congealed-residual-oil","name":"응고된 잔유(殘油) 병","slot":"재료","source":"참백궁 부관 잡무실 창고"};
+const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","slot":"상자","source":"참백궁 부관 잡무실 창고"};
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -148,18 +158,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 39, items: [GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 491, items: [HALF_BURNT_TALISMANS, MAGPIE_OATH_RING, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [OMINOUS_CHEST, THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 39, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 491, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, MAGPIE_OATH_RING, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 20, items: [COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 34, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 46, items: [{ ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 20, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 34, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 46, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 27, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 15, items: [CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 4, experience: 70, remainingStatPoints: 2, shillings: 15, items: [RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 4, experience: 20, remainingStatPoints: 2, shillings: 40, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -320,7 +330,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('aslan', '아스란', {
         armor: PLATINUM_ARMOR,
-        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.",
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
         "weapon": GOLDEN_APOCALYPSE,
@@ -388,7 +398,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('raphaela', '라파엘라', {
         armor: PLATINUM_ARMOR,
-        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.",
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 12, 0, 14, 13]
@@ -406,7 +416,7 @@ export function createDefaultState() {
         currentHP: 28,
         currentMP: 20,
         stats: { 체력: 28, 공격력: 16, 마력: 20, 민첩: 16, 행운: 3, 지능: 9 },
-        purpose: '호인 레이바라의 심복으로서 그녀의 임무를 수행하기 위하여.',
+        purpose: '태어날 때부터 명을 따르며 살아왔다. 가문에 대한 충성심은 크지 않으며, 기회가 닿으면 가문을 벗어나 자유롭게 세상을 누비고 소소한 즐거움을 누리는 것이 목표다.',
         equipment: {
           ...createEmptyEquip(),
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
@@ -1181,6 +1191,112 @@ export function createDefaultState() {
           {
             "type": "closing",
             "text": "아쿠사베는 일행에게 감사를 표하고 갑골왕의 유언과 ‘종막’ 이야기를 시작하자고 했다. (제1막 2장 완료)"
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-3-thunder-god-talk",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 3,
+        "chapter": "제1막 3장",
+        "session": "뇌신대담",
+        "date": "여신력 1788년 1월 7일",
+        "participants": [
+          "아스란",
+          "라파엘라",
+          "이미스",
+          "라피스",
+          "얄다바오트",
+          "주빈"
+        ],
+        "cast": [
+          "뇌신 쿠지야 아쿠사베",
+          "호권",
+          "오토매틱 호령무인들",
+          "풀쉬메트",
+          "엔젤릭버스터 수호자들"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 4번대 간다르 뇌옥 협전실 → 제1번대 참백궁 (상왕 법도 · 상왕 알현실 · 부관 잡무실 창고)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 간다르 뇌옥 내부 협전 — 보상과 보증서"
+          },
+          {
+            "type": "narration",
+            "text": "서쪽 화산에서 텐파오니를 토벌한 일행이 4번대 간다르 뇌옥 내부의 협전 탁자에서 눈을 떴다. 뇌신 쿠지야 아쿠사베, 보좌 호권, 오토매틱 호령무인들이 귀인들을 맞이했다."
+          },
+          {
+            "type": "result",
+            "text": "석 달간 이어진 침식으로 간다르의 곳간이 모두 타 공식 물자 지원은 불가능했다. 쿠지야는 화산 전리품의 귀속을 인정하고, 뇌신의 이름값과 번개 인장이 담긴 4번대 보증서를 발급했다."
+          },
+          {
+            "type": "narration",
+            "text": "연구 자료를 처소로 보내 달라는 요청에 쿠지야는 호권을 통해 침식룡 구축전과 서사침식 관측 자료를 추후 송부하겠다고 약속했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 드러난 진실 — 침식룡 구축전과 ‘종막’"
+          },
+          {
+            "type": "narration",
+            "text": "겟쇼에게 강탈당한 애검 아카샤를 온건하게 회수하려면 암행패나 4번대 보증서로 거래의 물꼬를 트거나, 마허라 부관 샹그리아에게 접촉하라고 쿠지야는 조언했다."
+          },
+          {
+            "type": "narration",
+            "text": "시호인 선대 당주 호인 아오토라는 쿠지야의 오랜 벗이었다. 석 달 전 침식룡 구축전에서 오이란토 쿠즈란과 함께 중태에 빠져 서거했다."
+          },
+          {
+            "type": "narration",
+            "text": "침식룡 구축전은 당시 삼천세계에 없던 갑골왕을 제외한 7개 번대의 합동 작전이었다. 팔부신군의 영력이 침식룡에게 통하지 않아 상왕이 무리하게 결계를 발동했고, 그 과정에서 아오토라와 쿠즈란이 희생됐다. 침식룡은 북부 흑왕성도에 가까스로 잠들어 있으며, 귀인들의 현재 마력으로 당장 토벌하기는 어렵다고 쿠지야는 평가했다."
+          },
+          {
+            "type": "narration",
+            "text": "쿠지야는 ‘종막’이 삼천세계의 이야기를 억지로 뒤틀어 마침표를 찍으려는 거대한 서사침식의 끝, 곧 ‘닫힌 결말’일 가능성이 높다고 추론했다."
+          },
+          {
+            "type": "narration",
+            "text": "생명력이 높은 소재로는 가루다 공중성채의 백록 기운이 깃든 물건과 참백궁 영목의 천상의 이슬젖이 거론됐다. 쿠지야는 2번대 나가 본장, 3번대 흑왕성도, 5번대 나락의 눈, 6번대 가루다 공중성채, 8번대 마허라 성채 등을 순회하며 정보를 모으고 힘을 키우라고 당부했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 백궁 송환과 텅 빈 옥좌"
+          },
+          {
+            "type": "narration",
+            "text": "뇌옥을 나온 일행은 아스란이 『금제의 묵시록』으로 연 백색 관문을 통해 참백궁 인근으로 돌아왔다. 엔젤릭버스터들의 환대를 받으며 상왕 법도를 거쳐 알현실에 들어섰으나 순백의 옥좌는 텅 비어 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "엔젤릭버스터들을 대동한 풀쉬메트는 상왕 파르바티 살사가 급한 용무로 가루다 공중성채로 떠났다고 알렸다. 추가 금전·장비 지원 여력이 없다는 답을 들은 일행은 풀쉬메트의 귀띔에 따라 부관 잡무실 안쪽 창고의 미정산 물품을 조사했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 부관 잡무실 창고 조사 및 아이템 분배"
+          },
+          {
+            "type": "loot",
+            "text": "🪻 클로비스 — 빛바랜 백은 브로치\n🪽 라파엘라 — 수호자의 낡은 망토\n🍩 주빈 — 봉인석 반지\n🔨 아스란 — 백옥(白玉) 마력 수첩, 연막 향로\n🩸 얄다바오트 — 실타래와 바늘, 불길한 궤짝 [🌀]\n🌪️ 이미스 — 금빛 구형 통행패\n🔥 필립스 — 응고된 잔유(殘油) 병 (사라짐 → 필립스)\n🦅 라피스 — 불길한 궤짝 [🌀]"
+          },
+          {
+            "type": "heading",
+            "text": "현재 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "현재 위치 — 제1번대 참백궁, 부관 잡무실 창고."
+          },
+          {
+            "type": "narration",
+            "text": "보유 단서 및 약속 — 4번대 보증서 발급 완료. 침식룡 구축전과 서사침식 연구 자료는 추후 처소로 송부 예정."
+          },
+          {
+            "type": "result",
+            "text": "다음 과제 — 상왕이 머무는 6번대 가루다 공중성채를 뒤따를지 결정하고, 각 번대(2·3·5·6·8번대)를 순회하며 전력을 강화한다."
           }
         ]
       },
@@ -1987,6 +2103,107 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "메리 복원 재료 — 백록의 뿔, 백록의 심장."
+          }
+        ]
+      },
+      {
+        "id": "raphaela-star-in-white-wings",
+        "category": "side",
+        "session": "백익에 서린 별",
+        "participants": [
+          "천사 라파엘라 (단독)"
+        ],
+        "cast": [
+          "여신 (현현)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "시점과 배경 — 참백궁 최상층 순백의 발코니, 여명이 밝아오는 밤.\n주요 테마 — 안내자의 고독과 사명, 여신의 안부와 경고, 믿을 만한 은인의 인도."
+          },
+          {
+            "type": "heading",
+            "text": "1. 순백의 발코니와 떨어진 유성"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁의 가장 높은 회랑—낮의 번잡함도, 백궁의 살벌한 긴장감도 잠시 닿지 않는 순백의 발코니. 라파엘라는 난간에 두 손을 얹은 채 잿빛 안개와 어둠이 내려앉는 삼천세계의 하늘을 조용히 올려다보고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "등 뒤에서 느리게 접혔다 펴지는 한 쌍의 백익(白翼). 언제나 맑고 아련한 혼의 향기를 머금고 상왕 파르바티 살사의 명을 받들어 귀인들을 안내하던 천사였지만, 이 고요한 밤 그녀의 깃털 끝에는 미세한 떨림과 서늘한 별빛의 잔해가 서려 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "서사침식의 그림자 속에서 텅 비어 있던 상첩실의 옥좌와 백금 갑옷의 풀쉬메트, 그리고 자신이 보호 숙소로 이끌었던 귀인들의 손등 위 검은 인장과 핏빛 파문들이 떠올랐다. 바로 그때, 서늘한 밤바람을 타고 아득한 하늘에서 작은 유성(별) 하나가 소리 없이 내려앉아 라파엘라의 하얀 날개 끝자락에 스며들었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『백익을 지닌 안내자여. 열 개의 별이 모두 제자리를 찾기 전까지, 그대의 등불을 끄지 마라.』"
+          },
+          {
+            "type": "heading",
+            "text": "2. 등불로 스며든 별빛과 여신의 현현"
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라가 조심스럽게 손을 뻗어 순백의 깃털 끝에 매달린 작은 별빛을 감싸 안았다. 닿는 순간 전해진 것은 차가운 밤공기가 아닌, 먼 곳에서 길을 잃지 않도록 타오르는 온화하고 맑은 온기였다."
+          },
+          {
+            "type": "narration",
+            "text": "은빛 가루가 손바닥으로 스며들며 눈앞을 스쳐 간 짧은 잔상—참백궁 광장에서 처음 마주 섰던 귀인들과, 각자의 아픔과 비밀을 안고 서부·동부·설산으로 흩어져 걸어가는 열 개의 빛줄기. 잔상이 옅어지자 별가루는 라파엘라의 천사의 등불 심지로 스며들어 한층 투명한 순백의 불꽃을 피워 올렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『그대의 향기는 길을 잃은 혼들을 위한 이정표이니. 별이 흩어질지언정, 그 빛이 꺼지는 일은 없으리라.』"
+          },
+          {
+            "type": "narration",
+            "text": "이내 등불에서 피어오른 불꽃이 새벽빛과 겹쳐지며 거대하고 고요한 여신의 형상을 아스라이 그려 냈다. 바람에 흩날리는 긴 옷자락과 은하수를 엮은 듯한 아우라가 회랑을 경외감으로 채웠다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 아지랑이에 대한 경고와 은인의 이름"
+          },
+          {
+            "type": "dialogue",
+            "text": "『……참으로 오래간만이구나, 순백의 아이여.』\n『나의 작은 딸이여, 잘 있었니?……』"
+          },
+          {
+            "type": "narration",
+            "text": "다정한 어머니의 안부가 백익과 등불을 포근히 감싸 안았지만, 이내 여신의 목소리는 낮고 엄숙한 공명으로 변해 갔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『……아지랑이가 너의 세계로 간 모양이다. 흑심을 품고 말이지…… 조심해야 한단다……』"
+          },
+          {
+            "type": "narration",
+            "text": "불길한 경고에 등불의 불꽃이 미세하게 흔들렸다. 여신은 마지막 안간힘을 다하듯 맑은 빛을 토해내며, 라파엘라의 귓가에 가장 중요하고도 믿음직스러운 이름 하나를 새겨 주었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『그 삼천에는 믿을 만한 은인이 계신단다…… 능이도사님을 찾으렴…… 그분께 도움을 받으렴……』"
+          },
+          {
+            "type": "narration",
+            "text": "당부가 밤안개와 새벽빛 사이로 흩어지며 여신의 실루엣은 작은 은빛 별가루가 되어 라파엘라의 백익과 등불 안으로 스며들었다. 지평선 너머로 맑은 아침의 여명이 밝아 오고 있었고, 라파엘라의 가슴속에는 결코 잊지 못할 이름—능이도사가 선명하게 남았다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 확보 내역"
+          },
+          {
+            "type": "result",
+            "text": "백익에 서린 별빛이 천사의 등불에 스며들어 한층 맑고 강한 빛을 냈다."
+          },
+          {
+            "type": "narration",
+            "text": "경고 — 흑심을 품고 삼천세계로 넘어온 ‘아지랑이’를 조심할 것.\n인도 — 믿을 만한 은인 ‘능이도사’를 찾아 도움을 받을 것."
+          },
+          {
+            "type": "closing",
+            "text": "라파엘라는 여신의 온기와 당부를 품고, 귀인들과 삼천세계를 비추는 안내자의 사명을 다시 다잡았다."
           }
         ]
       }
