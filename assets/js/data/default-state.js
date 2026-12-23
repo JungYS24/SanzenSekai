@@ -123,7 +123,7 @@ const CHARRED_PARCHMENT = {"id":"tenpaoni-charred-parchment","name":"그을린 �
 const ONI_EYEPATCH = {"id":"tenpaoni-eye-patch","name":"오니의 안대","prefix":"","grade":"희귀","slot":"장신구","desc":"착용 시 섬광이나 눈부심에 저항하는 판정 +2."};
 
 const RED_INK_BOTTLE = { id: 'red-ink-bottle', name: '붉은 잉크병', grade: '희귀', slot: '소모품·재료', desc: '서늘한 쇠 냄새가 배어 있는 진홍빛 잉크. 마법진이나 부적, 밀서를 작성할 때 사용하면 술식의 지속력이나 판정 성공률이 소폭 올라간다.' };
-const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시판 (甲骨의 啓示板)', prefix: '준', grade: '서사', slot: '보조 · 특수', desc: '거북의 등껍질과 짐승의 뼈를 정교하게 깎아 만든 작은 명판. 표면에는 알 수 없는 고대의 쐐기문자와 불에 그을린 균열이 촘촘히 새겨져 있으며, 손에 쥐면 미세하게 맥동한다. 뼈에 새긴 예조 — 전투나 탐색 전 1회, 곧 닥쳐올 위험(함정·기습·약점 등)이나 숨겨진 단서의 방향을 흐릿하게 감지할 수 있다. 해당 판정에 행운·지능 +2.' };
+const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시판 (甲骨의 啓示板)', prefix: '준', grade: '서사', slot: '보조 · 특수', desc: '거북의 등껍질과 짐승의 뼈를 정교하게 깎아 만든 작은 명판. 표면에는 알 수 없는 고대의 쐐기문자와 불에 그을린 균열이 촘촘히 새겨져 있으며, 손에 쥐면 미세하게 맥동한다. 뼈에 새긴 예조 — 전투나 탐색 전 1회, 곧 닥쳐올 위험(함정·기습·약점 등)이나 숨겨진 단서의 방향을 흐릿하게 감지할 수 있다. 착용 시 행운·지능 +2.', statBonuses: { 행운: 2, 지능: 2 } };
 
 const STARLIGHT_SILVER_GLOVES = { id: 'starlight-silver-gloves', name: '별빛을 품은 은장갑 (星光銀)', prefix: '초', grade: '희귀', slot: '장신구', desc: '밤길의 등불 — 어두운 곳에서 장갑을 가볍게 쥐면 손끝에서 희미한 별빛이 새어 나와 주변을 밝힌다. 행운 +2.', statBonuses: { 행운: 2 } };
 
@@ -146,12 +146,12 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 39, items: [KURING_DIAL, ORACLE_BONE_TABLET, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 39, items: [KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 587, items: [RED_EROSION_ASH, GOLDEN_ROD_SHARD, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, STARLIGHT_SILVER_GLOVES, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 20, items: [THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 5, experience: 90, remainingStatPoints: 8, shillings: 20, items: [COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 5, experience: 40, remainingStatPoints: 8, shillings: 34, items: [COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 46, items: [{ ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 27, items: [BLUE_BONE_CHEST] },
@@ -320,7 +320,7 @@ export function createDefaultState() {
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
         "weapon": GOLDEN_APOCALYPSE,
-        "subWeapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
+        "subWeapon": ORACLE_BONE_TABLET,
         "stats": [
           12,
           10,
@@ -423,6 +423,7 @@ export function createDefaultState() {
       ...COMMON_WEAPONS,
       GOLDEN_ROD,
       KING_HEIRLOOM_CHEST,
+      ORACLE_BONE_TABLET,
       ONI_EYEPATCH,
       SILENT_WAX_ENVELOPE,
       MOONLIGHT_PARCHMENT,
@@ -1931,6 +1932,56 @@ export function createDefaultState() {
           {
             "type": "closing",
             "text": "겟쇼우는 걸음을 멈추지 않고 매캐한 쇠 냄새가 감도는 나락의 틈으로 들어섰다. 빛과 소리가 끊긴 공허 너머에서 월령은 나락의 눈 한가운데 하늘 끝까지 솟은 기괴한 탑을 서늘하게 비췄다."
+          }
+        ]
+      },
+      {
+        "id": "child-in-bathtub",
+        "category": "side",
+        "session": "욕조속 아이",
+        "date": "여신력 1788년 1월 6일 오전",
+        "participants": [
+          "블뢰사르 프로스트",
+          "메리(호문쿨루스)",
+          "라피스",
+          "살사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 백궁 뒤편 지하실 → 백옥 회랑 → 상왕 알현실 → 백궁 바깥 하늘 아래"
+          },
+          {
+            "type": "narration",
+            "text": "블뢰사르 프로스트는 백궁 뒤편 작은 지하실에서 깨어나 하얀 물욕조에 담긴 호문쿨루스 소녀 메리와 재회했다. 급히 끌어안는 과정에서 불안정하게 직조된 메리의 사지가 절단되자, 아이를 살리기 위해 상왕을 찾기로 결심했다."
+          },
+          {
+            "type": "narration",
+            "text": "백금 갑옷을 걸치고 라피스를 대동한 블뢰사르는 엔젤릭버스터들의 제지를 넘은 끝에 홀로 상왕 파르바티 살사를 알현했다. 옥좌에 기댄 상왕의 경멸스러운 시선이 한층 더 차갑게 가라앉았다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“🐘신의 자리나 율법의 온상도 아닌 한낱 인간 따위가 감히 생명의 순리를 어지럽힌다는 건가…… 귀인이여…….”"
+          },
+          {
+            "type": "narration",
+            "text": "낮게 읊조리는 목소리가 알현실의 백옥 기둥을 타고 서늘하게 내려앉았다. 블뢰사르는 상왕에게서 메리를 복원할 유일한 재료가 백록의 뿔과 심장이라는 사실을 들었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“백록의 뿔, 심장.. 이 두가지가 아이를 살릴 유일한 희망입니다..”"
+          },
+          {
+            "type": "closing",
+            "text": "알현실을 나온 블뢰사르는 라피스에게 그 사실을 전하고, 오늘따라 순백으로 빛나는 별을 응시했다."
+          },
+          {
+            "type": "heading",
+            "text": "획득 단서 및 신규 목표"
+          },
+          {
+            "type": "result",
+            "text": "메리 복원 재료 — 백록의 뿔, 백록의 심장."
           }
         ]
       }
