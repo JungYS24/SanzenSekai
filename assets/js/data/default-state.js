@@ -411,7 +411,7 @@ export function createDefaultState() {
         experience: 40,
         remainingStatPoints: 6,
         blessings: '검신의 가호',
-        avatar: 'assets/img/characters/portraits/getsou.jpg',
+        avatar: 'assets/img/characters/portraits/getsou-renew.webp',
         name: '겟소우',
         role: '마허라 8번대 제 7석',
         symbol: '🏐',
