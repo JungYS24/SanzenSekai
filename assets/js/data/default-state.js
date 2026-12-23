@@ -127,6 +127,9 @@ const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시�
 
 const STARLIGHT_SILVER_GLOVES = { id: 'starlight-silver-gloves', name: '별빛을 품은 은장갑 (星光銀)', prefix: '초', grade: '희귀', slot: '장신구', desc: '밤길의 등불 — 어두운 곳에서 장갑을 가볍게 쥐면 손끝에서 희미한 별빛이 새어 나와 주변을 밝힌다. 행운 +2.', statBonuses: { 행운: 2 } };
 
+const HALF_BURNT_TALISMANS = { id: 'half-burnt-talisman-bundle', name: '반쯤 탄 부적 뭉치', slot: '재료', desc: '가장자리가 그을렸지만 일부 문양이 남아 있는 부적 묶음.' };
+const MAGPIE_OATH_RING = { id: 'magpie-oath-ring', name: '까치의 맹세 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양이 새겨진 반지. 착용 시 세션당 1회, 상대와 직접 맺은 약속의 이행을 협상하거나 위반의 단서를 조사하는 판정에 +3을 받는다.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -147,7 +150,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 6, experience: 70, remainingStatPoints: 2, shillings: 35, items: [RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 4, experience: 40, remainingStatPoints: 1, shillings: 39, items: [GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 587, items: [RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 6, experience: 30, remainingStatPoints: 2, shillings: 491, items: [HALF_BURNT_TALISMANS, MAGPIE_OATH_RING, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
