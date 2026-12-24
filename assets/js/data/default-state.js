@@ -144,6 +144,9 @@ const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', gr
 
 const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 선물상자', grade: '서사', slot: '상자', desc: '쿠링스마스를 기념해 받은 선물상자.' };
 
+const SNOWFLAKE_BELL = { id: 'snowflake-brass-bell', name: '눈꽃 무늬 놋쇠 방울', grade: '일반', slot: '장신구', desc: '흔들면 작은 종소리가 울릴 뿐 별다른 마력은 느껴지지 않으나, 한겨울의 찬 바람을 조금 막아 주는 소박한 기념품입니다.', source: '쿠링스마스 선물상자 개봉 (행운 3)' };
+const ASH_STAINED_HANDKERCHIEF = { id: 'ash-stained-handkerchief', name: '잿가루 묻은 낡은 손수건', grade: '일반', slot: '소모품', desc: '눅눅한 쇠 냄새와 탄 흔적이 배어 있는 천 조각으로, 불길한 잔향만 남긴 채 이미 효력이 다해 버린 물건입니다.', source: '불길한 궤짝 개봉 (행운 3)' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -162,7 +165,7 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 4, shillings: 205, items: [COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), OMINOUS_CHEST, THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 4, shillings: 205, items: [SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 8, experience: 10, remainingStatPoints: 6, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -464,7 +467,9 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, { ...KURINGSMAS_GIFT_BOX, quantity: 1 }]
+      inventory: character.id === 'yaldabaoth'
+        ? character.inventory
+        : [...character.inventory, { ...KURINGSMAS_GIFT_BOX, quantity: 1 }]
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
