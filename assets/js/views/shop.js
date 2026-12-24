@@ -12,7 +12,7 @@ const SHOPS = [
     },
     newItems: [
       { name: '은실 매듭끈', price: 9 },
-      { name: '새벽길 나침반', price: 24 }
+      { name: '새벽길 나침반', price: 24, soldOut: true }
     ]
   },
   {
@@ -23,6 +23,7 @@ const SHOPS = [
       'smoke-bomb': 10, 'night-owl-badge': 22, 'cold-wisp-bottle': 15,
       'golden-crow-die': 34, 'tenpaoni-tiger-sash': 92
     },
+    soldOutWikiIds: ['tenpaoni-tiger-sash'],
     newItems: [
       { name: '잔월의 모래시계', price: 37 },
       { name: '검푸른 꿈 부적', price: 26 }
@@ -41,7 +42,7 @@ function renderProduct(item) {
       </div>` : ''}
       <div class="wiki-card-name">${escapeHtml(item.name)}</div>
       ${item.desc ? `<div class="wiki-card-desc">${escapeHtml(item.desc)}</div>` : ''}
-      <div class="wiki-card-foot"><strong>${escapeHtml(item.price)}실링</strong></div>
+      <div class="wiki-card-foot"><strong>${item.soldOut ? '매진 · ' : ''}${escapeHtml(item.price)}실링</strong></div>
     </article>
   `;
 }
@@ -53,7 +54,7 @@ export function renderShop(q = '') {
   const products = [
     ...Object.entries(shop.wikiPrices)
       .filter(([id]) => catalog.has(id))
-      .map(([id, price]) => ({ ...catalog.get(id), price })),
+      .map(([id, price]) => ({ ...catalog.get(id), price, soldOut: shop.soldOutWikiIds?.includes(id) })),
     ...shop.newItems
   ].filter(item => !q || [item.name, item.desc, item.slot].some(value => String(value || '').toLowerCase().includes(q)));
   const tabs = document.getElementById('shopTabs');
