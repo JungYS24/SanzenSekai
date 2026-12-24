@@ -148,6 +148,9 @@ const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 
 const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
 const CHRISTMAS_COOKIE = {"id":"kuringsmas-cinnamon-cookie","name":"성탄 계피 과자","grade":"일반","slot":"소모품","desc":"별 모양 계피 과자. 전투 밖에서 먹으면 HP를 3 회복한다.","source":"쿠링스마스 선물상자 개봉 (행운 5)"};
 const WINTER_STAR_FEATHER = {"id":"winter-star-feather","name":"성탄별의 은빛 깃","prefix":"초","grade":"희귀","slot":"소모품","desc":"눈처럼 차가운 은빛 깃털. 사용하면 추위나 눈보라 속에서 길을 찾는 탐색 판정 1회에 +2를 받는다.","source":"쿠링스마스 선물상자 개봉 (행운 11)"};
+const CHRISTMAS_PINE_CANDLE = { id: 'christmas-pine-candle', name: '성탄 솔향 초', prefix: '준', grade: '희귀', slot: '소모품', desc: '솔향이 나는 작은 양초. 불을 밝히면 한 장면 동안 주변을 은은하게 비춘다.', source: '쿠링스마스 선물상자 개봉 (행운 7)' };
+const MELTED_STAR_CANDY = { id: 'melted-star-candy', name: '녹아내린 별사탕 방울', grade: '일반', slot: '소모품' };
+const AURORA_CHIME_SCARF = { id: 'aurora-chime-scarf', name: '오로라 종소리 머플러', grade: '희귀', slot: '장신구' };
 const SNOWFLAKE_BELL = { id: 'snowflake-brass-bell', name: '눈꽃 무늬 놋쇠 방울', grade: '일반', slot: '장신구', desc: '흔들면 작은 종소리가 울릴 뿐 별다른 마력은 느껴지지 않으나, 한겨울의 찬 바람을 조금 막아 주는 소박한 기념품입니다.', source: '쿠링스마스 선물상자 개봉 (행운 3)' };
 const ASH_STAINED_HANDKERCHIEF = { id: 'ash-stained-handkerchief', name: '잿가루 묻은 낡은 손수건', grade: '일반', slot: '소모품', desc: '눅눅한 쇠 냄새와 탄 흔적이 배어 있는 천 조각으로, 불길한 잔향만 남긴 채 이미 효력이 다해 버린 물건입니다.', source: '불길한 궤짝 개봉 (행운 3)' };
 
@@ -182,14 +185,14 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 4, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 7, experience: 70, remainingStatPoints: 7, shillings: 209, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  'lapis-aquila': { level: 7, experience: 70, remainingStatPoints: 0, shillings: 209, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 6, experience: 60, remainingStatPoints: 4, shillings: 216, items: [CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 6, experience: 60, remainingStatPoints: 4, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -292,7 +295,7 @@ export function createDefaultState() {
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
         "stats": [
           30,
-          16,
+          24,
           11,
           18,
           16,
@@ -479,7 +482,7 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: character.id === 'yaldabaoth' ? 1 : 2 }])]
