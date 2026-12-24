@@ -148,6 +148,7 @@ const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 
 const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
 const CHRISTMAS_COOKIE = {"id":"kuringsmas-cinnamon-cookie","name":"성탄 계피 과자","grade":"일반","slot":"소모품","desc":"별 모양 계피 과자. 전투 밖에서 먹으면 HP를 3 회복한다.","source":"쿠링스마스 선물상자 개봉 (행운 5)"};
 const WINTER_STAR_FEATHER = {"id":"winter-star-feather","name":"성탄별의 은빛 깃","prefix":"초","grade":"희귀","slot":"소모품","desc":"눈처럼 차가운 은빛 깃털. 사용하면 추위나 눈보라 속에서 길을 찾는 탐색 판정 1회에 +2를 받는다.","source":"쿠링스마스 선물상자 개봉 (행운 11)"};
+const CHRISTMAS_SUGAR_RIBBON = { id: 'christmas-sugar-ribbon', name: '성탄 설탕 리본', grade: '일반', slot: '소모품', desc: '성탄 장식을 닮은 달콤한 사탕. 전투 밖에서 먹으면 HP를 2 회복한다.', source: '쿠링스마스 선물상자 개봉 (행운 4)' };
 const CHRISTMAS_PINE_CANDLE = { id: 'christmas-pine-candle', name: '성탄 솔향 초', prefix: '준', grade: '희귀', slot: '소모품', desc: '솔향이 나는 작은 양초. 불을 밝히면 한 장면 동안 주변을 은은하게 비춘다.', source: '쿠링스마스 선물상자 개봉 (행운 7)' };
 const MELTED_STAR_CANDY = { id: 'melted-star-candy', name: '녹아내린 별사탕 방울', grade: '일반', slot: '소모품' };
 const AURORA_CHIME_SCARF = { id: 'aurora-chime-scarf', name: '오로라 종소리 머플러', grade: '희귀', slot: '장신구' };
@@ -194,7 +195,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 6, experience: 60, remainingStatPoints: 4, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -482,7 +483,7 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: character.id === 'yaldabaoth' ? 1 : 2 }])]
