@@ -165,9 +165,9 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 4, shillings: 205, items: [SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 205, items: [SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 8, experience: 10, remainingStatPoints: 6, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -261,7 +261,7 @@ export function createDefaultState() {
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
-        "stats": [20, 20, 16, 0, 5, 21],
+        "stats": [20, 20, 16, 0, 10, 21],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
@@ -314,7 +314,7 @@ export function createDefaultState() {
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
-        "stats": [26, 21, 8, 17, 4, 9]
+        "stats": [26, 22, 8, 20, 4, 9]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         shillings: 30,
