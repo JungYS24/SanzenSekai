@@ -147,6 +147,8 @@ const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 
 const SNOWFLAKE_BELL = { id: 'snowflake-brass-bell', name: '눈꽃 무늬 놋쇠 방울', grade: '일반', slot: '장신구', desc: '흔들면 작은 종소리가 울릴 뿐 별다른 마력은 느껴지지 않으나, 한겨울의 찬 바람을 조금 막아 주는 소박한 기념품입니다.', source: '쿠링스마스 선물상자 개봉 (행운 3)' };
 const ASH_STAINED_HANDKERCHIEF = { id: 'ash-stained-handkerchief', name: '잿가루 묻은 낡은 손수건', grade: '일반', slot: '소모품', desc: '눅눅한 쇠 냄새와 탄 흔적이 배어 있는 천 조각으로, 불길한 잔향만 남긴 채 이미 효력이 다해 버린 물건입니다.', source: '불길한 궤짝 개봉 (행운 3)' };
 
+const DAWN_COMPASS = { id: 'dawn-path-compass', name: '새벽길 나침반', slot: '도구' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -167,7 +169,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 205, items: [SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, RED_INK_BOTTLE, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 661, items: [GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 529, items: [TIGER_SASH, DAWN_COMPASS, BLUE_FEATHER_EARRING, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -493,7 +495,6 @@ export function createDefaultState() {
       STEAM_BOOSTER_LEG,
       YALDABAOTH_REWARD,
       KARBIN_SPEAR,
-      BLUE_FEATHER_EARRING,
       OATH_ARMOR,
       BONE_CLOAK,
       BONE_SEAL,
