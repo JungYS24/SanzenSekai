@@ -422,7 +422,7 @@ export function createDefaultState() {
         id: 'getsou',
         level: 4,
         experience: 40,
-        remainingStatPoints: 6,
+        remainingStatPoints: 0,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
         name: '겟쇼우',
@@ -430,7 +430,7 @@ export function createDefaultState() {
         symbol: '🏐',
         currentHP: 28,
         currentMP: 20,
-        stats: { 체력: 28, 공격력: 16, 마력: 20, 민첩: 16, 행운: 3, 지능: 9 },
+        stats: { 체력: 28, 공격력: 22, 마력: 20, 민첩: 16, 행운: 3, 지능: 9 },
         purpose: '태어날 때부터 명을 따르며 살아왔다. 가문에 대한 충성심은 크지 않으며, 기회가 닿으면 가문을 벗어나 자유롭게 세상을 누비고 소소한 즐거움을 누리는 것이 목표다.',
         equipment: {
           ...createEmptyEquip(),
