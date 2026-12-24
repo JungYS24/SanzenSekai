@@ -241,6 +241,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
+        skills: "크래프트\n중급 전문기술\n아이템 재료를 조합해 상위 아이템이나 장비를 제작한다.",
         legs: STEAM_BOOSTER_LEG,
         "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
