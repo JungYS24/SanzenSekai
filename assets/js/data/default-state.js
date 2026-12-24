@@ -154,6 +154,7 @@ const DARK_BLUE_DREAM_CHARM = { id: 'dark-blue-dream-charm', name: '검푸른 �
 
 const LITTLE_DEVIL_BADGE = { id: 'little-devil-badge', name: '소악마 뱃지', prefix: '준', grade: '희귀', slot: '장신구' };
 const REINDEER_BOOTS = { id: 'reindeer-boots', name: '순록의 장화', prefix: '준', grade: '서사', slot: '장신구', desc: 'HP +5.', statBonuses: { 체력: 5 } };
+const CHRISTMAS_STAR_LANTERN = { id: 'christmas-star-lantern', name: '성탄별의 등잔', prefix: '준', grade: '서사', slot: '도구', desc: '작은 성탄별이 떠 있는 등잔. 세션당 1회, 불을 밝히면 한 장면 동안 주변을 비추고 어둠이나 안개 속에서 길 또는 단서를 찾는 탐색 판정 1회에 +3을 받는다.', source: '쿠링스마스 선물상자 개봉 (행운 13)' };
 const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '일반', slot: '재료' };
 
 const WHITE_FINE_SCREW = { id: 'white-fine-screw', name: '백고운의 나사', prefix: '준', grade: '전설', slot: '재료', desc: '땜장이의 신 시그 싱과 함께 맞춘 첫 번째 나사.' };
@@ -184,7 +185,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 7, experience: 0, remainingStatPoints: 0, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 5, experience: 90, remainingStatPoints: 4, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 5, experience: 30, remainingStatPoints: 4, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -474,7 +475,7 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: character.id === 'yaldabaoth' ? 1 : 2 }])]
