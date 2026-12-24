@@ -43,6 +43,7 @@
       <a class="nav-btn" data-view="logs" href="#/logs">세션 로그 <span class="nav-badge" id="logCountBadge">0</span></a>
       <a class="nav-btn" data-view="sheets" href="#/sheets">캐릭터 시트 <span class="nav-badge" id="charCountBadge">0</span></a>
       <a class="nav-btn" data-view="items" href="#/items">아이템 위키 <span class="nav-badge" id="itemCountBadge">0</span></a>
+      <a class="nav-btn" data-view="shop" href="#/shop">오늘의 상점</a>
       <a class="nav-btn" href="https://jungys24.github.io/Requiem-Wiki/">레퀴엠 위키 <span aria-hidden="true">↗</span></a>
       <a class="nav-btn" data-view="rules" href="#/rules">규칙 설명</a>
 
@@ -121,6 +122,17 @@
         </div>
         <div class="filter-bar" id="itemFilterBar"></div>
         <div class="item-wiki-grid" id="itemWikiGrid"></div>
+      </div>
+    </section>
+
+    <section id="view-shop" class="view" aria-label="오늘의 상점">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title lg">오늘의 상점</div>
+        </div>
+        <div class="log-tabs" id="shopTabs" role="group" aria-label="상점 선택"></div>
+        <p class="rules-text" id="shopHours" aria-live="polite"></p>
+        <div class="item-wiki-grid" id="shopProducts"></div>
       </div>
     </section>
 

@@ -5,7 +5,7 @@
 export const STORAGE_KEY = 'crimson_trpg_v2';
 
 /** 라우팅 가능한 화면 목록 (#/home, #/logs ...) */
-export const VIEWS = ['home', 'logs', 'sheets', 'items', 'rules'];
+export const VIEWS = ['home', 'logs', 'sheets', 'items', 'shop', 'rules'];
 export const DEFAULT_VIEW = 'home';
 
 /** 장비 세트 12칸 */

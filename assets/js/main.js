@@ -6,11 +6,12 @@ import { renderHome } from './views/home.js';
 import { renderLogs } from './views/logs.js';
 import { renderSheets } from './views/sheets.js';
 import { renderItems } from './views/items.js';
+import { renderShop } from './views/shop.js';
 import { renderRules } from './views/rules.js';
 
 const searchInput = document.getElementById('searchInput');
 const query = () => searchInput.value.trim().toLowerCase();
-const RENDERERS = { home: renderHome, logs: renderLogs, sheets: renderSheets, items: renderItems, rules: renderRules };
+const RENDERERS = { home: renderHome, logs: renderLogs, sheets: renderSheets, items: renderItems, shop: renderShop, rules: renderRules };
 
 function render(view = currentView()) {
   const { logs, characters, items } = store.state;
