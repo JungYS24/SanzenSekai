@@ -148,7 +148,7 @@ const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 
 const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
 const CHRISTMAS_COOKIE = {"id":"kuringsmas-cinnamon-cookie","name":"성탄 계피 과자","grade":"일반","slot":"소모품","desc":"별 모양 계피 과자. 전투 밖에서 먹으면 HP를 3 회복한다.","source":"쿠링스마스 선물상자 개봉 (행운 5)"};
 const WINTER_STAR_FEATHER = {"id":"winter-star-feather","name":"성탄별의 은빛 깃","prefix":"초","grade":"희귀","slot":"소모품","desc":"눈처럼 차가운 은빛 깃털. 사용하면 추위나 눈보라 속에서 길을 찾는 탐색 판정 1회에 +2를 받는다.","source":"쿠링스마스 선물상자 개봉 (행운 11)"};
-const CHRISTMAS_SUGAR_RIBBON = { id: 'christmas-sugar-ribbon', name: '성탄 설탕 리본', grade: '일반', slot: '소모품', desc: '성탄 장식을 닮은 달콤한 사탕. 전투 밖에서 먹으면 HP를 2 회복한다.', source: '쿠링스마스 선물상자 개봉 (행운 4)' };
+const CHRISTMAS_SUGAR_RIBBON = { id: 'christmas-sugar-ribbon', name: '성탄 설탕 리본', grade: '일반', slot: '소모품', desc: '성탄 장식을 닮은 달콤한 사탕. 전투 밖에서 먹으면 HP를 8 회복한다.', source: '쿠링스마스 선물상자 개봉 (행운 4)' };
 const CHRISTMAS_PINE_CANDLE = { id: 'christmas-pine-candle', name: '성탄 솔향 초', prefix: '준', grade: '희귀', slot: '소모품', desc: '솔향이 나는 작은 양초. 불을 밝히면 한 장면 동안 주변을 은은하게 비춘다.', source: '쿠링스마스 선물상자 개봉 (행운 7)' };
 const MELTED_STAR_CANDY = { id: 'melted-star-candy', name: '녹아내린 별사탕 방울', grade: '일반', slot: '소모품' };
 const AURORA_CHIME_SCARF = { id: 'aurora-chime-scarf', name: '오로라 종소리 머플러', grade: '희귀', slot: '장신구' };
@@ -228,7 +228,7 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, armor, legs, familiar, accessories = [], stats, ...rest } = details;
+  const { weapon, subWeapon, armor, legs, familiar, stand, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
@@ -236,6 +236,7 @@ function createFirstPlayer(id, name, details = {}) {
   if (armor) equipment.armor = toEquipmentSlot(armor);
   if (legs) equipment.legs = toEquipmentSlot(legs);
   if (familiar) equipment.familiar = toEquipmentSlot(familiar);
+  if (stand) equipment.stand = { ...createEmptySlot(), ...stand };
   accessories.forEach((item, index) => {
     equipment[`acc${index + 1}`] = toEquipmentSlot(item);
   });
@@ -398,6 +399,13 @@ export function createDefaultState() {
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
+        stand: {
+          name: '血竜 이카투스',
+          skills: [
+            {"name":"피의 폭류 (Blood Torrent)","description":"피의 용이 자신의 피를 흘려 강력한 폭류로 변환시킨다. 이 폭류는 적을 휩쓸며 강력한 피해를 입히고, 적들에게 출혈 상태를 부여한다. 출혈 상태에 걸린 적은 매 턴마다 지속적인 피해를 입으며, 피의 용은 그 피를 흡수해 자신의 체력을 회복한다."},
+            {"name":"혈룡의 재생 (Blood Dragon's Regeneration)","description":"피의 용은 자신 또는 주변의 피를 흡수하여 빠르게 회복하는 능력이다. 피의 양에 따라 회복 속도와 효과가 달라지며, 중상을 입은 상황에서도 빠르게 회복해 전투를 이어나갈 수 있다. 추가적으로, 회복하는 동안 방어력이 상승하며, 적의 공격에 저항력을 얻게 된다. [전투 시 상시 사용 가능]"}
+          ]
+        },
         armor: OATH_ARMOR,
         familiar: { name: '황금 풍뎅이', grade: '서사', desc: '고대신 만라가 클로비스의 머리 위에 내려앉힌 황금 풍뎅이.' },
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.",
@@ -448,7 +456,7 @@ export function createDefaultState() {
         },
         skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.",
         shillings: 1,
-        inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE]
+        inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
@@ -491,6 +499,7 @@ export function createDefaultState() {
     items: [
       KURINGSMAS_GIFT_BOX,
       CHRISTMAS_BELL,
+      CHRISTMAS_SUGAR_RIBBON,
       LITTLE_DEVIL_BADGE,
       REINDEER_BOOTS,
       { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },

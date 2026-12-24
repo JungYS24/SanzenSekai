@@ -12,6 +12,20 @@ function textPanel(value, label) {
 }
 
 function equipSlot(slot, eq = {}, locked = false) {
+  if (slot.key === 'stand' && !locked && eq.skills?.length) {
+    return `
+      <details class="equip-slot" style="border-left-color:#e25561;">
+        <summary style="cursor:pointer;">
+          <span class="field-label">${escapeHtml(slot.label)}</span>
+          <strong class="record-value" style="color:#ff737e;">${escapeHtml(eq.name)}</strong>
+        </summary>
+        ${eq.skills.map(skill => `
+          <div class="record-text">
+            <strong>${escapeHtml(skill.name)}</strong>
+            <p>${escapeHtml(skill.description)}</p>
+          </div>`).join('')}
+      </details>`;
+  }
   return `
     <div class="equip-slot ${locked ? 'equip-locked' : ''}"${eq.grade ? ` style="border-left-color:${gradeColor(eq.grade)};"` : ''}>
       <div class="equip-slot-head">
