@@ -344,8 +344,8 @@ export function createDefaultState() {
         "subWeapon": ORACLE_BONE_TABLET,
         "stats": [
           12,
-          22,
-          21,
+          34,
+          24,
           1,
           0,
           17
@@ -467,9 +467,10 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: character.id === 'yaldabaoth'
-        ? character.inventory
-        : [...character.inventory, { ...KURINGSMAS_GIFT_BOX, quantity: 1 }]
+      inventory: [...character.inventory, {
+        ...KURINGSMAS_GIFT_BOX,
+        quantity: character.id === 'yaldabaoth' ? 1 : 2
+      }]
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
