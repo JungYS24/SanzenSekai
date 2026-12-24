@@ -172,7 +172,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
   yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 88, items: [SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 529, items: [TIGER_SASH, DAWN_COMPASS, BLUE_FEATHER_EARRING, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 529, items: [MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -315,12 +315,12 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
-        accessories: [STARLIGHT_SILVER_GLOVES, MAGPIE_OATH_RING],
+        accessories: [STARLIGHT_SILVER_GLOVES, BLUE_FEATHER_EARRING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
-        "stats": [26, 22, 8, 20, 4, 9]
+        "stats": [29, 22, 9, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         shillings: 30,
@@ -489,6 +489,7 @@ export function createDefaultState() {
       SCARRED_AKASHAR,
       GOLDEN_ROD,
       STARLIGHT_SILVER_GLOVES,
+      BLUE_FEATHER_EARRING,
       KING_HEIRLOOM_CHEST,
       ORACLE_BONE_TABLET,
       ONI_EYEPATCH,
