@@ -25,7 +25,7 @@ const SHOPS = [
     },
     soldOutWikiIds: ['tenpaoni-tiger-sash'],
     newItems: [
-      { name: '잔월의 모래시계', price: 37 },
+      { name: '잔월의 모래시계', price: 37, soldOut: true },
       { name: '검푸른 꿈 부적', price: 26 }
     ]
   }
