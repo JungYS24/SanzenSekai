@@ -142,6 +142,8 @@ const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","sl
 
 const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', grade: '전설', slot: '주무기', desc: '공격력 +14. 혈속계수 1.4배. 혈의포식.', statBonuses: { 공격력: 14 } };
 
+const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 선물상자', grade: '서사', slot: '상자', desc: '쿠링스마스를 기념해 받은 선물상자.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -166,7 +168,7 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 7, experience: 60, remainingStatPoints: 12, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 7, experience: 60, remainingStatPoints: 0, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 6, experience: 50, remainingStatPoints: 10, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
@@ -339,8 +341,8 @@ export function createDefaultState() {
         "subWeapon": ORACLE_BONE_TABLET,
         "stats": [
           12,
-          10,
-          18,
+          22,
+          21,
           1,
           0,
           17
@@ -460,8 +462,12 @@ export function createDefaultState() {
         remainingStatPoints: 4,
         stats: [13, 12, 13, 12, 3, 18]
       })
-    ],
+    ].map(character => ({
+      ...character,
+      inventory: [...character.inventory, { ...KURINGSMAS_GIFT_BOX, quantity: 1 }]
+    })),
     items: [
+      KURINGSMAS_GIFT_BOX,
       { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
       { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
       { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
