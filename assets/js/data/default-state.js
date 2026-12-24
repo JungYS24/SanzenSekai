@@ -181,7 +181,7 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 7, experience: 0, remainingStatPoints: 12, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  jubin: { level: 7, experience: 0, remainingStatPoints: 0, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 5, experience: 90, remainingStatPoints: 4, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -373,6 +373,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
         avatar: 'assets/img/characters/portraits/jubin-renew.webp',
         armor: PLATINUM_ARMOR,
         "subWeapon": JUBIN_REWARD,
@@ -381,14 +382,7 @@ export function createDefaultState() {
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.",
-        "stats": [
-          20,
-          15,
-          17,
-          4,
-          4,
-          0
-        ],
+        "stats": [20, 15, 17, 4, 16, 0],
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
