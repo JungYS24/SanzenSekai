@@ -152,6 +152,8 @@ const DAWN_COMPASS = { id: 'dawn-path-compass', name: '새벽길 나침반', slo
 const WANING_MOON_HOURGLASS = { id: 'waning-moon-hourglass', name: '잔월의 모래시계', slot: '도구' };
 const DARK_BLUE_DREAM_CHARM = { id: 'dark-blue-dream-charm', name: '검푸른 꿈 부적', slot: '부적' };
 
+const LITTLE_DEVIL_BADGE = { id: 'little-devil-badge', name: '소악마 뱃지', prefix: '준', grade: '희귀', slot: '장신구' };
+const REINDEER_BOOTS = { id: 'reindeer-boots', name: '순록의 장화', prefix: '준', grade: '서사', slot: '장신구', desc: 'HP +5.', statBonuses: { 체력: 5 } };
 const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '일반', slot: '재료' };
 
 const WHITE_FINE_SCREW = { id: 'white-fine-screw', name: '백고운의 나사', prefix: '준', grade: '전설', slot: '재료', desc: '땜장이의 신 시그 싱과 함께 맞춘 첫 번째 나사.' };
@@ -327,6 +329,7 @@ export function createDefaultState() {
         "stats": [29, 22, 9, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
         armor: PLATINUM_ARMOR,
@@ -380,7 +383,7 @@ export function createDefaultState() {
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": KARBIN_GAUNTLETS,
-        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
+        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER, REINDEER_BOOTS],
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.",
         "stats": [20, 15, 17, 4, 16, 0],
         "purpose": "즐기기 위해서."
@@ -471,13 +474,16 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, character.id === 'getsou'
-        ? { ...CHRISTMAS_BELL, quantity: 1 }
-        : { ...KURINGSMAS_GIFT_BOX, quantity: character.id === 'yaldabaoth' ? 1 : 2 }]
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura'].includes(character.id)
+        ? []
+        : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
+          : { ...KURINGSMAS_GIFT_BOX, quantity: character.id === 'yaldabaoth' ? 1 : 2 }])]
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
       CHRISTMAS_BELL,
+      LITTLE_DEVIL_BADGE,
+      REINDEER_BOOTS,
       { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
       { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
       { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
