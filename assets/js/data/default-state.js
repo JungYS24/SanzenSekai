@@ -154,6 +154,8 @@ const DARK_BLUE_DREAM_CHARM = { id: 'dark-blue-dream-charm', name: '검푸른 �
 
 const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '일반', slot: '재료' };
 
+const WHITE_FINE_SCREW = { id: 'white-fine-screw', name: '백고운의 나사', prefix: '준', grade: '전설', slot: '재료', desc: '땜장이의 신 시그 싱과 함께 맞춘 첫 번째 나사.' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -171,8 +173,8 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
-  hermes: { level: 2, experience: 20, remainingStatPoints: 2, items: [SHARED_CLUE] },
-  yaldabaoth: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 88, items: [SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
+  yaldabaoth: { level: 8, experience: 20, remainingStatPoints: 2, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 529, items: [MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -248,7 +250,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
-        skills: "크래프트\n중급 전문기술\n아이템 재료를 조합해 상위 아이템이나 장비를 제작한다.",
+        skills: "크래프트\n중급 전문기술\n아이템 재료를 조합해 상위 아이템이나 장비를 제작한다. 시그 싱과의 공예를 통해 마법공학 장치와 비행장치의 설계·제작에 응용할 수 있게 됐다.",
         legs: STEAM_BOOSTER_LEG,
         "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
@@ -265,7 +267,7 @@ export function createDefaultState() {
         "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
         armor: PLATINUM_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.",
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.",
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
@@ -2745,6 +2747,72 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "뇌신의 길 — 삼천의 뇌신에게 극의를 전수받고 ‘푸르게 타오르는 심장’을 씹어 《청뢰》와 《번뢰》를 손에 넣는다. 이를 통해 뇌왕을 능가하는 새로운 경지에 오른다."
+          }
+        ]
+      },
+      {
+        "id": "tinkerer-god",
+        "category": "extra-dimensional",
+        "session": "땜장이의 신",
+        "participants": [
+          "헤르메스(기계공)",
+          "얄다바오트(피의 남작)"
+        ],
+        "cast": [
+          "시그 싱 (백색 여우의 몸을 가진 땜장이이자 대장장이의 신)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 의지와 음영만이 존재하며 주기적인 땜장이질 소리가 울리는 우주적 차원의 틈."
+          },
+          {
+            "type": "heading",
+            "text": "1. 우주적 차원의 틈에서의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "빛도 시간의 결도 무너진 차원의 틈에서, 오토파츠 레그와 스팀 부스터가 가루가 되어 떨어진 헤르메스와 카르빈 성채의 청염 속에서 회색빛 재로 바스러지던 얄다바오트가 마주 섰다. 두 사람 앞에서 백색 여우의 몸을 가진 땜장이의 신 시그 싱이 쇠망치를 두드려 갈라진 차원의 이음새를 기우고 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 시그 싱의 거절과 ‘공통점’의 간파"
+          },
+          {
+            "type": "narration",
+            "text": "시그 싱은 재료도 없이 강화를 요구하는 두 사람에게 기가 차다는 반응을 보이며, 수인(獸人)이 아닌 인간이나 마족에게 공예술을 전파할 생각은 없다고 선을 그었다. 그러나 두 사람 모두 무(無)에서 유(有)를 만들고자 한다는 공통점을 알아보고, 영겁을 빚어내는 공예를 곁에서 감상하도록 허락했다. 이어 각자 궁극적으로 무엇을 만들고 싶은지 물었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 얄다바오트의 수복과 헤르메스의 마법공학 선언"
+          },
+          {
+            "type": "dialogue",
+            "text": "얄다바오트: “우선 나의 아카샤를 다시 수복하고 싶다. 하고 싶은 것이 많아, 그렇기에 가르침을 받고 싶다.”"
+          },
+          {
+            "type": "narration",
+            "text": "시그 싱은 크게 동요하지 않고 묵묵히 땜질을 이어 갔다. 헤르메스가 고속 비행과 강력한 폭격이 가능한 비행장치, 마나 없이 움직이는 거대한 장갑차와 포를 단 플랫폼을 구상하고 기계와 공학으로 검과 마법을 쓸모없게 만들겠다고 선언하자 그의 복슬한 귀가 쫑긋했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "시그 싱: “하늘을 가르는 거대한 비행장치에, 고속 비행, 거기다 상공에서 내리꽂는 강력한 폭격 병기라니……! 고작 쇠붙이와 증기 좀 만지던 녀석이, 머릿속에 아주 미친 물건을 품고 있었구먼!”"
+          },
+          {
+            "type": "narration",
+            "text": "헤르메스의 선언에 매료된 시그 싱은 광기 어린 미소를 지으며 허공에 은빛 격자 설계도를 펼쳤다. 공예술의 비전은 전수할 수 없지만 그 기계의 첫 나사 하나쯤은 함께 맞춰 보겠다고 화답했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "헤르메스·얄다바오트 — 시그 싱과 함께 맞춘 첫 번째 나사, 준전설급 재료 「백고운의 나사」 획득."
+          },
+          {
+            "type": "result",
+            "text": "헤르메스 — 마법공학과 비행 병기 구상을 통해 「크래프트」 강화.\n얄다바오트 — 아카샤 수복 의지와 영겁의 공예를 감상한 깨달음으로 공예 스킬 「혈류창조」 획득."
           }
         ]
       }
