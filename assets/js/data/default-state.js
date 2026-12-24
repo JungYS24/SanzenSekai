@@ -178,18 +178,18 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 8, experience: 20, remainingStatPoints: 2, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 6, experience: 40, remainingStatPoints: 5, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 529, items: [MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 4, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  'lapis-aquila': { level: 7, experience: 70, remainingStatPoints: 7, shillings: 209, items: [OMINOUS_CHEST, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 7, experience: 0, remainingStatPoints: 0, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
+  aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 6, experience: 60, remainingStatPoints: 4, shillings: 216, items: [CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 5, experience: 30, remainingStatPoints: 4, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
