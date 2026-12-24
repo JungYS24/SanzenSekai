@@ -10,6 +10,7 @@ const SHOPS = [
       'fresh-bread': 5, 'magpie-wire': 8, 'blue-feather-earring': 16,
       'red-ink-bottle': 21, 'magpie-oath-ring': 96
     },
+    soldOutWikiIds: ['red-ink-bottle'],
     newItems: [
       { name: '은실 매듭끈', price: 9 },
       { name: '새벽길 나침반', price: 24, soldOut: true }
