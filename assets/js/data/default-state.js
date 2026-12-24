@@ -186,14 +186,14 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 4, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 7, experience: 70, remainingStatPoints: 0, shillings: 209, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 209, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 6, experience: 60, remainingStatPoints: 4, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -3131,6 +3131,107 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "헤르메스 — 마법공학과 비행 병기 구상을 통해 「크래프트」 강화.\n얄다바오트 — 아카샤 수복 의지와 영겁의 공예를 감상한 깨달음으로 공예 스킬 「혈류창조」 획득."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-daylily",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "아스라히 핀 원추리",
+        "date": "여신력 1788년 1월 11일 새벽녘",
+        "participants": [
+          "클로비스",
+          "라피스 아퀼라",
+          "아기용 에리스"
+        ],
+        "cast": [
+          "이카투스 (붉은 넥타이를 맨 사내 · 클로비스의 남편)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 그라니칸의 사막 (뜨거운 모래 언덕과 아지랑이 너머)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 그라니칸의 재개와 풍뎅이의 인도"
+          },
+          {
+            "type": "narration",
+            "text": "눈부신 정오의 태양과 화기로운 꽃향기가 감도는 그라니칸의 사막에서 클로비스와 라피스 아퀼라가 다시 눈을 떴다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스의 품에서 날아오른 아기용 에리스는 동족의 기운을 느끼고 곧장 클로비스의 어깨에 파고들어 애교를 부렸다."
+          },
+          {
+            "type": "narration",
+            "text": "클로비스가 에리스를 다정히 쓰다듬으며 날린 풍뎅이(판정: 대성공 18)가 황금빛 궤적을 그리며 사막 너머로 날아갔고, 그 뒤를 따라간 두 사람은 아지랑이 속에 서 있는 붉은 넥타이를 맨 사내와 마주했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 아스라히 핀 원추리꽃과의 재회"
+          },
+          {
+            "type": "narration",
+            "text": "사막과 어울리지 않는 단정한 차림의 사내는 클로비스를 보자마자 가슴에 손을 얹고 정중히 고개를 숙이며 깊은 미소를 지었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“아스라히 핀 원추리꽃…… 그대의 얼굴을 다시 보게 되다니…… 심장이 멎을 것만 같군요…….” — 이카투스"
+          },
+          {
+            "type": "narration",
+            "text": "사내는 곁에 선 라피스 아퀼라 역시 ‘번류를 깨달은 기사’이자 얄타퀴드와 함께 여신을 구한 용사로 정확히 알아보고 정중히 인사를 건넸다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 고쳐 맨 붉은 넥타이와 털어놓은 고민"
+          },
+          {
+            "type": "narration",
+            "text": "클로비스가 자연스레 다가가 이카투스의 삐뚤어진 붉은 넥타이를 고쳐 매어 주자, 사내는 벅찬 감격과 애틋함을 숨기지 못했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“아내가 남편을 만나러 오는 건 흔한 일이잖아요? 오랜만이에요, 이카투스. 당신은 여전히 모습이 변함이 없네요.” — 클로비스"
+          },
+          {
+            "type": "narration",
+            "text": "클로비스는 아버지를 먼저 만나 뵙고 왔다는 소식과 함께, 에리스의 성장부터 삼천의 임무, 상왕과 백록의 수호, 귀인의 규합까지 겹겹이 쌓인 무거운 짐 때문에 시간과 몸이 부족하다는 근심을 털어놓았다. 이에 이카투스는 혼자서 모든 계절의 무게를 짊어지려 하지 말고 곁에 선 이들의 손을 빌려 짐을 나누라는 따뜻한 조언을 남겼다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 붉은 혼의 공명"
+          },
+          {
+            "type": "narration",
+            "text": "클로비스의 도움을 받아 달라는 요청에 이카투스는 흔쾌히 응하며, 자신이 줄 수 있는 가장 큰 것인 ‘자신의 혼(魂)’을 내어주겠다고 답했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“제가 드릴 수 있는 가장 큰 것은…… 흐음…… 아무래도 저 자체의 혼(魂)일 것 같습니다.” — 이카투스"
+          },
+          {
+            "type": "narration",
+            "text": "이내 사내의 형상은 눈부신 ‘붉은 혼’의 빛줄기로 응축되어 허공을 맴돌더니, 클로비스의 가슴팍으로 스며들어 조용히 깃들었다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "result",
+            "text": "클로비스 — 이카투스의 붉은 혼이 깃듦. [이카투스의 스탠드 슬롯 열람] 이벤트 활성화."
+          },
+          {
+            "type": "result",
+            "text": "에리스 — 클로비스와의 유대감 상승. 동족의 기운에 안정감을 느끼며 곁에 자리 잡음."
+          },
+          {
+            "type": "result",
+            "text": "서사 단서 — 이카투스와 클로비스의 관계 및 과거 인연 확인. 혼자 짊어지려 하지 말고 곁의 이들과 짐을 나누라는 조언 확보."
           }
         ]
       }
