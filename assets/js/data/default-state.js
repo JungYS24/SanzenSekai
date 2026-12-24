@@ -152,6 +152,8 @@ const DAWN_COMPASS = { id: 'dawn-path-compass', name: '새벽길 나침반', slo
 const WANING_MOON_HOURGLASS = { id: 'waning-moon-hourglass', name: '잔월의 모래시계', slot: '도구' };
 const DARK_BLUE_DREAM_CHARM = { id: 'dark-blue-dream-charm', name: '검푸른 꿈 부적', slot: '부적' };
 
+const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '일반', slot: '재료' };
+
 const COMMON_WEAPONS = [
   { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
   { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
@@ -176,8 +178,8 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 7, experience: 60, remainingStatPoints: 0, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 6, experience: 50, remainingStatPoints: 10, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  aslan: { level: 8, experience: 10, remainingStatPoints: 2, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 7, experience: 0, remainingStatPoints: 12, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 5, experience: 90, remainingStatPoints: 4, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -424,7 +426,7 @@ export function createDefaultState() {
         remainingStatPoints: 6,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
-        name: '겟소우',
+        name: '겟쇼우',
         role: '마허라 8번대 제 7석',
         symbol: '🏐',
         currentHP: 28,
@@ -473,13 +475,13 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, {
-        ...KURINGSMAS_GIFT_BOX,
-        quantity: character.id === 'yaldabaoth' ? 1 : 2
-      }]
+      inventory: [...character.inventory, character.id === 'getsou'
+        ? { ...CHRISTMAS_BELL, quantity: 1 }
+        : { ...KURINGSMAS_GIFT_BOX, quantity: character.id === 'yaldabaoth' ? 1 : 2 }]
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      CHRISTMAS_BELL,
       { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
       { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
       { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
@@ -684,7 +686,7 @@ export function createDefaultState() {
         "cast": [
           "여급들",
           "재의 아이(필립스 / 은발 장발 하이엘프)",
-          "겟쇼",
+          "겟쇼우",
           "트롤을 닮은 광부들",
           "푸른 오니 가면 문지기(5인)"
         ],
@@ -703,7 +705,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "블뢰사르, 이미스, 클로비스, 주빈, 얄다바오트는 사라진 자객 겟쇼를 쫓아 서쪽 뒷골목으로 달려갔다."
+            "text": "블뢰사르, 이미스, 클로비스, 주빈, 얄다바오트는 사라진 자객 겟쇼우를 쫓아 서쪽 뒷골목으로 달려갔다."
           },
           {
             "type": "narration",
@@ -735,7 +737,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "주빈이 겟쇼의 잔향을 쫓기 위해 주변을 탐문했다. 겟쇼가 소속을 밝힌 팔부신군 제8번대(마허라) 제7석은 원래 공석이며, 동부 마허라 성채는 석조 다리 너머에 있다는 정보를 얻었다."
+            "text": "주빈이 겟쇼우의 잔향을 쫓기 위해 주변을 탐문했다. 겟쇼우가 소속을 밝힌 팔부신군 제8번대(마허라) 제7석은 원래 공석이며, 동부 마허라 성채는 석조 다리 너머에 있다는 정보를 얻었다."
           },
           {
             "type": "narration",
@@ -771,7 +773,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "푸른 오니 가면을 쓴 문지기 5명이 성문 앞을 막아섰다. 일행이 겟쇼의 행방을 묻자, 문지기는 방금 샹그리아 부관이 겟쇼를 성채 내부로 데려갔다는 사실을 흘렸다."
+            "text": "푸른 오니 가면을 쓴 문지기 5명이 성문 앞을 막아섰다. 일행이 겟쇼우의 행방을 묻자, 문지기는 방금 샹그리아 부관이 겟쇼우를 성채 내부로 데려갔다는 사실을 흘렸다."
           },
           {
             "type": "narration",
@@ -791,7 +793,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "• 샹그리아 부관이 겟쇼를 성채 내부로 데려갔다.\n• 마허라 8번대 제7석은 원래 공석으로 알려져 있다.\n• 지하 채굴장에서는 발목에 쇠사슬 흔적이 남은 트롤형 광부들이 사로나이트를 채굴 중이다. 안쪽에는 수레 레일과 감시초소가 있다.\n• 필립스의 안대와 영웅왕 전운에 얽힌 과거가 남아 있다."
+            "text": "• 샹그리아 부관이 겟쇼우를 성채 내부로 데려갔다.\n• 마허라 8번대 제7석은 원래 공석으로 알려져 있다.\n• 지하 채굴장에서는 발목에 쇠사슬 흔적이 남은 트롤형 광부들이 사로나이트를 채굴 중이다. 안쪽에는 수레 레일과 감시초소가 있다.\n• 필립스의 안대와 영웅왕 전운에 얽힌 과거가 남아 있다."
           },
           {
             "type": "subheading",
@@ -799,7 +801,7 @@ export function createDefaultState() {
           },
           {
             "type": "result",
-            "text": "정문 돌파가 막힌 상황에서 동부 마허라 성채 내부로 진입해 겟쇼와 혈명검의 행방을 확인한다."
+            "text": "정문 돌파가 막힌 상황에서 동부 마허라 성채 내부로 진입해 겟쇼우와 혈명검의 행방을 확인한다."
           }
         ]
       },
@@ -834,7 +836,7 @@ export function createDefaultState() {
         "lines": [
           {
             "type": "narration",
-            "text": "동굴·나락의 눈 조 — 이미스, 클로비스, 얄다바오트(얄타퀴드), 필립스\n마허라 성채 조 — 주빈, 아스란, 블뢰사르 (라파엘라 동행)\n도란(겟쇼)·렌카쿠라의 개별 이동 경로는 이 기록에서 제외."
+            "text": "동굴·나락의 눈 조 — 이미스, 클로비스, 얄다바오트(얄타퀴드), 필립스\n마허라 성채 조 — 주빈, 아스란, 블뢰사르 (라파엘라 동행)\n도란(겟쇼우)·렌카쿠라의 개별 이동 경로는 이 기록에서 제외."
           },
           {
             "type": "heading",
@@ -1296,7 +1298,7 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "겟쇼에게 강탈당한 애검 아카샤를 온건하게 회수하려면 암행패나 4번대 보증서로 거래의 물꼬를 트거나, 마허라 부관 샹그리아에게 접촉하라고 쿠지야는 조언했다."
+            "text": "겟쇼우에게 강탈당한 애검 아카샤를 온건하게 회수하려면 암행패나 4번대 보증서로 거래의 물꼬를 트거나, 마허라 부관 샹그리아에게 접촉하라고 쿠지야는 조언했다."
           },
           {
             "type": "narration",
@@ -1429,7 +1431,7 @@ export function createDefaultState() {
         "cast": [
           "삿갓 쓴 행인",
           "겁에 질린 꼬마",
-          "팔부신군 제8번대 마허라 제7석 '겟쇼(月影)'"
+          "팔부신군 제8번대 마허라 제7석 '겟쇼우(月影)'"
         ],
         "lines": [
           {
@@ -1498,7 +1500,7 @@ export function createDefaultState() {
           },
           {
             "type": "heading",
-            "text": "4. 백면의 자객 '겟쇼(月影)'와의 조우"
+            "text": "4. 백면의 자객 '겟쇼우(月影)'와의 조우"
           },
           {
             "type": "narration",
@@ -1510,11 +1512,11 @@ export function createDefaultState() {
           },
           {
             "type": "narration",
-            "text": "그는 자신을 팔부신군 제8번대, 마허라 제7석 '겟쇼(月影)'라 밝히며 혈명검은 마허라 분대가 보관한다고 선언한다."
+            "text": "그는 자신을 팔부신군 제8번대, 마허라 제7석 '겟쇼우(月影)'라 밝히며 혈명검은 마허라 분대가 보관한다고 선언한다."
           },
           {
             "type": "narration",
-            "text": "등에 가로로 깊은 자상을 입었음에도 겟쇼는 민첩한 몸놀림으로 얄다바오트의 하얀 물건을 챙겨 안개 너머로 자취를 감춘다."
+            "text": "등에 가로로 깊은 자상을 입었음에도 겟쇼우는 민첩한 몸놀림으로 얄다바오트의 하얀 물건을 챙겨 안개 너머로 자취를 감춘다."
           }
         ]
       },
