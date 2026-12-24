@@ -63,6 +63,7 @@ const COOLED_VOID = { id: 'cooled-void-remnant', name: '식은 공허의 잔해'
 const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: '오래 사용해 손때가 묻은 지팡이.' };
 const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '손에 끼워 주먹으로 타격하는 무기.' };
 
+const GOLDEN_SPEAR_CHAIN = { id: 'golden-spear-chain', name: '금창쇄', prefix: '초', grade: '전설', slot: '주무기', desc: '렌 카쿠라가 아직 완전히 다루지 못하는 금빛 창. 공격력 +11 / 마력 +11.', statBonuses: { 공격력: 11, 마력: 11 } };
 const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: '렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱.' };
 
 const PLATINUM_ARMOR = { id: 'platinum-armor', name: '백금갑옷', prefix: '준', grade: '서사', slot: '갑옷', desc: 'HP +9.', statBonuses: { 체력: 9 } };
@@ -187,7 +188,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 7, experience: 0, remainingStatPoints: 0, shillings: 204, items: [SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 5, experience: 80, remainingStatPoints: 2, shillings: 216, items: [CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 3, experience: 25, remainingStatPoints: 4, shillings: 197, items: [BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 5, experience: 90, remainingStatPoints: 4, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 5, experience: 30, remainingStatPoints: 4, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, ASHEN_PETAL_PLUME, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -332,16 +333,16 @@ export function createDefaultState() {
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
-        inventory: [{ ...KARBIN_CHEST, quantity: 1 }],
+        inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...ARCANA_DECK, quantity: 1 }],
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         symbol: '🌌',
-        level: 2,
-        experience: 75,
-        remainingStatPoints: 2,
+        level: 3,
+        experience: 25,
+        remainingStatPoints: 4,
         avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
         blessings: '만월의 아르카나',
-        weapon: ARCANA_DECK,
+        weapon: GOLDEN_SPEAR_CHAIN,
         stats: [9, 5, 9, 0, 4, 4],
         legacy: [{
           kind: '스킬',
@@ -421,9 +422,9 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
-        level: 4,
-        experience: 40,
-        remainingStatPoints: 0,
+        level: 5,
+        experience: 20,
+        remainingStatPoints: 2,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
         name: '겟쇼우',
@@ -445,7 +446,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('beatrice', '베아트리체', {
         blessings: '명왕의 가호',
-        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.',
+        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.',
         inventory: [BLUE_RELIQUARY_DAGGER, JUBIN_REWARD, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
@@ -453,9 +454,9 @@ export function createDefaultState() {
         currentHP: 26,
         maxHP: 26,
         combatAttack: 9,
-        level: 2,
-        experience: 50,
-        remainingStatPoints: 2,
+        level: 3,
+        experience: 30,
+        remainingStatPoints: 4,
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
@@ -468,9 +469,9 @@ export function createDefaultState() {
         currentHP: 6,
         maxHP: 26,
         combatAttack: 24,
-        level: 3,
-        experience: 50,
-        remainingStatPoints: 4,
+        level: 4,
+        experience: 30,
+        remainingStatPoints: 6,
         stats: [13, 12, 13, 12, 3, 18]
       })
     ].map(character => ({
@@ -2609,6 +2610,109 @@ export function createDefaultState() {
           {
             "type": "loot",
             "text": "챙겨 나온 물품 — 혈명검, 청염의 사리단검, 그을린 양피지 조각, 낡은 황동 너클 붕대, 식어버린 망자의 부적, 서사침식의 잿가루, 천상의 이슬젖."
+          }
+        ]
+      },
+      {
+        "id": "special-committee-one-eyed",
+        "category": "special-committee",
+        "chapter": "화신부활 특위 · 두 번째 세션",
+        "session": "외눈박이",
+        "date": "여신력 1788년 1월 10일 저녁",
+        "participants": [
+          "필립스 프리오",
+          "라그니스",
+          "베아트리체(5번대 5석)",
+          "겟쇼우(8번대 7석)"
+        ],
+        "cast": [
+          "렌 카쿠라",
+          "외눈박이 거인"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 서부 카르빈 외곽 → 북부 흑왕성도(黑王城都) 진입 대교"
+          },
+          {
+            "type": "heading",
+            "text": "1. 연보랏빛 재회와 금창쇄를 향한 탐욕"
+          },
+          {
+            "type": "narration",
+            "text": "서부의 카르빈 성채를 불태우고 청(靑)의 사신을 포식한 일행은 마침내 서부의 경계를 벗어나 한숨을 돌렸다. 그러나 잦아든 정적 속에서 허공이 일그러지며 렌 카쿠라가 다시 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "환영처럼 나타난 그녀의 모습은 이전과 달리 위태로웠다. 한 손에 눈부신 금색 창—‘금창쇄(金槍鎖)’를 쥔 채, 어깨죽지에서 불타는 피를 흘리며 고통스러운 신음을 토해낸 것이다. 베아트리체는 즉시 얼다바람을 응용한 신규 스킬 ‘눈꽃의 치유’를 펼쳐 그녀의 상처를 감싸고 열기를 식혀 안정을 되찾아 주었다."
+          },
+          {
+            "type": "narration",
+            "text": "그러나 상처가 멎자마자, 청의 심장을 삼킨 라그니스의 눈에 짙은 탐욕이 번들거리며 그녀의 금창쇄에 못 박혔다. 긴장감이 감도는 가운데, 필립스는 결국 다른 귀인 무리와의 충돌을 피할 수 없음을 깨닫고 다음 행선지로 잠든 침식룡의 땅—북부 흑왕성도를 지목했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 흑왕성도의 대교, 외눈박이 거인과의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "차가운 북부의 칼바람을 뚫고 당도한 곳은 까마득한 심연 위로 뻗은 거대한 검은 무쇠 다리였다. 일행이 다리 초입으로 다가서자, 안개 속에서 육중한 쇠사슬 소리와 함께 성에를 뒤집어쓴 거대한 외눈박이 거인이 몸을 일으켰다."
+          },
+          {
+            "type": "narration",
+            "text": "거인은 붉고 탁한 외눈을 치켜뜨며 누구의 허락을 받고 왔느냐고 추궁했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스: \"이 삼천 세계를 구하러 온 자들이니, 부디 염려치 마시게.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "라그니스: \"청염의 라그니스다. '대화'를 위해서 왔다만.\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 거인은 \"싱거운 소리!\", \"같잖은 이름을 파는구나!\"라며 일갈했고, 제5번대와 제8번대의 기밀 전령이라는 말마저 단숨에 거짓으로 간파한 채 다리 난간을 부술 듯한 육중한 쇠방망이를 무자비하게 휘둘러 댔다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 얼어붙은 실수와 월검류 7형, 그리고 흡수"
+          },
+          {
+            "type": "narration",
+            "text": "거친 전투 속에서 베아트리체가 급히 펼친 얼다바람이 역풍에 휘말려 본인이 투명한 얼음 기둥 속에 갇혀 버리는 실수가 벌어졌다."
+          },
+          {
+            "type": "narration",
+            "text": "그 위태로운 찰나, 겟쇼우가 재월천검을 뽑아 들고 지면을 박차며 거인의 사각으로 쏘아져 올라갔다. “……월검류 7형.” 푸른 월령의 빛을 머금은 하현내려치기가 거인의 거대한 몸집을 단숨에 양단해 버렸다. 얼음에서 빠져나온 베아트리체가 눈꽃을 흩뿌려 일행을 치유하는 사이, 필립스가 무너져 내린 거인의 잔해에 양손을 뻗었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"예전처럼, 감각을 살려볼까.\""
+          },
+          {
+            "type": "narration",
+            "text": "시퍼런 청염이 거인의 남은 기력과 생기를 탐욕스럽게 빨아들이며 필립스에게 흡수되었다. 수문장의 수습을 마친 일행의 앞으로, 이제 굳게 닫혀 있던 흑왕성도로 향하는 길이 완전히 열렸다."
+          },
+          {
+            "type": "heading",
+            "text": "여정 종료 시점 주요 기록"
+          },
+          {
+            "type": "result",
+            "text": "신규 스킬 해금: 눈꽃의 치유 (베아트리체 — 얼다바람 응용 치유·진정기)"
+          },
+          {
+            "type": "result",
+            "text": "전투 성과: 흑왕성도 대교 수문장 외눈박이 거인 토벌 및 기력 흡수 (필립스)"
+          },
+          {
+            "type": "result",
+            "text": "현재 위치: 제3번대 야차 권역, 흑왕성도(黑王城都) 진입 직전"
+          },
+          {
+            "type": "result",
+            "text": "확보 단서: 렌 카쿠라의 무기 금창쇄 확인 (라그니스의 강한 탐욕 유발)"
           }
         ]
       },
