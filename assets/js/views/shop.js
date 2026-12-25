@@ -7,13 +7,15 @@ const SHOPS = [
     name: '🐧 까치 상점',
     hours: '오전 9시 ~ 오후 9시',
     wikiPrices: {
-      'fresh-bread': 5, 'magpie-wire': 8, 'blue-feather-earring': 16,
-      'red-ink-bottle': 21, 'magpie-oath-ring': 96
+      'i1': 13,
+      'white-face-mask': 27,
+      'red-feather-charm': 21,
+      'dry-incense-pill': 18,
+      'silent-wax-envelope': 43
     },
-    soldOutWikiIds: ['red-ink-bottle'],
     newItems: [
-      { name: '은실 매듭끈', price: 9 },
-      { name: '새벽길 나침반', price: 24, soldOut: true }
+      { name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', price: 94 },
+      { name: '햇살을 담은 유리병', price: 17 }
     ]
   },
   {
@@ -21,13 +23,15 @@ const SHOPS = [
     name: '🦉 올빼미 상점',
     hours: '오후 9시 ~ 다음 날 오전 4시',
     wikiPrices: {
-      'smoke-bomb': 10, 'night-owl-badge': 22, 'cold-wisp-bottle': 15,
-      'golden-crow-die': 34, 'tenpaoni-tiger-sash': 92
+      'smoke-bomb': 10,
+      'bone-cloak': 32,
+      'worn-moonlight-parchment': 44,
+      'night-owl-badge': 22,
+      'silver-talon-pendant': 89
     },
-    soldOutWikiIds: ['tenpaoni-tiger-sash'],
     newItems: [
-      { name: '잔월의 모래시계', price: 37, soldOut: true },
-      { name: '검푸른 꿈 부적', price: 26 }
+      { name: '자정의 은실', price: 19 },
+      { name: '달그림자 등불', price: 28 }
     ]
   }
 ];
