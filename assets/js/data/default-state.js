@@ -90,7 +90,7 @@ const KARBIN_CRIMSON_ARMOR = {
   desc: '혈류창조로 빚은 카르빈 양식의 적색 갑주. HP +9. 적안의 구슬: 전투 밖에서 한 장면 동안 희미한 열원 탐지 판정 +1. 부러진 적각: 전투당 한 번 번개 피해를 2 줄인다. 침향의 로브: 독·수면 저항 판정 +2.',
   statBonuses: { 체력: 9 }, source: '혈류창조 합성 (행운 10 / 지능 5)'
 };
-const SHADOW_THUNDER_RING = { id: 'shadow-thunder-ring', name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', source: '까치 상점' };
+const SHADOW_THUNDER_RING = { id: 'shadow-thunder-ring', name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', desc: '장착 시 마력 +3 / 민첩 +3.', statBonuses: { 마력: 3, 민첩: 3 }, source: '까치 상점' };
 const CHRISTMAS_CHIME = { id: 'christmas-snow-chime', name: '성탄 눈꽃 풍경', grade: '희귀', slot: '도구', desc: '세션당 한 번, 고요한 종소리로 눈이나 안개 속 아군의 위치를 확인하는 탐색 판정에 +1을 준다.', source: '쿠링스마스 선물상자 개봉 (행운 9)' };
 const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
 const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구","desc":"안개·향기로 인한 환각 저항 판정 +2. 같은 원인에 침향의 로브와 중복 적용하지 않는다."};
@@ -196,7 +196,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 0, shillings: 58, items: [WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 115, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -344,6 +344,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        helmet: SHADOW_THUNDER_RING,
         accessories: [STARLIGHT_SILVER_GLOVES, BLUE_FEATHER_EARRING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브)\n보유 실링의 30%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 300이다.",
