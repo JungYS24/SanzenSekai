@@ -185,7 +185,7 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 4, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
+  yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 0, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
   'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 209, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -283,7 +283,7 @@ export function createDefaultState() {
         "currentHP": 16,
         "blessings": "정복왕과 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
-        "stats": [20, 20, 16, 0, 10, 21],
+        "stats": [20, 20, 16, 0, 14, 21],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
