@@ -85,6 +85,13 @@ const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창
 const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', prefix: '준', grade: '희귀', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
 const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":3},"desc":"공격력 +3. 망령·영체·침식 파편 상대 피해 +4."};
 const SKELETAL_REINS = {"id":"skeletal-horse-reins","name":"해골마의 고삐","prefix":"","grade":"희귀","slot":"사역마/탈것 보조","desc":"해골마를 탈 때 필드 이동·추격·도주 판정 +2."};
+const KARBIN_CRIMSON_ARMOR = {
+  id: 'karbin-crimson-armor', name: '카르빈의 적각 혈갑', grade: '서사', slot: '갑옷',
+  desc: '혈류창조로 빚은 카르빈 양식의 적색 갑주. HP +9. 적안의 구슬: 전투 밖에서 한 장면 동안 희미한 열원 탐지 판정 +1. 부러진 적각: 전투당 한 번 번개 피해를 2 줄인다. 침향의 로브: 독·수면 저항 판정 +2.',
+  statBonuses: { 체력: 9 }, source: '혈류창조 합성 (행운 10 / 지능 5)'
+};
+const SHADOW_THUNDER_RING = { id: 'shadow-thunder-ring', name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', source: '까치 상점' };
+const CHRISTMAS_CHIME = { id: 'christmas-snow-chime', name: '성탄 눈꽃 풍경', grade: '희귀', slot: '도구', desc: '세션당 한 번, 고요한 종소리로 눈이나 안개 속 아군의 위치를 확인하는 탐색 판정에 +1을 준다.', source: '쿠링스마스 선물상자 개봉 (행운 9)' };
 const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
 const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구","desc":"안개·향기로 인한 환각 저항 판정 +2. 같은 원인에 침향의 로브와 중복 적용하지 않는다."};
 const INCENSE_PILLS = {"id":"dry-incense-pill","name":"메마른 침향 환약","prefix":"","grade":"희귀","slot":"소모품","desc":"전투 밖에서 1알을 복용하면 최대 HP와 마력의 40%를 각각 회복하고, 가벼운 피로 또는 출혈 1개를 해소한다. 회복량은 내림한다."};
@@ -185,14 +192,14 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 0, shillings: 88, items: [WHITE_FINE_SCREW,SNOWFLAKE_BELL, ASH_STAINED_HANDKERCHIEF, COMMON_WEAPONS.find(item => item.name === '죽음의 낫'), THREAD_AND_NEEDLE, { ...RED_INK_BOTTLE, quantity: 2 }, MAGPIE_OATH_RING, ONI_HORN, RED_EYE_ORB, INCENSE_ROBE, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, RED_FANG] },
-  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 209, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 0, shillings: 58, items: [WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 115, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 529, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [BLUE_BONE_CHEST] },
   'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -228,12 +235,13 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, armor, legs, familiar, stand, accessories = [], stats, ...rest } = details;
+  const { weapon, subWeapon, armor, legs, familiar, stand, helmet, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
   if (subWeapon) equipment.subWeapon = toEquipmentSlot(subWeapon);
   if (armor) equipment.armor = toEquipmentSlot(armor);
+  if (helmet) equipment.helmet = toEquipmentSlot(helmet);
   if (legs) equipment.legs = toEquipmentSlot(legs);
   if (familiar) equipment.familiar = toEquipmentSlot(familiar);
   if (stand) equipment.stand = { ...createEmptySlot(), ...stand };
@@ -277,7 +285,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
         "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
-        armor: PLATINUM_ARMOR,
+        armor: KARBIN_CRIMSON_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.",
         "currentHP": 16,
@@ -293,6 +301,7 @@ export function createDefaultState() {
         "blessings": "뇌왕과 환신의 가호",
         "weapon": KARBIN_SPEAR,
         subWeapon: GOLDEN_ROD,
+        helmet: SHADOW_THUNDER_RING,
         "accessories": [BLUE_FEATHER_EARRING],
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
         "stats": [
@@ -498,6 +507,14 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      INCENSE_ROBE,
+      RED_EYE_ORB,
+      ONI_HORN,
+      RED_INK_BOTTLE,
+      ASH_STAINED_HANDKERCHIEF,
+      SNOWFLAKE_BELL,
+      KARBIN_CRIMSON_ARMOR,
+      SHADOW_THUNDER_RING,
       CHRISTMAS_BELL,
       CHRISTMAS_SUGAR_RIBBON,
       LITTLE_DEVIL_BADGE,
