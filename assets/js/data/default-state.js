@@ -157,6 +157,7 @@ const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 
 const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
 const CHRISTMAS_COOKIE = {"id":"kuringsmas-cinnamon-cookie","name":"성탄 계피 과자","grade":"일반","slot":"소모품","desc":"별 모양 계피 과자. 전투 밖에서 먹으면 HP를 3 회복한다.","source":"쿠링스마스 선물상자 개봉 (행운 5)"};
 const WINTER_STAR_FEATHER = {"id":"winter-star-feather","name":"성탄별의 은빛 깃","prefix":"초","grade":"희귀","slot":"소모품","desc":"눈처럼 차가운 은빛 깃털. 사용하면 추위나 눈보라 속에서 길을 찾는 탐색 판정 1회에 +2를 받는다.","source":"쿠링스마스 선물상자 개봉 (행운 11)"};
+const CRUMPLED_CHRISTMAS_TAG = { id: 'crumpled-christmas-tag', name: '구겨진 성탄 선물표', grade: '일반', slot: '재료', desc: '붉은 끈이 달린 작은 종이표. 번진 잉크 사이로 성탄 인사가 희미하게 남아 있다.', source: '쿠링스마스 선물상자 개봉 (행운 2)' };
 const CHRISTMAS_SUGAR_RIBBON = { id: 'christmas-sugar-ribbon', name: '성탄 설탕 리본', grade: '일반', slot: '소모품', desc: '성탄 장식을 닮은 달콤한 사탕. 전투 밖에서 먹으면 HP를 8 회복한다.', source: '쿠링스마스 선물상자 개봉 (행운 4)' };
 const CHRISTMAS_PINE_CANDLE = { id: 'christmas-pine-candle', name: '성탄 솔향 초', prefix: '준', grade: '희귀', slot: '소모품', desc: '솔향이 나는 작은 양초. 불을 밝히면 한 장면 동안 주변을 은은하게 비춘다.', source: '쿠링스마스 선물상자 개봉 (행운 7)' };
 const MELTED_STAR_CANDY = { id: 'melted-star-candy', name: '녹아내린 별사탕 방울', grade: '일반', slot: '소모품' };
@@ -476,7 +477,9 @@ export function createDefaultState() {
       createFirstPlayer('beatrice', '베아트리체', {
         blessings: '명왕의 가호',
         skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.',
-        inventory: [BLUE_RELIQUARY_DAGGER, JUBIN_REWARD, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        subWeapon: BLUE_RELIQUARY_DAGGER,
+        accessories: [JUBIN_REWARD],
+        inventory: [CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -505,7 +508,7 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
@@ -523,6 +526,7 @@ export function createDefaultState() {
       SHADOW_THUNDER_RING,
       CHRISTMAS_BELL,
       CHRISTMAS_SUGAR_RIBBON,
+      CRUMPLED_CHRISTMAS_TAG,
       LITTLE_DEVIL_BADGE,
       REINDEER_BOOTS,
       { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
