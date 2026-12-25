@@ -194,7 +194,7 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 9, experience: 20, remainingStatPoints: 0, shillings: 58, items: [WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 58, items: [WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 115, items: [KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -204,7 +204,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 204, items: [CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 6, experience: 70, remainingStatPoints: 6, shillings: 52, items: [CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 52, items: [CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -292,7 +292,7 @@ export function createDefaultState() {
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.",
         "currentHP": 16,
-        "blessings": "정복왕과 마신의 지정 가호",
+        "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
         "stats": [20, 20, 16, 0, 14, 21],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
@@ -327,7 +327,7 @@ export function createDefaultState() {
         armor: PLATINUM_ARMOR,
         subWeapon: BLUE_RELIQUARY_DAGGER,
         "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]",
-        "blessings": "정복왕과 화신의 가호",
+        "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "accessories": [FIRE_HEART, RED_FEATHER_CHARM, SILVER_TALON_PENDANT],
         "stats": [11, 10, 15, null, 10, 14]
@@ -3255,6 +3255,118 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "서사 단서 — 이카투스와 클로비스의 관계 및 과거 인연 확인. 혼자 짊어지려 하지 말고 곁의 이들과 짐을 나누라는 조언 확보."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-blood-pact-oracle",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "잔혹하고 거대한 신탁",
+        "date": "여신력 1788년 1월 11일 점심",
+        "participants": [
+          "필립스 프리오",
+          "얄다바오트(얄타퀴드)"
+        ],
+        "cast": [
+          "복왕 (사신마 · 칠황 최고의 자리에 군림하는 자)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 진리의 푸르른 공간"
+          },
+          {
+            "type": "heading",
+            "text": "1. 진리의 공간과 청염의 새"
+          },
+          {
+            "type": "narration",
+            "text": "어둠도 소란도 닿지 않는 아득한 경계, 진리의 푸르른 공간 한가운데서 필립스 프리오와 얄다바오트가 눈을 떴다. 발아래 펼쳐진 시퍼런 수면과 맑은 정적 속에서, 두 사람의 손등 위 검은 인장이 청염(靑炎)의 파동에 화답하며 고동쳤다."
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스 프리오: “얄바타오트, 우리는 나아가야한다. 진리로.”"
+          },
+          {
+            "type": "dialogue",
+            "text": "얄타: \"...불쾌한 청색과... 네놈이냐...\""
+          },
+          {
+            "type": "narration",
+            "text": "곧이어 공간을 찢고 푸르게 불타는 새 한 마리가 급강하 공격을 가해 왔으나, 두 사람은 지체 없이 맞섰다. 얄다바오트가 적혈포식으로 새의 본체를 집어삼켰고, 필립스 프리오는 오러를 응용한 검기로 흩어진 청염을 손바닥 안으로 온전히 회수했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 복왕(사신마)의 현현과 사언(死言)"
+          },
+          {
+            "type": "narration",
+            "text": "불꽃을 취한 두 사람의 행동에 진리의 공간이 진동하며, 호탕하고 압도적인 음성이 허공을 메웠다."
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “하하하……! 필립스…… 그래…… 그 야망이다! 모름지기 그래야 짐의 사도(使徒)를 칭할 수가 있지!”"
+          },
+          {
+            "type": "narration",
+            "text": "푸르른 불꽃들이 응집하며 형상을 축조했다. 안면 절반을 청마(靑魔)에게 잠식당한 채, 스스로 사신마(神魔)의 작위이자 칠황 최고의 자리에서 단 한 번도 내려온 적 없는 자가 모습을 드러낸 것이다."
+          },
+          {
+            "type": "narration",
+            "text": "복왕은 먼저 필립스에게 엄숙한 사언(死言)을 전했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “사언을 전하지, 필립스. 그대의 반려인은 마지막 순간까지 지조를 지켰도다……. 그녀는 그 악마의 아이를, 삼천(三千)의 가장 안전하고도 가장 위험한 곳에 남겨 두었지…….”"
+          },
+          {
+            "type": "narration",
+            "text": "필립스는 그저 잃어버린 아내와 아이를 되찾고자 하는 순수한 염원만을 조용히 다잡았다. 이어 복왕은 얄다바오트를 향해 그의 숙원을 물으며, 두 사람을 향해 거역할 수 없는 선언을 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 혈맹신탁(血盟神託)과 진리의 본질"
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “복왕의 사도는 그대들 단 둘뿐…… 여태까지의 서사가 어찌되었건, 둘은 서로를 믿으라. 이제부터 둘은 형제가 되어 가는 것이다. 고대신의 이름 아래…… 그리고 본좌의 이름 아래…… 피의 맹세를 맺으리라.”"
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 손바닥 안 청염과 얄다바오트 뱃속의 불씨, 그리고 두 사람의 검은 인장이 일제히 타오르며 수면 위에 거대한 맹세의 문양이 피어올랐다. 두 사람은 복왕의 앞에서 혈맹신탁을 맺고, 함께 진리를 찾아낼 것을 굳게 약조했다."
+          },
+          {
+            "type": "narration",
+            "text": "마지막으로 복왕은 자신이 아는 진리를 들려주며 여담을 갈무리했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “삼천의 모든 서사는 하나의 거대한 껍데기에 불과하며, 끝을 맺지 못한 기억의 잔재들이 서로를 조르며 버티는 곳이지……. 거짓된 껍데기를 깨고 잊힌 서사의 마지막 문장을 직접 써 내려가는 자만이, 비로소 이 반복되는 진리의 감옥을 찢고 나갈 수 있다.”"
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 보상 내역"
+          },
+          {
+            "type": "result",
+            "text": "칭호 / 가호 정식 승격: 정복왕의 가호 ➔ 복왕의 혈맹사도 (필립스 프리오 · 얄다바오트)"
+          },
+          {
+            "type": "result",
+            "text": "서약 및 관계: 필립스와 얄다바오트는 복왕의 단 둘뿐인 사도이자 피로 맺어진 형제로서, 혈맹신탁 아래 함께 진리를 찾기로 약조함"
+          },
+          {
+            "type": "result",
+            "text": "필립스의 반려인(메피스타)은 마지막까지 지조를 지켰으며, 악마의 아이를 삼천의 가장 안전하고도 가장 위험한 곳에 남겨 두었음"
+          },
+          {
+            "type": "result",
+            "text": "필립스의 의지: 화신을 배반하는 것이 아닌, 오직 아내와 아이를 되찾는 것을 목표로 삼음"
+          },
+          {
+            "type": "result",
+            "text": "진리의 본질: 삼천의 모든 서사는 끝을 맺지 못한 기억의 잔재이며, 마지막 문장을 직접 써 내려가는 자만이 감옥에서 벗어날 수 있음"
           }
         ]
       }
