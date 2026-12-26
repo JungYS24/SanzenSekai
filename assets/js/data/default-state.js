@@ -136,6 +136,7 @@ const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시�
 const STARLIGHT_SILVER_GLOVES = { id: 'starlight-silver-gloves', name: '별빛을 품은 은장갑 (星光銀)', prefix: '초', grade: '희귀', slot: '장신구', desc: '밤길의 등불 — 어두운 곳에서 장갑을 가볍게 쥐면 손끝에서 희미한 별빛이 새어 나와 주변을 밝힌다. 행운 +2.', statBonuses: { 행운: 2 } };
 
 const HALF_BURNT_TALISMANS = { id: 'half-burnt-talisman-bundle', name: '반쯤 탄 부적 뭉치', slot: '재료', desc: '가장자리가 그을렸지만 일부 문양이 남아 있는 부적 묶음.' };
+const BONE_BLOOD_OATH_RING = { id: 'bone-blood-oath-ring', name: '갑골 혈맹 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양을 지우고 붉은 갑골문을 새긴 반지. 장착 시 세션당 1회, 혈흔이나 혈속성 술식의 흔적을 탐색하거나 혈계 계약의 위반 단서를 조사하는 판정에 +4를 받는다.', source: '혈성주조 (지능 8 / 행운 6)' };
 const MAGPIE_OATH_RING = { id: 'magpie-oath-ring', name: '까치의 맹세 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양이 새겨진 반지. 착용 시 세션당 1회, 상대와 직접 맺은 약속의 이행을 협상하거나 위반의 단서를 조사하는 판정에 +3을 받는다.' };
 
 const FADED_BROOCH = {"id":"faded-silver-brooch","name":"빛바랜 백은 브로치","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
@@ -223,7 +224,7 @@ const RUSTED_IRON_HORN = {"id":"rusted-iron-horn","name":"녹슨 쇠뿔","prefix
 
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 8, items: [ASHED_ABYSS_SEAL, DULL_ABYSS_SHARD, VIOLET_BLOODSTONE, CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 8, items: [BONE_BLOOD_OATH_RING, DULL_ABYSS_SHARD, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 500, items: [KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -279,7 +280,7 @@ function createFirstPlayer(id, name, details = {}) {
   if (familiar) equipment.familiar = toEquipmentSlot(familiar);
   if (stand) equipment.stand = { ...createEmptySlot(), ...stand };
   accessories.forEach((item, index) => {
-    equipment[`acc${index + 1}`] = toEquipmentSlot(item);
+    if (item) equipment[`acc${index + 1}`] = toEquipmentSlot(item);
   });
   return createCharacter({
     id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
@@ -317,7 +318,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
-        "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
+        "accessories": [null, BONE_CLOAK, BONE_SEAL],
         armor: KARBIN_CRIMSON_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.",
@@ -548,6 +549,8 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      ASHED_ABYSS_SEAL,
+      VIOLET_BLOODSTONE,
       AURORA_WAVE_CLOAK,
       BEAR_CONSTELLATION_GLOVES,
       AURORA_CHIME_CANDLE,
