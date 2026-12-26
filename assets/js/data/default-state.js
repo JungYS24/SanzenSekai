@@ -225,7 +225,7 @@ const RUSTED_IRON_HORN = {"id":"rusted-iron-horn","name":"녹슨 쇠뿔","prefix
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 8, items: [DULL_ABYSS_SHARD, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, OFFICIAL_PASS, FRESH_BREAD] },
-  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 500, items: [KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
@@ -333,8 +333,8 @@ export function createDefaultState() {
         skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
-        "weapon": KARBIN_SPEAR,
-        subWeapon: GOLDEN_ROD,
+        weapon: GOLDEN_SPEAR_CHAIN,
+        subWeapon: KARBIN_SPEAR,
         helmet: SHADOW_THUNDER_RING,
         "accessories": [BLUE_FEATHER_EARRING],
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
@@ -524,7 +524,6 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('ragnis', '라그니스', {
-        weapon: GOLDEN_SPEAR_CHAIN,
         accessories: [BEAR_CONSTELLATION_GLOVES],
         skills: '청염 파도\n상급 청염 광역기 · MP 12\n푸르게 타는 아지랑이를 전방 부채꼴로 퍼뜨려 범위 안의 적 모두에게 청염 피해를 준다. 적중한 적은 다음 턴 시작에 잔불 피해 2를 받는다.',
         blessings: '불타 사라진 흔적',
