@@ -152,6 +152,8 @@ const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', gr
 
 const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 별빛 브로치', prefix: '초', grade: '희귀', slot: '장신구', desc: '성탄 별빛을 머금어 은은하게 빛나는 브로치.', source: '쿠링스마스 선물상자 개봉 (행운 14)' };
 const UNRAVELED_WOOL_SOCKS = { id: 'unraveled-wool-socks', name: '풀어진 털실 양말', grade: '일반', slot: '신발', desc: '장착 시 행운 +1.', statBonuses: { 행운: 1 }, source: '쿠링스마스 선물상자 개봉 (행운 3)' };
+const BEAR_CONSTELLATION_GLOVES = { id: 'bear-constellation-gloves', name: '아기곰자리 털장갑', prefix: '준', grade: '희귀', slot: '장신구', desc: '아기곰자리 자수가 놓인 털장갑. 추위로 손이 굳는 상황에서 손놀림 관련 민첩 판정 +1.' };
+const AURORA_CHIME_CANDLE = { id: 'aurora-chime-candle', name: '오로라 종소리 촛불', grade: '희귀', slot: '소모품·특수', desc: '불을 붙이면 오로라빛과 작은 종소리가 퍼진다. 한 장면 동안 눈보라나 안개 속에서 길 찾기 판정 1회에 +2. 사용 후 소모된다.' };
 const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 선물상자', grade: '서사', slot: '상자', desc: '쿠링스마스를 기념해 받은 선물상자.' };
 
 const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
@@ -291,7 +293,7 @@ export function createDefaultState() {
         "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
         armor: KARBIN_CRIMSON_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.",
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
@@ -327,7 +329,7 @@ export function createDefaultState() {
       createFirstPlayer('phillips-prio', '필립스 프리오', {
         armor: PLATINUM_ARMOR,
         subWeapon: BLUE_RELIQUARY_DAGGER,
-        "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]",
+        "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]\n\n청염의 잔화\n중급 청염 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "accessories": [FIRE_HEART, RED_FEATHER_CHARM, SILVER_TALON_PENDANT],
@@ -336,7 +338,7 @@ export function createDefaultState() {
       createFirstPlayer('bloesar', '블뢰사르', {
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
-        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.",
+        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n백설병의 돌격\n중급 소환형 공격 · 빙속성 · MP 7\n눈과 냉기로 빚은 하얀 병사 하나를 소환한다. 병사는 지정한 적에게 몸을 던져 빙속성 피해를 입힌 뒤 흩어진다.",
         "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "천왕과 검신의 가호",
@@ -375,7 +377,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('aslan', '아스란', {
         armor: PLATINUM_ARMOR,
-        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
         "currentHP": 10,
         "blessings": "뇌왕과 기신의 지정 가호",
         "weapon": GOLDEN_APOCALYPSE,
@@ -410,7 +412,7 @@ export function createDefaultState() {
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER, REINDEER_BOOTS],
-        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.",
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.",
         "stats": [20, 15, 17, 4, 16, 0],
         "purpose": "즐기기 위해서."
       }),
@@ -470,22 +472,22 @@ export function createDefaultState() {
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
           helmet: toEquipmentSlot(WHITE_MASK)
         },
-        skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.",
+        skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.",
         shillings: 1,
         inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
         blessings: '명왕의 가호',
-        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n냉안 (패시브)\n빙속성 · HP +13\n냉기의 시야에 들어온 취약 상태의 적에게 종종 동상을 부여한다. 상대의 공격 직후 피해 주사위를 굴려 카운터 판정을 한다.',
+        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (패시브)\n빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 동상에 걸린 적이 자신을 공격하면 피해 처리 직후 피해 주사위를 굴려 카운터를 판정한다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD],
         inventory: [CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
-        currentHP: 39,
-        maxHP: 39,
+        currentHP: 41,
+        maxHP: 41,
         combatAttack: 9,
         level: 3,
         experience: 30,
@@ -494,8 +496,10 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('ragnis', '라그니스', {
+        accessories: [BEAR_CONSTELLATION_GLOVES],
+        skills: '청염 파도\n상급 청염 광역기 · MP 12\n푸르게 타는 아지랑이를 전방 부채꼴로 퍼뜨려 범위 안의 적 모두에게 청염 피해를 준다. 적중한 적은 다음 턴 시작에 잔불 피해 2를 받는다.',
         blessings: '불타 사라진 흔적',
-        inventory: [YALDABAOTH_REWARD, OMINOUS_CHEST].map(item => ({ ...item, quantity: 1 })),
+        inventory: [YALDABAOTH_REWARD, OMINOUS_CHEST, AURORA_CHIME_CANDLE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/ragnis.webp',
         role: '푸른 아지랑이',
         symbol: '🔷',
@@ -509,13 +513,15 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      BEAR_CONSTELLATION_GLOVES,
+      AURORA_CHIME_CANDLE,
       UNRAVELED_WOOL_SOCKS,
       INCENSE_ROBE,
       RED_EYE_ORB,
