@@ -201,6 +201,10 @@ const SHUGEN_RAG_CHARM = {"id":"shugen-rag-charm","name":"슈겐 누더기 부�
 const UNDERWORLD_ROYAL_SEAL_FRAGMENT = {"id":"underworld-royal-seal-fragment","name":"명왕의 인장 조각","prefix":"초","grade":"희귀","slot":"재료·단서","desc":"명왕의 문장이 일부 남은 조각. 나락의 봉인이나 문장을 해석하는 판정에 +2."};
 const VIOLET_AFTERGLOW_RING = {"id":"violet-afterglow-ring","name":"보랏빛 잔광 반지","prefix":"초","grade":"희귀","slot":"장신구","desc":"장착 시 마력 +2.","statBonuses":{"마력":2}};
 const VIOLET_BLOODSTONE = {"id":"violet-bloodstone","name":"보랏빛 혈괴석","prefix":"","grade":"희귀","slot":"재료","desc":"피가 굳어 만들어진 보랏빛 광석. 혈속성 장비를 제작하거나 수복하는 데 쓰인다."};
+const AURORA_WAVE_STAR_LAMP = { id: 'aurora-wave-star-lamp', name: '유화선파(油畫線波) 별등', prefix: '초', grade: '희귀', slot: '도구', desc: '물결처럼 번지는 별빛으로 한 장면 동안 주변을 밝힌다. 세션당 한 번, 어둠이나 안개 속 탐색 판정에 +2.' };
+const BELL_HAIRPIN = { id: 'bell-hairpin', name: '방울 머리핀', grade: '일반', slot: '장신구', desc: '걸음을 옮길 때마다 작은 방울이 울리는 머리핀.' };
+const ASHED_ABYSS_SEAL = { id: 'ashed-abyss-seal', name: '바스러진 나락 봉인편', grade: '일반', slot: '잡동사니', desc: '손끝에서 재처럼 부서지는 봉인 조각.', source: '나락의 궤짝 개봉 (행운 1)' };
+const DULL_ABYSS_SHARD = { id: 'dull-abyss-shard', name: '빛바랜 나락 결정', prefix: '준', grade: '희귀', slot: '재료', desc: '희미한 보랏빛이 남은 결정. 혈속성 장비 수복에 쓸 수 있다.', source: '나락의 궤짝 개봉 (행운 4)' };
 const ABYSS_LOOT_CHEST = {"id":"abyss-loot-chest","name":"나락의 궤짝","prefix":"준","grade":"서사","slot":"상자","desc":"나락의 봉인이 새겨진 궤짝. 하나씩 개봉하며 내용물은 행운 판정으로 정해진다."};
 const KIDNAPPER_FANG = {"id":"kidnapper-fang","name":"키드내퍼 송곳니","prefix":"","grade":"희귀","slot":"재료","desc":"휘어진 송곳니. 관통력을 살리는 무기나 마법 도구의 재료로 쓸 수 있다."};
 const HEAVY_GOLD_POUCH = {"id":"heavy-gold-pouch","name":"묵직한 금화 주머니","prefix":"","grade":"희귀","slot":"재화 주머니","desc":"금화가 든 묵직한 주머니. 열기 전까지 금액은 미확인 상태다."};
@@ -219,18 +223,18 @@ const RUSTED_IRON_HORN = {"id":"rusted-iron-horn","name":"녹슨 쇠뿔","prefix
 
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 58, items: [VIOLET_BLOODSTONE, { ...ABYSS_LOOT_CHEST, quantity: 2 }, CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 8, items: [ASHED_ABYSS_SEAL, DULL_ABYSS_SHARD, VIOLET_BLOODSTONE, CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [KIDNAPPER_FANG, HEAVY_GOLD_POUCH, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 102, items: [HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 152, items: [BELL_HAIRPIN, HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
   'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 8, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, REINDEER_BOOTS, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -434,7 +438,7 @@ export function createDefaultState() {
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": KARBIN_GAUNTLETS,
-        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER, REINDEER_BOOTS],
+        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.",
         "stats": [20, 15, 17, 4, 16, 0],
         "purpose": "즐기기 위해서."
@@ -537,7 +541,7 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis', 'aslan'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis', 'aslan', 'raphaela'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
@@ -560,7 +564,6 @@ export function createDefaultState() {
       CHRISTMAS_SUGAR_RIBBON,
       CRUMPLED_CHRISTMAS_TAG,
       LITTLE_DEVIL_BADGE,
-      REINDEER_BOOTS,
       { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
       { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
       { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
