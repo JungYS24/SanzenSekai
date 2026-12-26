@@ -7,15 +7,15 @@ const SHOPS = [
     name: '🐧 까치 상점',
     hours: '오전 9시 ~ 오후 9시',
     wikiPrices: {
-      'i1': 13,
-      'white-face-mask': 27,
-      'red-feather-charm': 21,
-      'dry-incense-pill': 18,
-      'silent-wax-envelope': 43
+      'fresh-bread': 5,
+      'magpie-wire': 8,
+      'blue-feather-earring': 16,
+      'christmas-sugar-ribbon': 12,
+      'repose-oath-armor': 93
     },
     newItems: [
-      { name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', price: 94 },
-      { name: '햇살을 담은 유리병', price: 17 }
+      { name: '솔바람 매듭', price: 16 },
+      { name: '황동 해시계', price: 29 }
     ]
   },
   {
@@ -23,15 +23,15 @@ const SHOPS = [
     name: '🦉 올빼미 상점',
     hours: '오후 9시 ~ 다음 날 오전 4시',
     wikiPrices: {
-      'smoke-bomb': 10,
-      'bone-cloak': 32,
-      'worn-moonlight-parchment': 44,
-      'night-owl-badge': 22,
-      'silver-talon-pendant': 89
+      'red-ink-bottle': 21,
+      'golden-crow-die': 34,
+      'cold-wisp-bottle': 15,
+      'silent-wax-envelope': 43,
+      'tenpaoni-tiger-sash': 92
     },
     newItems: [
-      { name: '자정의 은실', price: 19 },
-      { name: '달그림자 등불', price: 28 }
+      { name: '밤안개 유리병', price: 20 },
+      { name: '월식의 초침', price: 36 }
     ]
   }
 ];
