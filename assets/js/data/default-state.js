@@ -154,6 +154,8 @@ const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 �
 const UNRAVELED_WOOL_SOCKS = { id: 'unraveled-wool-socks', name: '풀어진 털실 양말', grade: '일반', slot: '신발', desc: '장착 시 행운 +1.', statBonuses: { 행운: 1 }, source: '쿠링스마스 선물상자 개봉 (행운 3)' };
 const BEAR_CONSTELLATION_GLOVES = { id: 'bear-constellation-gloves', name: '아기곰자리 털장갑', prefix: '준', grade: '희귀', slot: '장신구', desc: '아기곰자리 자수가 놓인 털장갑. 추위로 손이 굳는 상황에서 손놀림 관련 민첩 판정 +1.' };
 const AURORA_CHIME_CANDLE = { id: 'aurora-chime-candle', name: '오로라 종소리 촛불', grade: '희귀', slot: '소모품·특수', desc: '불을 붙이면 오로라빛과 작은 종소리가 퍼진다. 한 장면 동안 눈보라나 안개 속에서 길 찾기 판정 1회에 +2. 사용 후 소모된다.' };
+const SNOWMAN_WAX_BUTTON = { id: 'snowman-wax-button', name: '눈사람 촛농 단추', grade: '일반', slot: '잡동사니', desc: '눈사람 장식에서 떨어진 촛농 단추.' };
+const AURORA_WAVE_CLOAK = { id: 'aurora-wave-cloak', name: '유화선파(油畫線波) 망토', prefix: '준', grade: '서사', slot: '날개', desc: '민첩 +3. 민첩 수치에 따라 치명타율이 증가한다.', statBonuses: { 민첩: 3 } };
 const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 선물상자', grade: '서사', slot: '상자', desc: '쿠링스마스를 기념해 받은 선물상자.' };
 
 const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
@@ -203,9 +205,9 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 110, items: [CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 216, items: [CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 102, items: [MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 182, items: [GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
   'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 8, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -240,7 +242,7 @@ const FIRST_PLAYER_SYMBOLS = {
 
 // 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
 function createFirstPlayer(id, name, details = {}) {
-  const { weapon, subWeapon, armor, legs, familiar, stand, helmet, boots, accessories = [], stats, ...rest } = details;
+  const { weapon, subWeapon, armor, legs, familiar, stand, helmet, boots, wings, accessories = [], stats, ...rest } = details;
   const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
   const equipment = createEmptyEquip();
   if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
@@ -248,6 +250,7 @@ function createFirstPlayer(id, name, details = {}) {
   if (armor) equipment.armor = toEquipmentSlot(armor);
   if (helmet) equipment.helmet = toEquipmentSlot(helmet);
   if (boots) equipment.boots = toEquipmentSlot(boots);
+  if (wings) equipment.wings = toEquipmentSlot(wings);
   if (legs) equipment.legs = toEquipmentSlot(legs);
   if (familiar) equipment.familiar = toEquipmentSlot(familiar);
   if (stand) equipment.stand = { ...createEmptySlot(), ...stand };
@@ -376,6 +379,7 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
+        wings: AURORA_WAVE_CLOAK,
         armor: PLATINUM_ARMOR,
         "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
         "currentHP": 10,
@@ -513,13 +517,14 @@ export function createDefaultState() {
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis', 'aslan'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      AURORA_WAVE_CLOAK,
       BEAR_CONSTELLATION_GLOVES,
       AURORA_CHIME_CANDLE,
       UNRAVELED_WOOL_SOCKS,
