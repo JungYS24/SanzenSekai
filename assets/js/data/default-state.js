@@ -304,6 +304,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('hermes', '헤르메스', {
+        purpose: "거대 비행선을 만드는 것",
         skills: "크래프트\n중급 전문기술\n아이템 재료를 조합해 상위 아이템이나 장비를 제작한다. 시그 싱과의 공예를 통해 마법공학 장치와 비행장치의 설계·제작에 응용할 수 있게 됐다.",
         legs: STEAM_BOOSTER_LEG,
         "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
@@ -330,6 +331,7 @@ export function createDefaultState() {
         "statMethod": "D20 굴리기"
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
+        purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
         skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
@@ -355,6 +357,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: BLUE_RELIQUARY_DAGGER,
         "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.",
@@ -375,6 +378,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        purpose: "거대한 은행을 설립하고 막대한 부를 쌓는 것",
         helmet: SHADOW_THUNDER_RING,
         accessories: [STARLIGHT_SILVER_GLOVES, BLUE_FEATHER_EARRING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
@@ -384,6 +388,7 @@ export function createDefaultState() {
         "stats": [29, 22, 9, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        purpose: "찬란한 그믐달을 다시 보는 것",
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
         inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...ARCANA_DECK, quantity: 1 }],
@@ -407,7 +412,7 @@ export function createDefaultState() {
         armor: PLATINUM_ARMOR,
         "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
         "currentHP": 10,
-        "blessings": "뇌왕과 기신의 지정 가호",
+        "blessings": "뇌왕신탁 / 기신 지정가호",
         "weapon": GOLDEN_APOCALYPSE,
         "subWeapon": ORACLE_BONE_TABLET,
         "stats": [
@@ -475,6 +480,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
+        purpose: "상왕님의 명에 따라, 귀인을 돕고 삼천을 구하는 것",
         armor: PLATINUM_ARMOR,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.",
         "blessings": "천왕 신탁 / 투신 신탁",
@@ -506,7 +512,8 @@ export function createDefaultState() {
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
-        blessings: '명왕의 가호',
+        purpose: "명왕님의 명을 따라 삼천의 종막을 걷는 것",
+        blessings: "개척왕의 가호",
         skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (패시브)\n빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 동상에 걸린 적이 자신을 공격하면 피해 처리 직후 피해 주사위를 굴려 카운터를 판정한다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD],
@@ -524,9 +531,10 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('ragnis', '라그니스', {
+        purpose: "아지랑이 완전 부활, 만용스러운 귀인놈들을 재로 만들어버리는 것",
         accessories: [BEAR_CONSTELLATION_GLOVES],
         skills: '청염 파도\n상급 청염 광역기 · MP 12\n푸르게 타는 아지랑이를 전방 부채꼴로 퍼뜨려 범위 안의 적 모두에게 청염 피해를 준다. 적중한 적은 다음 턴 시작에 잔불 피해 2를 받는다.',
-        blessings: '불타 사라진 흔적',
+        blessings: "모든 신들의 미움을 받는 이",
         inventory: [YALDABAOTH_REWARD, OMINOUS_CHEST, AURORA_CHIME_CANDLE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/ragnis.webp',
         role: '푸른 아지랑이',
