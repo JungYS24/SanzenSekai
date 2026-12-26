@@ -225,7 +225,7 @@ const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 8, items: [ASHED_ABYSS_SEAL, DULL_ABYSS_SHARD, VIOLET_BLOODSTONE, CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [KIDNAPPER_FANG, HEAVY_GOLD_POUCH, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 500, items: [KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -1014,7 +1014,8 @@ export function createDefaultState() {
       {
         "id": "act-1-chapter-0-road-to-karbin",
         "category": "main",
-        "act": "1막",
+        "act": "1막 흩어지는 별들",
+        "actComplete": true,
         "chapterNumber": 0,
         "chapter": "제1막 0장",
         "date": "여신력 1788년 1월 3일",
@@ -1091,7 +1092,8 @@ export function createDefaultState() {
       {
         "id": "act-1-chapter-1-empty-bone-throne",
         "category": "main",
-        "act": "1막",
+        "act": "1막 흩어지는 별들",
+        "actComplete": true,
         "chapterNumber": 1,
         "chapter": "제1막 1장",
         "session": "빈 골좌와 남겨진 사명",
@@ -1200,7 +1202,8 @@ export function createDefaultState() {
       {
         "id": "act-1-chapter-2-gandar-red-lightning",
         "category": "main",
-        "act": "1막",
+        "act": "1막 흩어지는 별들",
+        "actComplete": true,
         "chapterNumber": 2,
         "chapter": "제1막 2장",
         "date": "여신력 1788년 1월 5일",
@@ -1334,7 +1337,8 @@ export function createDefaultState() {
       {
         "id": "act-1-chapter-3-thunder-god-talk",
         "category": "main",
-        "act": "1막",
+        "act": "1막 흩어지는 별들",
+        "actComplete": true,
         "chapterNumber": 3,
         "chapter": "제1막 3장",
         "session": "뇌신대담",
@@ -1440,7 +1444,8 @@ export function createDefaultState() {
       {
         "id": "act-1-chapter-4-white-dial",
         "category": "main",
-        "act": "1막",
+        "act": "1막 흩어지는 별들",
+        "actComplete": true,
         "chapterNumber": 4,
         "chapter": "제1막 4장",
         "session": "백색 다이얼",
@@ -1631,6 +1636,113 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "백궁 앞 삼천의 거리를 짓누르던 숨 막히는 절망의 정적을 깨뜨리며, 어둠이 깔린 멀리서부터 묵직하고 규칙적인 말발굽 소리가 밤공기를 가르며 울려 퍼졌다. 침향의 잔향과 서늘한 밤안개 사이로, 칠흑 같은 어둠을 그대로 빚어 놓은 듯한 검은 말들이 이끄는 마차들의 윤곽이 하나둘씩 선명하게 드러났다. 등불조차 없이 어둠을 가르고 다가오는 그 기묘한 행렬이 속도를 늦추며, 절망에 잠긴 일행의 눈앞으로 마침내 당도했다."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-5-abyss-banquet",
+        "category": "main",
+        "act": "1막 흩어지는 별들",
+        "actComplete": true,
+        "chapterNumber": 5,
+        "chapter": "제1막 5장",
+        "session": "나락의 만찬",
+        "date": "2026-12-27",
+        "participants": [
+          "주빈",
+          "이미스",
+          "클로비스",
+          "얄타퀴드",
+          "라파엘라",
+          "블뢰사르",
+          "라피스",
+          "아스란",
+          "필립스",
+          "베아트리체",
+          "렌 카쿠라",
+          "라그니스"
+        ],
+        "cast": [
+          "명왕 슈가 요시히로",
+          "슈나이더 슬렉",
+          "라크네시온"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "배경 — 제5번대 아수라(나락의 눈), 합찬전, 나락의 지하 동굴, 아수라 별채"
+          },
+          {
+            "type": "heading",
+            "text": "1. 검은 마차와 합찬전의 만찬"
+          },
+          {
+            "type": "narration",
+            "text": "칠흑 같은 어둠을 가르고 도착한 검은 마차에 올라탄 귀인 일행은, 마침내 제5번대 아수라의 중심인 나락의 눈에 당도한다."
+          },
+          {
+            "type": "narration",
+            "text": "집사 슈나이더 슬렉의 정중한 안내를 받아 들어선 합찬전에서, 일행은 명왕 슈가 요시히로와 곁의 소악마 라크네시온을 마주한다. 명왕은 귀인들을 반갑게 맞이하며 거무튀튀한 만찬을 대접했고, 5번대 지하에 도사린 침식악귀 ‘키드내퍼’의 토벌을 의뢰한다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 나락의 지하: 침식악귀 ‘키드내퍼’ 토벌"
+          },
+          {
+            "type": "narration",
+            "text": "슈나이더 슬렉의 전이진을 통해 보라색으로 맥동하는 지하 동굴로 내려간 일행은, 썩은 슈겐의 장식들 사이에서 개걸스럽게 웃어 대는 키드내퍼와 조우한다."
+          },
+          {
+            "type": "combat",
+            "text": "결정적 일격: 아스란이 자신의 모든 마력을 쏟아부어 ‘붉은 류(流)’를 키드내퍼의 눈에 폭발시키며 녀석을 실명시키고 기세를 꺾었다."
+          },
+          {
+            "type": "combat",
+            "text": "폭주와 처형: 시야를 잃은 키드내퍼가 「침식의 징표」를 발동하고 모든 마력을 전소하며 무차별 난타를 퍼부었으나, 아카샤의 냉혹한 선고와 함께 얄타퀴드가 녀석의 목을 거칠게 뜯어내며 보랏빛 피 분수와 함께 토벌에 성공한다."
+          },
+          {
+            "type": "result",
+            "text": "귀환과 정산: 합찬전으로 복귀한 일행은 흡족해하는 명왕 요시히로로부터 자신의 펜던트를 포함한 총 21가지의 전리품과 보수를 수여받는다. 명왕은 “침식룡의 둥지는 흑왕성도 아래에 있으나 그니스와 코사키는 알지 못한다”고 답했으며, 인륜(명부)과 갑골왕 바란사가에 대한 단서를 전한 뒤 능이도사를 찾으려면 ‘나가의 숲’으로 가 보라고 조언한다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 별들의 분쟁: 조우, 배신, 그리고 라그니스의 최후"
+          },
+          {
+            "type": "narration",
+            "text": "합찬전에서 전리품을 나누던 바로 그 순간, ‘나락의 눈’ 외벽 너머에서 부스럭거리는 기척과 함께 알 수 없는 귀한 기운이 흘러들어온다. 뒤이어 모습을 드러낸 것은 다름 아닌 베아트리체와 라그니스 일행이었다."
+          },
+          {
+            "type": "narration",
+            "text": "서로의 인연과 목적이 엇갈리는 가운데, 같은 시대에 떨어진 귀인들 사이의 정면 충돌이 합찬전을 아수라장으로 뒤덮는다."
+          },
+          {
+            "type": "combat",
+            "text": "잔혹한 결말: 혼전이 극에 달한 찰나, 얄타퀴드와 필립스가 합세하여 결정타를 날렸고, 결국 라그니스의 심장을 꺼내어 바치며 그를 완전히 소멸시킨다."
+          },
+          {
+            "type": "result",
+            "text": "진영의 재편: 주군이자 중심이었던 라그니스가 소멸한 뒤, 베아트리체, 렌 카쿠라, 필립스는 다시 귀인 일행의 동료로 합류한다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 균열과 이탈, 그리고 새로운 거점"
+          },
+          {
+            "type": "narration",
+            "text": "피로 얼룩진 배신과 잔혹한 결말이 남긴 상흔은 컸다. 이 일련의 사태에 깊은 환멸을 느낀 라피스와 아스란은 결국 일행에게 등을 돌린 채 합찬전을 떠나가고 만다."
+          },
+          {
+            "type": "narration",
+            "text": "폭풍 같았던 충돌이 잦아든 뒤, 흩어지고 다시 뭉친 귀인들은 아수라 별채를 새로운 거점으로 삼으며 피로 물든 제1막의 막을 내린다."
+          },
+          {
+            "type": "dialogue",
+            "text": "슈나이더 슬렉: “🎼 이 별채에서 여러분들을 극진히 모시겠습니다. 필요한 서적이나 다과, 혹은 휴식에 불편하신 점이 있다면 언제든 저나 이곳의 시종들을 불러 주십시오.”"
+          },
+          {
+            "type": "closing",
+            "text": "제1막 「흩어지는 별들」 종료"
           }
         ]
       },
