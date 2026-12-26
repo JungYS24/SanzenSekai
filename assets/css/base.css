@@ -1,0 +1,71 @@
+/* ==========================================================
+   base.css — 디자인 토큰, 리셋, 공통 요소
+   ========================================================== */
+:root {
+  --bg-void: #090607;
+  --bg-panel: #120b0e;
+  --bg-card: #180f13;
+  --bg-card-hover: #21141a;
+  --bg-input: #140c10;
+  --bg-well: #0e080b;
+  --crimson: #b91c34;
+  --crimson-bright: #e11d48;
+  --crimson-dim: rgba(185, 28, 52, 0.22);
+  --crimson-glow: rgba(225, 29, 72, 0.14);
+  --border: rgba(185, 28, 52, 0.28);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-main: #f3ecee;
+  --text-muted: #a6949a;
+  --text-dim: #736268;
+  --font-display: 'Cinzel', 'Noto Serif KR', serif;
+  --font-serif: 'Noto Serif KR', serif;
+  --font-sans: 'Noto Sans KR', sans-serif;
+
+  /* 아이템 등급 컬러 */
+  --rarity-common: #9ca3af;
+  --rarity-rare: #38bdf8;
+  --rarity-epic: #c084fc;
+  --rarity-legend: #fbbf24;
+  --rarity-mythic: #fb7185;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(185, 28, 52, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(136, 19, 55, 0.14), transparent 45%),
+    var(--bg-void);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+a { color: var(--crimson-bright); }
+button { font-family: inherit; }
+
+.field-input, .field-select, textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  outline: none;
+  resize: vertical;
+}
+.field-input:focus, .field-select:focus, textarea:focus { border-color: var(--crimson-bright); }
+
+.field-label { display: block; font-size: 11.5px; color: var(--text-dim); margin-bottom: 3px; }
+.muted { color: var(--text-muted); }
+.dim { color: var(--text-dim); }
+.empty { color: var(--text-dim); font-size: 13.5px; padding: 8px 0; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

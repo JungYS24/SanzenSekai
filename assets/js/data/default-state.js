@@ -1,0 +1,3391 @@
+// ==========================================================
+// default-state.js — 공개 아카이브 데이터
+// ==========================================================
+import { EQUIP_SLOTS, STAT_KEYS, DEFAULT_INVENTORY_CAPACITY, DEFAULT_EXPERIENCE_MAX } from '../config.js';
+
+export function createEmptySlot() {
+  return { name: '', prefix: '', grade: '', effect: '' };
+}
+
+export function createEmptyEquip() {
+  const obj = {};
+  EQUIP_SLOTS.forEach(s => { obj[s.key] = createEmptySlot(); });
+  return obj;
+}
+
+export function createCharacter(overrides = {}) {
+  return {
+    id: 'c' + Date.now(),
+    name: '새 캐릭터',
+    role: '직업/역할',
+    avatar: '',
+    symbol: '',
+    currentHP: null,
+    currentMP: null,
+    blessings: '',
+    purpose: '',
+    statMethod: '',
+    stats: Object.fromEntries(STAT_KEYS.map(key => [key, null])),
+    legacy: [],
+    lockedSlots: [],
+    alias: '',
+    skills: '',
+    traits: '',
+    level: 1,
+    remainingStatPoints: 0,
+    experience: 0,
+    experienceMax: DEFAULT_EXPERIENCE_MAX,
+    shillings: 0,
+    inventoryCapacity: DEFAULT_INVENTORY_CAPACITY,
+    inventory: [],
+    equipment: createEmptyEquip(),
+    ...overrides
+  };
+}
+
+// 아이템 위키와 캐릭터 시트가 같은 아이템 정보를 참조합니다.
+const FRESH_BREAD = { id: 'fresh-bread', name: '갓구운 빵', prefix: '', grade: '', slot: '소모품', desc: 'HP 8 회복.' };
+const SHARED_CLUE = { id: 'narrative-erosion-ash', name: '서사침식의 잿가루', slot: '단서', desc: '“나락의 문이 조금씩 열리고 있다”' };
+const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', desc: '공격력 +1', statBonuses: { 공격력: 1 }, source: '행운 갈무리 4' };
+const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', desc: '마력 +1', source: '행운 갈무리 4' };
+
+const FIRE_HEART = { id: 'fire-heart', name: '불의 심장', grade: '서사', slot: '장신구', desc: '불꽃을 품은 심장 모양의 장신구.' };
+const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: '상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서.' };
+const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: '탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)' };
+const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: '용사가 어깨에 걸치는 장신구.' };
+
+const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', statBonuses: { 공격력: 7, 민첩: 3 }, slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
+const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: '얼굴을 가리는 흰 가면. 지능 +1.' };
+const SMOKE_BOMB = { id: 'smoke-bomb', name: '연막탄', slot: '소모품', desc: '연기를 퍼뜨려 시야를 가리는 소모품.' };
+
+const RED_FANG = { id: 'one-eyed-wolf-red-fang', name: '외눈 늑대의 붉은 송곳니', slot: '재료', desc: '나락의 눈 근처에서 쓰러뜨린 외눈 늑대의 붉은 송곳니.' };
+const COOLED_VOID = { id: 'cooled-void-remnant', name: '식은 공허의 잔해', slot: '재료', desc: '나락의 눈 근처에서 갈무리한 공허의 잔해.' };
+const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: '오래 사용해 손때가 묻은 지팡이.' };
+const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '손에 끼워 주먹으로 타격하는 무기.' };
+
+const GOLDEN_SPEAR_CHAIN = { id: 'golden-spear-chain', name: '금창쇄', prefix: '초', grade: '전설', slot: '주무기', desc: '렌 카쿠라가 아직 완전히 다루지 못하는 금빛 창. 공격력 +11 / 마력 +11.', statBonuses: { 공격력: 11, 마력: 11 } };
+const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: '렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱.' };
+
+const PLATINUM_ARMOR = { id: 'platinum-armor', name: '백금갑옷', prefix: '준', grade: '서사', slot: '갑옷', desc: 'HP +9.', statBonuses: { 체력: 9 } };
+const OFFICIAL_PASS = { id: 'official-pass', name: '정식통행패', slot: '증표', desc: '[ 1번대 데바 발급 ]' };
+
+const OLD_INFORMANT_SEAL = { id: 'old-informant-seal', name: '묵은 소식통인장', slot: '증표', desc: '오래된 소식통의 인장.' };
+const MAGPIE_WIRE = { id: 'magpie-wire', name: '까치 만능철사', slot: '도구', desc: '여러 용도로 쓸 수 있는 철사.' };
+
+const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적', grade: '희귀', slot: '장신구', desc: '까치가 어디선가 물어온 진홍빛 깃털. 전투·도주 시 선공을 잡기 유리해지며 민첩 판정에 +1~2 보정을 받는다. [민첩 +2]', statBonuses: { 민첩: 2 } };
+
+const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬던트', prefix: '준', grade: '서사', slot: '장신구', desc: '메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2.', statBonuses: { 지능: 2, 민첩: 2 } };
+const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
+
+const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구","desc":"전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제하거나 정신·공포 판정 1회에 +4를 부여한다."};
+const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 청염 전수 판정 +2."};
+const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"물리 또는 죽음 속성 피해를 타격당 2만큼 줄인다. 두 속성이 겹쳐도 중복 경감하지 않으며 민첩 판정 −1."};
+const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 망령·영체·침식 파편 상대 피해 +4."};
+const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', prefix: '준', grade: '희귀', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
+const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":3},"desc":"공격력 +3. 망령·영체·침식 파편 상대 피해 +4."};
+const SKELETAL_REINS = {"id":"skeletal-horse-reins","name":"해골마의 고삐","prefix":"","grade":"희귀","slot":"사역마/탈것 보조","desc":"해골마를 탈 때 필드 이동·추격·도주 판정 +2."};
+const KARBIN_CRIMSON_ARMOR = {
+  id: 'karbin-crimson-armor', name: '카르빈의 적각 혈갑', grade: '서사', slot: '갑옷',
+  desc: '혈류창조로 빚은 카르빈 양식의 적색 갑주. HP +9. 적안의 구슬: 전투 밖에서 한 장면 동안 희미한 열원 탐지 판정 +1. 부러진 적각: 전투당 한 번 번개 피해를 2 줄인다. 침향의 로브: 독·수면 저항 판정 +2.',
+  statBonuses: { 체력: 9 }, source: '혈류창조 합성 (행운 10 / 지능 5)'
+};
+const SHADOW_THUNDER_RING = { id: 'shadow-thunder-ring', name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', desc: '장착 시 마력 +3 / 민첩 +3.', statBonuses: { 마력: 3, 민첩: 3 }, source: '까치 상점' };
+const CHRISTMAS_CHIME = { id: 'christmas-snow-chime', name: '성탄 눈꽃 풍경', grade: '희귀', slot: '도구', desc: '세션당 한 번, 고요한 종소리로 눈이나 안개 속 아군의 위치를 확인하는 탐색 판정에 +1을 준다.', source: '쿠링스마스 선물상자 개봉 (행운 9)' };
+const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
+const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구","desc":"안개·향기로 인한 환각 저항 판정 +2. 같은 원인에 침향의 로브와 중복 적용하지 않는다."};
+const INCENSE_PILLS = {"id":"dry-incense-pill","name":"메마른 침향 환약","prefix":"","grade":"희귀","slot":"소모품","desc":"전투 밖에서 1알을 복용하면 최대 HP와 마력의 40%를 각각 회복하고, 가벼운 피로 또는 출혈 1개를 해소한다. 회복량은 내림한다."};
+const WISP_BOTTLES = {"id":"cold-wisp-bottle","name":"도깨비불 유리병","prefix":"","grade":"일반~희귀","slot":"소모품","desc":"1개를 소모해 좁은 범위를 3턴 동안 밝히거나 그 범위의 서사침식 기운을 1턴 동안 밀어낸다."};
+const KARBIN_CHEST = {"id":"old-karbin-chest","name":"카르빈의 낡은 궤짝","prefix":"","grade":"희귀","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 일반~희귀 보상 1개를 얻는다."};
+const BLUE_BONE_CHEST = {"id":"blue-flame-bone-chest","name":"청염이 스민 뼈 상자","prefix":"준","grade":"서사","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 희귀~준서사 보상 1개를 얻는다."};
+const KING_HEIRLOOM_CHEST = {"id":"bone-king-heirloom-chest","name":"갑골왕의 유품 함","prefix":"","grade":"서사","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 희귀~서사 보상 1개를 얻는다."};
+const BONE_SCROLL = {"id":"oracle-bone-scroll","name":"갑골 두루마기","prefix":"","grade":"","slot":"소모품","desc":"1개를 소모해 갑골 문자 해독 또는 고대 기록 조사 판정 1회에 +2를 받는다."};
+const BONE_ELIXIR = {"id":"oracle-bone-elixir","name":"갑골영약","prefix":"","grade":"","slot":"소모품","desc":"1개를 복용해 HP 6을 회복하고 다음 공포 저항 판정 1회에 +2를 받는다."};
+const SOUL_LEDGER = {"id":"pre-extinction-soul-ledger","name":"봉멸 이전의 영혼 장부 (일부 훼손)","prefix":"","grade":"","slot":"공용 기록","desc":"삼천세계의 영혼이 소멸하는 대신 누군가에게 강제로 빼앗겨 왔다는 물증. 귀인 협력파의 근거로 활용할 수 있다."};
+
+const KURING_DIAL = { id: 'kuring-kururu-dial', name: '쿠링 쿠르르의 다이얼', slot: '도구', desc: '쿠링 쿠르르와 소통할 수 있는 다이얼.' };
+
+const MOONLIGHT_PARCHMENT = { id: 'worn-moonlight-parchment', name: '낡은 달빛 양피지', prefix: '초', grade: '희귀', slot: '마법서', desc: '자신의 상급 이하 스킬에 월속성을 가미한다. 마력 영구 증가 +2.' };
+const GOLDEN_CROW_DIE = { id: 'golden-crow-die', name: '황금 까마귀 주사위', prefix: '준', grade: '희귀', slot: '소모품', desc: '주사위 판정 시 이 주사위를 굴릴 수 있다. 해당 굴림에 월속 계율 100%와 행운 보너스 70%를 가중한다.' };
+
+const SILENT_WAX_ENVELOPE = { id: 'silent-wax-envelope', name: '침묵의 밀랍봉투', prefix: '초', grade: '희귀', slot: '문서', desc: '밀랍으로 봉인된 봉투.' };
+
+const STEAM_BOOSTER_LEG = { id: 'steam-booster-leg', name: '스팀부스터 레그', grade: '서사', slot: '하의', desc: '완성형 오토파츠 레그. 고압 증기로 순간 공중 기동과 급회피, 측면·배후 사격을 돕는다.' };
+
+const RED_KEY_FRAGMENT = { id: 'red-key-fragment', name: '붉은 열쇠조각', slot: '단서', desc: '붉은빛을 띠는 열쇠의 조각.' };
+
+const ONI_HORN = { id: 'tenpaoni-broken-red-horn', name: '텐파오니의 부러진 적각(赤角)', grade: '희귀', slot: '재료·장비', desc: '텐파오니에게서 수습한 부러진 붉은 뿔.' };
+const THUNDER_CORE = { id: 'charred-thunder-core', name: '그을린 우레의 핵', grade: '희귀', slot: '소모품', desc: '텐파오니의 전류가 깃든 그을린 핵.' };
+const RED_EROSION_ASH = { id: 'red-narrative-erosion-ash', name: '서사침식의 붉은 재', grade: '일반', slot: '재료·단서', desc: '텐파오니 토벌 뒤 수습한 붉은 서사침식의 재.' };
+const GOLDEN_ROD_SHARD = { id: 'charred-golden-rod-shard', name: '타다 남은 금쇄봉 파편', grade: '일반', slot: '재료', desc: '화산 전투 뒤 수습한 그을린 금쇄봉 조각.' };
+
+const GOLDEN_ROD = {"id":"tenpaoni-golden-rod","name":"금쇄봉","prefix":"초","grade":"희귀","slot":"주무기 또는 보조무기","desc":"오니가 휘두르던 금빛 봉. 공격력 +3.","statBonuses":{"공격력":3}};
+const NASAL_STONE = {"id":"tenpaoni-nasal-stone","name":"비강석","prefix":"","grade":"일반","slot":"재료","desc":"텐파오니에게서 수습한 광물질 결정."};
+const ONI_LIGAMENT = {"id":"tenpaoni-ligament","name":"오니의 인대","prefix":"","grade":"일반","slot":"재료","desc":"탄성이 강해 장비 이음새 보강에 쓰이는 인대."};
+const ASHEN_PETAL_PLUME = {"id":"ashen-cherry-thunder-plume","name":"잿빛 벚꽃 벼락깃","prefix":"","grade":"희귀","slot":"재료","desc":"붉은 벼락의 잔류 전류가 깃든 잿빛 벚꽃잎."};
+const LAVA_SHELL = {"id":"lava-tortoise-shell-fragment","name":"용암 귀갑편","prefix":"","grade":"희귀","slot":"재료","desc":"화산열에 견디는 귀갑 조각. 내열 장비의 재료로 쓸 수 있다."};
+const RED_EYE_ORB = {"id":"oni-red-eye-orb","name":"적안(赤眼)의 구슬","prefix":"","grade":"희귀","slot":"도구","desc":"전투 외 사용 시 한 장면 동안 희미한 열원 탐지 판정 +1."};
+const EMBER_FLINT = {"id":"ember-flint","name":"불씨 부싯돌","prefix":"","grade":"일반","slot":"도구","desc":"작은 불씨를 피워 등불이나 모닥불을 점화한다."};
+const TIGER_SASH = {"id":"tenpaoni-tiger-sash","name":"텐파오니 호피(虎皮) 전대","prefix":"준","grade":"서사","slot":"장신구","desc":"텐파오니의 호피 전대. 화염 저항 판정 +2."};
+const CHARRED_PARCHMENT = {"id":"tenpaoni-charred-parchment","name":"그을린 양피지","prefix":"","grade":"희귀","slot":"스킬 강화","desc":"1회 사용해 상급 이하 공격 스킬 하나를 강화한다. 강화된 스킬은 전투당 첫 적중에 화염 추가 피해 +2를 준다."};
+const ONI_EYEPATCH = {"id":"tenpaoni-eye-patch","name":"오니의 안대","prefix":"","grade":"희귀","slot":"장신구","desc":"착용 시 섬광이나 눈부심에 저항하는 판정 +2."};
+
+const RED_INK_BOTTLE = { id: 'red-ink-bottle', name: '붉은 잉크병', grade: '희귀', slot: '소모품·재료', desc: '서늘한 쇠 냄새가 배어 있는 진홍빛 잉크. 마법진이나 부적, 밀서를 작성할 때 사용하면 술식의 지속력이나 판정 성공률이 소폭 올라간다.' };
+const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시판 (甲骨의 啓示板)', prefix: '준', grade: '서사', slot: '보조 · 특수', desc: '거북의 등껍질과 짐승의 뼈를 정교하게 깎아 만든 작은 명판. 표면에는 알 수 없는 고대의 쐐기문자와 불에 그을린 균열이 촘촘히 새겨져 있으며, 손에 쥐면 미세하게 맥동한다. 뼈에 새긴 예조 — 전투나 탐색 전 1회, 곧 닥쳐올 위험(함정·기습·약점 등)이나 숨겨진 단서의 방향을 흐릿하게 감지할 수 있다. 착용 시 행운·지능 +2.', statBonuses: { 행운: 2, 지능: 2 } };
+
+const STARLIGHT_SILVER_GLOVES = { id: 'starlight-silver-gloves', name: '별빛을 품은 은장갑 (星光銀)', prefix: '초', grade: '희귀', slot: '장신구', desc: '밤길의 등불 — 어두운 곳에서 장갑을 가볍게 쥐면 손끝에서 희미한 별빛이 새어 나와 주변을 밝힌다. 행운 +2.', statBonuses: { 행운: 2 } };
+
+const HALF_BURNT_TALISMANS = { id: 'half-burnt-talisman-bundle', name: '반쯤 탄 부적 뭉치', slot: '재료', desc: '가장자리가 그을렸지만 일부 문양이 남아 있는 부적 묶음.' };
+const MAGPIE_OATH_RING = { id: 'magpie-oath-ring', name: '까치의 맹세 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양이 새겨진 반지. 착용 시 세션당 1회, 상대와 직접 맺은 약속의 이행을 협상하거나 위반의 단서를 조사하는 판정에 +3을 받는다.' };
+
+const FADED_BROOCH = {"id":"faded-silver-brooch","name":"빛바랜 백은 브로치","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
+const GUARDIAN_CLOAK = {"id":"worn-guardian-cloak","name":"수호자의 낡은 망토","slot":"장비","source":"참백궁 부관 잡무실 창고"};
+const SEALSTONE_RING = {"id":"sealstone-ring","name":"봉인석 반지","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
+const WHITE_JADE_NOTEBOOK = {"id":"white-jade-mana-notebook","name":"백옥(白玉) 마력 수첩","slot":"기록물","source":"참백궁 부관 잡무실 창고"};
+const SMOKE_CENSER = {"id":"smoke-censer","name":"연막 향로","slot":"도구","source":"참백궁 부관 잡무실 창고"};
+const THREAD_AND_NEEDLE = {"id":"thread-and-needle","name":"실타래와 바늘","slot":"도구","source":"참백궁 부관 잡무실 창고"};
+const GOLDEN_PASS = {"id":"golden-sphere-pass","name":"금빛 구형 통행패","slot":"증표","source":"참백궁 부관 잡무실 창고"};
+const RESIDUAL_OIL = {"id":"congealed-residual-oil","name":"응고된 잔유(殘油) 병","prefix":"초","grade":"서사","slot":"재료","source":"참백궁 부관 잡무실 창고"};
+const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","slot":"상자","source":"참백궁 부관 잡무실 창고"};
+
+const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', grade: '전설', slot: '주무기', desc: '공격력 +14. 혈속계수 1.4배. 혈의포식.', statBonuses: { 공격력: 14 } };
+
+const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 별빛 브로치', prefix: '초', grade: '희귀', slot: '장신구', desc: '성탄 별빛을 머금어 은은하게 빛나는 브로치.', source: '쿠링스마스 선물상자 개봉 (행운 14)' };
+const UNRAVELED_WOOL_SOCKS = { id: 'unraveled-wool-socks', name: '풀어진 털실 양말', grade: '일반', slot: '신발', desc: '장착 시 행운 +1.', statBonuses: { 행운: 1 }, source: '쿠링스마스 선물상자 개봉 (행운 3)' };
+const BEAR_CONSTELLATION_GLOVES = { id: 'bear-constellation-gloves', name: '아기곰자리 털장갑', prefix: '준', grade: '희귀', slot: '장신구', desc: '아기곰자리 자수가 놓인 털장갑. 추위로 손이 굳는 상황에서 손놀림 관련 민첩 판정 +1.' };
+const AURORA_CHIME_CANDLE = { id: 'aurora-chime-candle', name: '오로라 종소리 촛불', grade: '희귀', slot: '소모품·특수', desc: '불을 붙이면 오로라빛과 작은 종소리가 퍼진다. 한 장면 동안 눈보라나 안개 속에서 길 찾기 판정 1회에 +2. 사용 후 소모된다.' };
+const SNOWMAN_WAX_BUTTON = { id: 'snowman-wax-button', name: '눈사람 촛농 단추', grade: '일반', slot: '잡동사니', desc: '눈사람 장식에서 떨어진 촛농 단추.' };
+const AURORA_WAVE_CLOAK = { id: 'aurora-wave-cloak', name: '유화선파(油畫線波) 망토', prefix: '준', grade: '서사', slot: '날개', desc: '민첩 +3. 민첩 수치에 따라 치명타율이 증가한다.', statBonuses: { 민첩: 3 } };
+const KURINGSMAS_GIFT_BOX = { id: 'kuringsmas-gift-box', name: '쿠링스마스 선물상자', grade: '서사', slot: '상자', desc: '쿠링스마스를 기념해 받은 선물상자.' };
+
+const KARBIN_EMBER_GLASS = {"id":"karbin-ember-glass","name":"카르빈의 재유리","grade":"일반","slot":"재료","desc":"검은 재가 굳어 생긴 유리 조각. 빛에 비추면 안쪽에 희미한 청염 자국이 드러난다.","source":"불길한 궤짝 개봉 (행운 6)"};
+const CHRISTMAS_COOKIE = {"id":"kuringsmas-cinnamon-cookie","name":"성탄 계피 과자","grade":"일반","slot":"소모품","desc":"별 모양 계피 과자. 전투 밖에서 먹으면 HP를 3 회복한다.","source":"쿠링스마스 선물상자 개봉 (행운 5)"};
+const WINTER_STAR_FEATHER = {"id":"winter-star-feather","name":"성탄별의 은빛 깃","prefix":"초","grade":"희귀","slot":"소모품","desc":"눈처럼 차가운 은빛 깃털. 사용하면 추위나 눈보라 속에서 길을 찾는 탐색 판정 1회에 +2를 받는다.","source":"쿠링스마스 선물상자 개봉 (행운 11)"};
+const CRUMPLED_CHRISTMAS_TAG = { id: 'crumpled-christmas-tag', name: '구겨진 성탄 선물표', grade: '일반', slot: '재료', desc: '붉은 끈이 달린 작은 종이표. 번진 잉크 사이로 성탄 인사가 희미하게 남아 있다.', source: '쿠링스마스 선물상자 개봉 (행운 2)' };
+const CHRISTMAS_SUGAR_RIBBON = { id: 'christmas-sugar-ribbon', name: '성탄 설탕 리본', grade: '일반', slot: '소모품', desc: '성탄 장식을 닮은 달콤한 사탕. 전투 밖에서 먹으면 HP를 8 회복한다.', source: '쿠링스마스 선물상자 개봉 (행운 4)' };
+const CHRISTMAS_PINE_CANDLE = { id: 'christmas-pine-candle', name: '성탄 솔향 초', prefix: '준', grade: '희귀', slot: '소모품', desc: '솔향이 나는 작은 양초. 불을 밝히면 한 장면 동안 주변을 은은하게 비춘다.', source: '쿠링스마스 선물상자 개봉 (행운 7)' };
+const MELTED_STAR_CANDY = { id: 'melted-star-candy', name: '녹아내린 별사탕 방울', grade: '일반', slot: '소모품' };
+const AURORA_CHIME_SCARF = { id: 'aurora-chime-scarf', name: '오로라 종소리 머플러', grade: '희귀', slot: '장신구' };
+const SNOWFLAKE_BELL = { id: 'snowflake-brass-bell', name: '눈꽃 무늬 놋쇠 방울', grade: '일반', slot: '장신구', desc: '흔들면 작은 종소리가 울릴 뿐 별다른 마력은 느껴지지 않으나, 한겨울의 찬 바람을 조금 막아 주는 소박한 기념품입니다.', source: '쿠링스마스 선물상자 개봉 (행운 3)' };
+const ASH_STAINED_HANDKERCHIEF = { id: 'ash-stained-handkerchief', name: '잿가루 묻은 낡은 손수건', grade: '일반', slot: '소모품', desc: '눅눅한 쇠 냄새와 탄 흔적이 배어 있는 천 조각으로, 불길한 잔향만 남긴 채 이미 효력이 다해 버린 물건입니다.', source: '불길한 궤짝 개봉 (행운 3)' };
+
+const DAWN_COMPASS = { id: 'dawn-path-compass', name: '새벽길 나침반', slot: '도구' };
+
+const WANING_MOON_HOURGLASS = { id: 'waning-moon-hourglass', name: '잔월의 모래시계', slot: '도구' };
+const DARK_BLUE_DREAM_CHARM = { id: 'dark-blue-dream-charm', name: '검푸른 꿈 부적', slot: '부적' };
+
+const LITTLE_DEVIL_BADGE = { id: 'little-devil-badge', name: '소악마 뱃지', prefix: '준', grade: '희귀', slot: '장신구' };
+const REINDEER_BOOTS = { id: 'reindeer-boots', name: '순록의 장화', prefix: '준', grade: '서사', slot: '장신구', desc: 'HP +5.', statBonuses: { 체력: 5 } };
+const CHRISTMAS_STAR_LANTERN = { id: 'christmas-star-lantern', name: '성탄별의 등잔', prefix: '준', grade: '서사', slot: '도구', desc: '작은 성탄별이 떠 있는 등잔. 세션당 1회, 불을 밝히면 한 장면 동안 주변을 비추고 어둠이나 안개 속에서 길 또는 단서를 찾는 탐색 판정 1회에 +3을 받는다.', source: '쿠링스마스 선물상자 개봉 (행운 13)' };
+const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '일반', slot: '재료' };
+
+const WHITE_FINE_SCREW = { id: 'white-fine-screw', name: '백고운의 나사', prefix: '준', grade: '전설', slot: '재료', desc: '땜장이의 신 시그 싱과 함께 맞춘 첫 번째 나사.' };
+
+const COMMON_WEAPONS = [
+  { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
+  { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
+  { id: 'spear', name: '창', slot: '주무기', desc: '긴 자루로 거리를 두고 찌르는 무기.' },
+  { id: 'staff', name: '지팡이', slot: '주무기', desc: '마력을 모아 주문을 시전하는 데 쓰는 지팡이.' },
+  { id: 'longsword', name: '장검', slot: '주무기', desc: '긴 칼날로 베거나 찌르는 검.' },
+  { id: 'tachi', name: '태도', slot: '주무기', desc: '굽은 칼날을 길게 뽑아 쓰는 검.' },
+  { id: 'grimoire', name: '마도서', slot: '주무기 또는 보조무기', desc: '주문을 기록하고 영창에 활용하는 책.' },
+  { id: 'gauntlet', name: '건틀릿', slot: '주무기', desc: '손을 보호하며 주먹으로 타격하는 격투 장비.' }
+].map(item => ({ ...item, prefix: '', grade: '일반' }));
+
+function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses }) {
+  return { name, prefix, grade, effect: desc, ...(statBonuses ? { statBonuses } : {}) };
+}
+
+// 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
+const FIRST_PLAYER_REWARDS = {
+  hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
+  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 58, items: [CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+    FRESH_BREAD, RED_FANG,
+    { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
+  ] },
+  aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 102, items: [MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 182, items: [GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
+  'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 8, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+};
+
+// GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
+const FIRST_PLAYER_TITLES = {
+  "aslan": "류를 깨우친 사내",
+  "jubin": "도넛을 문 사내",
+  "yaldabaoth": "핏빛 남작",
+  "imis": "콧수염 남작",
+  "hermes": "소녀 기계공",
+  "lapis-aquila": "금갑의 용기사",
+  "phillips-prio": "불타버린 시체",
+  "clovis": "꽃향기의 여인",
+  "raphaela": "귀인을 안내해주는 천사"
+};
+
+// 인물 고유 상징. 상태 수치와 독립적으로 유지합니다.
+const FIRST_PLAYER_SYMBOLS = {
+  "hermes": "⚙️",
+  "yaldabaoth": "🩸",
+  "lapis-aquila": "🦅",
+  "phillips-prio": "🔥",
+  "bloesar": "☁️",
+  "imis": "🌪️",
+  "aslan": "🔨",
+  "jubin": "🍩",
+  "clovis": "🪻",
+  "raphaela": "🪽"
+};
+
+// 아직 확정되지 않은 능력치를 임의의 기본값으로 노출하지 않습니다.
+function createFirstPlayer(id, name, details = {}) {
+  const { weapon, subWeapon, armor, legs, familiar, stand, helmet, boots, wings, accessories = [], stats, ...rest } = details;
+  const { items = [], ...rewards } = FIRST_PLAYER_REWARDS[id] || {};
+  const equipment = createEmptyEquip();
+  if (weapon) equipment.mainWeapon = toEquipmentSlot(weapon);
+  if (subWeapon) equipment.subWeapon = toEquipmentSlot(subWeapon);
+  if (armor) equipment.armor = toEquipmentSlot(armor);
+  if (helmet) equipment.helmet = toEquipmentSlot(helmet);
+  if (boots) equipment.boots = toEquipmentSlot(boots);
+  if (wings) equipment.wings = toEquipmentSlot(wings);
+  if (legs) equipment.legs = toEquipmentSlot(legs);
+  if (familiar) equipment.familiar = toEquipmentSlot(familiar);
+  if (stand) equipment.stand = { ...createEmptySlot(), ...stand };
+  accessories.forEach((item, index) => {
+    equipment[`acc${index + 1}`] = toEquipmentSlot(item);
+  });
+  return createCharacter({
+    id, name, role: FIRST_PLAYER_TITLES[id] || '퍼스트 귀인',
+    avatar: `assets/img/characters/portraits/${id}.webp`,
+    symbol: FIRST_PLAYER_SYMBOLS[id] || '',
+    // 별도 소모 기록이 없으면 처음 등록된 체력·마력을 현재치로 설정합니다.
+    currentHP: stats?.[0] ?? null,
+    currentMP: stats?.[2] ?? null,
+    stats: Object.fromEntries(STAT_KEYS.map((key, i) => [key, stats?.[i] ?? null])),
+    equipment,
+    ...rewards,
+    inventory: items.map(item => ({ ...item, quantity: item.quantity ?? 1 })),
+    ...rest
+  });
+}
+
+export function createDefaultState() {
+  return {
+    activeCharId: 'hermes',
+    itemFilter: '전체',
+    rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
+    characters: [
+      createFirstPlayer('hermes', '헤르메스', {
+        skills: "크래프트\n중급 전문기술\n아이템 재료를 조합해 상위 아이템이나 장비를 제작한다. 시그 싱과의 공예를 통해 마법공학 장치와 비행장치의 설계·제작에 응용할 수 있게 됐다.",
+        legs: STEAM_BOOSTER_LEG,
+        "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
+        "stats": [
+          34,
+          17,
+          18,
+          9,
+          0,
+          19
+        ]
+      }),
+      createFirstPlayer('yaldabaoth', '얄다바오트', {
+        "accessories": [RED_FEATHER_CHARM, BONE_CLOAK, BONE_SEAL],
+        armor: KARBIN_CRIMSON_ARMOR,
+        "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.",
+        "currentHP": 16,
+        "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
+        "weapon": SCARRED_AKASHAR,
+        "stats": [20, 20, 16, 0, 14, 21],
+        "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
+        "statMethod": "D20 굴리기"
+      }),
+      createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
+        skills: '의지좌표고정 (패시브)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.',
+        armor: PLATINUM_ARMOR,
+        "blessings": "뇌왕과 환신의 가호",
+        "weapon": KARBIN_SPEAR,
+        subWeapon: GOLDEN_ROD,
+        helmet: SHADOW_THUNDER_RING,
+        "accessories": [BLUE_FEATHER_EARRING],
+        familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
+        "stats": [
+          30,
+          24,
+          11,
+          18,
+          16,
+          0
+        ],
+        "legacy": [
+          {
+            "kind": "사역마",
+            "name": "푸르른 아기룡 에리스",
+            "equippedSlot": "familiar"
+          }
+        ]
+      }),
+      createFirstPlayer('phillips-prio', '필립스 프리오', {
+        armor: PLATINUM_ARMOR,
+        subWeapon: BLUE_RELIQUARY_DAGGER,
+        "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]\n\n청염의 잔화\n중급 청염 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.",
+        "blessings": "복왕의 혈맹사도 / 화신의 가호",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
+        "accessories": [FIRE_HEART, RED_FEATHER_CHARM, SILVER_TALON_PENDANT],
+        "stats": [11, 10, 15, null, 10, 14]
+      }),
+      createFirstPlayer('bloesar', '블뢰사르', {
+        boots: UNRAVELED_WOOL_SOCKS,
+        role: '꿈꾸는 학자',
+        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n백설병의 돌격\n중급 소환형 공격 · 빙속성 · MP 7\n눈과 냉기로 빚은 하얀 병사 하나를 소환한다. 병사는 지정한 적에게 몸을 던져 빙속성 피해를 입힌 뒤 흩어진다.",
+        "subWeapon": WORN_STAFF,
+        "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
+        "blessings": "천왕과 검신의 가호",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
+        "stats": [38, 5, 16, 0, 3, 20],
+        "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
+      }),
+      createFirstPlayer('imis', '이미스', {
+        helmet: SHADOW_THUNDER_RING,
+        accessories: [STARLIGHT_SILVER_GLOVES, BLUE_FEATHER_EARRING, TIGER_SASH],
+        armor: PLATINUM_ARMOR,
+        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.",
+        "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
+        "weapon": KARBIN_SWORD,
+        "stats": [29, 22, 9, 20, 5, 10]
+      }),
+      createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        accessories: [LITTLE_DEVIL_BADGE],
+        shillings: 30,
+        inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...ARCANA_DECK, quantity: 1 }],
+        armor: PLATINUM_ARMOR,
+        role: '만월의 계약자',
+        symbol: '🌌',
+        level: 3,
+        experience: 25,
+        remainingStatPoints: 4,
+        avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
+        blessings: '만월의 아르카나',
+        weapon: GOLDEN_SPEAR_CHAIN,
+        stats: [9, 5, 9, 0, 4, 4],
+        legacy: [{
+          kind: '스킬',
+          name: '걷히지 않는 장막 (강화)',
+          description: '만월 계약 레거시 스킬\n계약자의 존재를 감추는 강력한 은폐 마법이다. 또한, 일정 시간 동안 탐지 마법이나 예지(預知) 능력조차 무력화할 수 있어 기습과 회피에 유리하다. 다만, 장막이 걷히기 전까지 공격을 시도할 수 없다.\n전투 중 장막을 적 1기에게 드리워 시야를 차단할 수 있다. 그 적은 다음 턴 종료까지 시야에 의존하는 명중·탐지 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.'
+        }]
+      }),
+      createFirstPlayer('aslan', '아스란', {
+        wings: AURORA_WAVE_CLOAK,
+        armor: PLATINUM_ARMOR,
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
+        "currentHP": 10,
+        "blessings": "뇌왕과 기신의 지정 가호",
+        "weapon": GOLDEN_APOCALYPSE,
+        "subWeapon": ORACLE_BONE_TABLET,
+        "stats": [
+          12,
+          34,
+          24,
+          1,
+          0,
+          17
+        ],
+        "purpose": "신위에 오르는 것, 즉 신이 되는 것.",
+        "legacy": [
+          {
+            "kind": "아이템",
+            "name": "📚 금제의 묵시록",
+            "equippedSlot": "mainWeapon",
+            "grade": "전설급 유물",
+            "type": "목",
+            "description": "고대신 만라의 신관사도에 의해 집필된 3권으로 이루어진 두꺼운 책꾸러미이다. 소유주는 이 책을 읽어 상상하는 무슨 마법 주문이든 영창 가능하다. 시전 가능성은 소유주의 마력, 정기에 비례한다."
+          }
+        ]
+      }),
+      createFirstPlayer('jubin', '주빈', {
+        helmet: SHADOW_THUNDER_RING,
+        traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
+        avatar: 'assets/img/characters/portraits/jubin-renew.webp',
+        armor: PLATINUM_ARMOR,
+        "subWeapon": JUBIN_REWARD,
+        "currentHP": 14,
+        "blessings": "개척왕과 환신의 지정 가호",
+        "weapon": KARBIN_GAUNTLETS,
+        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER, REINDEER_BOOTS],
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.",
+        "stats": [20, 15, 17, 4, 16, 0],
+        "purpose": "즐기기 위해서."
+      }),
+      createFirstPlayer('clovis', '클로비스', {
+        stand: {
+          name: '血竜 이카투스',
+          skills: [
+            {"name":"피의 폭류 (Blood Torrent)","description":"피의 용이 자신의 피를 흘려 강력한 폭류로 변환시킨다. 이 폭류는 적을 휩쓸며 강력한 피해를 입히고, 적들에게 출혈 상태를 부여한다. 출혈 상태에 걸린 적은 매 턴마다 지속적인 피해를 입으며, 피의 용은 그 피를 흡수해 자신의 체력을 회복한다."},
+            {"name":"혈룡의 재생 (Blood Dragon's Regeneration)","description":"피의 용은 자신 또는 주변의 피를 흡수하여 빠르게 회복하는 능력이다. 피의 양에 따라 회복 속도와 효과가 달라지며, 중상을 입은 상황에서도 빠르게 회복해 전투를 이어나갈 수 있다. 추가적으로, 회복하는 동안 방어력이 상승하며, 적의 공격에 저항력을 얻게 된다. [전투 시 상시 사용 가능]"}
+          ]
+        },
+        armor: OATH_ARMOR,
+        familiar: { name: '황금 풍뎅이', grade: '서사', desc: '고대신 만라가 클로비스의 머리 위에 내려앉힌 황금 풍뎅이.' },
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡의 숨결 · 홍련화\n중급 화염 마호 · MP 8\n꽃잎 모양의 불꽃을 전방 부채꼴로 뿜어 범위 안의 적들에게 화염 피해를 준다. 적중한 적 중 1기에게 화상을 부여해 다음 턴 시작에 추가 화염 피해 2를 준다.",
+        "blessings": "운왕 신탁 / 투신 신탁 / 아기곰자리의 가호 / 고대신의 가호",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
+        "stats": [
+          12,
+          2,
+          9,
+          0,
+          14,
+          22
+        ],
+        "purpose": "그저 이 세계가 굴러가는 모습을 보고 싶어서.",
+        "legacy": [
+          {
+            "kind": "스킬",
+            "name": "기백 : 괴이 존속",
+            "description": "전투 중 상대 턴에 사용 가능: 상대의 정신을 괴이히 뒤틀거나 신체 일부를 괴이히 뒤틀리도록 합니다.\n[전투당 최대 4~6회 사용 가능]\n[기절한 네임드를 대상으로 발동 가능한 기백]\n\n“기백 — 괴이의 존속이 되어라 [ ラスガル ]” D2\n1 — 해당 네임드의 가육 가혼을 휘하 권속에 둡니다.\n2 — 해당 네임드는 본주의 사역마 권속이 됨과 동시에 완전 충성을 맹약합니다."
+          }
+        ]
+      }),
+      createFirstPlayer('raphaela', '라파엘라', {
+        armor: PLATINUM_ARMOR,
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.",
+        "blessings": "천왕 신탁 / 투신 신탁",
+        "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
+        "stats": [14, 3, 12, 0, 14, 13]
+      }),
+      createCharacter({
+        id: 'getsou',
+        level: 5,
+        experience: 20,
+        remainingStatPoints: 2,
+        blessings: '검신의 가호',
+        avatar: 'assets/img/characters/portraits/getsou-renew.webp',
+        name: '겟쇼우',
+        role: '마허라 8번대 제 7석',
+        symbol: '🏐',
+        currentHP: 28,
+        currentMP: 20,
+        stats: { 체력: 28, 공격력: 22, 마력: 20, 민첩: 16, 행운: 3, 지능: 9 },
+        purpose: '태어날 때부터 명을 따르며 살아왔다. 가문에 대한 충성심은 크지 않으며, 기회가 닿으면 가문을 벗어나 자유롭게 세상을 누비고 소소한 즐거움을 누리는 것이 목표다.',
+        equipment: {
+          ...createEmptyEquip(),
+          mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
+          helmet: toEquipmentSlot(WHITE_MASK)
+        },
+        skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.",
+        shillings: 1,
+        inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+          .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
+      }),
+      createFirstPlayer('beatrice', '베아트리체', {
+        blessings: '명왕의 가호',
+        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (패시브)\n빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 동상에 걸린 적이 자신을 공격하면 피해 처리 직후 피해 주사위를 굴려 카운터를 판정한다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
+        subWeapon: BLUE_RELIQUARY_DAGGER,
+        accessories: [JUBIN_REWARD],
+        inventory: [CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        avatar: 'assets/img/characters/portraits/beatrice.webp',
+        role: '아수라 5번대 제 5석',
+        symbol: '🎀',
+        currentHP: 41,
+        maxHP: 41,
+        combatAttack: 9,
+        level: 3,
+        experience: 30,
+        remainingStatPoints: 4,
+        stats: [13, 7, 20, 16, 13, 16],
+        weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
+      }),
+      createFirstPlayer('ragnis', '라그니스', {
+        accessories: [BEAR_CONSTELLATION_GLOVES],
+        skills: '청염 파도\n상급 청염 광역기 · MP 12\n푸르게 타는 아지랑이를 전방 부채꼴로 퍼뜨려 범위 안의 적 모두에게 청염 피해를 준다. 적중한 적은 다음 턴 시작에 잔불 피해 2를 받는다.',
+        blessings: '불타 사라진 흔적',
+        inventory: [YALDABAOTH_REWARD, OMINOUS_CHEST, AURORA_CHIME_CANDLE].map(item => ({ ...item, quantity: 1 })),
+        avatar: 'assets/img/characters/portraits/ragnis.webp',
+        role: '푸른 아지랑이',
+        symbol: '🔷',
+        currentHP: 6,
+        maxHP: 26,
+        combatAttack: 24,
+        level: 4,
+        experience: 30,
+        remainingStatPoints: 6,
+        stats: [13, 12, 13, 12, 3, 18]
+      })
+    ].map(character => ({
+      ...character,
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis', 'aslan'].includes(character.id)
+        ? []
+        : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
+          : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
+    })),
+    items: [
+      KURINGSMAS_GIFT_BOX,
+      AURORA_WAVE_CLOAK,
+      BEAR_CONSTELLATION_GLOVES,
+      AURORA_CHIME_CANDLE,
+      UNRAVELED_WOOL_SOCKS,
+      INCENSE_ROBE,
+      RED_EYE_ORB,
+      ONI_HORN,
+      RED_INK_BOTTLE,
+      ASH_STAINED_HANDKERCHIEF,
+      SNOWFLAKE_BELL,
+      KARBIN_CRIMSON_ARMOR,
+      SHADOW_THUNDER_RING,
+      CHRISTMAS_BELL,
+      CHRISTMAS_SUGAR_RIBBON,
+      CRUMPLED_CHRISTMAS_TAG,
+      LITTLE_DEVIL_BADGE,
+      REINDEER_BOOTS,
+      { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
+      { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
+      { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
+      { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
+      { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
+      ...COMMON_WEAPONS,
+      SCARRED_AKASHAR,
+      GOLDEN_ROD,
+      STARLIGHT_SILVER_GLOVES,
+      BLUE_FEATHER_EARRING,
+      KING_HEIRLOOM_CHEST,
+      ORACLE_BONE_TABLET,
+      ONI_EYEPATCH,
+      SILENT_WAX_ENVELOPE,
+      MOONLIGHT_PARCHMENT,
+      STEAM_BOOSTER_LEG,
+      YALDABAOTH_REWARD,
+      KARBIN_SPEAR,
+      OATH_ARMOR,
+      BONE_CLOAK,
+      BONE_SEAL,
+      BLUE_RELIQUARY_DAGGER,
+      SILVER_TALON_PENDANT,
+      KARBIN_SWORD,
+      KARBIN_CHEST,
+      SOUL_LEDGER,
+      RED_FEATHER_CHARM,
+      OLD_INFORMANT_SEAL,
+      MAGPIE_WIRE,
+      ARCANA_DECK,
+      WORN_STAFF,
+      KNUCKLE,
+      KARBIN_GAUNTLETS,
+      JUBIN_REWARD,
+      JAEWOL_SWORD,
+      WHITE_MASK,
+      PLATINUM_ARMOR,
+      SMOKE_BOMB,
+      FIRE_HEART,
+      GOLDEN_APOCALYPSE,
+      NIGHT_OWL_BADGE,
+      HERO_SHOULDER,
+      ...new Map(Object.values(FIRST_PLAYER_REWARDS)
+        .flatMap(({ items }) => items.map(item => [item.id, item]))).values()
+        .filter(item => item !== PLATINUM_ARMOR && item !== KNUCKLE && !COMMON_WEAPONS.includes(item))
+    ],
+    logs: [
+      {
+        "id": "chapter-0-act-0-tutorial",
+        "category": "main",
+        "chapter": "0장 1막",
+        "act": "0막 깨진 찻잔",
+        "actComplete": true,
+        "chapterNumber": 1,
+        "date": "2026-12-19",
+        "session": "열 개의 별이 떨어진 밤",
+        "participants": [
+          "주빈",
+          "아스란",
+          "얄다바오트",
+          "헤르메스"
+        ],
+        "cast": [
+          "라파엘라",
+          "풀쉬메트",
+          "카이저 콧수염의 남작",
+          "금발의 기사"
+        ],
+        "summary": "참백궁에 떨어진 귀인들이 침식의 망령을 물리치고, 상왕의 부재와 보호 숙소의 기이한 불청객을 마주한다.",
+        "lines": [
+          {
+            "type": "heading",
+            "text": "참백궁 광장 집결"
+          },
+          {
+            "type": "narration",
+            "text": "달조차 뜨지 않은 칠흑의 밤, 백색 석조가 끝없이 펼쳐진 참백궁의 광장에 귀인들이 떨어진다. 바닥의 대리석 위로 잿가루와 별빛의 잔해가 흩날리는 가운데, 귀인들의 손등에서 똑같은 모양의 검은 인장이 뜨겁게 고동치기 시작한다."
+          },
+          {
+            "type": "narration",
+            "text": "도넛을 베어 물며 인사를 건네는 주빈, 묵직하게 화답하는 얄다바오트, 차분히 이름을 밝히는 아스란, 그리고 벽에 기대어 조용히 자신을 드러낸 헤르메스. 주빈이 아스란의 볼에 있는 흉터를 묻자, 아스란은 원래 이마에 있던 각인이 알 수 없는 이유로 옮겨졌다고 답한다."
+          },
+          {
+            "type": "narration",
+            "text": "곧이어 굳게 닫혀 있던 참백궁의 석문이 열리고, 등불을 든 천사 라파엘라가 걸어 나와 귀인들을 맞이한다. 그녀가 상왕 파르바티 살사에게 안내하려던 찰나, 아스란의 각인이 옮겨간 현상에 의문을 품으며 경계한다. 바로 그때 광장 외곽의 붉은 어둠이 일그러지며 세 구의 침식의 망령(서사침식의 파편)이 대리석을 긁으며 기어 나온다."
+          },
+          {
+            "type": "heading",
+            "text": "튜토리얼 전투 — 침식의 망령 3구"
+          },
+          {
+            "type": "combat",
+            "text": "아군 참전: 주빈(건틀릿), 아스란(마도서), 얄다바오트(죽음의 낫), 헤르메스(마도총)\n적군: 침식의 망령 A, B, C (서사침식의 파편)"
+          },
+          {
+            "type": "narration",
+            "text": "망령들이 찢어진 고서의 페이지와 낡은 쇠사슬을 흩날리며 덮쳐온다. 벽에 기대어 관망하던 헤르메스가 마도총을 들고 참전하고, 아스란이 화염 마법을 영창한다."
+          },
+          {
+            "type": "narration",
+            "text": "치열한 공방 끝에 망령 A는 화상, 망령 B는 출혈, 망령 C는 스턴 상태에 빠진다."
+          },
+          {
+            "type": "narration",
+            "text": "역왕이 헤매는 망령들에게 뜻을 묻자, 망령들은 겹쳐진 목소리로 답한다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“우리는 끝을 원한 적이 없다. 허나 이대로 찢긴 채 헤매는 것도 원치 않는다.”"
+          },
+          {
+            "type": "dialogue",
+            "text": "“나락의 문이 조금씩 열리고 있다. 누군가 우리의 마지막 문장을 빼앗아 갔다.”"
+          },
+          {
+            "type": "dialogue",
+            "text": "“역왕이여, 끝나지 않은 이야기의 매듭을 지을 수 있다면 우리를 이 반복에서 놓아달라.”"
+          },
+          {
+            "type": "narration",
+            "text": "직후 주빈의 일격으로 소란을 피우던 망령 세 구가 모두 재가 되어 사라지며 전투가 종료된다."
+          },
+          {
+            "type": "subheading",
+            "text": "전투 결과 및 전리품"
+          },
+          {
+            "type": "result",
+            "text": "승리: 아군측 (잔여 HP: 헤르메스 34/34, 주빈 14/20, 아스란 10/12, 얄다바오트 16/20)"
+          },
+          {
+            "type": "loot",
+            "text": "공용 단서: 서사침식의 잿가루 (“나락의 문이 조금씩 열리고 있다”)"
+          },
+          {
+            "type": "loot",
+            "text": "주빈 행운 갈무리(4): 낡은 황동 너클 붕대 [일반] (공격력 +1)"
+          },
+          {
+            "type": "loot",
+            "text": "얄다바오트 행운 갈무리(4): 식어버린 망자의 부적 [일반] (마력 +1)"
+          },
+          {
+            "type": "heading",
+            "text": "서사침식의 진실과 백궁의 이상"
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트가 서사침식의 정체를 묻자, 라파엘라는 과거의 이야기가 삼천세계에 스며들어 현실을 덧씌우는 현상이며 이미 죽은 자가 되살아나고 끝났던 전쟁이 반복되고 있다고 설명한다."
+          },
+          {
+            "type": "narration",
+            "text": "참백궁 내부의 순백 회랑을 지나 상첩실 문을 열었으나, 상왕 파르바티 살사의 자리는 비어 있었다. 라파엘라가 당혹해하는 사이 등 뒤의 문이 열리고, 백금발에 백금 갑옷을 입은 천사 풀쉬메트가 무리기사 둘을 대동하고 들어온다."
+          },
+          {
+            "type": "narration",
+            "text": "풀쉬메트는 현재 삼천세계가 전시 상황에 준하며 아직 원인조차 파악하지 못했다고 도도하게 밝힌다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“지금은 밤이 깊었지. 귀인들이여, 자세한 설명은 내일로 미루지. 라파엘라, 이 자들을 보호 숙소로 안내해주겠나?”"
+          },
+          {
+            "type": "heading",
+            "text": "보호 숙소와 심야의 불청객"
+          },
+          {
+            "type": "narration",
+            "text": "백궁을 나선 라파엘라에게서는 맑고 아련한 귀한 혼의 향이 피어올랐다. 그녀는 백궁 바로 근처의 조용한 숙소로 귀인들을 이끌어 암행패를 걸어 주고는, 날이 밝으면 다시 오겠다는 말을 남기고 어둠 속으로 사라진다."
+          },
+          {
+            "type": "narration",
+            "text": "안락하고 조용한 숙소 내부의 온기 속에서 귀인들이 숨을 돌리던 중, 암행패가 걸려 있던 두꺼운 나무 문이 스르르 열린다. 문턱을 넘어 들어선 것은 카이저 콧수염을 기른 위엄 있는 남작과 금발의 기사였다."
+          },
+          {
+            "type": "narration",
+            "text": "남작이 급한 이야기가 있다며 입을 여는 찰나, 숙소 안의 침향과 온기가 기이하게 무거워지며 귀인들은 거부할 수 없는 나른함 속에 서서히 잠에 빠져든다."
+          },
+          {
+            "type": "closing",
+            "text": "(0장 0막 튜토리얼 종료)"
+          }
+        ]
+      },
+      {
+        "id": "act-0-chapter-1-west-alley-ashes",
+        "category": "main",
+        "chapter": "0장 2막",
+        "act": "0막 깨진 찻잔",
+        "actComplete": true,
+        "chapterNumber": 2,
+        "date": "여신력 1788년 1월 2일",
+        "session": "서쪽 골목의 재",
+        "participants": [
+          "블뢰사르",
+          "이미스",
+          "클로비스",
+          "주빈",
+          "얄다바오트(얄타퀴드)",
+          "아스란"
+        ],
+        "cast": [
+          "여급들",
+          "재의 아이(필립스 / 은발 장발 하이엘프)",
+          "겟쇼우",
+          "트롤을 닮은 광부들",
+          "푸른 오니 가면 문지기(5인)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 참백궁 숙소 → 서쪽 뒷골목 → 동굴(지하 채굴장) → 동부 마허라 분대 성채 앞"
+          },
+          {
+            "type": "heading",
+            "text": "1. 기이한 아침과 서쪽 골목의 추격"
+          },
+          {
+            "type": "narration",
+            "text": "누군가의 시선이 느껴지는 창백한 아침이 밝았고, 여급들이 숙소에 들어와 맑은 수프를 끓여 대접했다. 간밤의 남작과 금발 기사는 이미 사라진 뒤였다."
+          },
+          {
+            "type": "narration",
+            "text": "블뢰사르, 이미스, 클로비스, 주빈, 얄다바오트는 사라진 자객 겟쇼우를 쫓아 서쪽 뒷골목으로 달려갔다."
+          },
+          {
+            "type": "narration",
+            "text": "골목에서 솟구친 거대한 불줄기와 함께 재의 아이가 일행의 앞을 가로막았다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 재의 아이(필립스)와의 교전 및 구출"
+          },
+          {
+            "type": "combat",
+            "text": "클로비스가 「괴이존속」을 활용해 재의 아이의 몸 구조를 뒤틀었으나, 과부하에 달한 재의 아이가 일행 전원에게 특수 스킬 「잿더미가 되어라!!」(과부하 광역기 / 화염 추가 데미지 +2)를 시전했다."
+          },
+          {
+            "type": "combat",
+            "text": "이미스가 바람이 서린 태도의 검기로 화염을 갈라 꺼뜨렸고, 불꽃을 잃은 재의 아이는 검게 그을려 웅크렸다."
+          },
+          {
+            "type": "narration",
+            "text": "마지막 발악으로 클로비스를 잡아먹으려다 실패한 재의 아이는 시커먼 잿껍질이 벗겨지며 본체를 드러냈다."
+          },
+          {
+            "type": "result",
+            "text": "클로비스의 힐링이 닿자, 검은 안대로 한쪽 눈(영웅왕 전운에게 잃은 눈)을 가린 은발 장발의 하이엘프 남성 필립스가 깨어났다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 단서 탐문과 주빈의 기이한 전이"
+          },
+          {
+            "type": "narration",
+            "text": "주빈이 겟쇼우의 잔향을 쫓기 위해 주변을 탐문했다. 겟쇼우가 소속을 밝힌 팔부신군 제8번대(마허라) 제7석은 원래 공석이며, 동부 마허라 성채는 석조 다리 너머에 있다는 정보를 얻었다."
+          },
+          {
+            "type": "narration",
+            "text": "동부 마허라 성채로 향하는 길 앞에서 주빈이 삐뚤빼둘하게 그린 마법진에 어음(陰)적인 주력이 감돌며, 잠겨 있던 「3. 특이한 방식으로 간다」 선택지가 해제되었다."
+          },
+          {
+            "type": "result",
+            "text": "마법진에 올라선 이미스, 클로비스, 얄다바오트(얄타퀴드), 필립스 4인이 흔적도 없이 사라지고, 마법진 밖의 주빈, 블뢰사르, 아스란 3인은 서쪽 골목에 남겨졌다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 동굴 조(4인) — 지하 채굴장과 사로나이트"
+          },
+          {
+            "type": "narration",
+            "text": "마법진으로 전이된 이미스, 클로비스, 얄다바오트, 필립스는 어두운 동굴에서 눈을 떴다. 인위적으로 굴착된 듯한 암벽 너머에서 차가운 외풍과 짙은 쇠 냄새가 흘러들었고, 4인은 비스듬한 통로를 따라 아랫녘으로 이동했다."
+          },
+          {
+            "type": "narration",
+            "text": "아랫녘에는 트롤을 닮은 광부들 수십 구가 화로 불빛 아래서 불길한 검푸른·잿빛 광물 사로나이트를 쪼개고 있었다. 광부들은 4인의 기척을 눈치채지 못한 채 멍한 눈으로 “사로나이트…. 사로나이트…”를 중얼거리며 기계처럼 곡괭이를 휘둘렀다."
+          },
+          {
+            "type": "narration",
+            "text": "광부들의 발목에는 녹슨 쇠사슬의 흔적이 남아 있었으며, 채굴장 안쪽으로는 수레 레일과 기척이 느껴지지 않는 감시초소가 이어져 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 백색 관문과 동부 마허라 성채 앞 대치"
+          },
+          {
+            "type": "narration",
+            "text": "아스란이 묵시록의 문장들로 점철된 백색 관문을 생성해, 4인조가 한 치의 오차도 없이 동부 마허라 성채 앞에 떨어졌다. 직후 서쪽 골목에 남았던 주빈·블뢰사르·아스란 역시 백색 관문을 통과해 성채 앞에서 전원 재합류했다."
+          },
+          {
+            "type": "narration",
+            "text": "푸른 오니 가면을 쓴 문지기 5명이 성문 앞을 막아섰다. 일행이 겟쇼우의 행방을 묻자, 문지기는 방금 샹그리아 부관이 겟쇼우를 성채 내부로 데려갔다는 사실을 흘렸다."
+          },
+          {
+            "type": "narration",
+            "text": "문지기들은 암행패나 신장님의 전언 없이는 출입할 수 없다며 거부했고, 전설 속 식신 마허라(호인 레이바라)를 만나겠다는 말도 일축했다. 일행이 무릎을 꿇으며 설득하고 아스란이 급조한 조잡한 패까지 내밀었으나, 위조가 들통나 문지기들의 경계가 한층 험악해졌다."
+          },
+          {
+            "type": "heading",
+            "text": "현재 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "위치 — 동부 마허라 성채 정문 앞 (일행 전원 집결)"
+          },
+          {
+            "type": "subheading",
+            "text": "핵심 단서"
+          },
+          {
+            "type": "narration",
+            "text": "• 샹그리아 부관이 겟쇼우를 성채 내부로 데려갔다.\n• 마허라 8번대 제7석은 원래 공석으로 알려져 있다.\n• 지하 채굴장에서는 발목에 쇠사슬 흔적이 남은 트롤형 광부들이 사로나이트를 채굴 중이다. 안쪽에는 수레 레일과 감시초소가 있다.\n• 필립스의 안대와 영웅왕 전운에 얽힌 과거가 남아 있다."
+          },
+          {
+            "type": "subheading",
+            "text": "다음 과제"
+          },
+          {
+            "type": "result",
+            "text": "정문 돌파가 막힌 상황에서 동부 마허라 성채 내부로 진입해 겟쇼우와 혈명검의 행방을 확인한다."
+          }
+        ]
+      },
+      {
+        "id": "act-0-chapter-3-blue-rose",
+        "category": "main",
+        "act": "0막 깨진 찻잔",
+        "actComplete": true,
+        "chapterNumber": 3,
+        "chapter": "제0막 3장",
+        "date": "여신력 1788년 1월 2일",
+        "session": "푸른 장미와 호위",
+        "participants": [
+          "이미스",
+          "클로비스",
+          "얄다바오트(얄타퀴드)",
+          "필립스",
+          "주빈",
+          "아스란",
+          "블뢰사르",
+          "라파엘라 (동행)"
+        ],
+        "cast": [
+          "라크네시온(카게히메)",
+          "감독 트롤(2인)",
+          "사로나이트 광부들(16명)",
+          "슈가 요시히로(팔부신군 제5번대 아수라 신장)",
+          "호인 레이바라(제8번대 마허라 신장)",
+          "샹그리아 부관",
+          "푸른 오니 가면 문지기(5인)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "동굴·나락의 눈 조 — 이미스, 클로비스, 얄다바오트(얄타퀴드), 필립스\n마허라 성채 조 — 주빈, 아스란, 블뢰사르 (라파엘라 동행)\n도란(겟쇼우)·렌카쿠라의 개별 이동 경로는 이 기록에서 제외."
+          },
+          {
+            "type": "heading",
+            "text": "1. 이미스 일행 — 어둠의 지하 채굴장과 금발 소녀 서큐버스"
+          },
+          {
+            "type": "narration",
+            "text": "주빈이 그린 삐뚤빼둘한 마호진의 어음(陰) 주력에 휘말린 네 사람은 한 치 앞도 보이지 않는 컴컴한 동굴 안에서 눈을 떴다. 차갑게 식은 마법진 잔해와 쇠 냄새가 배어 나오는 외풍 속에서 아랫녘의 바위를 쪼개는 소리(탕… 탕… 탕…)가 울려 올라왔다."
+          },
+          {
+            "type": "narration",
+            "text": "지하 채굴장에서는 쾡한 눈으로 중얼거리는 트롤형 광부 16명이 검푸른 사로나이트를 채굴하고 있었다. 채굴장 뒤편에서 앙칼진 목소리가 울렸다. 감독 트롤 둘을 양옆에 두고 의자에 앉아 케이크를 먹던 금발 소녀 서큐버스 라크네시온(카게히메)이 일행을 요시히로가 보낸 용병으로 오해하고 반말로 자기소개를 요구했다. 얄타퀴드는 본래 검을 썼으나 개인적 사정으로 대낫을 들게 되었다고 응수했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 이미스 일행 — 나락의 눈, 외눈 늑대 호위, 그리고 슈가 요시히로"
+          },
+          {
+            "type": "narration",
+            "text": "라크네시온을 따라 동굴 밖으로 나선 일행은 붉은 균열 ‘나락의 눈’이 세간을 어둠과 공허로 휘감는 광경을 목격했다. 외눈 늑대 두 마리가 기습하자 라크네시온은 우산을 펼친 채 뒤로 물러나 용병들의 실력을 시험했다."
+          },
+          {
+            "type": "result",
+            "text": "이미스, 클로비스, 얄다바오트, 필립스의 협공으로 외눈 늑대 2마리를 단숨에 처치했다."
+          },
+          {
+            "type": "loot",
+            "text": "갈무리 — 클로비스(행운 9)는 외눈 늑대의 붉은 송곳니 1개와 식은 공허의 잔해 1개를 얻었다. 필립스(행운 2)는 실패해 건진 것이 없었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“그래도 요시히로가 뜨내기를 고용한 건 아닌 모양이네?”"
+          },
+          {
+            "type": "narration",
+            "text": "라크네시온이 나락의 눈에 들어서려는 찰나, 균열이 갈라지고 검은 까마귀(크로우) 무리를 대동한 분홍색 장발의 엘프를 닮은 자가 나타났다. 그는 팔부신군 제5번대 아수라 신장 슈가 요시히로였다."
+          },
+          {
+            "type": "loot",
+            "text": "요시히로는 카게히메를 무사히 호위한 대가로 금닢 1개(100 실링 상당)를 지급했다."
+          },
+          {
+            "type": "narration",
+            "text": "요시히로는 제7번대 緊那羅(카르빈) 서부의 신장 갑골왕(바란사가)이 모든 뼈의 주인이자 죽음의 소멸을 담당한다고 밝혔다. 제1번대 상왕은 생명의 윤회를 담당한다. 라크네시온은 일행을 다음에도 불러도 되겠다고 평했고, 요시히로는 평안한 밤을 기원했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 주빈 일행 — 동부 마허라 성채와 «혈요도» 대여"
+          },
+          {
+            "type": "narration",
+            "text": "주빈, 아스란, 블뢰사르는 푸른 오니 가면 문지기 5명에게 통행을 거부당했다. 아스란이 급조한 조잡한 패는 문지기들의 비웃음을 샀고 일행은 쫓겨났다. 이후 라파엘라와 함께 제1번대 데바 분대의 암행패로 성문을 통과했다."
+          },
+          {
+            "type": "narration",
+            "text": "일행은 뱀 문장과 푸른 도깨비불이 드리워진 회랑을 지나 호인 레이바라의 집무실에 들어섰다. 새하얀 피부와 창백한 푸른 눈빛, 단정한 검청 도복에 가녀린 체구를 지닌 제8번대 마허라 신장 레이바라는 샹그리아 부관이 지켜보는 가운데 불의 마도사(주빈 일행)의 태도를 보고 서늘한 미소를 지었다."
+          },
+          {
+            "type": "result",
+            "text": "레이바라는 서사침식을 막는 데 도움이 된다는 조건으로 금제무기 «혈요도» 대여를 허락했다. 일행은 마허라가 부를 때 대가를 치르기로 약조했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 에필로그 — 0막 깨진 찻잔 종료"
+          },
+          {
+            "type": "narration",
+            "text": "나락의 눈에서 돌아온 이미스, 클로비스, 얄다바오트, 필립스가 보호 숙소의 문을 열자 차갑게 식은 혈흔과 비릿한 쇠 냄새가 가득했다. 문틀에 걸려 있던 라파엘라의 암행패는 사라졌고, 깨진 찻잔과 함께 메피스타의 장비들이 바닥에 나뒹굴었다."
+          },
+          {
+            "type": "closing",
+            "text": "기억의 습작을 공유받은 필립스는 주인을 잃은 메피스타의 건틀릿을 부여잡은 채 서글프게 흐느꼈다. 이렇게 제0막 「깨진 찻잔」의 막이 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "제0막 3장 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "획득 보상 — 금닢 1개(100 실링 상당), «혈요도» 대여.\n나락의 눈 조 4인에게 25실링과 외눈 늑대의 붉은 송곳니 1개씩 분배. 식은 공허의 잔해 1개는 클로비스가 보유."
+          },
+          {
+            "type": "narration",
+            "text": "확보 단서 — 사로나이트 채굴 정황, 아수라 신장 슈가 요시히로와 카게히메, 죽음의 소멸을 담당하는 카르빈의 갑골왕, 마허라 신장 호인 레이바라의 대여 조건."
+          },
+          {
+            "type": "narration",
+            "text": "주요 사건 — 보호 숙소의 암행패 분실, 깨진 찻잔, 메피스타 습격의 흔적 발견."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-0-road-to-karbin",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 0,
+        "chapter": "제1막 0장",
+        "date": "여신력 1788년 1월 3일",
+        "session": "카르빈으로 향하는 길",
+        "participants": [
+          "클로비스",
+          "이미스",
+          "필립스",
+          "라피스",
+          "주빈",
+          "아스란",
+          "얄타퀴드(얄다바오트)"
+        ],
+        "cast": [
+          "상왕 파르바티 살사",
+          "금창의 엔젤릭버스터들(54명)",
+          "애꾸눈의 늙은 마부"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 참백궁(상첩실) → 서부 가도 → 제7번대 서부 카르빈 성채 외곽"
+          },
+          {
+            "type": "heading",
+            "text": "1. 상첩실 알현과 파르바티 살사"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁 상첩실 앞에서 금창의 엔젤릭버스터들이 출입을 막았으나, 안쪽의 전언을 듣고 창을 거두자 석문이 열렸다."
+          },
+          {
+            "type": "narration",
+            "text": "일행은 옥좌에서 졸고 있던 상왕 파르바티 살사를 알현했다. 상왕은 라피스의 생존을 확인하며 세계를 구해 달라고 부탁하고, 정식통행패와 백금갑옷을 내어줬다."
+          },
+          {
+            "type": "narration",
+            "text": "일행이 ‘귀인 살해’를 언급하자, 상왕은 광대의 악마에게 부탁한 12개의 구슬이 모두 불타고 있다고 반박한 뒤 그대로 곯아떨어졌다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 서부 가도와 애꾸눈 마부"
+          },
+          {
+            "type": "narration",
+            "text": "일행은 제7번대 서부 카르빈 성채로 향하기 위해 마부 5명 중 애꾸눈의 늙은 마부를 고용했다."
+          },
+          {
+            "type": "narration",
+            "text": "마부는 갑골왕 바란사가가 이름만 들어도 뼛속까지 시린 존재이며, 나락에서 나오는 새를 토벌한 적이 있다고 했다. 또한 서사침식이 삼천세계를 장악한 지 약 3개월이 됐다는 사실과 푸른 오니 가면을 쓰는 8번대 마허라 군사들에 관한 소문을 전했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 카르빈 성채 도착"
+          },
+          {
+            "type": "narration",
+            "text": "안개가 걷히자 해골과 부서진 갑옷이 엉겨 붙은 카르빈 성채가 모습을 드러냈다. 비명과 절명의 신음이 울려 퍼졌고, 서사침식의 균열이 성채 첨탑까지 번져 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "정산 내역"
+          },
+          {
+            "type": "loot",
+            "text": "참여 귀인 7명에게 각각 60 XP 지급."
+          },
+          {
+            "type": "loot",
+            "text": "클로비스 9실링 차감 (마차 삯 등)."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-1-empty-bone-throne",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 1,
+        "chapter": "제1막 1장",
+        "session": "빈 골좌와 남겨진 사명",
+        "participants": [
+          "귀인 9인 (필립스, 얄타퀴드(얄다바오트), 아스란, 라파엘라 등)"
+        ],
+        "cast": [
+          "알고르 펫사",
+          "갑골왕 바란사가 반 프라임 닷치",
+          "영면기사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 서부 카르빈 성채 (해골길 → 알현실 → 회랑금고 입구)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 서사침식에서 깨어난 수문장"
+          },
+          {
+            "type": "narration",
+            "text": "서부 카르빈 성채의 해골길에서 아홉 귀인에게 패배한 수문장 알고르 펫사는 지독한 두통과 함께 이성을 되찾고, 서사침식에 당해 폭주했음을 자각했다."
+          },
+          {
+            "type": "narration",
+            "text": "펫사는 얄타퀴드의 입에서 갑골왕의 진명이 흘러나오자 경악하고 분노해 청검을 뽑았다. 침식의 기억에 망설이던 찰나, 성채 안에서 갑골왕의 전언이 울렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "« 귀인들이여…… 해골의 축조성에 온 걸 환영한다……. 펫사여, 그들을 짐에게 대동시키고라……. 긴히 해야 할 전언이 있으니…… »"
+          },
+          {
+            "type": "heading",
+            "text": "2. 갑골옥좌의 알현과 ‘종막’의 진실"
+          },
+          {
+            "type": "narration",
+            "text": "펫사의 안내로 아스란, 얄다바오트, 라파엘라가 앞장서 내부 회랑을 지나 알현실에 도착했다. 수천 개의 뼈와 검은 석재로 솟아오른 갑골옥좌 위에서 갑골왕 바란사가 반 프라임 닷치가 내뿜는 중압감이 일행의 폐를 짓눌렀으나, 갑골왕은 곧 기운을 거두고 갑문 밖 일행까지 불러들여 귀인 9명을 정중히 맞이했다."
+          },
+          {
+            "type": "narration",
+            "text": "봉멸의 여파로 피부와 살갗이 깎여 창백한 인두골만 남은 갑골왕은 계단 아래까지 내려와 헛기침을 토하며 천 년의 과오와 삼천세계의 위기를 털어놓았다."
+          },
+          {
+            "type": "narration",
+            "text": "• 삼천세계의 구도 — 유희에 빠진 노인이 천 년을 불태우고 망각과 씨름하는 상왕이 천 년을 허송했다. 이제 침식의 씨앗을 흩뿌리는 최후의 ‘종막’이 마지막 천 년을 쥐려 한다.\n• 신뢰할 수 있는 조력자 — 백익의 금창을 보유한 상왕 파르바티 살사와 이미 실마리를 잡았을지도 모르는 뇌신 쿠지야 아쿠사베.\n• 종막의 위치 — 그 근원이 다른 차원의 신격이나 악마일 가능성도 있으나, 지금 이 삼천 안에 존재한다.\n• 귀인들의 사명 — 종막의 심장을 꿰뚫고 역공할 수 있는 유일한 열쇠는 전 차원에서 몇 되지 않는 혈류를 타고난 9명 귀인의 혼이다."
+          },
+          {
+            "type": "dialogue",
+            "text": "« 내가 친애하는 나의 혈족들이여…… 그리고 얄다바오트여…… 똑똑히 기억해라……. 종막의 심장을 꿰뚫을 수 있는 힘은…… 오직…… 그대들의 귀한 혼뿐이란 것을!!!!! »"
+          },
+          {
+            "type": "heading",
+            "text": "3. 갑골왕의 산화와 수문장의 맹세"
+          },
+          {
+            "type": "narration",
+            "text": "마지막 유언과 뜨거운 분식을 토해낸 갑골왕은 발끝부터 푸른 빛가루로 분식되어 투명해지다 완전히 산화했다. 갑골옥좌는 텅 비었고 죽음의 무게도 함께 흩어졌다."
+          },
+          {
+            "type": "narration",
+            "text": "알고르 펫사는 침식에서 자신을 구해준 귀인들 앞에 깊이 무릎을 꿇어 무례를 사죄했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "얄다바오트: “타락하시기 전의 아버지는 어떤 분이셨습니까?”"
+          },
+          {
+            "type": "narration",
+            "text": "펫사는 바란사가가 누구보다 삼천의 질서와 인륜을 사랑하고 고독하게 무게를 짊어진 왕이었다고 전했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 남겨진 인연과 국고 개방"
+          },
+          {
+            "type": "narration",
+            "text": "펫사는 수속 원소의 원념색을 불꽃에 담아 영혼과 궁합이 좋은 자신의 힘 「청염(靑炎)」을 추후 전수하겠다고 약속했다. 이어 갑골왕의 서거를 전하러 해골마를 타고 백궁을 향해 떠났다."
+          },
+          {
+            "type": "narration",
+            "text": "텅 빈 알현실에 남은 영면기사는 일행에게 묵례한 뒤 갑골옥좌 뒤편에 봉인된 카르빈 회랑금고의 무거운 석문을 열었다."
+          },
+          {
+            "type": "heading",
+            "text": "세션 종료 시점 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "서부 카르빈 성채의 카르빈 회랑금고(국고) 입구에서 아이템 분배를 앞두고 있다."
+          },
+          {
+            "type": "narration",
+            "text": "신규 전수 가능 능력 — 알고르 펫사의 「청염(靑炎)」."
+          },
+          {
+            "type": "narration",
+            "text": "핵심 단서 — 삼천 내부에서 침식의 씨앗을 뿌리는 ‘종막’을 추적한다. 백익의 금창을 지닌 상왕과 실마리를 보유한 것으로 추정되는 뇌신 아쿠사베는 신뢰할 수 있다."          },
+          {
+            "type": "loot",
+            "text": "출석 보상 — 필립스, 얄다바오트, 아스란, 라파엘라에게 각 30실링 지급. 추가 지급 — 라피스, 주빈, 렌 카쿠라, 클로비스, 블뢰사르, 이미스에게 각 30실링 지급."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-2-gandar-red-lightning",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 2,
+        "chapter": "제1막 2장",
+        "date": "여신력 1788년 1월 5일",
+        "session": "간다르의 붉은 벼락",
+        "participants": [
+          "아스란",
+          "라파엘라",
+          "이미스",
+          "클로비스 (전투 중 이탈)",
+          "라피스",
+          "얄타퀴드(얄다바오트, 화산에서 합류)"
+        ],
+        "cast": [
+          "비파꾼 문지기들",
+          "호권(보좌)",
+          "오토파츠 호령무인(오토매틱)",
+          "뇌신 쿠지야 아쿠사베",
+          "텐파오니(붉은 오니)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 남부 제4번대 간다르, 뇌옥(雷獄) 정문 → 서쪽 화산 내부"
+          },
+          {
+            "type": "heading",
+            "text": "1. 간다르 뇌옥 성문 앞 — 천사의 노래"
+          },
+          {
+            "type": "narration",
+            "text": "붉은 벼락이 내려치고 벚꽃잎이 잿가루로 타오르는 정문 앞에서 삿갓을 쓴 비파꾼들이 일행을 막았다. 그들은 이미스의 노래에 이어 라파엘라의 ‘천사의 노래’를 듣고 싶다고 요청했다."
+          },
+          {
+            "type": "result",
+            "text": "천사의 노래 판정 대성공. 라파엘라의 첫 소절에 전장의 굉음과 열기가 멀어졌다. 비파꾼들은 천상의 목소리에 넋을 잃었고, 굳게 닫혔던 뇌옥의 철문이 스스로 활짝 열렸다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 뇌옥 내부 — 호권과 오토매틱 호령무인"
+          },
+          {
+            "type": "narration",
+            "text": "어두운 복도에서 오토파츠를 찬 호령무인들이 한 치의 오차도 없이 행군해 일행 앞에 멈췄다. 황색 재킷에 흐린 눈의 호권은 라파엘라의 백궁 패를 확인했다. 처음에는 일행을 ‘부랑자’라 부르며 경계했으나, 라피스의 태도에 마음을 누그러뜨리고 무거운 피로감을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“그렇습니다. 저는 뇌신님의 분부를 받아 뇌옥을 지키고 있습니다…… 오토마틱들을 대동하지요…… 길을 안내할 겁니다. 부디…… 이 간다르의 침식을…… 제어해 주소서.”"
+          },
+          {
+            "type": "narration",
+            "text": "호권의 안내와 오토매틱의 호위를 받아 서쪽 화산 초입에 도착했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 서쪽 화산 내부 — 뇌신 쿠지야 아쿠사베와 얄다바오트의 합류"
+          },
+          {
+            "type": "narration",
+            "text": "검은 암반을 타고 흐르는 전류에 일행의 다리가 떨렸다. 마그마와 뇌전이 뒤엉킨 공동에는 미동도 없는 거대한 붉은 도깨비 텐파오니와, 선글라스와 풍도복 차림으로 명상하던 뇌신 쿠지야 아쿠사베가 있었다. 그곳에서 얄타퀴드(얄다바오트)가 합류했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“이짝이 뇌신이 아니고서야 이 우레를 감당할 수가 있을까구마이?”"
+          },
+          {
+            "type": "narration",
+            "text": "갑골왕의 전언을 지닌 귀인임을 확인한 아쿠사베는 자리에서 일어나 침식악귀 토벌을 부탁했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“그라믄 빨리 해치워 버려 달라구마이! 이 침식악귀들을 퇴치할 수 있는 긴…… 귀한 혼을 지닌 자들 뿐이랑께에!”"
+          },
+          {
+            "type": "heading",
+            "text": "4. 보스 전투 — 텐파오니(붉은 오니) 토벌"
+          },
+          {
+            "type": "combat",
+            "text": "뇌신의 억제가 풀리자 텐파오니(HP 180 / ATK 16 / AGI 4)가 우레 같은 분노를 토하며 깨어났다. 공방이 이어지던 중 클로비스가 전장에서 이탈했다."
+          },
+          {
+            "type": "combat",
+            "text": "폭주한 붉은 류가 아스란의 콧속에 침투한 듯했으나 착각이었다. 전류는 텐파오니 자신의 비강으로 전이됐고, 오니는 얼굴을 감싸 쥔 채 방어 태세가 무너졌다."
+          },
+          {
+            "type": "combat",
+            "text": "인대가 잘려 검은 암반에 쓰러진 텐파오니의 첫 붉은 벼락은 바닥에 빗나갔다. 두 번째 벼락을 쥐어짜려는 찰나, 이미스가 자세를 낮추고 마력을 응축했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“자아, 다시 한번 베어 내 주마.”"
+          },
+          {
+            "type": "result",
+            "text": "「풍검류 4형 · 참풍발도」가 화산을 가르며, 벼락이 떨어지기 직전 텐파오니의 상체를 양단했다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 시체 수습 및 전리품 정산"
+          },
+          {
+            "type": "narration",
+            "text": "폭주한 전류와 붉은 벼락이 잦아든 뒤 일행은 텐파오니의 사체를 수습했다."
+          },
+          {
+            "type": "loot",
+            "text": "라피스(행운 5) — 텐파오니의 부러진 적각(赤角) [희귀 / 재료·장비], 그을린 우레의 핵 [희귀 / 소모품]."
+          },
+          {
+            "type": "loot",
+            "text": "얄다바오트·얄타퀴드(행운 3) — 서사침식의 붉은 재 [일반 / 재료·단서]."
+          },
+          {
+            "type": "loot",
+            "text": "이미스(행운 2) — 타다 남은 금쇄봉 파편 [일반 / 재료]."
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라 — 최초 수습 때는 대기 중이었다."
+          },
+          {
+            "type": "loot",
+            "text": "최종 전리품 분배 — 얄다바오트: 부러진 적각, 적안의 구슬 / 아스란: 그을린 우레의 핵, 호피 전대 / 이미스: 서사침식의 붉은 재, 그을린 양피지, 40실링 (기존 금쇄봉 파편 보유) / 라피스: 금쇄봉, 용암 귀갑편 / 클로비스: 비강석 4개 / 라파엘라: 오니의 인대, 잿빛 벚꽃 벼락깃, 불씨 부싯돌."
+          },
+          {
+            "type": "closing",
+            "text": "아쿠사베는 일행에게 감사를 표하고 갑골왕의 유언과 ‘종막’ 이야기를 시작하자고 했다. (제1막 2장 완료)"
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-3-thunder-god-talk",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 3,
+        "chapter": "제1막 3장",
+        "session": "뇌신대담",
+        "date": "여신력 1788년 1월 7일",
+        "participants": [
+          "아스란",
+          "라파엘라",
+          "이미스",
+          "라피스",
+          "얄다바오트",
+          "주빈"
+        ],
+        "cast": [
+          "뇌신 쿠지야 아쿠사베",
+          "호권",
+          "오토매틱 호령무인들",
+          "풀쉬메트",
+          "엔젤릭버스터 수호자들"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 4번대 간다르 뇌옥 협전실 → 제1번대 참백궁 (상왕 법도 · 상왕 알현실 · 부관 잡무실 창고)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 간다르 뇌옥 내부 협전 — 보상과 보증서"
+          },
+          {
+            "type": "narration",
+            "text": "서쪽 화산에서 텐파오니를 토벌한 일행이 4번대 간다르 뇌옥 내부의 협전 탁자에서 눈을 떴다. 뇌신 쿠지야 아쿠사베, 보좌 호권, 오토매틱 호령무인들이 귀인들을 맞이했다."
+          },
+          {
+            "type": "result",
+            "text": "석 달간 이어진 침식으로 간다르의 곳간이 모두 타 공식 물자 지원은 불가능했다. 쿠지야는 화산 전리품의 귀속을 인정하고, 뇌신의 이름값과 번개 인장이 담긴 4번대 보증서를 발급했다."
+          },
+          {
+            "type": "narration",
+            "text": "연구 자료를 처소로 보내 달라는 요청에 쿠지야는 호권을 통해 침식룡 구축전과 서사침식 관측 자료를 추후 송부하겠다고 약속했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 드러난 진실 — 침식룡 구축전과 ‘종막’"
+          },
+          {
+            "type": "narration",
+            "text": "겟쇼우에게 강탈당한 애검 아카샤를 온건하게 회수하려면 암행패나 4번대 보증서로 거래의 물꼬를 트거나, 마허라 부관 샹그리아에게 접촉하라고 쿠지야는 조언했다."
+          },
+          {
+            "type": "narration",
+            "text": "시호인 선대 당주 호인 아오토라는 쿠지야의 오랜 벗이었다. 석 달 전 침식룡 구축전에서 오이란토 쿠즈란과 함께 중태에 빠져 서거했다."
+          },
+          {
+            "type": "narration",
+            "text": "침식룡 구축전은 당시 삼천세계에 없던 갑골왕을 제외한 7개 번대의 합동 작전이었다. 팔부신군의 영력이 침식룡에게 통하지 않아 상왕이 무리하게 결계를 발동했고, 그 과정에서 아오토라와 쿠즈란이 희생됐다. 침식룡은 북부 흑왕성도에 가까스로 잠들어 있으며, 귀인들의 현재 마력으로 당장 토벌하기는 어렵다고 쿠지야는 평가했다."
+          },
+          {
+            "type": "narration",
+            "text": "쿠지야는 ‘종막’이 삼천세계의 이야기를 억지로 뒤틀어 마침표를 찍으려는 거대한 서사침식의 끝, 곧 ‘닫힌 결말’일 가능성이 높다고 추론했다."
+          },
+          {
+            "type": "narration",
+            "text": "생명력이 높은 소재로는 가루다 공중성채의 백록 기운이 깃든 물건과 참백궁 영목의 천상의 이슬젖이 거론됐다. 쿠지야는 2번대 나가 본장, 3번대 흑왕성도, 5번대 나락의 눈, 6번대 가루다 공중성채, 8번대 마허라 성채 등을 순회하며 정보를 모으고 힘을 키우라고 당부했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 백궁 송환과 텅 빈 옥좌"
+          },
+          {
+            "type": "narration",
+            "text": "뇌옥을 나온 일행은 아스란이 『금제의 묵시록』으로 연 백색 관문을 통해 참백궁 인근으로 돌아왔다. 엔젤릭버스터들의 환대를 받으며 상왕 법도를 거쳐 알현실에 들어섰으나 순백의 옥좌는 텅 비어 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "엔젤릭버스터들을 대동한 풀쉬메트는 상왕 파르바티 살사가 급한 용무로 가루다 공중성채로 떠났다고 알렸다. 추가 금전·장비 지원 여력이 없다는 답을 들은 일행은 풀쉬메트의 귀띔에 따라 부관 잡무실 안쪽 창고의 미정산 물품을 조사했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 부관 잡무실 창고 조사 및 아이템 분배"
+          },
+          {
+            "type": "loot",
+            "text": "🪻 클로비스 — 빛바랜 백은 브로치\n🪽 라파엘라 — 수호자의 낡은 망토\n🍩 주빈 — 봉인석 반지\n🔨 아스란 — 백옥(白玉) 마력 수첩, 연막 향로\n🩸 얄다바오트 — 실타래와 바늘, 불길한 궤짝 [🌀]\n🌪️ 이미스 — 금빛 구형 통행패\n🔥 필립스 — 응고된 잔유(殘油) 병 (사라짐 → 필립스)\n🦅 라피스 — 불길한 궤짝 [🌀]"
+          },
+          {
+            "type": "heading",
+            "text": "현재 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "현재 위치 — 제1번대 참백궁, 부관 잡무실 창고."
+          },
+          {
+            "type": "narration",
+            "text": "보유 단서 및 약속 — 4번대 보증서 발급 완료. 침식룡 구축전과 서사침식 연구 자료는 추후 처소로 송부 예정."
+          },
+          {
+            "type": "result",
+            "text": "다음 과제 — 상왕이 머무는 6번대 가루다 공중성채를 뒤따를지 결정하고, 각 번대(2·3·5·6·8번대)를 순회하며 전력을 강화한다."
+          }
+        ]
+      },
+      {
+        "id": "act-1-chapter-4-white-dial",
+        "category": "main",
+        "act": "1막",
+        "chapterNumber": 4,
+        "chapter": "제1막 4장",
+        "session": "백색 다이얼",
+        "date": "여신력 1788년 1월 10일",
+        "participants": [
+          "아스란",
+          "주빈",
+          "블뢰사르",
+          "라파엘라",
+          "클로비스",
+          "이미스",
+          "얄타퀴드",
+          "라피스"
+        ],
+        "cast": [
+          "렌 카쿠라 (조우)",
+          "상왕 파르바티 살사",
+          "쿠링 쿠르르",
+          "오펠 사사라키",
+          "치히로",
+          "메리"
+        ],
+        "lines": [
+          {
+            "type": "heading",
+            "text": "1. 백궁 지하실 — 하얀 물욕조와 금단의 생명"
+          },
+          {
+            "type": "narration",
+            "text": "축축한 냉기가 내려앉은 백궁 뒤편의 작은 지하실. 희미한 어둠 한가운데, 창백하게 빛나는 하얀 물욕조 위로 잔잔한 파문이 일고 있었다. 그 수면 아래에는 사지가 절단된 채 미동도 없이 잠들어 있던 작은 호문쿨루스 소녀, 메리가 몸을 둥글게 말고 누워 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "돌바닥 위에서 거친 숨을 고르며 눈을 뜬 블뢰사르 프로스트는 떨리는 손으로 욕조를 향해 한 걸음, 또 한 걸음 다가섰다. 차가운 물속으로 손을 넣어 젖은 이마를 어루만지자, 사파이어빛 눈동자에서 흘러내린 눈물 한 방울이 수면 위로 떨어졌다. 그 순간 굳게 감겨 있던 메리의 속눈썹이 파르르 떨리더니, 촛불마저 꺼진 듯 처연하고 텅 빈 눈으로 욕조 바닥만을 응시하며 끊어질 듯 가느다란 목소리를 흘렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"……다…… 스…… 케…… 테…… 오…… 토…… 상……\""
+          },
+          {
+            "type": "narration",
+            "text": "블뢰사르는 제 손톱 끝에서 피가 배어 나올 만큼 입술을 깨물며 절규했으나, 물속에서 빛의 실이 꿈틀거릴수록 아이의 얕은 숨결은 오히려 조금씩 느려지고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "그 참담한 정적을 가르고, 등 뒤의 돌계단 쪽에서 나직한 발소리와 함께 주빈이 모습을 드러냈다. 어깨 위에서 작은 검버섯 주령이 불안한 듯 미세하게 몸을 떠는 가운데, 주빈은 욕조 속의 메리와 블뢰사르의 굳은 등줄기를 조용히 응시했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"……무거운 밤이네요, 블뢰사르 님.\""
+          },
+          {
+            "type": "narration",
+            "text": "바로 그때, 닫힌 잠금쇠 너머 문밖의 어둠 속에서 천왕의 능청스러운 기척이 스며들었고, 이내 주황색 털의 수인 검객 치히로가 어색하게 뒷머리를 긁적이며 끼어들었다. \"치, 치료? 봐 봐, 내 이명 알잖아? 신의 손—치히로!\"라며 허세를 부렸지만, 욕조 안의 뽀얀 액체가 거무죽죽하게 탁해진 채 옅은 잔물결을 일으키고 있었고, 주빈의 후각이 포착한 '이 삼천세계에 존재하지 않는 냄새'라는 위화감은 쉽게 가시지 않았다."
+          },
+          {
+            "type": "narration",
+            "text": "이윽고 세간(世間)의 윤곽이 사방에서 서서히 조여들며 좁아지더니, 지하실의 축축한 돌벽도, 문밖의 오르간 선율도 모두 먹먹한 어둠 속으로 삼켜져 버렸다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 백궁 알현실 — 상왕 알현과 사라진 금창쇄옥"
+          },
+          {
+            "type": "narration",
+            "text": "어둠이 걷히고 침향의 연기가 낮게 가라앉은 광활한 백궁 알현실. 높은 단상 위 옥좌에 기댄 상왕 파르바티 살사가 졸린 듯 무거운 눈꺼풀을 천천히 내리깔았다. 그의 나른하고도 서늘한 시선이 뽀얀 액체에 젖은 메리와 블뢰사르, 그리고 그 곁의 라피스와 일행 위로 느릿하게 떨어졌다."
+          },
+          {
+            "type": "narration",
+            "text": "차가운 질타가 백옥 기둥을 타고 무겁게 울리는 가운데, 상왕은 서부의 재앙 그니스(아지랑이 신)의 청염을 깨뜨릴 유일한 열쇠인 금창쇄옥(金槍鎖玉)의 적응 방법을 라피스에게 짧게 일러 주었다. \"억지로 휘두르려 들지 마라. 손목의 힘을 빼고, 네 숨결을 창신의 공명에 맞추어 흘려보내야 한다.\""
+          },
+          {
+            "type": "narration",
+            "text": "허나 그 가르침이 채 흩어지기도 전—알현실의 낮은 침향 연기마저 숨을 죽인 듯, 일순간 먹먹한 정적이 내려앉았다."
+          },
+          {
+            "type": "narration",
+            "text": "방금 전까지 묵직한 공명을 울리던 금창쇄옥과 함께, 불현듯 모습을 드러낸 연보랏빛 여인 렌 카쿠라가 마치 짙은 안개가 걷히듯 차원의 일그러짐 속으로 흔적도 없이 사라져 버린 것이다. 뒤늦게 빈 허공을 바라본 상왕 파르바티 살사의 나른하던 눈동자는 완전히 벙찐 기색으로 굳어 버렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"……어? 방금…… 내 금창이……?\""
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 흩어지는 차원의 잔향을 놓치지 않고 곧바로 비틀린 술식의 좌표와 마법식을 역산해 내어 푸르른 차원으로 통하는 백색 관문을 열었으나, 관문의 테두리가 완전히 맞물리기도 전에 어디선가 스며든 차가운 간섭이 백색의 경계를 집어삼키며 시린 푸른빛만 흩뿌린 채 사그라들고 말았다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 달빛의 소환진과 오펠의 아공간"
+          },
+          {
+            "type": "narration",
+            "text": "사그라든 백색 관문의 흔적 위로, 이번에는 알현실 바닥의 백옥 문양을 통째로 뒤덮는 거대한 달빛의 소환진이 선명하게 새겨졌다. 은백색 선과 낯선 룬 문자들이 차갑게 빛나자, 소환진의 중심에서 여유롭고도 나른한 웃음소리가 울려 퍼졌다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"하하하…… 역시 여러분들의 몰입은 대단합니다…… 곁에서 지켜본 저조차 손에 땀을 쥐게 만들었으니 말입니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "그 말이 끝나기 무섭게, 주빈의 어깨 위에서 떨고 있던 검버섯 주령 하나가 보이지 않는 힘에 이끌려 소환진의 중심에 모습을 드러낸 주사사(기록자) 오펠의 품으로 빨려 들어갔다. 오펠은 온화한 미소로 블뢰사르의 손에 들린 아이 메리에게 맑고 포근한 치유의 은사를 선사해 얕은 숨결을 고르게 해 준 뒤, 곧 일행을 백옥 알현실이 일그러진 자신만의 아공간으로 끌어당겼다."
+          },
+          {
+            "type": "narration",
+            "text": "시린 은빛 안개가 사방의 경계를 지워 내는 가운데, 오펠의 표정에서 여유가 걷히고 진지하고 절박한 기색이 감돌았다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"여러분들은 삼천의 종막을 걷어 내는 여정을 하고 계시지요. 다만, 그 과정에서 조금씩 균열이 일어나고 있다는 얘기입니다. 불편한 얘기이지만…… 그대들의 마스터는 사실 삼천의 종막 따위엔 관심조차 두고 있지 않습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "\"조커의 시야 밖에서 이야기할 수 있는 시간은 고작 19분 정도……! 조커는 귀인들에게 일부러 분열을 일으켜 그걸 보고 유희하는 존재란 말입니다. 이렇게 가단 삼천의 종막 전에, 귀인들끼리 손에 피만 묻히게 될 테지요. 그러니 앞으로는 제가 여러분들의 여정을 도우면 어떨까 하는 제안입니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 그 짧은 19분의 밀담 동안에도 균열의 그림자는 일행을 비켜가지 않았다. 연이은 마법 영창과 차원 간섭에 마력을 지나치게 쏟아 낸 아스란이 휘청거리며 내부 마력을 모두 소진해 버렸고, 그의 백색 관문은 차가운 금제의 빛줄기에 휘감겨 하루 동안 봉인되고 말았다. 변경백 이미스가 인내심을 금화로 환산하겠다며 서늘하게 일갈하자 오펠은 진땀을 흘리며 사과했으나, 결국 디컴벨 벤과 아스란의 반대가 확인되자 옅은 아쉬움을 삼키며 물러났다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"반대자가 한 명이라도 있다면, 강행해선 안 되겠지요. 자, 삼천으로 향하는 문입니다…… 그럼 차츰차츰 저도 여러분들을 만나도록 하지요. 달이 좋은 밤이었습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "오펠이 열어 준 차원문을 통과하자, 일행은 다시금 밤바람과 침향의 잔향이 스미는 백궁 앞 삼천의 거리로 되돌아왔다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 쿠링 쿠르르와의 대담, 그리고 하얗게 죽어 버린 다이얼"
+          },
+          {
+            "type": "narration",
+            "text": "아스란의 마력은 고갈되었고, 금창쇄옥은 사라졌으며, 서부 카르빈의 청염은 여전히 타오르고 있었다. 막막한 거리 위에서 일행이 직설적으로 \"당신, 우리한테 당장 뭔가를 해 줄 수 있는 건 없지?\"라고 묻자, 소통용 다이얼 너머로 스며 나오던 환신 쿠링 쿠르르의 연보랏빛 향취가 씁쓸하게 가라앉았다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"파르티잔…… 그렇다. 이 삼천은 내가 관할하는 차원이 아니다. 내 힘이 직접 닿지 않는 땅에서 해 줄 수 있는 일이란 그저 가호를 내리고, 문턱에 선 죽음에서 구원하며, 짧은 조언을 건네는 정도뿐.\""
+          },
+          {
+            "type": "narration",
+            "text": "잠시 고요하던 다이얼이 이내 서늘하고도 맹렬한 진동을 일으키며 아기곰자리의 별빛을 날카롭게 흩뿌렸다. 평소 다정하던 신격의 온기는 온데간데없고, 깊은 경멸과 분노가 서린 호통이 밤공기를 갈랐다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"복왕과 마신이라…… 비괴한 길을 가는 그대와는 할 말이 없군……! 그따위 날붙이를 지킬 힘이 없어 악마와 계약을 맺은 자네와는 말일세!!\""
+          },
+          {
+            "type": "dialogue",
+            "text": "\"스스로가 맺은 계약을 무로 돌린다라…… 비차원의 영약을 찢고 내게 오라, 그리 해 주지. 허나 그대가 계약을 취득한 것도 재가 되어 사라질 터…… 그럼에도 응하겠나? 복왕의 하수인?\""
+          },
+          {
+            "type": "narration",
+            "text": "그 매서운 판결이 떨어진 찰나—연보랏빛 안개를 머금고 떨리던 이미스의 다이얼이 찰나의 파열음도 없이 새하얗게 바래 버렸다. 이제 다이얼 너머로는 환신의 목소리도, 아련한 공명도 더 이상 들려오지 않았다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 깊어지는 균열과 절망, 그리고 검은 마차의 당도"
+          },
+          {
+            "type": "narration",
+            "text": "백궁 앞 삼천의 거리 위로 숨이 턱 막힐 만큼 싸늘하고 먹먹한 적막이 내려앉았다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"그렇다면 금창이 아니더라도, 그니스를 막을 수 있는 방법을 알려 줄 수 있나.\""
+          },
+          {
+            "type": "narration",
+            "text": "이미스의 절박한 물음에 돌아온 것은 허공에 맴도는 조커의 기괴하고도 무심한 침묵(\"…….\")뿐이었다. 믿었던 필립스와 렌 카쿠라는 이미 일행의 등을 돌리고 사라졌고, 상왕의 금창쇄옥마저 증발해 버렸다. 곁에 서 있던 얄타퀴드마저 악마와의 계약에 발목을 잡힌 채 \"하아…… 다들 이제부터, 나를 멀리하도록.\"이라며 참담한 체념 속에 스스로 거리를 두려 하고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"……젠장할.\""
+          },
+          {
+            "type": "narration",
+            "text": "분노와 무력감을 이기지 못한 이미스가 새하얗게 죽어 버린 다이얼을 거칠게 바닥으로 내려찍었다. 둔탁한 파열음이 백옥 거리를 때렸으나 누구도 답하지 않았고, 지친 아스란의 \"여기에 대고 개인적인 질문을 왜 한 겁니까?\"라는 날카로운 원망만이 차가운 밤바람 속으로 갈라졌다. 오펠이 경고했던 균열은 이미 돌이킬 수 없을 만큼 깊게 벌어져, 일행의 발밑으로 출구 없는 짙은 절망의 그림자가 소리 없이 내려앉았다."
+          },
+          {
+            "type": "narration",
+            "text": "바로 그때였다."
+          },
+          {
+            "type": "narration",
+            "text": "다그닥, 다그닥, 다그닥—!"
+          },
+          {
+            "type": "narration",
+            "text": "백궁 앞 삼천의 거리를 짓누르던 숨 막히는 절망의 정적을 깨뜨리며, 어둠이 깔린 멀리서부터 묵직하고 규칙적인 말발굽 소리가 밤공기를 가르며 울려 퍼졌다. 침향의 잔향과 서늘한 밤안개 사이로, 칠흑 같은 어둠을 그대로 빚어 놓은 듯한 검은 말들이 이끄는 마차들의 윤곽이 하나둘씩 선명하게 드러났다. 등불조차 없이 어둠을 가르고 다가오는 그 기묘한 행렬이 속도를 늦추며, 절망에 잠긴 일행의 눈앞으로 마침내 당도했다."
+          }
+        ]
+      },
+      {
+        "id": "aslan-library-voice",
+        "category": "side",
+        "chapter": "아스란 개인 세션 — 옮겨간 각인과 뇌성의 꿈",
+        "session": "서고에서 들린 소리",
+        "participants": [
+          "아스란"
+        ],
+        "lines": [
+          {
+            "type": "heading",
+            "text": "배경"
+          },
+          {
+            "type": "narration",
+            "text": "보호 숙소에서 잠든 아스란이 검은 대리석의 서고로 빨려 들어갔다."
+          },
+          {
+            "type": "heading",
+            "text": "조우 및 이상 현상"
+          },
+          {
+            "type": "narration",
+            "text": "볼로 옮겨간 흉터(각인)와 손등의 검은 인장이 반응했다. 정체불명의 목소리가 ‘서사침식’으로 인한 기억과 흔적의 왜곡을 경고했다."
+          },
+          {
+            "type": "heading",
+            "text": "판정 및 전개"
+          },
+          {
+            "type": "narration",
+            "text": "아스란은 『금제의 묵시록』의 보조를 받아 ‘붉은 류’를 일깨웠다."
+          },
+          {
+            "type": "dice",
+            "text": "기류 공명 판정 19 (대성공)"
+          },
+          {
+            "type": "heading",
+            "text": "결과 및 보상"
+          },
+          {
+            "type": "result",
+            "text": "간섭의 서고와 빈 석판을 파괴하고 귀환했다."
+          },
+          {
+            "type": "narration",
+            "text": "볼의 각인이 안정화되어, 이후 서사침식의 간섭이 일어나면 경고하고 저항한다."
+          },
+          {
+            "type": "loot",
+            "text": "1회용 영창 「붉은 류의 뇌격」 획득. 적중 시 마력 보정 +3, 감전 및 경직 부여."
+          },
+          {
+            "type": "heading",
+            "text": "복선"
+          },
+          {
+            "type": "narration",
+            "text": "사라져 간 목소리는 남부 간다르의 뇌성이 울리는 전장에서의 재회를 예고했다."
+          }
+        ]
+      },
+      {
+        "id": "jubin-morning-walk",
+        "category": "side",
+        "date": "여신력 1788년 1월 2일",
+        "session": "주빈의 아침 산책",
+        "participants": [
+          "주빈(건틀릿)",
+          "클로비스",
+          "얄다바오트(죽음의 낫)",
+          "(신규 합류/조우) 뭉게구름을 풍기는 학자"
+        ],
+        "cast": [
+          "삿갓 쓴 행인",
+          "겁에 질린 꼬마",
+          "팔부신군 제8번대 마허라 제7석 '겟쇼우(月影)'"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 암행 사거리 및 서쪽 뒷골목"
+          },
+          {
+            "type": "heading",
+            "text": "1. 주빈의 아침 산책과 검은 그을음"
+          },
+          {
+            "type": "narration",
+            "text": "아스라한 아침 안개가 걷힌 암행 사거리에 나온 주빈이 바닥 곳곳에 남은 검은 그을음 자국을 발견한다."
+          },
+          {
+            "type": "narration",
+            "text": "삿갓 쓴 행인의 경고에도 불구하고 주빈은 손끝에서 주력을 일으켜 그을음을 자극하고, 이내 자국을 밟아 서쪽 뒷골목으로 이어지는 붉은 선과 침식의 망령 2구를 깨워낸다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 첫 번째 충돌과 클로비스의 치유"
+          },
+          {
+            "type": "narration",
+            "text": "망령들의 기습에 피를 흘리며 뒷골목으로 도주한 주빈(HP 14/20) 앞에, 짙은 꽃향기를 풍기는 여인 클로비스가 나타난다."
+          },
+          {
+            "type": "result",
+            "text": "클로비스가 엑스트라 힐링을 시전해 주빈의 상처를 완전히 회복시킨다(HP 20/20)."
+          },
+          {
+            "type": "heading",
+            "text": "3. 암행 사거리 교전 — 망령 2구 토벌"
+          },
+          {
+            "type": "narration",
+            "text": "주빈과 클로비스가 사거리로 돌아오자, 망령들이 죄 없는 꼬마를 노리고 있었다."
+          },
+          {
+            "type": "combat",
+            "text": "얄다바오트가 두꺼운 죽음의 낫을 들고 꼬마 앞을 가로막아 서며 망령의 반격(공격력 6)을 대신 받아낸다(HP 10/20)."
+          },
+          {
+            "type": "combat",
+            "text": "직후 주빈을 향해 쇄도하던 망령을 뭉게구름을 풍기던 학자가 장검으로 베어내며 큰 타격을 입힌다."
+          },
+          {
+            "type": "result",
+            "text": "크리티컬 발생: 주빈이 주력을 폭발시켜 망령 하나를 제압하고 흡수하는 데 성공, 망령은 작은 검버섯 형상의 주령이 되어 주빈의 어깨에 안착한다."
+          },
+          {
+            "type": "subheading",
+            "text": "전리품 (행운 수습 결과)"
+          },
+          {
+            "type": "loot",
+            "text": "얄다바오트 (행운 4): 그을린 망령의 잿주머니 [일반 / 소모품]"
+          },
+          {
+            "type": "loot",
+            "text": "클로비스 (행운 2): 찢어진 고서의 갈피 [일반 / 단서·재료]"
+          },
+          {
+            "type": "loot",
+            "text": "주빈 (행운 1): 작은 검버섯의 포자 가루 [일반 / 소모품]"
+          },
+          {
+            "type": "heading",
+            "text": "4. 백면의 자객 '겟쇼우(月影)'와의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "일대가 정리되고 울음을 터뜨린 꼬마가 클로비스의 품에 안겨 감사를 전하던 찰나, 사거리 처마 너머에서 일행을 지켜보는 차가운 시선이 느껴진다."
+          },
+          {
+            "type": "narration",
+            "text": "순식간에 터진 새하얀 연막 속에서 누군가 일행의 곁을 스쳐 지나갔고, 연기가 걷히자 하얀 천에 감싼 긴 물건(혈명검)을 손에 든 새하얀 가면의 자객이 모습을 드러낸다."
+          },
+          {
+            "type": "narration",
+            "text": "그는 자신을 팔부신군 제8번대, 마허라 제7석 '겟쇼우(月影)'라 밝히며 혈명검은 마허라 분대가 보관한다고 선언한다."
+          },
+          {
+            "type": "narration",
+            "text": "등에 가로로 깊은 자상을 입었음에도 겟쇼우는 민첩한 몸놀림으로 얄다바오트의 하얀 물건을 챙겨 안개 너머로 자취를 감춘다."
+          }
+        ]
+      },
+      {
+        "id": "phillips-missing-star",
+        "category": "side",
+        "session": "사라진 별과 고독",
+        "participants": [
+          "필립스"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "시점 및 배경 — 보호 숙소의 비극 이후, 서부 카르빈 성채로 향하는 가도의 밤\n주요 테마 — 상실과 고독, 꺼지지 않은 불씨, 재회의 의지"
+          },
+          {
+            "type": "heading",
+            "text": "1. 빈자리의 온기"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁의 상첩실에서도, 서부 카르빈으로 향하는 낡은 마차 안에서도 유독 필립스의 등 뒤가 서늘하게 비어 있었다. 도도하고 깐깐하게 굴면서도 위험이 닥치면 가장 먼저 앞을 가로막아 주던 귀인 메피스타. 그녀의 부재가 낯선 차원의 찬 바람을 타고 뼛속까지 시리게 파고들었다."
+          },
+          {
+            "type": "narration",
+            "text": "보호 숙소의 검붉은 바닥 위에서 부여잡았던 그녀의 건틀릿은 아직도 차갑다. 상왕 파르바티 살사가 손아귀에 띄워 보였던 불타는 12개의 구슬이 분명 죽지 않았다는 증거처럼 눈앞에 어른거렸지만, 정작 등 뒤는 공허하기만 했다."
+          },
+          {
+            "type": "narration",
+            "text": "탐욕스럽고 오만한 내면을 단정한 외모와 화려한 화술로 감추던 예전과 달리, 모든 것이 타 버린 재이자 불타 버린 시체처럼 필립스는 그저 상황을 담담히 받아들일 뿐이었다. 언젠가 아내를 죽인 그들을 완전히 잿더미로 만들기 위해."
+          },
+          {
+            "type": "narration",
+            "text": "그는 메피스타의 차가운 건틀릿을 양팔에 찬 채, 마치 그녀가 곁에 있는 것처럼 빈자리를 묵묵히 버텨 냈다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 식지 않은 잔향과 그을린 양피지"
+          },
+          {
+            "type": "narration",
+            "text": "바로 그 순간, 차가운 쇳덩이에 불과했던 건틀릿 안쪽에서 미세하지만 분명한 온기와 낮은 공명이 팔목을 타고 스며들었다. 손등의 검은 인장이 화답하듯 희미한 붉은빛을 토해 냈고, 창밖의 바람이 숨을 죽인 듯 멎었다."
+          },
+          {
+            "type": "narration",
+            "text": "짙은 쇠 냄새와 피비린내를 밀어내는 따뜻하고 맑은 홍차의 잔향이 코끝을 스치며, 텅 빈 허공에서 익숙하고 도도한 목소리가 들려왔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“……여전히, 참 못나게도 혼자 서 있군요.”"
+          },
+          {
+            "type": "narration",
+            "text": "환청처럼 스쳐 간 목소리가 밤안개 속으로 흩어지고 건틀릿이 다시 식었을 때, 금속 틈새로 타지 않고 남은 얇은 양피지 조각 하나가 필립스의 손바닥 위로 떨어졌다. 상왕의 손아귀에서 타오르던 구슬의 빛깔과 닮은 그을음 위로, 익숙한 필체가 단 한 줄을 남기고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」"
+          },
+          {
+            "type": "heading",
+            "text": "3. 다시 뛰기 시작하는 심장"
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스: “으음···, 이게 뭐지.”"
+          },
+          {
+            "type": "narration",
+            "text": "스스로가 미쳤다고 자조하며 낙담한 채 양피지 조각을 내려다보는 필립스. 과거의 과오를 청산하라는 말인지, 현재의 의지를 다시 불태우라는 것인지, 아니면 모든 것을 잊고 미래로 나아가라는 것인지 알 수 없었다."
+          },
+          {
+            "type": "narration",
+            "text": "그러나 조각 가장자리에 마지막으로 남아 있던 홍차의 잔향이 희미한 불씨의 온기처럼 손끝을 찔렀다. 망설이는 남편을 향해 똑바로 보라고 다그치는 듯한 감각이었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스: “흐흐···.”"
+          },
+          {
+            "type": "narration",
+            "text": "이내 일행들 사이에서 예전 특유의 의미심장한 미소가 필립스의 입가에 번졌다. 그는 그을린 양피지 조각을 품속 가장 깊은 안주머니에 밀어 넣었다. 멈춰 버렸던 줄만 알았던 시체의 심장이 다시 뛰기 시작했다."
+          },
+          {
+            "type": "narration",
+            "text": "아내를 다시 만나러 가는 길에 꽃단장을 안 할 수는 없는 노릇이다. 그때는 닿지 못했던 완전한 마염존속(魔炎尊屬)이 되어, 자신을 이겼던 스틱스 아이루스를 뛰어넘겠다는 의지가 다시금 필립스의 온몸을 감쌌다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 획득 내역"
+          },
+          {
+            "type": "loot",
+            "text": "은갈퀴 팬던트 [준서사] — 메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2."
+          },
+          {
+            "type": "loot",
+            "text": "유지 단서 — 그을린 양피지 조각 (「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」)"
+          },
+          {
+            "type": "result",
+            "text": "서사 변화 — 상실과 체념에서 벗어나 완전한 마염존속으로 도약하고 스틱스 아이루스를 뛰어넘겠다고 다짐하며, 재회의 의지를 다시 불태운다."
+          }
+        ]
+      },
+      {
+        "id": "lapis-white-deer",
+        "category": "side",
+        "session": "백록의 온유",
+        "participants": [
+          "라피스 (개인 세션)",
+          "아기룡 에리스"
+        ],
+        "cast": [
+          "상왕 파르바티 살사",
+          "엔젤릭버스터(천상의 수호자들)",
+          "하늘나루 선착장 관리인",
+          "가루다 성채 경비병·공무원",
+          "운해 정원 문지기들",
+          "영롱한 백록(白鹿)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 참백궁(백옥 회랑 ~ 하늘나루 선착장) → 상공 가루다 공중성채(부유도 관문 ~ 운해 정원 호숫가)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 레거시의 부화와 하늘색 번류 ‘에리스’"
+          },
+          {
+            "type": "narration",
+            "text": "서부 카르빈 성채로 향하는 길목의 고요한 틈, 라피스가 과거의 세계에서 레거시로 간직해 온 「알」에 균열이 생겼다. 껍데기를 깨고 태어난 것은 맑은 하늘색 번류(雷)의 스파크를 뿜어내는 아기룡이었다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 자연스럽게 “에리스”라는 이름을 불러 주며 머리 위의 알껍데기를 치워 주고 검은 인장이 새겨진 오른손을 얹자, 인장과 아기룡의 심장이 따뜻하게 공명하며 첫 각인이 이루어졌다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 삼천의 공후와 백록의 전언"
+          },
+          {
+            "type": "narration",
+            "text": "배고파하는 에리스를 위해 라피스는 엔젤릭버스터들과 상왕 파르바티 살사에게 우유를 구했다. 상왕은 뇌성의 레거시를 품은 아이에게 일반 젖은 해롭다며 임시방편으로 영목에서 맺힌 ‘천상의 이슬젖’을 내어 주었다. 에리스가 삼천세계의 탁한 공후(空候)에 적응하려면 가루다 공중성채에 사는 영롱한 백록(白鹿)의 젖이 반드시 필요하다는 전언을 남긴 뒤 잠이 들었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 하늘길 개방과 가루다 공중성채 도착"
+          },
+          {
+            "type": "narration",
+            "text": "라피스는 백금갑옷을 챙겨 입고 지능 판정(14/20 성공)으로 교통편을 파악한 뒤, 상왕의 부재를 틈타 엔젤릭버스터에게 하늘길 이용을 부탁했다."
+          },
+          {
+            "type": "result",
+            "text": "부분 성공(10/20)으로 공식 호송 대신 동쪽 끝 ‘하늘나루’ 정기 비공정에 오를 수 있는 임시 하늘나루 통행패를 받았다. 라피스는 관리인의 허락을 얻어 정기선에 탑승해 가루다 공중성채에 무사히 도착했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 운해 정원의 영기와 백록과의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "성채 경비병과 공무원에게서 백록이 상층부 ‘운해 정원’에 머문다는 단서를 얻었다. 라피스는 입구 문지기들에게 상왕의 정식 통행패와 기사단의 묵인패를 내보이고 에리스의 사정을 설명해 출입을 허가받았다. 백록은 정원 가장자리에 스며든 서사침식의 기운 때문에 깊은 숲으로 숨은 상태였다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스는 탁한 침식의 안개와 대비되는 맑은 영적 기운을 감지해 숲 깊숙한 곳으로 향했다. 은빛 안개가 깔린 호숫가에서 물을 마시는 영롱한 백록과 마주했다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 호법과 백록젖 수유"
+          },
+          {
+            "type": "narration",
+            "text": "라피스는 겁먹은 에리스를 안심시키며 직접 인사를 나누도록 영수 앞에 살포시 내려놓았다. 에리스의 맑은 번류와 백록의 영기가 공명하며 경계가 풀리자 백록은 스스로 앞다리를 접고 엎드려 곁을 내어 주었다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스는 두 존재의 시간을 방해하지 않도록 한 걸음 물러서서 호법(護法)의 자리를 지켰다. 백록젖을 삼킨 에리스는 가슴속 깊은 울림과 함께 불안정한 스파크가 또렷하고 투명하게 가라앉으며 공후 적응을 마쳤다. 감사의 예를 올린 라피스와 에리스를 배웅한 백록은 은빛 숨결을 남기고 안개 속으로 자취를 감추었다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 종료 시점 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "현재 위치 — 상공 가루다 공중성채, 운해 정원 깊은 숲의 호숫가."
+          },
+          {
+            "type": "narration",
+            "text": "아기룡 에리스 (하늘색 번류) — 이름 각인과 삼천세계 공후 적응 완료. 배부름, 기분 최상. 검은 인장과 공명하며 번류의 빛과 파동이 안정되었다."
+          },
+          {
+            "type": "loot",
+            "text": "보유 아이템 — 임시 하늘나루 통행패, 천상의 이슬젖 (백옥 병)."
+          },
+          {
+            "type": "narration",
+            "text": "남겨진 단서 — 운해 정원 가장자리에 스며든 서사침식의 안개."
+          }
+        ]
+      },
+      {
+        "id": "karbin-ivory-tower",
+        "category": "side",
+        "session": "지하 상아탑",
+        "date": "여신력 1788년 1월 4일 밤",
+        "participants": [
+          "라피스(아기룡 에리스 동행)",
+          "얄다바오트(얄타퀴드)",
+          "역왕"
+        ],
+        "cast": [
+          "청사신 알고르 펫사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 제7번대 서부 카르빈 성채 내부 → 지하 「금단의 상아탑」 최하층"
+          },
+          {
+            "type": "heading",
+            "text": "1. 카르빈 성채 재회와 상아탑 개방"
+          },
+          {
+            "type": "narration",
+            "text": "가루다 공중성채에서 돌아온 라피스와 얄다바오트 앞에 백궁 보고를 마친 청사신 알고르 펫사가 나타났다. 펫사는 얄다바오트의 이름을 ‘얄티오 바우트’로 헷갈렸으나 곧 바로잡았고 라피스를 동료로 확인했다."
+          },
+          {
+            "type": "narration",
+            "text": "갑골왕 바란사가의 유언에 따라 국고의 일부인 지하 「금단의 상아탑」 열람을 허락받은 일행은 펫사의 청염 등불을 따라 최하층 서고로 내려갔다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 도서 탐색과 서사침식의 진실"
+          },
+          {
+            "type": "dice",
+            "text": "역왕의 탐색 — 지능 12/20 성공."
+          },
+          {
+            "type": "result",
+            "text": "역왕은 서사침식의 본질이 세계의 파괴가 아니라 모든 이야기에 ‘완결된 결말’을 강제하려는 명(冥)의 지배자의 의지임을 확인했다. 「열 개의 열쇠(검은 인장)」와 「나락의 옥좌」가 핵심 단서로 떠올랐다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스는 사계·명계·암·혈계의 금서가 의도적으로 한곳에 묶여 봉인된 사실을 알아냈다. 혈계의 잔향은 동부의 달빛 아래에, 암의 그림자는 나락의 옥좌에 이어져 있었다. 열 개의 열쇠(검은 인장) 중 하나가 공명하면 중앙 기록보관함이 열린다는 기록도 발견했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 심층 독파와 남은 과제"
+          },
+          {
+            "type": "narration",
+            "text": "고서와 갑골 석판을 독파한 라피스는 서사침식의 목적이 자유 의지를 꺾는 ‘만상종결(萬象終結)’이며, 이를 거부할 수 있는 것은 열 개의 미완성된 열쇠(검은 인장)뿐이라는 결론에 이르렀다."
+          },
+          {
+            "type": "narration",
+            "text": "펫사가 서사침식의 잔향을 우려해 만류하는 가운데 일행의 시선은 중앙 대리석 탁자 위의 「푸른 빛의 기록보관함」으로 향했다."
+          },
+          {
+            "type": "heading",
+            "text": "현재 상태 요약"
+          },
+          {
+            "type": "result",
+            "text": "위치 — 서부 카르빈 성채 지하 「금단의 상아탑」 최하층."
+          },
+          {
+            "type": "narration",
+            "text": "핵심 단서 — 만상종결(강제된 결말), 열 개의 열쇠(검은 인장), 나락의 옥좌, 동부의 달빛 아래 혈계의 잔향."
+          },
+          {
+            "type": "result",
+            "text": "다음 목표 — 중앙 대리석 탁자 위의 푸른 빛의 기록보관함을 조사한다."
+          }
+        ]
+      },
+      {
+        "id": "dreaming-one",
+        "category": "extra-dimensional",
+        "session": "꿈꾸는 자",
+        "date": "여신력 1788년 1월 4일 새벽녘",
+        "participants": [
+          "이미스",
+          "클로비스",
+          "헤르메스"
+        ],
+        "cast": [
+          "쿠링 쿠르르"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 꿈결(유화선파) → 거대한 눈보라의 설산 → 설산 꼭대기(오로라의 중심)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 유화선파와 설산의 혹한"
+          },
+          {
+            "type": "narration",
+            "text": "차가운 현실의 감각이 멀어지고 몽환적인 꿈결 한가운데에서 이미스, 클로비스, 헤르메스가 조우했다. 어둠 너머로 눈이 시릴 만큼 밝은 유화선파(油畫線波)가 일렁였으나, 찰나의 파동과 함께 꿈에서 억지로 깨어난 듯한 서늘함이 전신을 감쌌다."
+          },
+          {
+            "type": "narration",
+            "text": "거대한 눈보라의 설산이 펼쳐졌고 눈발을 헤치고 나타난 눈보라 늑대(서리발 자칼) 두 마리가 세 사람을 에워쌌다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 설원의 교전과 오로라의 현현"
+          },
+          {
+            "type": "combat",
+            "text": "헤르메스의 마도총 사격에 서리발 자칼 A가 비명을 지르며 무너졌다. 이미스가 순식간에 파고들어 발도로 처치했다."
+          },
+          {
+            "type": "narration",
+            "text": "죽은 자칼의 서린 피가 눈밭 위로 흩뿌려지자 눈보라가 잦아들고 유화선파를 닮은 오로라가 펼쳐졌다. 남은 서리발 자칼 B는 그 틈을 타 설원 너머로 도주했다."
+          },
+          {
+            "type": "narration",
+            "text": "세 사람의 검은 인장은 설산 꼭대기에서 솟구친 오로라에 공명했다. 정상에 도착하자 연보랏빛 향취를 품은 구르미(구름)가 피어올랐다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 쿠링 쿠르르와의 조우와 조사"
+          },
+          {
+            "type": "narration",
+            "text": "구르미 속에서 복슬한 귀를 지닌 신격 쿠링 쿠르르가 나타났다. 그는 ‘변경백’을 언급하며 네임드가 귀인의 혼으로 수육한 우연에 흥미를 보였다. 이미스와 악수하며 그녀가 자신을 기억하는 이미스 본인임을 확인했다."
+          },
+          {
+            "type": "narration",
+            "text": "이미스는 기억이 조금 끊겨 있다고 털어놓았다. 아버지가 다루었던 사계(四季) 계열의 힘과 명계, 암(暗), 혈계(血界)를 살피고 특이하다는 감상을 남겼다. 쿠링 쿠르르는 이미스에게 깃든 기운을 살피며 끊어진 실마리는 언젠가 다시 이어질 것이라고 위로했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 종막에 대한 경고와 가호"
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 지고(갑골왕 바란사가)의 산화를 씁쓸해하며 그의 진언을 신뢰할 수 있다고 말했다. 청염(靑炎)의 악마 코사키가 삼천세계 내부로 흘러들었으며, 그 악마가 종막일 가능성이 있다고 경고했다."
+          },
+          {
+            "type": "loot",
+            "text": "쿠링 쿠르르는 이미스에게 소통용 다이얼을 건넸다. 화룡 역시 많은 경험이 있을 터이니 귀인 일행이 산으로 가는 것을 막아 달라고 당부했다."
+          },
+          {
+            "type": "narration",
+            "text": "세 사람에게 아기곰자리의 가호를 내린 쿠링 쿠르르는 끝이 아무리 험하더라도 당당히 걸어가라고 응원한 뒤 현실의 삼천세계로 배웅했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "획득 아이템 — 쿠링 쿠르르의 다이얼 (이미스, 쿠링 쿠르르와 소통 가능)."
+          },
+          {
+            "type": "result",
+            "text": "적용 버프 — 아기곰자리의 가호 (이미스, 클로비스, 헤르메스)."
+          },
+          {
+            "type": "narration",
+            "text": "핵심 단서 — 지고의 진언은 신뢰할 수 있다. 코사키는 삼천세계로 흘러들었으며 종막일 가능성이 있다. 이미스에게서 사계·명계·암·혈계와는 결이 다른 특이한 파동이 느껴졌다."
+          },
+          {
+            "type": "combat",
+            "text": "전투 기록 — 서리발 자칼 A 처치(헤르메스 사격과 이미스 발도), 서리발 자칼 B 도주."
+          }
+        ]
+      },
+      {
+        "id": "hermes-destruction-device-surgery",
+        "category": "extra-dimensional",
+        "session": "파괴장치 수술",
+        "participants": [
+          "헤르메스",
+          "로던"
+        ],
+        "cast": [
+          "강철 팔 수리공"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 우버 클래스 부둣바다판 (「녹슨 닻과 톱니」 야매 의체 공방 → 방파제 끝 로던의 연구소)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 고향에서의 각성과 야매 의체 시술"
+          },
+          {
+            "type": "narration",
+            "text": "연보랏빛 향취의 꿈결에서 깨어난 헤르메스는 파돗바람과 돛, 낭만 럼주의 도시이자 고향인 우버 클래스 부둣바다판에서 눈을 떴다. 약한 생살로는 삼천세계의 위협을 버티기 어렵다고 판단한 그는 기계장치를 이식하기 위해 부두 뒤편 야매 의체 공방 「녹슨 닻과 톱니」로 향했다."
+          },
+          {
+            "type": "narration",
+            "text": "강철 팔 수리공에게 마취제 대신 공짜 럼주 한 병을 받고 외상으로 오토파츠 레그(기공 의족) 시술을 받았다."
+          },
+          {
+            "type": "dice",
+            "text": "파괴장치 시술 14 성공 — 투박하지만 튼튼한 기공 의족을 다리에 장착했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 스승 로던과의 재회와 이음새 제련 실패"
+          },
+          {
+            "type": "narration",
+            "text": "헤르메스는 새 다리로 기억을 더듬어(17 성공), 옛날 파괴장피술을 가르쳐 준 스승 로던의 연구소를 찾아갔다. 툴툴거리면서도 반가워하는 스승에게 오토파츠 레그의 정밀 조율을 맡겼으나, 공방에서 조잡하게 엮어 둔 내부 배선이 문제를 일으켰다."
+          },
+          {
+            "type": "dice",
+            "text": "1차 이음새 제련(D20) 실패 — 마력 회로가 과부하되어 불꽃과 증기가 튀었다. 정밀 조율은 중단됐고 그을음이 남았다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 재제련 대성공과 스팀 부스터 특화"
+          },
+          {
+            "type": "narration",
+            "text": "회로를 통째로 갈아엎자는 헤르메스의 능청스러운 제안에 로던이 흔쾌히 응해 재제련에 돌입했다."
+          },
+          {
+            "type": "dice",
+            "text": "2차 이음새 재제련 D20 20 대성공 — 최상급 청동 코일과 절연 배선이 맞물려 기동력·내구도·파괴장피술 순환이 크게 강화된 완성형 오토파츠 레그가 탄생했다."
+          },
+          {
+            "type": "loot",
+            "text": "특화형 — 스팀 부스터(Steam Booster). 종아리 뒤쪽의 고압 증기 배기관을 이용해 순간 공중 기동, 급회피, 변칙적인 측면·배후 사격에 특화했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 가루가 되어 흩어지는 귀환"
+          },
+          {
+            "type": "narration",
+            "text": "특화형을 결정한 순간 헤르메스의 몸과 의족 끝에서 균열이 번졌다. 로던이 다급히 손을 뻗었으나 헤르메스는 고향의 짭조름한 바닷바람과 함께 고운 빛가루로 흩어져 현실의 삼천세계로 돌아왔다."
+          },
+          {
+            "type": "heading",
+            "text": "개인 여담 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "획득·강화 장비 — 오토파츠 레그(대완성), 스팀 부스터 특화. 캐릭터 시트에는 서사급 스팀부스터 레그로 장착."
+          },
+          {
+            "type": "result",
+            "text": "판정 — 의족 시술 14 성공, 연구소 기억 더듬기 17 성공, 1차 이음새 제련 실패, 2차 재제련 20 대성공.\n결말 — 시술 및 특화를 마친 직후 빛가루가 되어 삼천세계 본편으로 복귀했다."
+          }
+        ]
+      },
+      {
+        "id": "desert-creator-sand-castle",
+        "category": "extra-dimensional",
+        "session": "사막의 조물주",
+        "participants": [
+          "클로비스(클로비스 트리아)",
+          "금갑 용기사 라피스 (아기룡 에리스 동행)"
+        ],
+        "cast": [
+          "만라 (고대신이자 장난꾸러기 신)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 그라니칸의 사막, 아지랑이 너머의 ‘모래의 성’."
+          },
+          {
+            "type": "heading",
+            "text": "1. 그라니칸의 사막에서의 재회"
+          },
+          {
+            "type": "narration",
+            "text": "화기로운 꽃향기를 머금은 클로비스가 끝없는 황금빛 모래 사막에서 눈을 떴다. 뒤이어 깨어난 금갑 용기사 라피스와 함께 그리운 그라니칸의 사막임을 알아차렸다."
+          },
+          {
+            "type": "narration",
+            "text": "정오의 태양빛이 걷히며 명랑한 꼬마 모습의 고대신 만라가 등장했다. 클로비스는 망설임 없이 무릎을 굽혀 예를 갖추고 라피스와 오랜 재회의 인사를 나눴다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 여신의 직함과 새로운 이름 ‘클로비스 트리아’"
+          },
+          {
+            "type": "narration",
+            "text": "만라는 의지를 꺾는 존재의 이름조차 모르는 상황에 혀를 찼다. 악마에게 봉인당한 착하고 무른 여신 샤리아의 자리를 대신해 ‘여신님’이 되어 보지 않겠느냐고 클로비스에게 제안했다."
+          },
+          {
+            "type": "narration",
+            "text": "만라는 가문명이 없던 클로비스에게 「클로비스 트리아」라는 이름을 붙여 주며 흡족해했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 부두교의 손과의 약조 및 가호 부여"
+          },
+          {
+            "type": "narration",
+            "text": "만라가 부두교의 손이 어떻게 도울 것인지 묻자, 클로비스는 위기나 필요한 순간에 아군이 되어 주고 지루한 생활 속 작은 여흥을 함께하자고 제안했다."
+          },
+          {
+            "type": "narration",
+            "text": "제안이 마음에 든 만라는 손바닥에서 황금 풍뎅이를 날려 클로비스의 머리 위에 안착시켰다. 클로비스에게 「고대신의 가호」를, 라피스의 품에 안긴 아기룡 에리스에게 「대지의 가호」를 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "결과 요약"
+          },
+          {
+            "type": "loot",
+            "text": "클로비스 — 「고대신의 가호」 획득. 서사급 사역마 황금 풍뎅이 등록. 여신 직함과 ‘클로비스 트리아’라는 이름을 제안받았다."
+          },
+          {
+            "type": "result",
+            "text": "아기룡 에리스 — 「대지의 가호」 획득."
+          },
+          {
+            "type": "result",
+            "text": "성립 약조 — 위기나 필요한 순간에 부두교의 손이 아군으로 합류해 여흥을 돕기로 했다."
+          }
+        ]
+      },
+      {
+        "id": "getsou-moonlight-under-white-mask",
+        "category": "side",
+        "session": "백면(白面) 아래의 달빛",
+        "participants": [
+          "겟쇼우 (도란 / 팔부신군 제8번대 마허라 분대 제7석)"
+        ],
+        "cast": [
+          "호인 레이바라(제8번대 신장)",
+          "샹그리아 사사라키(부관)",
+          "어떤 소녀",
+          "라파엘라 및 1번대 일행",
+          "푸른 오니 가면 문지기"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 배경 — 백궁 뒷골목 → 동부 마허라 성채 → 나락의 틈 · 나락의 눈"
+          },
+          {
+            "type": "heading",
+            "text": "1. 검신의 가호, 그리고 ‘겟쇼우’라는 이름"
+          },
+          {
+            "type": "narration",
+            "text": "아직 이름 없던 그림자 도란은 검신의 가호를 받으며 동부 마허라의 문을 두드렸다. 샹그리아 사사라키의 인도로 묵향과 서늘한 공기가 감도는 집무 장소에 들어선 그는 어린 나이에 동부 마허라를 이끄는 호인 레이바라와 마주했다. 새하얀 피부, 창백한 푸른 눈빛, 검청 도복 차림의 가녀린 신장은 서늘한 위압감 속에서 백면(白面)의 가면과 제8번대 제7석 ‘겟쇼우’라는 이름을 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 백궁의 밤과 어떤 소녀와의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "겟쇼우는 백궁 근처 보호 숙소에서 한 귀인의 붉은 칼날을 되찾아 오는 임무를 마치고 돌아오는 길에 어떤 소녀와 스쳐 지나갔다. 동부 마허라 성채로 복귀하자 문지기들은 그가 정식으로 제8번대 제7석에 임명됐다고 전했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 호인 레이바라의 질책과 처소의 명상"
+          },
+          {
+            "type": "narration",
+            "text": "1번대 일행이 당주 집무실로 향했다는 전언을 들은 겟쇼우는 레이바라에게 나아갔다. 레이바라는 임무 완수를 인정하면서도 “덜미를 너무 내주었다”며 질책했다. 겟쇼우는 변명 없이 사과하고 대기 명령을 받았다. 석조 처소로 돌아온 그는 재월천검 위로 피어난 푸른 월령(月靈)을 다듬으며 명상에 잠겼다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 청염(靑炎)의 음양술사와 새로운 밀명"
+          },
+          {
+            "type": "narration",
+            "text": "샹그리아 사사라키는 붉은 인장이 찍힌 서찰을 건네며 백궁 뒷골목과 동부 일대의 소문을 전했다. 영혼을 태우거나 환각으로 껍데기를 빚는다는 ‘청염의 음양술사’가 이번 사건과 5번대 손님들 사이에 얽혀 있을지 모른다며, 실마리를 확인하러 5번대 나락으로 향하라고 했다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 배신자의 오명과 나락의 탑"
+          },
+          {
+            "type": "narration",
+            "text": "월령의 창백한 빛을 따라 걷던 겟쇼우는 귀인들의 숙소에 잠입했을 때 들은 ‘배신자’라는 말을 떠올렸다. 정식 제7석이 됐어도 그들의 동료가 될 수 없을지 모른다는 고독이 월령의 빛을 더 시리게 했다."
+          },
+          {
+            "type": "closing",
+            "text": "겟쇼우는 걸음을 멈추지 않고 매캐한 쇠 냄새가 감도는 나락의 틈으로 들어섰다. 빛과 소리가 끊긴 공허 너머에서 월령은 나락의 눈 한가운데 하늘 끝까지 솟은 기괴한 탑을 서늘하게 비췄다."
+          }
+        ]
+      },
+      {
+        "id": "child-in-bathtub",
+        "category": "side",
+        "session": "욕조속 아이",
+        "date": "여신력 1788년 1월 6일 오전",
+        "participants": [
+          "블뢰사르 프로스트",
+          "메리(호문쿨루스)",
+          "라피스",
+          "살사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 백궁 뒤편 지하실 → 백옥 회랑 → 상왕 알현실 → 백궁 바깥 하늘 아래"
+          },
+          {
+            "type": "narration",
+            "text": "블뢰사르 프로스트는 백궁 뒤편 작은 지하실에서 깨어나 하얀 물욕조에 담긴 호문쿨루스 소녀 메리와 재회했다. 급히 끌어안는 과정에서 불안정하게 직조된 메리의 사지가 절단되자, 아이를 살리기 위해 상왕을 찾기로 결심했다."
+          },
+          {
+            "type": "narration",
+            "text": "백금 갑옷을 걸치고 라피스를 대동한 블뢰사르는 엔젤릭버스터들의 제지를 넘은 끝에 홀로 상왕 파르바티 살사를 알현했다. 옥좌에 기댄 상왕의 경멸스러운 시선이 한층 더 차갑게 가라앉았다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“🐘신의 자리나 율법의 온상도 아닌 한낱 인간 따위가 감히 생명의 순리를 어지럽힌다는 건가…… 귀인이여…….”"
+          },
+          {
+            "type": "narration",
+            "text": "낮게 읊조리는 목소리가 알현실의 백옥 기둥을 타고 서늘하게 내려앉았다. 블뢰사르는 상왕에게서 메리를 복원할 유일한 재료가 백록의 뿔과 심장이라는 사실을 들었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“백록의 뿔, 심장.. 이 두가지가 아이를 살릴 유일한 희망입니다..”"
+          },
+          {
+            "type": "closing",
+            "text": "알현실을 나온 블뢰사르는 라피스에게 그 사실을 전하고, 오늘따라 순백으로 빛나는 별을 응시했다."
+          },
+          {
+            "type": "heading",
+            "text": "획득 단서 및 신규 목표"
+          },
+          {
+            "type": "result",
+            "text": "메리 복원 재료 — 백록의 뿔, 백록의 심장."
+          }
+        ]
+      },
+      {
+        "id": "raphaela-star-in-white-wings",
+        "category": "side",
+        "session": "백익에 서린 별",
+        "participants": [
+          "천사 라파엘라 (단독)"
+        ],
+        "cast": [
+          "여신 (현현)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "시점과 배경 — 참백궁 최상층 순백의 발코니, 여명이 밝아오는 밤.\n주요 테마 — 안내자의 고독과 사명, 여신의 안부와 경고, 믿을 만한 은인의 인도."
+          },
+          {
+            "type": "heading",
+            "text": "1. 순백의 발코니와 떨어진 유성"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁의 가장 높은 회랑—낮의 번잡함도, 백궁의 살벌한 긴장감도 잠시 닿지 않는 순백의 발코니. 라파엘라는 난간에 두 손을 얹은 채 잿빛 안개와 어둠이 내려앉는 삼천세계의 하늘을 조용히 올려다보고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "등 뒤에서 느리게 접혔다 펴지는 한 쌍의 백익(白翼). 언제나 맑고 아련한 혼의 향기를 머금고 상왕 파르바티 살사의 명을 받들어 귀인들을 안내하던 천사였지만, 이 고요한 밤 그녀의 깃털 끝에는 미세한 떨림과 서늘한 별빛의 잔해가 서려 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "서사침식의 그림자 속에서 텅 비어 있던 상첩실의 옥좌와 백금 갑옷의 풀쉬메트, 그리고 자신이 보호 숙소로 이끌었던 귀인들의 손등 위 검은 인장과 핏빛 파문들이 떠올랐다. 바로 그때, 서늘한 밤바람을 타고 아득한 하늘에서 작은 유성(별) 하나가 소리 없이 내려앉아 라파엘라의 하얀 날개 끝자락에 스며들었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『백익을 지닌 안내자여. 열 개의 별이 모두 제자리를 찾기 전까지, 그대의 등불을 끄지 마라.』"
+          },
+          {
+            "type": "heading",
+            "text": "2. 등불로 스며든 별빛과 여신의 현현"
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라가 조심스럽게 손을 뻗어 순백의 깃털 끝에 매달린 작은 별빛을 감싸 안았다. 닿는 순간 전해진 것은 차가운 밤공기가 아닌, 먼 곳에서 길을 잃지 않도록 타오르는 온화하고 맑은 온기였다."
+          },
+          {
+            "type": "narration",
+            "text": "은빛 가루가 손바닥으로 스며들며 눈앞을 스쳐 간 짧은 잔상—참백궁 광장에서 처음 마주 섰던 귀인들과, 각자의 아픔과 비밀을 안고 서부·동부·설산으로 흩어져 걸어가는 열 개의 빛줄기. 잔상이 옅어지자 별가루는 라파엘라의 천사의 등불 심지로 스며들어 한층 투명한 순백의 불꽃을 피워 올렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『그대의 향기는 길을 잃은 혼들을 위한 이정표이니. 별이 흩어질지언정, 그 빛이 꺼지는 일은 없으리라.』"
+          },
+          {
+            "type": "narration",
+            "text": "이내 등불에서 피어오른 불꽃이 새벽빛과 겹쳐지며 거대하고 고요한 여신의 형상을 아스라이 그려 냈다. 바람에 흩날리는 긴 옷자락과 은하수를 엮은 듯한 아우라가 회랑을 경외감으로 채웠다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 아지랑이에 대한 경고와 은인의 이름"
+          },
+          {
+            "type": "dialogue",
+            "text": "『……참으로 오래간만이구나, 순백의 아이여.』\n『나의 작은 딸이여, 잘 있었니?……』"
+          },
+          {
+            "type": "narration",
+            "text": "다정한 어머니의 안부가 백익과 등불을 포근히 감싸 안았지만, 이내 여신의 목소리는 낮고 엄숙한 공명으로 변해 갔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『……아지랑이가 너의 세계로 간 모양이다. 흑심을 품고 말이지…… 조심해야 한단다……』"
+          },
+          {
+            "type": "narration",
+            "text": "불길한 경고에 등불의 불꽃이 미세하게 흔들렸다. 여신은 마지막 안간힘을 다하듯 맑은 빛을 토해내며, 라파엘라의 귓가에 가장 중요하고도 믿음직스러운 이름 하나를 새겨 주었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "『그 삼천에는 믿을 만한 은인이 계신단다…… 능이도사님을 찾으렴…… 그분께 도움을 받으렴……』"
+          },
+          {
+            "type": "narration",
+            "text": "당부가 밤안개와 새벽빛 사이로 흩어지며 여신의 실루엣은 작은 은빛 별가루가 되어 라파엘라의 백익과 등불 안으로 스며들었다. 지평선 너머로 맑은 아침의 여명이 밝아 오고 있었고, 라파엘라의 가슴속에는 결코 잊지 못할 이름—능이도사가 선명하게 남았다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 확보 내역"
+          },
+          {
+            "type": "result",
+            "text": "백익에 서린 별빛이 천사의 등불에 스며들어 한층 맑고 강한 빛을 냈다."
+          },
+          {
+            "type": "narration",
+            "text": "경고 — 흑심을 품고 삼천세계로 넘어온 ‘아지랑이’를 조심할 것.\n인도 — 믿을 만한 은인 ‘능이도사’를 찾아 도움을 받을 것."
+          },
+          {
+            "type": "closing",
+            "text": "라파엘라는 여신의 온기와 당부를 품고, 귀인들과 삼천세계를 비추는 안내자의 사명을 다시 다잡았다."
+          }
+        ]
+      },
+      {
+        "id": "dreaming-one-ii",
+        "category": "extra-dimensional",
+        "session": "꿈꾸는 자 II",
+        "participants": [
+          "라피스 아퀼라",
+          "아스란",
+          "이미스"
+        ],
+        "cast": [
+          "쿠링 쿠르르",
+          "서리발 자칼 두 마리"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 오로라가 흩날리는 설산 중턱 → 오로라가 번지는 설산 정상."
+          },
+          {
+            "type": "heading",
+            "text": "1. 오로라가 흩날리는 설산"
+          },
+          {
+            "type": "narration",
+            "text": "찬란한 오로라가 흩날리는 설산 중턱에서 라피스 아퀼라와 아스란이 눈을 떴다. 두 사람은 오로라가 빛나는 설산 위쪽으로 올라 상부의 작은 설원 공터에 이르렀다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 다이얼의 응답과 서리발 자칼 습격"
+          },
+          {
+            "type": "narration",
+            "text": "손끝의 다이얼이 맑은 파동으로 응답하는 찰나, 설산 중턱에서 얼음 결정을 털 끝에 매단 서리발 자칼 두 마리가 내려왔다."
+          },
+          {
+            "type": "combat",
+            "text": "라피스가 창을 휘둘러 서리발 자칼 A(피의 늑대)의 목덜미를 꿰뚫었다. 때마침 나타난 이미스도 발도로 마무리를 도왔다. 겁에 질린 자칼 B는 눈안개 속으로 달아났다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스의 창술과 피 냄새를 감지한 마환수들은 경계를 조금 풀고 푸른 눈으로 일행과 다이얼을 응시했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 꿈결 오로라와 쿠링 쿠르르의 격노"
+          },
+          {
+            "type": "narration",
+            "text": "정상 부근에 이르자 꿈결의 오로라가 사방으로 번지며 신격 쿠링 쿠르르의 거대한 흉상이 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "붉은 섬광에 휩싸인 쿠링 쿠르르는 마환수가 금지된 영약이며 검신의 아이를 살해하는 일도 불허한다고 호통쳤다. 힘을 합쳐도 모자랄 때 귀인들이 서로의 이익을 좇아 칼을 겨누고, 지금도 왕을 자처하는 두 귀인이 칼을 맞대고 있다고 질타했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 아퀼라의 서약과 마지막 진언"
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 독수리의 의지를 타고난 호인으로서 답하자 쿠링 쿠르르는 격노를 거두었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“사람은 속일지라도 신을 속일 순 없을지어다.”"
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 금지된 영약인 마환수에 손대지 말라고 거듭 당부했다. 쿠링 쿠르르는 라피스에게 중차대한 도움이 필요할 때 손을 내밀어 조력하겠다고 약조했다."
+          },
+          {
+            "type": "result",
+            "text": "사명 — 삼천의 종막을 부르는 원흉 ‘아지랑이’의 불온한 불을 잠재울 것."
+          },
+          {
+            "type": "result",
+            "text": "핵심 병기 — 백궁(白宮)에 잠든 금합(金合)의 창. 불온한 불을 깨뜨릴 이 창을 다룰 적임자는 라피스다."
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 창을 얻을 방도를 스스로 찾고 귀인들이 반드시 힘을 합쳐야 한다고 당부했다."
+          },
+          {
+            "type": "closing",
+            "text": "마지막 진언이 끝나자 설산 정상을 감싸던 오로라와 연보랏빛 구르미가 걷혔다. 다이얼의 황금빛 잔열이 사그라들면서 현실의 삼천세계로 복귀하기 시작했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "combat",
+            "text": "서리발 자칼 A 처치(라피스 창격, 이미스 마무리 지원) / 자칼 B 도주."
+          },
+          {
+            "type": "narration",
+            "text": "금기 — 마환수(금지된 영약)에 손을 대지 말 것.\n주요 계시 — 아지랑이를 잠재우기 위해 백궁에 잠든 금합의 창을 확보할 것.\n당부 및 기약 — 귀인들은 힘을 합쳐야 하며, 쿠링 쿠르르는 라피스를 조력하기로 약조했다."
+          }
+        ]
+      },
+      {
+        "id": "ren-kakura-full-moon-night",
+        "category": "extra-dimensional",
+        "session": "만월이 비친 밤",
+        "participants": [
+          "렌 카쿠라"
+        ],
+        "cast": [
+          "도멘 프리오",
+          "만월의 아르카나"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 배경 — 붉은 벨벳 연회장 → 누각 벨벳의 서루(西樓)."
+          },
+          {
+            "type": "heading",
+            "text": "1. 붉은 벨벳 연회장과 도멘 프리오의 안내"
+          },
+          {
+            "type": "narration",
+            "text": "깊고 농밀한 붉은 벨벳으로 꾸며진 고풍스러운 연회장의 불빛은 금방이라도 꺼질 듯 어두컴컴했다. 고요한 정적 속에서 눈을 뜬 렌 카쿠라는, 벨벳 기둥 옆 짙은 그림자 속에서 서서히 모습을 드러낸 도멘 프리오와 조우했다."
+          },
+          {
+            "type": "narration",
+            "text": "기묘한 녹색 피부에 검은 단안경을 쓴 그는 정중하면서도 어딘가 비틀린 미소를 머금은 채 연회장 안쪽, 붉은 융단이 깔린 계단을 가리켰다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“오랜만이군… 단장님은 서루 위에 계신다.”"
+          },
+          {
+            "type": "heading",
+            "text": "2. 서루(西樓)의 만월, 그리고 언더왈츠를 순행시키는 방도"
+          },
+          {
+            "type": "narration",
+            "text": "위로 오를수록 고요하던 바람 소리가 날카롭게 귓가를 베는 듯했으나, 렌 카쿠라는 흔들림 없이 발걸음을 옮겨 누각 벨벳의 서루 꼭대기에 당도했다. 그곳에는 다시 떠오른 창백한 만월(滿月)의 빛을 등진 채, 만월의 아르카나(단장)가 서 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "단장은 자신의 유일무이한 계약자인 렌 카쿠라를 반기며, 작금의 삼천(三千)세계를 덮친 서사침식의 비밀과 다가올 ‘종막’에 대해 나직하고 신중한 어조로 이야기를 꺼냈다. 그는 삼천세계의 흐름이 억지로 닫히려는 이 위태로운 균형 속에서, 이 모든 뒤틀림을 바로잡고 언더왈츠를 온전히 순행시킬 방도를 오랫동안 조사해 왔음을 암시했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 종막을 걷어 낼 두 가지 핵심"
+          },
+          {
+            "type": "narration",
+            "text": "창틈으로 쏟아져 내리는 시린 달빛 아래, 만월의 아르카나는 다가오는 ‘종막’의 장막을 걷어 낼 두 가지 핵심 열쇠를 렌 카쿠라에게 일러 주었다."
+          },
+          {
+            "type": "result",
+            "text": "상왕(上王)의 금창(金槍) — 백궁의 깊은 곳에 잠들어 있는, 불온한 침식과 종막의 기운을 정면으로 꿰뚫어 깨뜨릴 정통의 병기."
+          },
+          {
+            "type": "result",
+            "text": "능이버섯 (능이도사) — 삼천세계에 남아 있는 믿을 만한 은인이자, 닫혀 가는 서사의 매듭을 풀고 귀인들을 이끌어 줄 숨겨진 조력자."
+          },
+          {
+            "type": "closing",
+            "text": "두 가지 핵심이 언급되는 찰나, 서루를 감싸던 매서운 밤바람이 잠시 멎고 만월의 빛이 유난히 짙은 잔상을 남겼다. 그 시린 달빛 아래에서 렌 카쿠라는 단장이 건넨 힌트들을 가슴 깊이 새긴 채 조용히 다음 행보를 준비했다."
+          }
+        ]
+      },
+      {
+        "id": "yaldabaoth-reclaimed-scar",
+        "category": "side",
+        "session": "되찾은 삭흔(削痕)",
+        "participants": [
+          "얄다바오트 (역왕 얄타퀴드)"
+        ],
+        "cast": [
+          "필립스 프리오(마도왕)",
+          "라그니스(아지랑이)",
+          "아카샤르 아이번(혈명검)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 배경 — 불타는 서부 카르빈 성채 폐허."
+          },
+          {
+            "type": "heading",
+            "text": "1. 빈 폐허의 청염과 사라진 온기"
+          },
+          {
+            "type": "narration",
+            "text": "왕이 떠난 서부 카르빈 성채는 시퍼런 청염(靑炎)에 휩싸여 훨훨 불타오르고 있었다. 잿더미가 된 폐허 한가운데에서 얄타퀴드는 자신의 애검이자 모든 것을 다시 시작할 수 있는 유일한 희망인 아카샤르의 온기를 느끼며 절규했으나, 무너진 회랑과 빈 폐허에는 그 어떠한 온기도 남아 있지 않았다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 마도왕 필립스 프리오와의 약조"
+          },
+          {
+            "type": "narration",
+            "text": "절망에 빠진 얄타퀴드에게 필립스 프리오가 다가와 「혈명검」이 지금 화신에게 있음을 밝히며 거래를 제안했다. 자신의 검을 훔친 제8번대 마허라를 함께 부수는 데 협조해 준다면, 아버지(그니실라)에게 검을 받을 수 있도록 길을 열어 주겠다는 것이었다. 얄타퀴드는 그 말의 진위를 온전히 가를 수 없었으나, 불길 너머로 자신을 바라보는 마도왕의 짙고 서늘한 눈빛만큼은 진실되어 보였다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 푸른 불꽃의 아지랑이, 라그니스와의 격돌"
+          },
+          {
+            "type": "narration",
+            "text": "바로 그때, 폐허의 청염이 한 점으로 소용돌이치며 거대한 푸른 불꽃의 형상으로 솟구쳐 올랐다. 모습을 드러낸 라그니스(아지랑이)의 손아귀에는 얄타퀴드가 그토록 찾아 헤매던 아카샤르 아이번이 들려 있었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“이름은 들었다. 역왕, 이라더지.”"
+          },
+          {
+            "type": "combat",
+            "text": "라그니스는 자신도 모르게 폐허 사방으로 청염을 흩뿌리며 공간을 집어삼켰고, 얄타퀴드와 라그니스 사이에는 순식간에 숨 막히는 격전이 벌어졌다. 시퍼런 화염의 폭풍과 묵직한 대낫의 궤적이 수차례 엇갈리며 성채의 잔해를 갈라놓았으나, 압도적인 청염의 열기 속에서 얄타퀴드의 육신은 손끝부터 서서히 회색빛 재로 바스러지며 무너져 내리기 시작했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 되찾은 삭흔 — 탈환과 도주"
+          },
+          {
+            "type": "narration",
+            "text": "육신이 붕괴하는 절체절명의 찰나, 얄타퀴드는 마지막 힘을 쥐어짜 내 애검 아카샤르 아이번의 이름을 부르며 공명을 시도했다. 그 부름에 응답한 검신은 라그니스의 손아귀를 찢고 붉은 스파크를 폭발시키며, 안에 갇혀 있던 여장부 학살자의 기세등등한 목소리를 토해 냈다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“갑갑한 푸른 아지랑이 손아귀에서 구출해 준 건 딱 한 번 고맙다고 해 주마.”"
+          },
+          {
+            "type": "result",
+            "text": "아카샤르 아이번은 붉은 잔광으로 얄타퀴드의 흩어지던 재를 강제로 붙들어 감싸며 라그니스의 청염을 일순간 밀어냈다. 그 틈을 놓치지 않은 얄타퀴드는 피투성이가 된 채 검신을 악물고 움켜쥐어 간신히 아카샤르 아이번을 탈환했다. 성채 전체를 뒤덮는 푸른 불바다를 등진 그는 처절한 사투 끝에 어둠 속으로 몸을 던져 도망쳤다."
+          }
+        ]
+      },
+      {
+        "id": "special-committee-faintly-blue",
+        "category": "special-committee",
+        "chapter": "화신부활 특위 · 첫 번째 세션",
+        "session": "아스라히 푸르른",
+        "participants": [
+          "필립스 프리오",
+          "라그니스",
+          "베아트리체(5번대 5석)",
+          "겟쇼우(8번대 7석)"
+        ],
+        "cast": [
+          "명왕",
+          "호인 레이바라",
+          "알고르 펫사"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "시점 — 필립스 프리오의 1인칭.\n주요 흐름 — 아버지 그니스와 재회 → 베아트리체·명왕 알현 → 나락 아래 겟쇼우와 조우 → 호인 레이바라 접견과 특위 발족 → 카르빈의 청염 전수, 기습 및 전소."
+          },
+          {
+            "type": "heading",
+            "text": "1. 아버지와의 조우, 그리고 명왕의 곁에서"
+          },
+          {
+            "type": "narration",
+            "text": "아내의 건틀릿 안쪽에서 떨어져 나온 그을린 양피지 조각을 품에 넣었을 때, 이미 잿더미가 되어 버린 줄만 알았던 내 심장은 다시 뛰기 시작했다. 동부 마허라의 달빛이 아직 그녀를 베지 못했다는 확신 속에서, 나는 단정한 미소 뒤에 복수심을 감춘 채 다시 발걸음을 내디뎠다."
+          },
+          {
+            "type": "narration",
+            "text": "가장 먼저 마주한 이는 나의 아버지, 라그니스 그니실라 라그송(그니스)—아지랑이의 신이셨다. 아버지와의 재회로 여정의 첫 매듭이 지어졌고, 뒤이어 팔부신군 제5번대 제5석 베아트리체를 만났다. 그녀의 인도와 함께 명왕을 알현하는 자리를 거치며, 우리는 이 뒤틀린 삼천세계의 흐름 속에서 무엇을 위해 움직여야 하는지 분명한 기둥을 세웠다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 나락 아래의 조우와 동부 마허라의 칙령"
+          },
+          {
+            "type": "narration",
+            "text": "그 이후, 우리는 깊은 나락 아래로 내려가 동부 마허라 제8번대 제7석의 도사 겟쇼우와 조우했다. 서로의 목적과 기류가 한곳으로 모여들면서 일행이 꾸려졌고, 우리는 곧장 동부 마허라의 당주 호인 레이바라를 만나러 향했다."
+          },
+          {
+            "type": "narration",
+            "text": "침향이 짙게 깔린 집무실에서 마주한 레이바라는 우리에게 ‘화신부활 특위’로 활동할 것을 요구했다. 그리고 그 자리에서 아버지 그니스에게 8번대의 금제무기인 혈명검(혈요도)이 건네졌다. 검신 안에서 날뛰던 살육의 영혼 아카샤르 아이번을 아버지가 묵직한 협박과 기세로 잠재운 뒤, 청염이 달에 걸려 아스라히 강가를 태우던 마허라 성채 외곽에서 우리의 첫 본격적인 여정이 시작되었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 잿빛 문과 연보랏빛 소녀"
+          },
+          {
+            "type": "narration",
+            "text": "나는 하늘에 걸린 푸른 달을 올려다보며 서부의 잿빛 문 너머에 자리한 카르빈의 청사신, 알고르 펫사를 떠올렸다. 베아트리체의 태평한 제안에 따라 우리는 마허라 성채 내부의 주술사들에게 전이진을 요청했고, 겟쇼우가 꺼내 보인 레이바라의 칙령 덕에 단숨에 해골이 썩은 바람에 울부짖는 서부 카르빈 성채 앞에 당도했다."
+          },
+          {
+            "type": "narration",
+            "text": "성문을 지키던 영면기사들은 내가 귀인임을 알아보고 순순히 안쪽으로 길을 열어 주었다. 하지만 뼈 기둥이 줄지어 선 서늘한 회랑에 들어섰을 때, 돌바닥 위로 푸르른 달빛의 마도진이 개방되며 묘령의 소녀가 깨어났다. 그녀는 기류를 따라 아스라히 흩어져 버렸다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 청염의 전수와 기습"
+          },
+          {
+            "type": "narration",
+            "text": "그 기묘한 잔광이 사라지자마자, 악마의 뿔 사이에 푸른 불꽃을 두른 청사신 알고르 펫사가 무거운 발걸음으로 나타났다."
+          },
+          {
+            "type": "narration",
+            "text": "나는 한 치의 망설임도 없이 그에게 아버지 라그니스를 소개했고, 베아트리체 역시 예의를 갖추어 명왕의 안부를 전하며 펫사의 경계를 허물었다. 옛 정을 떠올린 펫사는 빈 갑골옥좌가 있는 알현실로 우리를 안내했고, 이내 카르빈의 가장 맑은 불꽃인 청염(靑炎)을 전수해 주기 시작했다."
+          },
+          {
+            "type": "narration",
+            "text": "시린 푸른 불꽃이 소용돌이치며 내면으로 스며드는 순간, 나는 전율했다. 베아트리체와 아버지 역시 청염의 결을 깨우쳤으나, 식어 버린 재의 심장을 지닌 내 안에서 일어난 공명은 유독 깊고 거대했다."
+          },
+          {
+            "type": "combat",
+            "text": "허나 전수의 대가는 컸다. 기력이 몹시 허해진 알고르 펫사가 무거운 청검에 몸을 기대며 한쪽 무릎을 꿇은 찰나, 나는 뒷손에 감추고 있던 청염의 사리단검을 꺼내 들었다. 천천히 그에게 다가가, 한 치의 망설임도 없이 그 복부를 깊이 꿰뚫었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“청사신 알고르 펫사, 그대의 전수에 고마울 따름이겠네. 그러니 아버지의 피와 살이 되어 신좌에 앉을 영광을 함께 하게 해주지.”"
+          },
+          {
+            "type": "narration",
+            "text": "충격에 물든 그의 “어째서?”라는 신음이 알현실을 메아리쳤고, 곧이어 사방에서 영면기사들이 살벌하게 창을 치켜들었다."
+          },
+          {
+            "type": "heading",
+            "text": "5. 불타오른 카르빈, 그리고 도주"
+          },
+          {
+            "type": "combat",
+            "text": "수십 자루의 창끝이 우리를 조여 오던 찰나, 우리는 망설이지 않았다. 방금 깨우친 청염을 폭주시켜 빈 갑골옥좌와 뼈 기둥, 그리고 우리를 에워싼 영면기사들 위로 시퍼런 불꽃을 쏟아부었다."
+          },
+          {
+            "type": "narration",
+            "text": "불길은 성채 전체를 맹렬하게 집어삼켰다. 거대한 해골의 축조성이 굉음을 내며 무너져 내리는 참극을 등진 채, 나 필립스 프리오는 아버지 라그니스, 베아트리체, 겟쇼우와 함께 불타는 잿빛 문을 뚫고 서부의 황야로 내달렸다."
+          },
+          {
+            "type": "closing",
+            "text": "등 뒤로 밤하늘을 찌르며 시퍼렇게 타오르는 카르빈의 화염. 비록 삼천세계 전역에 큰 파장을 일으키고 쫓기는 신세가 되었지만, 내 손끝에는 이제 완전한 마염존속을 향한 시린 청염이 일렁이고 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "여정 종료 시점 주요 확보 내역"
+          },
+          {
+            "type": "result",
+            "text": "획득 권능 — 청염(靑炎). 필립스는 대성했고, 라그니스와 베아트리체는 깨우쳤다."
+          },
+          {
+            "type": "loot",
+            "text": "챙겨 나온 물품 — 혈명검, 청염의 사리단검, 그을린 양피지 조각, 낡은 황동 너클 붕대, 식어버린 망자의 부적, 서사침식의 잿가루, 천상의 이슬젖."
+          }
+        ]
+      },
+      {
+        "id": "special-committee-one-eyed",
+        "category": "special-committee",
+        "chapter": "화신부활 특위 · 두 번째 세션",
+        "session": "외눈박이",
+        "date": "여신력 1788년 1월 10일 저녁",
+        "participants": [
+          "필립스 프리오",
+          "라그니스",
+          "베아트리체(5번대 5석)",
+          "겟쇼우(8번대 7석)"
+        ],
+        "cast": [
+          "렌 카쿠라",
+          "외눈박이 거인"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 서부 카르빈 외곽 → 북부 흑왕성도(黑王城都) 진입 대교"
+          },
+          {
+            "type": "heading",
+            "text": "1. 연보랏빛 재회와 금창쇄를 향한 탐욕"
+          },
+          {
+            "type": "narration",
+            "text": "서부의 카르빈 성채를 불태우고 청(靑)의 사신을 포식한 일행은 마침내 서부의 경계를 벗어나 한숨을 돌렸다. 그러나 잦아든 정적 속에서 허공이 일그러지며 렌 카쿠라가 다시 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "환영처럼 나타난 그녀의 모습은 이전과 달리 위태로웠다. 한 손에 눈부신 금색 창—‘금창쇄(金槍鎖)’를 쥔 채, 어깨죽지에서 불타는 피를 흘리며 고통스러운 신음을 토해낸 것이다. 베아트리체는 즉시 얼다바람을 응용한 신규 스킬 ‘눈꽃의 치유’를 펼쳐 그녀의 상처를 감싸고 열기를 식혀 안정을 되찾아 주었다."
+          },
+          {
+            "type": "narration",
+            "text": "그러나 상처가 멎자마자, 청의 심장을 삼킨 라그니스의 눈에 짙은 탐욕이 번들거리며 그녀의 금창쇄에 못 박혔다. 긴장감이 감도는 가운데, 필립스는 결국 다른 귀인 무리와의 충돌을 피할 수 없음을 깨닫고 다음 행선지로 잠든 침식룡의 땅—북부 흑왕성도를 지목했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 흑왕성도의 대교, 외눈박이 거인과의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "차가운 북부의 칼바람을 뚫고 당도한 곳은 까마득한 심연 위로 뻗은 거대한 검은 무쇠 다리였다. 일행이 다리 초입으로 다가서자, 안개 속에서 육중한 쇠사슬 소리와 함께 성에를 뒤집어쓴 거대한 외눈박이 거인이 몸을 일으켰다."
+          },
+          {
+            "type": "narration",
+            "text": "거인은 붉고 탁한 외눈을 치켜뜨며 누구의 허락을 받고 왔느냐고 추궁했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스: \"이 삼천 세계를 구하러 온 자들이니, 부디 염려치 마시게.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "라그니스: \"청염의 라그니스다. '대화'를 위해서 왔다만.\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 거인은 \"싱거운 소리!\", \"같잖은 이름을 파는구나!\"라며 일갈했고, 제5번대와 제8번대의 기밀 전령이라는 말마저 단숨에 거짓으로 간파한 채 다리 난간을 부술 듯한 육중한 쇠방망이를 무자비하게 휘둘러 댔다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 얼어붙은 실수와 월검류 7형, 그리고 흡수"
+          },
+          {
+            "type": "narration",
+            "text": "거친 전투 속에서 베아트리체가 급히 펼친 얼다바람이 역풍에 휘말려 본인이 투명한 얼음 기둥 속에 갇혀 버리는 실수가 벌어졌다."
+          },
+          {
+            "type": "narration",
+            "text": "그 위태로운 찰나, 겟쇼우가 재월천검을 뽑아 들고 지면을 박차며 거인의 사각으로 쏘아져 올라갔다. “……월검류 7형.” 푸른 월령의 빛을 머금은 하현내려치기가 거인의 거대한 몸집을 단숨에 양단해 버렸다. 얼음에서 빠져나온 베아트리체가 눈꽃을 흩뿌려 일행을 치유하는 사이, 필립스가 무너져 내린 거인의 잔해에 양손을 뻗었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"예전처럼, 감각을 살려볼까.\""
+          },
+          {
+            "type": "narration",
+            "text": "시퍼런 청염이 거인의 남은 기력과 생기를 탐욕스럽게 빨아들이며 필립스에게 흡수되었다. 수문장의 수습을 마친 일행의 앞으로, 이제 굳게 닫혀 있던 흑왕성도로 향하는 길이 완전히 열렸다."
+          },
+          {
+            "type": "heading",
+            "text": "여정 종료 시점 주요 기록"
+          },
+          {
+            "type": "result",
+            "text": "신규 스킬 해금: 눈꽃의 치유 (베아트리체 — 얼다바람 응용 치유·진정기)"
+          },
+          {
+            "type": "result",
+            "text": "전투 성과: 흑왕성도 대교 수문장 외눈박이 거인 토벌 및 기력 흡수 (필립스)"
+          },
+          {
+            "type": "result",
+            "text": "현재 위치: 제3번대 야차 권역, 흑왕성도(黑王城都) 진입 직전"
+          },
+          {
+            "type": "result",
+            "text": "확보 단서: 렌 카쿠라의 무기 금창쇄 확인 (라그니스의 강한 탐욕 유발)"
+          }
+        ]
+      },
+      {
+        "id": "jubin-root-of-mahara",
+        "category": "side",
+        "date": "여신력 1788년 1월 9일 아침",
+        "session": "식신의 뿌리",
+        "participants": [
+          "주빈 (단독)"
+        ],
+        "cast": [
+          "샹그리아 사사라키 부관",
+          "식신 마허라 (목소리)",
+          "푸른 오니 가면 문지기들"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "배경 — 고요한 밤, 동부 마허라 성채 정문에서 지하실 비밀 복도 끝까지.\n주요 테마 — 식신 마허라의 금지된 진실, 배신과 구원의 부탁, 백마력 역류."
+          },
+          {
+            "type": "heading",
+            "text": "1. 초연한 진입과 부관의 집무실"
+          },
+          {
+            "type": "narration",
+            "text": "푸른 도깨비불이 낮게 일렁이는 동부 마허라 성채 앞. 주빈이 홀로 초연하게 일어나 성문으로 다가가자, 푸른 오니 가면을 쓴 문지기들이 일제히 창끝을 겨누며 경계했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "문지기: “네..네놈! 감히 부관의 이름을 함부로 발설하는 게냐!”"
+          },
+          {
+            "type": "narration",
+            "text": "주빈은 사사라키가와 연이 깊다며 통행패를 꺼내 보였다. 문지기들은 잠시 눈빛을 주고받더니 문제를 일으키지 말라는 경고와 함께 무거운 성문을 열었다. 집무실에서 샹그리아는 주빈과 그의 어깨 위 작은 검버섯 주령을 훑어보고 혼잣말을 흘렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "샹그리아: “오펠님은 이런 아이를…… 뭐, 따라오도록. 네가 원하는 걸 보여 줄게.”"
+          },
+          {
+            "type": "heading",
+            "text": "2. 룬으로 열린 지하 복도와 금지된 모습"
+          },
+          {
+            "type": "narration",
+            "text": "지하실 왼편에서 샹그리아가 주문을 외자 석벽의 룬이 비스듬히 반응하며 서늘한 주력이 일궈졌다. 주빈의 방계가 공명하는 가운데 길고 어두운 복도가 드러났다. 끝에는 푸르스름한 전이진 위로 기괴하고 창백하게 피어난 하얀 뿌리, 식신 마허라의 금지된 모습이 있었다. 방계와 뼈를 직접 긁는 듯한 소음이 주빈의 귓가에 꽂혔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "식신 마허라: 『주…..빈….왔….는….가…… 드….디….어…….왔….어』"
+          },
+          {
+            "type": "heading",
+            "text": "3. 백마력의 역류와 마지막 부탁"
+          },
+          {
+            "type": "narration",
+            "text": "주빈이 주력을 주입해 보았으나 미약한 주력으로는 해결할 수 없었다. 오히려 하얀 뿌리에서 역류한 서늘한 백마력(白魔力)이 온몸을 휘감았다. 주빈이 숨을 헐떡이며 고통에 겨워하는 사이 식신의 음성이 다시 들려왔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "식신 마허라: 『삼…천….은…본…디…내…가…만….든….땅……허…나…그…녀…석…이…날…배…신…하…고…이….리….』\n식신 마허라: 『….부디….가져와….다오…..나의…근원이….되는….버섯을…..그것…만이…필요하다…』\n식신 마허라: 『법신의……법신의…..버섯이다……그게 필요해…………부디…..가져와다오……』"
+          },
+          {
+            "type": "closing",
+            "text": "백마력을 과다하게 흡입한 주빈은 그 자리에서 기절하고 말았다. 샹그리아 부관이 다급히 그를 부축하며 여담의 막이 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 보상 내역"
+          },
+          {
+            "type": "result",
+            "text": "영구 스탯 변화 — 주빈의 마력 +7 (10 → 17).\n상태 변화 — 백마력 과다 흡입으로 일시 기절. 샹그리아 부관의 부축을 받았다."
+          },
+          {
+            "type": "narration",
+            "text": "새 인물 — 샹그리아가 언급한 ‘오펠님’.\n삼천세계의 진실 — 마허라의 말에 따르면 삼천은 본디 마허라가 만든 땅이며, ‘그 녀석’의 배신으로 하얀 뿌리의 모습에 묶였다."
+          },
+          {
+            "type": "result",
+            "text": "핵심 퀘스트 — 식신 마허라의 근원인 ‘법신의 버섯’을 찾아 가져올 것."
+          }
+        ]
+      },
+      {
+        "id": "aslan-lightning-domain-two-paths",
+        "category": "extra-dimensional",
+        "date": "여신력 1788년 1월 9일 아침",
+        "session": "뇌의 영지와 두 가지 가능성",
+        "participants": [
+          "아스란 (단독)"
+        ],
+        "cast": [
+          "해골 얼굴의 수문장 켈로스",
+          "어린 뇌왕(雷王)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 비차원 ‘뇌(雷)의 영지’, 호수 위 다리 → 뇌성문 → 붉은 성 회랑 → 알현실."
+          },
+          {
+            "type": "heading",
+            "text": "1. 뇌의 영지 도착과 해골 수문장과의 해후"
+          },
+          {
+            "type": "narration",
+            "text": "아스란은 붉은 하늘과 붉은 벼락, 붉은 성이 펼쳐진 비차원의 뇌의 영지에 당도했다. 벼락이 수면을 울리는 호수 위 다리를 건너 뇌성문 앞에서 창을 짚은 해골 얼굴의 수문장 켈로스와 마주했다. 아스란은 과거의 참상에 대해 죄책감을 표하며 사과하고, 살아 있는 모습을 보니 다행이라 전했다. 켈로스는 호탕하게 웃으며 그를 붉은 성 안으로 들여보냈다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 회랑의 통과와 어린 뇌왕 알현"
+          },
+          {
+            "type": "narration",
+            "text": "아스란은 실제 세월의 변화와 해묵은 기억 사이의 간극을 되짚으며 회랑을 지나 알현실에 들어섰다. 텅 빈 알현실 끝 높은 옥좌에는 어린 소년 모습의 뇌왕이 홀로 앉아 있었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: “계위를 건너뛰고 다시 한 번 영혼의 힘을 거머쥐고 싶다.”\n뇌왕: “언더리치… 그 이상의 가능성을 제시해 달라는 거군…”"
+          },
+          {
+            "type": "heading",
+            "text": "3. 뇌왕이 제시한 두 가지 가능성"
+          },
+          {
+            "type": "dialogue",
+            "text": "뇌왕: “와가타.. 나라바. 후탓츠노 가노세오 다이시 스르...” (알겠다… 그렇다면, 두 가지 가능성을 제시하지…)"
+          },
+          {
+            "type": "result",
+            "text": "시니가미의 길 — 삼천의 ‘인륜의 죽음을 총괄하는 명부’를 손에 넣어 시니가미가 된 뒤, 장의사를 알현해 즉사기를 얻는다."
+          },
+          {
+            "type": "result",
+            "text": "뇌신의 길 — 삼천의 뇌신에게 극의를 전수받고 ‘푸르게 타오르는 심장’을 씹어 《청뢰》와 《번뢰》를 손에 넣는다. 이를 통해 뇌왕을 능가하는 새로운 경지에 오른다."
+          }
+        ]
+      },
+      {
+        "id": "tinkerer-god",
+        "category": "extra-dimensional",
+        "session": "땜장이의 신",
+        "participants": [
+          "헤르메스(기계공)",
+          "얄다바오트(피의 남작)"
+        ],
+        "cast": [
+          "시그 싱 (백색 여우의 몸을 가진 땜장이이자 대장장이의 신)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 의지와 음영만이 존재하며 주기적인 땜장이질 소리가 울리는 우주적 차원의 틈."
+          },
+          {
+            "type": "heading",
+            "text": "1. 우주적 차원의 틈에서의 조우"
+          },
+          {
+            "type": "narration",
+            "text": "빛도 시간의 결도 무너진 차원의 틈에서, 오토파츠 레그와 스팀 부스터가 가루가 되어 떨어진 헤르메스와 카르빈 성채의 청염 속에서 회색빛 재로 바스러지던 얄다바오트가 마주 섰다. 두 사람 앞에서 백색 여우의 몸을 가진 땜장이의 신 시그 싱이 쇠망치를 두드려 갈라진 차원의 이음새를 기우고 있었다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 시그 싱의 거절과 ‘공통점’의 간파"
+          },
+          {
+            "type": "narration",
+            "text": "시그 싱은 재료도 없이 강화를 요구하는 두 사람에게 기가 차다는 반응을 보이며, 수인(獸人)이 아닌 인간이나 마족에게 공예술을 전파할 생각은 없다고 선을 그었다. 그러나 두 사람 모두 무(無)에서 유(有)를 만들고자 한다는 공통점을 알아보고, 영겁을 빚어내는 공예를 곁에서 감상하도록 허락했다. 이어 각자 궁극적으로 무엇을 만들고 싶은지 물었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 얄다바오트의 수복과 헤르메스의 마법공학 선언"
+          },
+          {
+            "type": "dialogue",
+            "text": "얄다바오트: “우선 나의 아카샤를 다시 수복하고 싶다. 하고 싶은 것이 많아, 그렇기에 가르침을 받고 싶다.”"
+          },
+          {
+            "type": "narration",
+            "text": "시그 싱은 크게 동요하지 않고 묵묵히 땜질을 이어 갔다. 헤르메스가 고속 비행과 강력한 폭격이 가능한 비행장치, 마나 없이 움직이는 거대한 장갑차와 포를 단 플랫폼을 구상하고 기계와 공학으로 검과 마법을 쓸모없게 만들겠다고 선언하자 그의 복슬한 귀가 쫑긋했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "시그 싱: “하늘을 가르는 거대한 비행장치에, 고속 비행, 거기다 상공에서 내리꽂는 강력한 폭격 병기라니……! 고작 쇠붙이와 증기 좀 만지던 녀석이, 머릿속에 아주 미친 물건을 품고 있었구먼!”"
+          },
+          {
+            "type": "narration",
+            "text": "헤르메스의 선언에 매료된 시그 싱은 광기 어린 미소를 지으며 허공에 은빛 격자 설계도를 펼쳤다. 공예술의 비전은 전수할 수 없지만 그 기계의 첫 나사 하나쯤은 함께 맞춰 보겠다고 화답했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "loot",
+            "text": "헤르메스·얄다바오트 — 시그 싱과 함께 맞춘 첫 번째 나사, 준전설급 재료 「백고운의 나사」 획득."
+          },
+          {
+            "type": "result",
+            "text": "헤르메스 — 마법공학과 비행 병기 구상을 통해 「크래프트」 강화.\n얄다바오트 — 아카샤 수복 의지와 영겁의 공예를 감상한 깨달음으로 공예 스킬 「혈류창조」 획득."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-daylily",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "아스라히 핀 원추리",
+        "date": "여신력 1788년 1월 11일 새벽녘",
+        "participants": [
+          "클로비스",
+          "라피스 아퀼라",
+          "아기용 에리스"
+        ],
+        "cast": [
+          "이카투스 (붉은 넥타이를 맨 사내 · 클로비스의 남편)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 그라니칸의 사막 (뜨거운 모래 언덕과 아지랑이 너머)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 그라니칸의 재개와 풍뎅이의 인도"
+          },
+          {
+            "type": "narration",
+            "text": "눈부신 정오의 태양과 화기로운 꽃향기가 감도는 그라니칸의 사막에서 클로비스와 라피스 아퀼라가 다시 눈을 떴다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스의 품에서 날아오른 아기용 에리스는 동족의 기운을 느끼고 곧장 클로비스의 어깨에 파고들어 애교를 부렸다."
+          },
+          {
+            "type": "narration",
+            "text": "클로비스가 에리스를 다정히 쓰다듬으며 날린 풍뎅이(판정: 대성공 18)가 황금빛 궤적을 그리며 사막 너머로 날아갔고, 그 뒤를 따라간 두 사람은 아지랑이 속에 서 있는 붉은 넥타이를 맨 사내와 마주했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 아스라히 핀 원추리꽃과의 재회"
+          },
+          {
+            "type": "narration",
+            "text": "사막과 어울리지 않는 단정한 차림의 사내는 클로비스를 보자마자 가슴에 손을 얹고 정중히 고개를 숙이며 깊은 미소를 지었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“아스라히 핀 원추리꽃…… 그대의 얼굴을 다시 보게 되다니…… 심장이 멎을 것만 같군요…….” — 이카투스"
+          },
+          {
+            "type": "narration",
+            "text": "사내는 곁에 선 라피스 아퀼라 역시 ‘번류를 깨달은 기사’이자 얄타퀴드와 함께 여신을 구한 용사로 정확히 알아보고 정중히 인사를 건넸다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 고쳐 맨 붉은 넥타이와 털어놓은 고민"
+          },
+          {
+            "type": "narration",
+            "text": "클로비스가 자연스레 다가가 이카투스의 삐뚤어진 붉은 넥타이를 고쳐 매어 주자, 사내는 벅찬 감격과 애틋함을 숨기지 못했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“아내가 남편을 만나러 오는 건 흔한 일이잖아요? 오랜만이에요, 이카투스. 당신은 여전히 모습이 변함이 없네요.” — 클로비스"
+          },
+          {
+            "type": "narration",
+            "text": "클로비스는 아버지를 먼저 만나 뵙고 왔다는 소식과 함께, 에리스의 성장부터 삼천의 임무, 상왕과 백록의 수호, 귀인의 규합까지 겹겹이 쌓인 무거운 짐 때문에 시간과 몸이 부족하다는 근심을 털어놓았다. 이에 이카투스는 혼자서 모든 계절의 무게를 짊어지려 하지 말고 곁에 선 이들의 손을 빌려 짐을 나누라는 따뜻한 조언을 남겼다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 붉은 혼의 공명"
+          },
+          {
+            "type": "narration",
+            "text": "클로비스의 도움을 받아 달라는 요청에 이카투스는 흔쾌히 응하며, 자신이 줄 수 있는 가장 큰 것인 ‘자신의 혼(魂)’을 내어주겠다고 답했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“제가 드릴 수 있는 가장 큰 것은…… 흐음…… 아무래도 저 자체의 혼(魂)일 것 같습니다.” — 이카투스"
+          },
+          {
+            "type": "narration",
+            "text": "이내 사내의 형상은 눈부신 ‘붉은 혼’의 빛줄기로 응축되어 허공을 맴돌더니, 클로비스의 가슴팍으로 스며들어 조용히 깃들었다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "result",
+            "text": "클로비스 — 이카투스의 붉은 혼이 깃듦. [이카투스의 스탠드 슬롯 열람] 이벤트 활성화."
+          },
+          {
+            "type": "result",
+            "text": "에리스 — 클로비스와의 유대감 상승. 동족의 기운에 안정감을 느끼며 곁에 자리 잡음."
+          },
+          {
+            "type": "result",
+            "text": "서사 단서 — 이카투스와 클로비스의 관계 및 과거 인연 확인. 혼자 짊어지려 하지 말고 곁의 이들과 짐을 나누라는 조언 확보."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-blood-pact-oracle",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "잔혹하고 거대한 신탁",
+        "date": "여신력 1788년 1월 11일 점심",
+        "participants": [
+          "필립스 프리오",
+          "얄다바오트(얄타퀴드)"
+        ],
+        "cast": [
+          "복왕 (사신마 · 칠황 최고의 자리에 군림하는 자)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 진리의 푸르른 공간"
+          },
+          {
+            "type": "heading",
+            "text": "1. 진리의 공간과 청염의 새"
+          },
+          {
+            "type": "narration",
+            "text": "어둠도 소란도 닿지 않는 아득한 경계, 진리의 푸르른 공간 한가운데서 필립스 프리오와 얄다바오트가 눈을 떴다. 발아래 펼쳐진 시퍼런 수면과 맑은 정적 속에서, 두 사람의 손등 위 검은 인장이 청염(靑炎)의 파동에 화답하며 고동쳤다."
+          },
+          {
+            "type": "dialogue",
+            "text": "필립스 프리오: “얄바타오트, 우리는 나아가야한다. 진리로.”"
+          },
+          {
+            "type": "dialogue",
+            "text": "얄타: \"...불쾌한 청색과... 네놈이냐...\""
+          },
+          {
+            "type": "narration",
+            "text": "곧이어 공간을 찢고 푸르게 불타는 새 한 마리가 급강하 공격을 가해 왔으나, 두 사람은 지체 없이 맞섰다. 얄다바오트가 적혈포식으로 새의 본체를 집어삼켰고, 필립스 프리오는 오러를 응용한 검기로 흩어진 청염을 손바닥 안으로 온전히 회수했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 복왕(사신마)의 현현과 사언(死言)"
+          },
+          {
+            "type": "narration",
+            "text": "불꽃을 취한 두 사람의 행동에 진리의 공간이 진동하며, 호탕하고 압도적인 음성이 허공을 메웠다."
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “하하하……! 필립스…… 그래…… 그 야망이다! 모름지기 그래야 짐의 사도(使徒)를 칭할 수가 있지!”"
+          },
+          {
+            "type": "narration",
+            "text": "푸르른 불꽃들이 응집하며 형상을 축조했다. 안면 절반을 청마(靑魔)에게 잠식당한 채, 스스로 사신마(神魔)의 작위이자 칠황 최고의 자리에서 단 한 번도 내려온 적 없는 자가 모습을 드러낸 것이다."
+          },
+          {
+            "type": "narration",
+            "text": "복왕은 먼저 필립스에게 엄숙한 사언(死言)을 전했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “사언을 전하지, 필립스. 그대의 반려인은 마지막 순간까지 지조를 지켰도다……. 그녀는 그 악마의 아이를, 삼천(三千)의 가장 안전하고도 가장 위험한 곳에 남겨 두었지…….”"
+          },
+          {
+            "type": "narration",
+            "text": "필립스는 그저 잃어버린 아내와 아이를 되찾고자 하는 순수한 염원만을 조용히 다잡았다. 이어 복왕은 얄다바오트를 향해 그의 숙원을 물으며, 두 사람을 향해 거역할 수 없는 선언을 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 혈맹신탁(血盟神託)과 진리의 본질"
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “복왕의 사도는 그대들 단 둘뿐…… 여태까지의 서사가 어찌되었건, 둘은 서로를 믿으라. 이제부터 둘은 형제가 되어 가는 것이다. 고대신의 이름 아래…… 그리고 본좌의 이름 아래…… 피의 맹세를 맺으리라.”"
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 손바닥 안 청염과 얄다바오트 뱃속의 불씨, 그리고 두 사람의 검은 인장이 일제히 타오르며 수면 위에 거대한 맹세의 문양이 피어올랐다. 두 사람은 복왕의 앞에서 혈맹신탁을 맺고, 함께 진리를 찾아낼 것을 굳게 약조했다."
+          },
+          {
+            "type": "narration",
+            "text": "마지막으로 복왕은 자신이 아는 진리를 들려주며 여담을 갈무리했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "복왕(사신마): “삼천의 모든 서사는 하나의 거대한 껍데기에 불과하며, 끝을 맺지 못한 기억의 잔재들이 서로를 조르며 버티는 곳이지……. 거짓된 껍데기를 깨고 잊힌 서사의 마지막 문장을 직접 써 내려가는 자만이, 비로소 이 반복되는 진리의 감옥을 찢고 나갈 수 있다.”"
+          },
+          {
+            "type": "heading",
+            "text": "여담 정산 및 보상 내역"
+          },
+          {
+            "type": "result",
+            "text": "칭호 / 가호 정식 승격: 정복왕의 가호 ➔ 복왕의 혈맹사도 (필립스 프리오 · 얄다바오트)"
+          },
+          {
+            "type": "result",
+            "text": "서약 및 관계: 필립스와 얄다바오트는 복왕의 단 둘뿐인 사도이자 피로 맺어진 형제로서, 혈맹신탁 아래 함께 진리를 찾기로 약조함"
+          },
+          {
+            "type": "result",
+            "text": "필립스의 반려인(메피스타)은 마지막까지 지조를 지켰으며, 악마의 아이를 삼천의 가장 안전하고도 가장 위험한 곳에 남겨 두었음"
+          },
+          {
+            "type": "result",
+            "text": "필립스의 의지: 화신을 배반하는 것이 아닌, 오직 아내와 아이를 되찾는 것을 목표로 삼음"
+          },
+          {
+            "type": "result",
+            "text": "진리의 본질: 삼천의 모든 서사는 끝을 맺지 못한 기억의 잔재이며, 마지막 문장을 직접 써 내려가는 자만이 감옥에서 벗어날 수 있음"
+          }
+        ]
+      }
+    ]
+  };
+}
