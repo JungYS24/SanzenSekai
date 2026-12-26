@@ -63,7 +63,7 @@ const COOLED_VOID = { id: 'cooled-void-remnant', name: '식은 공허의 잔해'
 const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: '오래 사용해 손때가 묻은 지팡이.' };
 const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '손에 끼워 주먹으로 타격하는 무기.' };
 
-const GOLDEN_SPEAR_CHAIN = { id: 'golden-spear-chain', name: '금창쇄', prefix: '초', grade: '전설', slot: '주무기', desc: '렌 카쿠라가 아직 완전히 다루지 못하는 금빛 창. 공격력 +11 / 마력 +11.', statBonuses: { 공격력: 11, 마력: 11 } };
+const GOLDEN_SPEAR_CHAIN = { id: 'golden-spear-chain', name: '금창쇄', prefix: '초', grade: '전설', slot: '주무기', desc: '금빛 창. 공격력 +11 / 마력 +11.', statBonuses: { 공격력: 11, 마력: 11 } };
 const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: '렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱.' };
 
 const PLATINUM_ARMOR = { id: 'platinum-armor', name: '백금갑옷', prefix: '준', grade: '서사', slot: '갑옷', desc: 'HP +9.', statBonuses: { 체력: 9 } };
@@ -305,7 +305,7 @@ export function createDefaultState() {
         "statMethod": "D20 굴리기"
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
-        skills: '의지좌표고정 (패시브)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.',
+        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         "weapon": KARBIN_SPEAR,
@@ -370,7 +370,6 @@ export function createDefaultState() {
         remainingStatPoints: 4,
         avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
         blessings: '만월의 아르카나',
-        weapon: GOLDEN_SPEAR_CHAIN,
         stats: [9, 5, 9, 0, 4, 4],
         legacy: [{
           kind: '스킬',
@@ -500,6 +499,7 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('ragnis', '라그니스', {
+        weapon: GOLDEN_SPEAR_CHAIN,
         accessories: [BEAR_CONSTELLATION_GLOVES],
         skills: '청염 파도\n상급 청염 광역기 · MP 12\n푸르게 타는 아지랑이를 전방 부채꼴로 퍼뜨려 범위 안의 적 모두에게 청염 피해를 준다. 적중한 적은 다음 턴 시작에 잔불 피해 2를 받는다.',
         blessings: '불타 사라진 흔적',
@@ -571,6 +571,7 @@ export function createDefaultState() {
       OLD_INFORMANT_SEAL,
       MAGPIE_WIRE,
       ARCANA_DECK,
+      GOLDEN_SPEAR_CHAIN,
       WORN_STAFF,
       KNUCKLE,
       KARBIN_GAUNTLETS,
