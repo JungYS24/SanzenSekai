@@ -197,20 +197,40 @@ function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses
 }
 
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
+const SHUGEN_RAG_CHARM = {"id":"shugen-rag-charm","name":"슈겐 누더기 부적","prefix":"","grade":"희귀","slot":"소모품","desc":"한 번 태우면 주술 저항 판정 1회에 +2를 받는다."};
+const UNDERWORLD_ROYAL_SEAL_FRAGMENT = {"id":"underworld-royal-seal-fragment","name":"명왕의 인장 조각","prefix":"초","grade":"희귀","slot":"재료·단서","desc":"명왕의 문장이 일부 남은 조각. 나락의 봉인이나 문장을 해석하는 판정에 +2."};
+const VIOLET_AFTERGLOW_RING = {"id":"violet-afterglow-ring","name":"보랏빛 잔광 반지","prefix":"초","grade":"희귀","slot":"장신구","desc":"장착 시 마력 +2.","statBonuses":{"마력":2}};
+const VIOLET_BLOODSTONE = {"id":"violet-bloodstone","name":"보랏빛 혈괴석","prefix":"","grade":"희귀","slot":"재료","desc":"피가 굳어 만들어진 보랏빛 광석. 혈속성 장비를 제작하거나 수복하는 데 쓰인다."};
+const ABYSS_LOOT_CHEST = {"id":"abyss-loot-chest","name":"나락의 궤짝","prefix":"준","grade":"서사","slot":"상자","desc":"나락의 봉인이 새겨진 궤짝. 하나씩 개봉하며 내용물은 행운 판정으로 정해진다."};
+const KIDNAPPER_FANG = {"id":"kidnapper-fang","name":"키드내퍼 송곳니","prefix":"","grade":"희귀","slot":"재료","desc":"휘어진 송곳니. 관통력을 살리는 무기나 마법 도구의 재료로 쓸 수 있다."};
+const HEAVY_GOLD_POUCH = {"id":"heavy-gold-pouch","name":"묵직한 금화 주머니","prefix":"","grade":"희귀","slot":"재화 주머니","desc":"금화가 든 묵직한 주머니. 열기 전까지 금액은 미확인 상태다."};
+const WORN_JINGLE_BELL = {"id":"worn-jingle-bell","name":"낡은 방울","prefix":"","grade":"일반","slot":"잡동사니","desc":"표면이 닳은 작은 방울. 흔들면 낮고 탁한 소리가 난다."};
+const PURPLE_MANA_STONE = {"id":"purple-mana-stone","name":"자줏빛 마력석","prefix":"준","grade":"희귀","slot":"재료","desc":"자줏빛 마력을 머금은 결정. 마력 저장 도구의 재료로 쓰인다."};
+const CONDENSED_EROSION_BLOOD = {"id":"condensed-erosion-blood","name":"응축된 침식혈 병","prefix":"초","grade":"희귀","slot":"재료·단서","desc":"침식의 흔적이 응축된 혈액 표본. 침식의 근원을 분석하는 판정에 +2."};
+const SORCERY_BELL_KNOT = {"id":"sorcery-bell-knot","name":"주술 방울 매듭","prefix":"준","grade":"희귀","slot":"도구","desc":"방울과 주술 실로 만든 매듭. 세션당 1회, 주변의 잔류 주력을 감지하는 판정에 +1."};
+const CHARRED_EYEBALL = {"id":"charred-eyeball","name":"검게 탄 안구","prefix":"","grade":"희귀","slot":"재료·단서","desc":"검게 탄 표면 아래 보랏빛이 남아 있다. 잔류 주술의 흔적을 조사하는 데 쓰인다."};
+const UNDERWORLD_INVERTED_CROSS_PENDANT = {"id":"underworld-inverted-cross-pendant","name":"명왕의 역십자 펜던트","prefix":"준","grade":"서사","slot":"장신구","desc":"장착 시 저주·공포 저항 판정 +2. 같은 판정에 두 효과가 겹쳐도 한 번만 적용된다."};
+const SEAL_RELEASE_KEY = {"id":"seal-release-key","name":"봉인 해제 열쇠","prefix":"초","grade":"희귀","slot":"열쇠·단서","desc":"나락의 문장이 새겨진 열쇠. 문장이 일치하는 봉인을 해제할 수 있다."};
+const HORO_SORCERY_NECKLACE = {"id":"horo-sorcery-necklace","name":"호로주술 목걸이","prefix":"초","grade":"희귀","slot":"장신구","desc":"장착 시 주술의 흔적 감지 및 해석 판정에 +2."};
+const HIGH_PURPLE_SPIRIT_FLUID = {"id":"high-purple-spirit-fluid","name":"상급 자줏빛 영액","prefix":"초","grade":"희귀","slot":"소모품","desc":"전투 밖에서 마시면 MP 6을 회복한다."};
+const PURPLE_CURSE_FRAGMENT = {"id":"purple-curse-fragment","name":"보랏빛 주력 파편","prefix":"준","grade":"희귀","slot":"재료","desc":"응집된 주력 조각. 주술 도구나 부적의 제작 재료로 사용한다."};
+const KIDNAPPER_HEART_CORE = {"id":"kidnapper-heart-core","name":"키드내퍼의 심장핵","prefix":"준","grade":"서사","slot":"재료","desc":"키드내퍼의 힘이 남은 심장 결정. 마력 구동 장비 제작의 핵심 재료다."};
+const RUSTED_IRON_HORN = {"id":"rusted-iron-horn","name":"녹슨 쇠뿔","prefix":"","grade":"일반","slot":"재료","desc":"녹이 슨 쇠뿔. 손질하면 금속 장비의 보강재로 쓸 수 있다."};
+
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 58, items: [CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  yaldabaoth: { level: 9, experience: 50, remainingStatPoints: 0, shillings: 58, items: [VIOLET_BLOODSTONE, { ...ABYSS_LOOT_CHEST, quantity: 2 }, CHRISTMAS_CHIME, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, MAGPIE_OATH_RING, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  'lapis-aquila': { level: 8, experience: 15, remainingStatPoints: 2, shillings: 71, items: [KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, KURING_DIAL, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 435, items: [KIDNAPPER_FANG, HEAVY_GOLD_POUCH, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 102, items: [MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 182, items: [GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  aslan: { level: 9, experience: 10, remainingStatPoints: 4, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 102, items: [HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
+  clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
   'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 8, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
