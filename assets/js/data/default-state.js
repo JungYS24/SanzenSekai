@@ -233,7 +233,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 8, experience: 30, remainingStatPoints: 2, shillings: 152, items: [BELL_HAIRPIN, HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 7, experience: 5, remainingStatPoints: 6, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 4, experience: 55, remainingStatPoints: 6, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 8, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, { ...CHARRED_PARCHMENT, quantity: 2 }, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 7, experience: 0, remainingStatPoints: 8, shillings: 8, items: [CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 6, experience: 30, remainingStatPoints: 6, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, REINDEER_BOOTS, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -356,11 +356,11 @@ export function createDefaultState() {
       createFirstPlayer('phillips-prio', '필립스 프리오', {
         armor: PLATINUM_ARMOR,
         subWeapon: BLUE_RELIQUARY_DAGGER,
-        "skills": "특수스킬 · 잿더미가 되어라!!\n[과부하 광역기] [화염 추가 데미지 2]\n\n청염의 잔화\n중급 청염 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.",
+        "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "accessories": [FIRE_HEART, RED_FEATHER_CHARM, SILVER_TALON_PENDANT],
-        "stats": [11, 10, 15, null, 10, 14]
+        "stats": [11, 10, 17, null, 10, 14]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         boots: UNRAVELED_WOOL_SOCKS,
@@ -2989,6 +2989,69 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "확보 단서: 렌 카쿠라의 무기 금창쇄 확인 (라그니스의 강한 탐욕 유발)"
+          }
+        ]
+      },
+      {
+        "id": "special-committee-black-king-audience",
+        "category": "special-committee",
+        "chapter": "화신부활 특위 · 세 번째 세션",
+        "session": "흑왕 알현",
+        "date": "여신력 1788년 1월 12일",
+        "participants": [
+          "베아트리체",
+          "렌 카쿠라",
+          "라그니스(그니스)",
+          "필립스 프리오"
+        ],
+        "cast": [
+          "흑왕",
+          "검은 오니"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 흑왕의 알현실 → 나락의 눈 초입 (전장) → 나락의 눈 내부"
+          },
+          {
+            "type": "heading",
+            "text": "1. 흑왕 알현"
+          },
+          {
+            "type": "narration",
+            "text": "여신력 1788년 1월 12일, 귀인 일행은 흑왕을 알현하여 현재 삼천세계를 뒤덮은 서사침식과 향후 나아가야 할 향방에 대한 이야기를 나누었다."
+          },
+          {
+            "type": "narration",
+            "text": "겟쇼우는 이날의 알현 및 원정에 동행하지 않았다."
+          },
+          {
+            "type": "dialogue",
+            "text": "🖤 그래서 원하는 게 뭐지? 나의 흑염(黑炎)을 전수받고 싶다고……?"
+          },
+          {
+            "type": "heading",
+            "text": "2. 검은 오니와의 교전"
+          },
+          {
+            "type": "narration",
+            "text": "알현 중 흑왕은 일행을 시험하기 위해 검은 오니를 소환했다. 검은 오니가 일행을 가로막으며 무력 충돌이 벌어졌다."
+          },
+          {
+            "type": "combat",
+            "text": "치열한 공방 끝에 귀인들은 힘을 합쳐 검은 오니를 물리쳤다. 렌과 베아트리체만 시련을 견디고 흑염을 전수받았다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 나락의 눈 진입"
+          },
+          {
+            "type": "narration",
+            "text": "검은 오니를 돌파한 일행은 짙은 어둠과 쇠 냄새가 감도는 나락의 눈 내부로 발을 들였다."
+          },
+          {
+            "type": "narration",
+            "text": "나락의 눈 안으로 들어선 귀인들은 이후 마주할 합찬전과 더 깊은 침식의 근원을 향해 여정을 이어갔다."
           }
         ]
       },
