@@ -232,19 +232,44 @@ const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '페이 스트�
 
 const STARLIT_CROSS_ARMOR = { id: 'starlit-cross-armor', name: '별빛 역십자 갑주', grade: '서사', slot: '갑옷', desc: '비강석으로 보강한 투박한 백금 갑주로, 흉부의 역십자와 검게 탄 안구가 공명해 HP +11·마력 +2·저주 및 공포 저항 판정 +2(중복 적용 없음)를 얻으며 은은한 별빛으로 어둠이나 안개 속 탐지·탐색 판정에 +2를 받는다.', statBonuses: { 체력: 11, 마력: 2 }, source: '합성 (지능 9 / 행운 16)' };
 
+const GIANT_SERPENT_SCALE = {"id":"giant-serpent-scale","name":"거대 뱀비늘","prefix":"","grade":"희귀","slot":"재료","desc":"거대한 뱀의 단단한 비늘로, 갑옷의 보강재로 쓰인다.","source":"나가숲의 세 영수"};
+const BABY_LOTUS_FLOWER = {"id":"baby-lotus-flower","name":"🌸 아기연수꽃","prefix":"","grade":"희귀","slot":"사역마","desc":"작은 꽃잎을 펼치며 주빈을 따르는 어린 영수.","source":"나가숲의 세 영수"};
+const NEUNGI_MUSHROOM = {"id":"neungi-mushroom","name":"🍄능이버섯","prefix":"","grade":"전설","slot":"재료","desc":"능이도사의 영기가 깃든 귀한 버섯.","source":"나가숲의 세 영수"};
+const YOKOZUNA_VENOM_GLAND = {"id":"yokozuna-venom-gland","name":"요코즈나 독샘","prefix":"초","grade":"희귀","slot":"재료","desc":"요코즈나에게서 수습한 독샘으로, 독성 연구와 마법 도구 제작에 쓰인다.","source":"나가숲의 세 영수"};
+const NAGA_RED_FANG = {"id":"naga-red-fang","name":"붉은 송곳니","prefix":"","grade":"희귀","slot":"재료","desc":"요코즈나에게서 갈무리한 붉은 송곳니.","source":"나가숲의 세 영수"};
+const ANCIENT_TREE_ARMOR = {"id":"ancient-tree-armor","name":"고목 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"고목거북의 단단한 껍질로 만든 갑주.","source":"나가숲의 세 영수"};
+const CRIMSON_STAMEN = {"id":"crimson-stamen","name":"붉은 꽃술","prefix":"","grade":"희귀","slot":"재료","desc":"연수식인꽃의 정기가 희미하게 남은 꽃술.","source":"나가숲의 세 영수"};
+const GIANT_SPINE = {"id":"giant-spine","name":"거대 척추뼈","prefix":"","grade":"희귀","slot":"재료","desc":"거대한 뱀의 척추뼈로, 장비의 골격을 만드는 데 쓰인다.","source":"나가숲의 세 영수"};
+const COIL_SINEW = {"id":"coil-sinew","name":"똬리 힘줄","prefix":"","grade":"일반","slot":"재료","desc":"뱀의 몸을 단단하게 감아 주던 탄력 있는 힘줄.","source":"나가숲의 세 영수"};
+const EARTH_SAP = {"id":"earth-sap","name":"대지 수액","prefix":"","grade":"희귀","slot":"재료","desc":"흙 내음을 머금은 고목거북의 수액.","source":"나가숲의 세 영수"};
+const COOL_BEAK = {"id":"cool-beak","name":"서늘한 부리","prefix":"","grade":"희귀","slot":"재료","desc":"차가운 바람의 기운이 남은 무영학의 부리.","source":"나가숲의 세 영수"};
+const ROTTED_PEARL_PENDANT = {"id":"rotted-pearl-pendant","name":"썩은 진주 팬던트","prefix":"","grade":"희귀","slot":"장신구","desc":"탁해진 진주에 나가의 옅은 영기가 남아 있다.","source":"나가숲의 세 영수"};
+const ICE_PETAL_BOOTS = {"id":"ice-petal-boots","name":"얼음 꽃잎 장화","prefix":"초","grade":"희귀","slot":"신발","desc":"얼음 꽃잎으로 장식한 장화로, 눈과 얼음 위에서 발을 디디기 쉽다.","source":"나가숲의 세 영수"};
+const SNOW_SPIRIT_STONE = {"id":"snow-spirit-stone","name":"눈꽃 정령석","prefix":"","grade":"희귀","slot":"재료","desc":"눈꽃처럼 갈라진 결정에 냉기가 깃들어 있다.","source":"나가숲의 세 영수"};
+const MOSS_CARAPACE = {"id":"moss-carapace","name":"이끼 등갑","prefix":"","grade":"희귀","slot":"재료","desc":"고목거북의 등에서 떨어져 나온 이끼 덮인 갑각.","source":"나가숲의 세 영수"};
+const CENTURY_ROOT = {"id":"century-root","name":"백년 뿌리","prefix":"","grade":"희귀","slot":"재료","desc":"오래 묵은 나무뿌리로, 대지 계열 술식 도구의 재료로 쓰인다.","source":"나가숲의 세 영수"};
+const WHITE_FEATHER_WIND_MANUAL = {"id":"white-feather-wind-manual","name":"스킬비전: 백우풍","prefix":"초","grade":"희귀","slot":"스킬 비전","desc":"영기가 깃든 흰 깃털로 바람을 일으키는 무영학의 도술을 기록한 비전.","source":"나가숲의 세 영수"};
+const SILVER_BUNDLE = {"id":"silver-bundle","name":"은화 보따리","prefix":"","grade":"일반","slot":"재화 주머니","desc":"은화가 들어 있으며 액수는 개봉할 때 확인한다.","source":"나가숲의 세 영수"};
+const MIASMA_VINE = {"id":"miasma-vine","name":"독기 덩굴","prefix":"","grade":"희귀","slot":"재료","desc":"연수식인꽃에게서 잘라낸 독기 어린 덩굴.","source":"나가숲의 세 영수"};
+const FROST_POWDER_CHEST = {"id":"frost-powder-chest","name":"서리 가루 궤짝","prefix":"","grade":"희귀","slot":"상자","desc":"틈새에서 서릿가루가 새는 궤짝으로, 개봉 시 내용물을 확인한다.","source":"나가숲의 세 영수"};
+const NEUNGI_SAGE_GIFT_BOX = {"id":"neungi-sage-gift-box","name":"능이도사 선물상자","prefix":"준","grade":"서사","slot":"상자","desc":"능이도사가 건넨 선물상자로, 개봉 시 내용물을 확인한다.","source":"나가숲의 세 영수"};
+const SPORE_MYCELIUM = {"id":"spore-mycelium","name":"포자 균사체","prefix":"","grade":"희귀","slot":"재료","desc":"버섯화된 연수식인꽃에서 수습한 포자와 균사의 덩어리.","source":"나가숲의 세 영수"};
+const SHADOWLESS_TAIL_HAT = {"id":"shadowless-tail-hat","name":"무영 꽁지 삿갓","prefix":"초","grade":"희귀","slot":"투구","desc":"무영학의 꽁지깃이 달린 삿갓으로, 바람이 불면 깃이 희미해진다.","source":"나가숲의 세 영수"};
+const SPIRIT_ESSENCE_CRYSTAL = {"id":"spirit-essence-crystal","name":"정기 결정","prefix":"","grade":"희귀","slot":"재료","desc":"영수의 정기가 응축된 작은 결정.","source":"나가숲의 세 영수"};
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 0, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 0, shillings: 8, items: [YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 15, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 11, experience: 10, remainingStatPoints: 8, shillings: 500, items: [KURING_DIAL, KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 11, experience: 10, remainingStatPoints: 8, shillings: 500, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, WHITE_FEATHER_WIND_MANUAL, SILVER_BUNDLE, KURING_DIAL, KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 11, experience: 30, remainingStatPoints: 6, shillings: 59, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
-  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [STARLIT_CROSS_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  jubin: { level: 11, experience: 30, remainingStatPoints: 6, shillings: 59, items: [GIANT_SERPENT_SCALE, BABY_LOTUS_FLOWER, NEUNGI_MUSHROOM, MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, STARLIT_CROSS_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 64, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [SPORE_MYCELIUM, SHADOWLESS_TAIL_HAT, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -512,7 +537,7 @@ export function createDefaultState() {
         skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (패시브)\n빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 동상에 걸린 적이 자신을 공격하면 피해 처리 직후 피해 주사위를 굴려 카운터를 판정한다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD],
-        inventory: [CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        inventory: [ROTTED_PEARL_PENDANT, ICE_PETAL_BOOTS, SNOW_SPIRIT_STONE, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -535,6 +560,9 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      ROTTED_PEARL_PENDANT,
+      ICE_PETAL_BOOTS,
+      SNOW_SPIRIT_STONE,
       CHARRED_EYEBALL,
       UNDERWORLD_INVERTED_CROSS_PENDANT,
       BONE_ELIXIR,
