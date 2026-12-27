@@ -97,6 +97,7 @@ const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade"
 const INCENSE_PILLS = {"id":"dry-incense-pill","name":"메마른 침향 환약","prefix":"","grade":"희귀","slot":"소모품","desc":"전투 밖에서 1알을 복용하면 최대 HP와 마력의 40%를 각각 회복하고, 가벼운 피로 또는 출혈 1개를 해소한다. 회복량은 내림한다."};
 const WISP_BOTTLES = {"id":"cold-wisp-bottle","name":"도깨비불 유리병","prefix":"","grade":"일반~희귀","slot":"소모품","desc":"1개를 소모해 좁은 범위를 3턴 동안 밝히거나 그 범위의 서사침식 기운을 1턴 동안 밀어낸다."};
 const KARBIN_CHEST = {"id":"old-karbin-chest","name":"카르빈의 낡은 궤짝","prefix":"","grade":"희귀","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 일반~희귀 보상 1개를 얻는다."};
+const BLUE_EMBER_BONE = { id: 'blue-ember-bone', name: '희미한 청염의 뼛조각', grade: '희귀', slot: '재료', desc: '희미한 푸른 불씨가 남은 뼛조각. 청염 계열 장비를 수복하는 데 쓰인다.', source: '청염이 스민 뼈 상자 개봉 (행운 3)' };
 const BLUE_BONE_CHEST = {"id":"blue-flame-bone-chest","name":"청염이 스민 뼈 상자","prefix":"준","grade":"서사","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 희귀~준서사 보상 1개를 얻는다."};
 const KING_HEIRLOOM_CHEST = {"id":"bone-king-heirloom-chest","name":"갑골왕의 유품 함","prefix":"","grade":"서사","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 희귀~서사 보상 1개를 얻는다."};
 const BONE_SCROLL = {"id":"oracle-bone-scroll","name":"갑골 두루마기","prefix":"","grade":"","slot":"소모품","desc":"1개를 소모해 갑골 문자 해독 또는 고대 기록 조사 판정 1회에 +2를 받는다."};
@@ -228,7 +229,7 @@ const BLUE_FLAME_ENGRAVING = { id: 'blue-flame-engraving', name: '청염(靑炎)
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 4, shillings: 8, items: [FIDELITY_SILVER_RING, BLUE_FLAME_ENGRAVING, DULL_ABYSS_SHARD, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, OFFICIAL_PASS, FRESH_BREAD] },
-  'lapis-aquila': { level: 11, experience: 15, remainingStatPoints: 8, shillings: 71, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, HEAVY_GOLD_POUCH, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 11, experience: 15, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 11, experience: 10, remainingStatPoints: 8, shillings: 500, items: [KURING_DIAL, KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
@@ -236,9 +237,9 @@ const FIRST_PLAYER_REWARDS = {
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 11, experience: 30, remainingStatPoints: 8, shillings: 152, items: [BELL_HAIRPIN, HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
   clovis: { level: 10, experience: 5, remainingStatPoints: 12, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, BLUE_BONE_CHEST] },
-  'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [FIDELITY_SILVER_RING, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 7, experience: 80, remainingStatPoints: 8, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, REINDEER_BOOTS, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, ONI_LIGAMENT, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 7, experience: 80, remainingStatPoints: 8, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -345,10 +346,10 @@ export function createDefaultState() {
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
         "stats": [
           30,
-          24,
+          27,
           11,
-          18,
-          16,
+          19,
+          20,
           0
         ],
         "legacy": [
@@ -366,7 +367,7 @@ export function createDefaultState() {
         "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "accessories": [FIRE_HEART, RED_FEATHER_CHARM, SILVER_TALON_PENDANT],
+        "accessories": [FIRE_HEART, FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
         "stats": [11, 10, 17, null, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
@@ -483,6 +484,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
+        accessories: [REINDEER_BOOTS],
         purpose: "상왕님의 명에 따라, 귀인을 돕고 삼천을 구하는 것",
         armor: PLATINUM_ARMOR,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.",
@@ -559,6 +561,8 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      REINDEER_BOOTS,
+      BLUE_BONE_CHEST,
       BONE_BLOOD_OATH_RING,
       ASHED_ABYSS_SEAL,
       VIOLET_BLOODSTONE,
