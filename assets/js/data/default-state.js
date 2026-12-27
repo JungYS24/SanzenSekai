@@ -261,10 +261,12 @@ const SPIRIT_ESSENCE_CRYSTAL = {"id":"spirit-essence-crystal","name":"정기 결
 
 const BURNT_HEART = { id: 'burnt-heart', name: '타버린 심장', slot: '재료', desc: '불에 타 검게 남은 심장.' };
 
+const ABYSS_STAR_RING = { id: 'abyss-star-ring', name: '나락의 별무리 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '장착 시 마력 +4 / 행운 +2.', statBonuses: { 마력: 4, 행운: 2 }, source: '나락의 궤짝 개봉 (행운 14)' };
+
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 175, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 500, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, SILVER_BUNDLE, KURING_DIAL, KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 524, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, KIDNAPPER_FANG, ABYSS_STAR_RING, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
