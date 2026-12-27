@@ -233,7 +233,6 @@ const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '페이 스트�
 const STARLIT_CROSS_ARMOR = { id: 'starlit-cross-armor', name: '별빛 역십자 갑주', grade: '서사', slot: '갑옷', desc: '비강석으로 보강한 투박한 백금 갑주로, 흉부의 역십자와 검게 탄 안구가 공명해 HP +11·마력 +2·저주 및 공포 저항 판정 +2(중복 적용 없음)를 얻으며 은은한 별빛으로 어둠이나 안개 속 탐지·탐색 판정에 +2를 받는다.', statBonuses: { 체력: 11, 마력: 2 }, source: '합성 (지능 9 / 행운 16)' };
 
 const FIRST_PLAYER_REWARDS = {
-  hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 0, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 15, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 11, experience: 10, remainingStatPoints: 8, shillings: 500, items: [KURING_DIAL, KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
@@ -243,7 +242,7 @@ const FIRST_PLAYER_REWARDS = {
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 11, experience: 30, remainingStatPoints: 6, shillings: 59, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [STARLIT_CROSS_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 64, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -254,7 +253,6 @@ const FIRST_PLAYER_TITLES = {
   "jubin": "도넛을 문 사내",
   "yaldabaoth": "핏빛 남작",
   "imis": "콧수염 남작",
-  "hermes": "소녀 기계공",
   "lapis-aquila": "금갑의 용기사",
   "phillips-prio": "불타버린 시체",
   "clovis": "꽃향기의 여인",
@@ -263,7 +261,7 @@ const FIRST_PLAYER_TITLES = {
 
 // 인물 고유 상징. 상태 수치와 독립적으로 유지합니다.
 const FIRST_PLAYER_SYMBOLS = {
-  "hermes": "⚙️",
+  "mephista": "🔯",
   "yaldabaoth": "🩸",
   "lapis-aquila": "🦅",
   "phillips-prio": "🔥",
@@ -309,25 +307,10 @@ function createFirstPlayer(id, name, details = {}) {
 
 export function createDefaultState() {
   return {
-    activeCharId: 'hermes',
+    activeCharId: 'mephista',
     itemFilter: '전체',
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
-      createFirstPlayer('hermes', '헤르메스', {
-        purpose: "거대 비행선을 만드는 것",
-        skills: "크래프트\n중급 전문기술\n아이템 재료를 조합해 상위 아이템이나 장비를 제작한다. 시그 싱과의 공예를 통해 마법공학 장치와 비행장치의 설계·제작에 응용할 수 있게 됐다.",
-        legs: STEAM_BOOSTER_LEG,
-        "blessings": "투신의 가호 / 운왕 신탁 / 아기곰자리의 가호",
-        "weapon": COMMON_WEAPONS.find(item => item.name === '마도총'),
-        "stats": [
-          34,
-          17,
-          18,
-          9,
-          0,
-          19
-        ]
-      }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: KARBIN_CRIMSON_ARMOR,
@@ -542,26 +525,10 @@ export function createDefaultState() {
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
-      createFirstPlayer('ragnis', '라그니스', {
-        purpose: "아지랑이 완전 부활, 만용스러운 귀인놈들을 재로 만들어버리는 것",
-        accessories: [BEAR_CONSTELLATION_GLOVES],
-        skills: '청염 파도\n상급 청염 광역기 · MP 12\n푸르게 타는 아지랑이를 전방 부채꼴로 퍼뜨려 범위 안의 적 모두에게 청염 피해를 준다. 적중한 적은 다음 턴 시작에 잔불 피해 2를 받는다.',
-        blessings: "모든 신들의 미움을 받는 이",
-        inventory: [YALDABAOTH_REWARD, OMINOUS_CHEST, AURORA_CHIME_CANDLE].map(item => ({ ...item, quantity: 1 })),
-        avatar: 'assets/img/characters/portraits/ragnis.webp',
-        role: '푸른 아지랑이',
-        symbol: '🔷',
-        currentHP: 6,
-        maxHP: 26,
-        combatAttack: 24,
-        level: 7,
-        experience: 30,
-        remainingStatPoints: 12,
-        stats: [13, 12, 13, 12, 3, 18]
-      })
+      createFirstPlayer('mephista', '메피스타')
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'ragnis', 'aslan', 'raphaela'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'mephista', 'aslan', 'raphaela'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
