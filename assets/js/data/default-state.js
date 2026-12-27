@@ -4251,6 +4251,181 @@ export function createDefaultState() {
             "text": "모든 처분을 마친 호인 레이바라는 백면의 자객 겟쇼우를 향해, 이제 귀인 일행에 협조하여 삼천세계의 종막을 거둘 것을 정식으로 지시했다."
           }
         ]
+      },
+      {
+        "id": "extra-dimensional-clockmakers-nightmare",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "시계공의 악몽",
+        "date": "여신력 1788년 1월 15일 새벽",
+        "participants": [
+          "얄다바오트 (역왕)"
+        ],
+        "cast": [
+          "시계공 (클락와이즈 넘버 잭)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 엘루나스 차원 시계탑 (통신/대화 채널)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 대화 대담 원문"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"음 오늘따라 왠지….. 불길한 느낌이 드는군요…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"?!\"\n\"잭\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"뭐 별다른 일들은 없으시죠?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"무슨 일이신지요?\"\n\"왜\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"음.. 아무것도 아닙니다\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"불길한 느낌이 뜨신다고\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"그저 악몽을 꾼 듯 합니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "(중략 — 악몽 속에서 들린 음성에 대한 대화)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"……들렸습니다. 꿈결이겠지요… 흣흠…..\"\n\"신경 쓰지 마십시오…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"…\"\n\"그 반드시\"\n\"죽여야 할 놈이\"\n\"무어라 말하였지요\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"그 악마는… 영겁의 서재에 봉인되어 있으니 말이죠\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"정말로 봉인되어 있는 이가\"\n\"그자가 맞습니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"내용까진 모르겠으나 그저 음성이….\"\n\"예, 확실합니다. 엘루나스는 여전히 안전합니다.\"\n\"……\""
+          },
+          {
+            "type": "narration",
+            "text": "(중략 — 노리는 대상에 대한 대화)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"엘루나스는 노리지 않을지언정\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"예, 날이 밝으면 다시 한번 … 확인해 보지요\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"다른 세계를 노릴지도 모릅니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"다른 세계라…..\"\n\"자세히 얘기해 주시겠습니까—?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"삼천세계.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"삼천세계?….. 그건 무슨 세계이지요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"엘루나스가 시작된\"\n\"대륙 유르카이아가 있던\"\n\"장소인 것으로 알며…\"\n\"현재의 귀인들이 뒤섞인 장소이지요.\""
+          },
+          {
+            "type": "narration",
+            "text": "(중략)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"네 조심하겠습니다..\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"삼천세계로 갈 것이 뻔하니.\"\n\"절대로, 나오지 못하게 하여야 합니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"방금.. 확인하였습니다.. 계약의 악마는 서재에 갇혀 있습니다.. 절대 나올 수 없으니 안심하소서…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"… 그럼에도 불안하군요. 그 계약의 악마가\"\n\"거짓된 자일지 악마란 족속들은 항상 걱정해야합니다. 그대도 아시지 않습니까.\"\n\"두 눈으로 확인하고 싶으나…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clockmaker",
+            "text": "\"염려하지 마소서.. 얄다바오트…\"\n\"이 몸 클락와이즈 넘버 잭이 신율양과… 함께 엘루나스를 지키며 여신님을 호위하고.. 악마를 감시하고 있으니, 역왕이시여 그대는 부디... 다른 차원을 구하소서...\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 여담 요약 및 핵심 단서"
+          },
+          {
+            "type": "result",
+            "text": "시계공의 본명: 클락와이즈 넘버 잭 (신율양과 함께 엘루나스를 지키며 여신을 호위하고 악마를 감시하는 자)."
+          },
+          {
+            "type": "result",
+            "text": "영겁의 서재와 계약의 악마: 시계공이 불길한 악몽을 통해 의문의 음성을 들었으나, 직접 확인 결과 '계약의 악마'는 아직 영겁의 서재에 봉인되어 있는 것으로 파악됨."
+          },
+          {
+            "type": "result",
+            "text": "삼천세계의 기원: 얄다바오트(역왕)는 삼천세계를 “엘루나스가 시작된 대륙 유르카이아가 있던 장소이자, 현재의 귀인들이 뒤섞인 장소”라고 정의함."
+          },
+          {
+            "type": "result",
+            "text": "남은 불안 요소: 얄다바오트는 봉인된 자가 거짓된 존재(대역 등)일 가능성과, 계약의 악마가 엘루나스가 아닌 삼천세계를 노리고 빠져나갈 위험성을 강하게 경고함."
+          }
+        ]
       }
     ]
   };

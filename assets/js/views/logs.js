@@ -11,7 +11,11 @@ function renderLine(line) {
   const body = escapeHtml(line.text);
   if (line.type === 'heading') return `<h4 class="log-section-heading">${body}</h4>`;
   if (line.type === 'subheading') return `<h5 class="log-result-heading">${body}</h5>`;
-  if (line.type === 'dialogue') return `<blockquote class="log-line dialogue">${body}</blockquote>`;
+  if (line.type === 'dialogue') {
+    const speaker = line.speaker === 'yaldabaoth' ? ' speaker-yaldabaoth'
+      : line.speaker === 'clockmaker' ? ' speaker-clockmaker' : '';
+    return `<blockquote class="log-line dialogue${speaker}">${body}</blockquote>`;
+  }
   if (line.type === 'narration') return `<p class="log-paragraph">${body}</p>`;
   if (line.type === 'closing') return `<p class="log-closing">${body}</p>`;
   if (line.type === 'combat' || line.type === 'result' || line.type === 'loot') return `<div class="log-line ${escapeHtml(line.type)}">${body}</div>`;
