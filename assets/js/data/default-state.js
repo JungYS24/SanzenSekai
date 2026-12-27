@@ -266,7 +266,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 11, experience: 30, remainingStatPoints: 6, shillings: 59, items: [GIANT_SERPENT_SCALE, BABY_LOTUS_FLOWER, NEUNGI_MUSHROOM, MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
-  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, STARLIT_CROSS_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 64, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [SPORE_MYCELIUM, SHADOWLESS_TAIL_HAT, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -476,7 +476,7 @@ export function createDefaultState() {
             {"name":"혈룡의 재생 (Blood Dragon's Regeneration)","description":"피의 용은 자신 또는 주변의 피를 흡수하여 빠르게 회복하는 능력이다. 피의 양에 따라 회복 속도와 효과가 달라지며, 중상을 입은 상황에서도 빠르게 회복해 전투를 이어나갈 수 있다. 추가적으로, 회복하는 동안 방어력이 상승하며, 적의 공격에 저항력을 얻게 된다. [전투 시 상시 사용 가능]"}
           ]
         },
-        armor: OATH_ARMOR,
+        armor: STARLIT_CROSS_ARMOR,
         familiar: { name: '황금 풍뎅이', grade: '서사', desc: '고대신 만라가 클로비스의 머리 위에 내려앉힌 황금 풍뎅이.' },
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡의 숨결 · 홍련화\n중급 화염 마호 · MP 8\n꽃잎 모양의 불꽃을 전방 부채꼴로 뿜어 범위 안의 적들에게 화염 피해를 준다. 적중한 적 중 1기에게 화상을 부여해 다음 턴 시작에 추가 화염 피해 2를 준다.",
         "blessings": "운왕 신탁 / 투신 신탁 / 아기곰자리의 가호 / 고대신의 가호",
@@ -607,7 +607,7 @@ export function createDefaultState() {
       STEAM_BOOSTER_LEG,
       YALDABAOTH_REWARD,
       KARBIN_SPEAR,
-      OATH_ARMOR,
+      STARLIT_CROSS_ARMOR,
       BONE_CLOAK,
       CONQUEROR_BONE_CLOAK,
       THREAD_AND_NEEDLE,
