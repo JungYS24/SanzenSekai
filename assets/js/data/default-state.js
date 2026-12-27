@@ -562,7 +562,7 @@ export function createDefaultState() {
         experience: 100,
         remainingStatPoints: 12,
         purpose: '아이를 보호하는 것',
-        blessings: '없음',
+        blessings: '정복왕의 사도',
         weapon: SILVER_TALON_GAUNTLETS,
         accessories: [SILVER_TALON_PENDANT]
       })
