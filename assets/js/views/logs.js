@@ -58,22 +58,43 @@ function renderMainActs(logs) {
     `).join('');
 }
 
+const SIDE_SERIES = [
+  { category: 'crescent-company', title: '초승달 컴퍼니', color: '#eac96e' },
+  { category: 'special-committee', title: '화신 부활 특위', color: '#83baff' }
+];
+
+function renderSideSeries(logs) {
+  return SIDE_SERIES.map(series => {
+    const entries = logs.filter(log => log.category === series.category);
+    if (!entries.length) return '';
+    return `
+      <section aria-label="${escapeHtml(series.title)}">
+        <h3 class="log-category-title" style="color:${series.color}">${escapeHtml(series.title)}</h3>
+        ${entries.map(renderLog).join('')}
+      </section>
+    `;
+  }).join('');
+}
+
 export function renderLogs(q = '') {
   const groups = [
     { title: '메인', label: '메인', category: 'main' },
-    { title: '특위', label: '특위', category: 'special-committee' },
+    { title: '사이드', label: '사이드', category: 'side-series', series: SIDE_SERIES },
     { title: '여담', label: '여담', category: 'side' },
     { title: '비차원', label: '비차원', category: 'extra-dimensional' }
   ];
 
   const visibleGroups = groups.map(group => ({
     ...group,
-    logs: store.state.logs.filter(l => (l.category || 'main') === group.category &&
-      (!q || [group.title, l.act, group.category === 'main' ? '메인스토리' : '',
-        l.session, l.chapter, l.chapterNumber != null && `${l.chapterNumber}장`, l.date,
-        l.date && formatGoddessDate(l.date), l.summary, ...(l.participants || []),
-        ...(l.cast || []), ...l.lines.map(x => x.text)]
-        .some(value => String(value || '').toLowerCase().includes(q))))
+    logs: store.state.logs.filter(l => {
+      const series = group.series?.find(entry => entry.category === l.category);
+      return (series || (l.category || 'main') === group.category) &&
+        (!q || [group.title, series?.title, l.act, group.category === 'main' ? '메인스토리' : '',
+          l.session, l.chapter, l.chapterNumber != null && `${l.chapterNumber}장`, l.date,
+          l.date && formatGoddessDate(l.date), l.summary, ...(l.participants || []),
+          ...(l.cast || []), ...l.lines.map(x => x.text)]
+          .some(value => String(value || '').toLowerCase().includes(q)));
+    })
   })).filter(group => group.logs.length);
 
   const container = document.getElementById('logContainer');
@@ -93,7 +114,7 @@ export function renderLogs(q = '') {
     ${visibleGroups.map((group, index) => `
       <section id="log-group-${index}" class="log-category log-category-${group.category}"
         aria-label="${escapeHtml(group.title)}"${group === selected ? '' : ' hidden'}>
-        ${group.category === 'main' ? renderMainActs(group.logs) : group.logs.map(renderLog).join('')}
+        ${group.series ? renderSideSeries(group.logs) : group.category === 'main' ? renderMainActs(group.logs) : group.logs.map(renderLog).join('')}
       </section>
     `).join('')}
   `;

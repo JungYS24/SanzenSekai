@@ -3880,7 +3880,7 @@ export function createDefaultState() {
       },
       {
         "id": "side-no-paradise-in-flight",
-        "category": "side",
+        "category": "crescent-company",
         "chapter": "여담",
         "session": "도망친 곳에 낙원은 없다",
         "date": "여신력 1788년 1월 13일 새벽 심야",
@@ -4052,7 +4052,7 @@ export function createDefaultState() {
       },
       {
         "id": "side-unreachable-threshold",
-        "category": "side",
+        "category": "crescent-company",
         "chapter": "여담",
         "session": "닿지 않는 문턱",
         "date": "여신력 1788년 1월 14일",
