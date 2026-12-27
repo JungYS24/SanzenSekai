@@ -96,6 +96,8 @@
 .log-line { margin: 8px 0; padding: 8px 12px; border-radius: 4px; font-size: 14px; }
 .log-line.narration { color: var(--text-muted); font-style: italic; background: rgba(255, 255, 255, 0.02); }
 .log-line.dialogue { color: #fff; border-left: 3px solid var(--crimson-bright); background: rgba(185, 28, 52, 0.08); }
+.log-line.dialogue.speaker-yaldabaoth { color: #ff8188; border-left-color: currentColor; white-space: pre-line; }
+.log-line.dialogue.speaker-clockmaker { color: #d4a078; border-left-color: currentColor; background: rgba(167, 104, 60, .1); white-space: pre-line; }
 .log-line.dice { font-family: monospace; color: #fda4af; background: #1d090f; border: 1px dashed var(--crimson); }
 
 /* 규칙 */
