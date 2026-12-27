@@ -266,7 +266,7 @@ const ABYSS_STAR_RING = { id: 'abyss-star-ring', name: '나락의 별무리 반�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 175, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 524, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, KIDNAPPER_FANG, ABYSS_STAR_RING, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
+  imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 524, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, KIDNAPPER_FANG, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -408,7 +408,7 @@ export function createDefaultState() {
         subWeapon: DRAGON_WISH_ORB,
         purpose: "거대한 은행을 설립하고 막대한 부를 쌓는 것",
         helmet: SHADOW_THUNDER_RING,
-        accessories: [STARLIGHT_SILVER_GLOVES, BLUE_FEATHER_EARRING, TIGER_SASH],
+        accessories: [ABYSS_STAR_RING, BLUE_FEATHER_EARRING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n백우풍\n풍속성 도술 · 습득 판정: 지능 8 / 마력 3\n영기가 깃든 흰 깃털을 바람에 실어 전방에 흩뿌린다. 깃털이 휘날리는 동안 범위 안 적의 시야를 교란한다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
