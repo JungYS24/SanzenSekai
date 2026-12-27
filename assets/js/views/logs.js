@@ -68,8 +68,8 @@ function renderSideSeries(logs) {
     const entries = logs.filter(log => log.category === series.category);
     if (!entries.length) return '';
     return `
-      <section aria-label="${escapeHtml(series.title)}">
-        <h3 class="log-category-title" style="color:${series.color}">${escapeHtml(series.title)}</h3>
+      <section class="log-series-${series.category}" aria-label="${escapeHtml(series.title)}" style="--log-series-color:${series.color}">
+        <h3 class="log-category-title" style="color:var(--log-series-color)">${escapeHtml(series.title)}</h3>
         ${entries.map(renderLog).join('')}
       </section>
     `;

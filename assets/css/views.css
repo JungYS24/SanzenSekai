@@ -327,7 +327,8 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 .skill-card .legacy-meta { margin-bottom: 8px; }
 .skill-card .legacy-meta span { color: var(--skill-rank); }
 
-.log-category-special-committee { --log-category-accent: #6daeff; }
+.log-series-special-committee { --log-category-accent: var(--log-series-color); }
+.log-series-special-committee .log-summary::after { border-color: var(--log-series-color); }
 .log-tab-special-committee { border-color: #456c9c; }
 .log-tab-special-committee[aria-pressed="true"] {
   color: #a7d1ff;
