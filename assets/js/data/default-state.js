@@ -245,6 +245,7 @@ const COIL_SINEW = {"id":"coil-sinew","name":"똬리 힘줄","prefix":"","grade"
 const EARTH_SAP = {"id":"earth-sap","name":"대지 수액","prefix":"","grade":"희귀","slot":"재료","desc":"흙 내음을 머금은 고목거북의 수액.","source":"나가숲의 세 영수"};
 const COOL_BEAK = {"id":"cool-beak","name":"서늘한 부리","prefix":"","grade":"희귀","slot":"재료","desc":"차가운 바람의 기운이 남은 무영학의 부리.","source":"나가숲의 세 영수"};
 const ROTTED_PEARL_PENDANT = {"id":"rotted-pearl-pendant","name":"썩은 진주 팬던트","prefix":"","grade":"희귀","slot":"장신구","source":"나가숲의 세 영수", desc: "탁해진 진주에 나가의 옅은 영기가 남아 있다. 마력 +2 / 행운 +1.", statBonuses: { 마력: 2, 행운: 1 } };
+const FROST_PEARL_BOOTS = { id: 'frost-pearl-boots', name: '서리 진주 장화', prefix: '준', grade: '서사', slot: '신발', desc: '눈꽃 정령석과 진주를 얼음 꽃잎 장화에 융합해 지능 +4 / 마력 +4를 얻고, 전투당 첫 빙속성 공격 적중 시 추가 피해 +1을 준다.', statBonuses: { 지능: 4, 마력: 4 }, source: '얼음 꽃잎 장화 강화' };
 const ICE_PETAL_BOOTS = {"id":"ice-petal-boots","name":"얼음 꽃잎 장화","prefix":"초","grade":"희귀","slot":"신발","source":"나가숲의 세 영수", desc: "얼음 꽃잎으로 장식한 장화로, 눈과 얼음 위에서 발을 디디기 쉽다. 민첩 +3 / HP +2.", statBonuses: { 민첩: 3, 체력: 2 } };
 const SNOW_SPIRIT_STONE = {"id":"snow-spirit-stone","name":"눈꽃 정령석","prefix":"","grade":"희귀","slot":"재료","desc":"눈꽃처럼 갈라진 결정에 냉기가 깃들어 있다.","source":"나가숲의 세 영수"};
 const MOSS_CARAPACE = {"id":"moss-carapace","name":"이끼 등갑","prefix":"","grade":"희귀","slot":"재료","desc":"고목거북의 등에서 떨어져 나온 이끼 덮인 갑각.","source":"나가숲의 세 영수"};
@@ -269,7 +270,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 11, experience: 30, remainingStatPoints: 6, shillings: 59, items: [GIANT_SERPENT_SCALE, BABY_LOTUS_FLOWER, NEUNGI_MUSHROOM, MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 64, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [SPORE_MYCELIUM, SHADOWLESS_TAIL_HAT, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -377,6 +378,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        helmet: SHADOWLESS_TAIL_HAT,
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: BLUE_RELIQUARY_DAGGER,
@@ -539,7 +541,7 @@ export function createDefaultState() {
         skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (패시브)\n빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 동상에 걸린 적이 자신을 공격하면 피해 처리 직후 피해 주사위를 굴려 카운터를 판정한다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD],
-        inventory: [ROTTED_PEARL_PENDANT, ICE_PETAL_BOOTS, SNOW_SPIRIT_STONE, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        inventory: [FROST_PEARL_BOOTS, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -572,6 +574,8 @@ export function createDefaultState() {
       WHITE_FEATHER_WIND_MANUAL,
       ROTTED_PEARL_PENDANT,
       ICE_PETAL_BOOTS,
+      FROST_PEARL_BOOTS,
+      SHADOWLESS_TAIL_HAT,
       SNOW_SPIRIT_STONE,
       CHARRED_EYEBALL,
       UNDERWORLD_INVERTED_CROSS_PENDANT,
