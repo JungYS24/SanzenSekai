@@ -557,6 +557,7 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('mephista', '메피스타', {
+        skills: '무언의 파동막\nMP 10\n사용한 턴 동안 자신에게 가해지는 모든 간섭을 무효화한다.',
         level: 6,
         experience: 100,
         remainingStatPoints: 12,
