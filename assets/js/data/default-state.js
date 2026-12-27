@@ -74,6 +74,7 @@ const MAGPIE_WIRE = { id: 'magpie-wire', name: '까치 만능철사', slot: '도
 
 const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적', grade: '희귀', slot: '장신구', desc: '까치가 어디선가 물어온 진홍빛 깃털. 전투·도주 시 선공을 잡기 유리해지며 민첩 판정에 +1~2 보정을 받는다. [민첩 +2]', statBonuses: { 민첩: 2 } };
 
+const SILVER_TALON_GAUNTLETS = { id: 'silver-talon-gauntlets', name: '은갈퀴 건틀릿', slot: '주무기', desc: '메피스타의 은갈퀴 건틀릿.' };
 const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬던트', prefix: '준', grade: '서사', slot: '장신구', desc: '메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2.', statBonuses: { 지능: 2, 민첩: 2 } };
 const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
 
@@ -550,7 +551,14 @@ export function createDefaultState() {
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
-      createFirstPlayer('mephista', '메피스타')
+      createFirstPlayer('mephista', '메피스타', {
+        level: 6,
+        remainingStatPoints: 12,
+        purpose: '아이를 보호하는 것',
+        blessings: '없음',
+        weapon: SILVER_TALON_GAUNTLETS,
+        accessories: [SILVER_TALON_PENDANT]
+      })
     ].map(character => ({
       ...character,
       inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'mephista', 'aslan', 'raphaela'].includes(character.id)
@@ -615,6 +623,7 @@ export function createDefaultState() {
       BONE_SEAL,
       BLUE_RELIQUARY_DAGGER,
       SILVER_TALON_PENDANT,
+      SILVER_TALON_GAUNTLETS,
       KARBIN_SWORD,
       KARBIN_CHEST,
       SOUL_LEDGER,
