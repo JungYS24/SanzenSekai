@@ -228,7 +228,7 @@ const BLUE_FLAME_ENGRAVING = { id: 'blue-flame-engraving', name: '청염(靑炎)
 
 const DRAGON_WISH_ORB = { id: 'dragon-wish-orb', name: '여의주(如意珠)', prefix: '준', grade: '전설', slot: '보조무기', desc: '용족의 혈류와 기운을 응축한 보옥. 장착자는 몬스터를 처치한 뒤 행운 갈무리 대신 그 몬스터의 마력을 흡수할 수 있다.' };
 
-const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '정복왕의 청염 갑골 망토', grade: '서사', slot: '장신구', desc: '갑골문과 정복왕의 문양이 수놓인 망토. 지조의 은반지에서 마력 +3과 행운 +3을 계승하고, 청염 각인으로 마력 +3을 더 얻는다. 안개·향기로 인한 환각 저항 판정 +2. 세션당 1회, 정복·청염·혈 계통 판정 하나에 +2를 받는다. 같은 원인의 환각 저항은 침향의 로브와 중첩되지 않으며, 청염 각인 효과도 중첩되지 않는다.', statBonuses: { 마력: 6, 행운: 3 }, source: '합성 (지능 14 / 마력 17)' };
+const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '페이 스트림', grade: '서사', slot: '장신구', desc: '갑골문과 정복왕 문양이 수놓인 망토로, 장착 시 마력 +6(중첩 불가인 청염 각인 +3 포함)과 행운 +3을 얻는다. 안개·향기에 의한 환각 저항 +2(같은 원인의 침향의 로브 효과와 중첩 불가)를 받고, 세션당 한 번 정복·청염·혈 계통 판정 하나에 +2를 받는다.', statBonuses: { 마력: 6, 행운: 3 }, source: '합성 (지능 14 / 마력 17)' };
 
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
