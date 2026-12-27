@@ -228,9 +228,11 @@ const BLUE_FLAME_ENGRAVING = { id: 'blue-flame-engraving', name: '청염(靑炎)
 
 const DRAGON_WISH_ORB = { id: 'dragon-wish-orb', name: '여의주(如意珠)', prefix: '준', grade: '전설', slot: '보조무기', desc: '용족의 혈류와 기운을 응축한 보옥. 장착자는 몬스터를 처치한 뒤 행운 갈무리 대신 그 몬스터의 마력을 흡수할 수 있다.' };
 
+const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '정복왕의 청염 갑골 망토', grade: '서사', slot: '장신구', desc: '갑골문과 정복왕의 문양이 수놓인 망토. 지조의 은반지에서 마력 +3과 행운 +3을 계승하고, 청염 각인으로 마력 +3을 더 얻는다. 안개·향기로 인한 환각 저항 판정 +2. 세션당 1회, 정복·청염·혈 계통 판정 하나에 +2를 받는다. 같은 원인의 환각 저항은 침향의 로브와 중첩되지 않으며, 청염 각인 효과도 중첩되지 않는다.', statBonuses: { 마력: 6, 행운: 3 }, source: '합성 (지능 14 / 마력 17)' };
+
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
-  yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 4, shillings: 8, items: [FIDELITY_SILVER_RING, BLUE_FLAME_ENGRAVING, DULL_ABYSS_SHARD, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 0, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 15, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 11, experience: 10, remainingStatPoints: 8, shillings: 500, items: [KURING_DIAL, KIDNAPPER_FANG, ABYSS_LOOT_CHEST, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
@@ -325,14 +327,14 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('yaldabaoth', '얄다바오트', {
-        "accessories": [BONE_BLOOD_OATH_RING, BONE_CLOAK, BONE_SEAL],
+        "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: KARBIN_CRIMSON_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
-        "stats": [20, 20, 16, 0, 14, 24],
+        "stats": [20, 20, 20, 0, 14, 24],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
@@ -608,6 +610,9 @@ export function createDefaultState() {
       KARBIN_SPEAR,
       OATH_ARMOR,
       BONE_CLOAK,
+      CONQUEROR_BONE_CLOAK,
+      THREAD_AND_NEEDLE,
+      DULL_ABYSS_SHARD,
       BONE_SEAL,
       BLUE_RELIQUARY_DAGGER,
       SILVER_TALON_PENDANT,
