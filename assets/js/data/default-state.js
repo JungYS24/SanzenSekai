@@ -226,6 +226,8 @@ const RUSTED_IRON_HORN = {"id":"rusted-iron-horn","name":"녹슨 쇠뿔","prefix
 const FIDELITY_SILVER_RING = { id: 'fidelity-silver-ring', name: '지조의 은반지', prefix: '준', grade: '서사', slot: '장신구', desc: '은빛 고리에 흔들리지 않는 맹세가 새겨져 있다. 장착 시 마력 +3 / 행운 +3.', statBonuses: { 마력: 3, 행운: 3 } };
 const BLUE_FLAME_ENGRAVING = { id: 'blue-flame-engraving', name: '청염(靑炎) 각인', grade: '서사', slot: '각인석', desc: '장비 하나에 청염을 새기는 일회용 각인석. 새긴 장비를 착용하면 일반 마력 보정 +3. 같은 각인 효과는 중첩되지 않는다.', statBonuses: { 마력: 3 } };
 
+const DRAGON_WISH_ORB = { id: 'dragon-wish-orb', name: '여의주(如意珠)', prefix: '준', grade: '전설', slot: '보조무기', desc: '용족의 혈류와 기운을 응축한 보옥. 장착자는 몬스터를 처치한 뒤 행운 갈무리 대신 그 몬스터의 마력을 흡수할 수 있다.' };
+
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 4, shillings: 8, items: [FIDELITY_SILVER_RING, BLUE_FLAME_ENGRAVING, DULL_ABYSS_SHARD, WHITE_FINE_SCREW, THREAD_AND_NEEDLE, OFFICIAL_PASS, FRESH_BREAD] },
@@ -236,7 +238,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 11, experience: 30, remainingStatPoints: 8, shillings: 152, items: [BELL_HAIRPIN, HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 10, experience: 5, remainingStatPoints: 12, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, GOLDEN_CROW_DIE, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 10, experience: 5, remainingStatPoints: 12, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 7, experience: 80, remainingStatPoints: 8, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -382,6 +384,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        subWeapon: DRAGON_WISH_ORB,
         purpose: "거대한 은행을 설립하고 막대한 부를 쌓는 것",
         helmet: SHADOW_THUNDER_RING,
         accessories: [STARLIGHT_SILVER_GLOVES, BLUE_FEATHER_EARRING, TIGER_SASH],
@@ -613,6 +616,7 @@ export function createDefaultState() {
       MAGPIE_WIRE,
       ARCANA_DECK,
       GOLDEN_SPEAR_CHAIN,
+      DRAGON_WISH_ORB,
       WORN_STAFF,
       KNUCKLE,
       KARBIN_GAUNTLETS,
@@ -3801,6 +3805,90 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "다음 행보: 백궁 귀환 및 회복 → 상왕 대면 및 샹그리아 조우 → 스킬 연구 후 데블 다이스가 있는 동굴로 이동."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-dragon-wish-orb",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "우주를 품은 여의주",
+        "participants": [
+          "이미스(폭룡왕)",
+          "클로비스 (내면: 이카투스의 붉은 혼)"
+        ],
+        "cast": [
+          "쿠르 요격기 (날개 달린 작은 여우)",
+          "갑룡왕 페이기가스"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 용족관리본부 (아스라한 구름 위 초입 → 내부 회랑 → 연회 공간)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 아스라한 구름 위, 7년 만의 귀환"
+          },
+          {
+            "type": "narration",
+            "text": "순백의 구름 위로 화한 파이프 향이 짙게 피어오르는 가운데, 이미스와 클로비스가 용족관리본부 초입에 당도했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“참으로 오래간만에 이 곳에 다시 오게 될 줄이야.” — 이미스"
+          },
+          {
+            "type": "narration",
+            "text": "이내 날개 달린 작은 여우 쿠르 요격기가 날아와 이미스를 ‘폭룡왕님’이라 부르며 반갑게 맞이했고, 곁의 클로비스를 ‘화룡님’으로 알아보고 당황하면서도 공손히 내부로 길을 안내했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 갑룡왕의 환대와 ‘어두운 삼천’"
+          },
+          {
+            "type": "narration",
+            "text": "거대한 석조 회랑 너머에서 모습을 드러낸 갑룡왕은 7년 만의 재회를 기뻐하며 두 사람을 식사가 차려진 연회 공간으로 이끌었다. 고귀한 손놀림으로 스테이크를 썰며 이미스가 몸담은 ‘어두운 삼천’의 근황을 묻던 갑룡왕은, 그곳에 은행이 없다는 이야기를 듣고 인자한 웃음을 터뜨렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“은행이 없다라…… 북쪽 은행이 차갑지만, 서린 정을 그 대륙에도 전파해야겠군. 허허.” — 갑룡왕"
+          },
+          {
+            "type": "heading",
+            "text": "3. 우주를 품은 여의주와 적응"
+          },
+          {
+            "type": "narration",
+            "text": "갑룡왕은 품에서 용족의 혈류와 기운을 응축한 근원의 결정—여의주(如意珠)를 꺼내 놓았다. 이는 지친 혈류를 바로잡고 흩어진 기운을 묶어 주는 정갈한 힘으로, 은행조차 없는 차가운 땅에 작은 등불과 방패가 되어 줄 보옥이었다."
+          },
+          {
+            "type": "narration",
+            "text": "이미스가 우주를 품은 듯 맹랑하게 일렁이는 여의주함을 받아 들자, 거센 파동을 안정시키기 위해 클로비스가 「황금 까마귀 주사위」를 사용해 이미스를 보조했다."
+          },
+          {
+            "type": "result",
+            "text": "보조 적용: 황금 까마귀 주사위 ×1 소모 (월속 계율 100% + 행운 보너스 70% 가중)"
+          },
+          {
+            "type": "result",
+            "text": "클로비스의 보조와 이미스 본연의 바람 제어가 맞물리며, 이미스가 여의주에 온전히 적응하는 데 성공했다."
+          },
+          {
+            "type": "heading",
+            "text": "용족관리본부 정산 요약"
+          },
+          {
+            "type": "result",
+            "text": "이미스 — 여의주(如意珠) 적응 완료. 바람 제어와 클로비스의 보조로 맹랑한 기운 제어에 성공했다."
+          },
+          {
+            "type": "result",
+            "text": "클로비스 — 황금 까마귀 주사위 ×1 소모. 준희귀 소모품 (월속 계율 100% / 행운 보너스 70% 가중)."
+          },
+          {
+            "type": "result",
+            "text": "세력 / 인맥 — 갑룡왕 및 쿠르 요격기와 재회. 어두운 삼천에 북쪽 은행의 정(精)을 전파할 여지를 확보했다."
           }
         ]
       }

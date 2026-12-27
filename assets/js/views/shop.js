@@ -7,15 +7,15 @@ const SHOPS = [
     name: '🐧 까치 상점',
     hours: '오전 9시 ~ 오후 9시',
     wikiPrices: {
-      'fresh-bread': 5,
-      'magpie-wire': 8,
-      'blue-feather-earring': 16,
-      'christmas-sugar-ribbon': 12,
-      'repose-oath-armor': 93
+      'i1': 13,
+      'white-face-mask': 27,
+      'red-feather-charm': 21,
+      'dry-incense-pill': 18,
+      'magpie-oath-ring': 96
     },
     newItems: [
-      { name: '솔바람 매듭', price: 16 },
-      { name: '황동 해시계', price: 29 }
+      { name: '바람깃 실타래', price: 18 },
+      { name: '구름무늬 나침반', price: 32 }
     ]
   },
   {
@@ -23,15 +23,15 @@ const SHOPS = [
     name: '🦉 올빼미 상점',
     hours: '오후 9시 ~ 다음 날 오전 4시',
     wikiPrices: {
-      'red-ink-bottle': 21,
-      'golden-crow-die': 34,
-      'cold-wisp-bottle': 15,
-      'silent-wax-envelope': 43,
-      'tenpaoni-tiger-sash': 92
+      'smoke-bomb': 10,
+      'bone-cloak': 32,
+      'night-owl-badge': 22,
+      'worn-moonlight-parchment': 44,
+      'silver-talon-pendant': 89
     },
     newItems: [
-      { name: '밤안개 유리병', price: 20 },
-      { name: '월식의 초침', price: 36 }
+      { name: '수리궤짝', slot: '상자', price: 200 },
+      { name: '밤서리 유리구슬', price: 24 }
     ]
   }
 ];
