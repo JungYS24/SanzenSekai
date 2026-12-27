@@ -577,6 +577,7 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      { id: 'saronite', name: '사로나이트', prefix: '준', grade: '서사', slot: '강화재료', desc: '나락 지하채굴장에서 채굴되는 기분 나쁜 기운을 품은 광석이다.' },
       WHITE_FEATHER_WIND_MANUAL,
       ROTTED_PEARL_PENDANT,
       ICE_PETAL_BOOTS,
