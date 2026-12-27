@@ -237,8 +237,8 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 11, experience: 30, remainingStatPoints: 8, shillings: 152, items: [BELL_HAIRPIN, HORO_SORCERY_NECKLACE, HIGH_PURPLE_SPIRIT_FLUID, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), KNUCKLE, { ...BONE_SCROLL, quantity: 3 }, { ...BONE_ELIXIR, quantity: 3 }, OFFICIAL_PASS, FRESH_BREAD] },
-  clovis: { level: 10, experience: 5, remainingStatPoints: 12, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  jubin: { level: 11, experience: 30, remainingStatPoints: 8, shillings: 59, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 7, experience: 80, remainingStatPoints: 8, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -343,6 +343,7 @@ export function createDefaultState() {
         "blessings": "뇌왕과 환신의 가호",
         weapon: GOLDEN_SPEAR_CHAIN,
         subWeapon: KARBIN_SPEAR,
+        wings: AURORA_WAVE_CLOAK,
         helmet: SHADOW_THUNDER_RING,
         "accessories": [BLUE_FEATHER_EARRING],
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
@@ -415,7 +416,6 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
-        wings: AURORA_WAVE_CLOAK,
         armor: PLATINUM_ARMOR,
         "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
         "currentHP": 10,
@@ -472,9 +472,9 @@ export function createDefaultState() {
         "stats": [
           12,
           2,
-          9,
+          16,
           0,
-          14,
+          21,
           22
         ],
         "purpose": "그저 이 세계가 굴러가는 모습을 보고 싶어서.",
@@ -564,6 +564,9 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      BONE_ELIXIR,
+      BELL_HAIRPIN,
+      HIGH_PURPLE_SPIRIT_FLUID,
       REINDEER_BOOTS,
       BLUE_BONE_CHEST,
       BONE_BLOOD_OATH_RING,
