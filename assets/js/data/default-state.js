@@ -230,6 +230,8 @@ const DRAGON_WISH_ORB = { id: 'dragon-wish-orb', name: '여의주(如意珠)', p
 
 const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '페이 스트림', grade: '서사', slot: '장신구', desc: '갑골문과 정복왕 문양이 수놓인 망토로, 장착 시 마력 +6(중첩 불가인 청염 각인 +3 포함)과 행운 +3을 얻는다. 안개·향기에 의한 환각 저항 +2(같은 원인의 침향의 로브 효과와 중첩 불가)를 받고, 세션당 한 번 정복·청염·혈 계통 판정 하나에 +2를 받는다.', statBonuses: { 마력: 6, 행운: 3 }, source: '합성 (지능 14 / 마력 17)' };
 
+const STARLIT_CROSS_ARMOR = { id: 'starlit-cross-armor', name: '별빛 역십자 갑주', grade: '서사', slot: '갑옷', desc: '비강석으로 보강한 투박한 백금 갑주로, 흉부의 역십자와 검게 탄 안구가 공명해 HP +11·마력 +2·저주 및 공포 저항 판정 +2(중복 적용 없음)를 얻으며 은은한 별빛으로 어둠이나 안개 속 탐지·탐색 판정에 +2를 받는다.', statBonuses: { 체력: 11, 마력: 2 }, source: '합성 (지능 9 / 행운 16)' };
+
 const FIRST_PLAYER_REWARDS = {
   hermes: { level: 2, experience: 60, remainingStatPoints: 2, items: [SHARED_CLUE, WHITE_FINE_SCREW] },
   yaldabaoth: { level: 11, experience: 150, remainingStatPoints: 0, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
@@ -240,10 +242,10 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 11, experience: 110, remainingStatPoints: 8, shillings: 190, items: [SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 11, experience: 30, remainingStatPoints: 8, shillings: 59, items: [MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
-  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [SORCERY_BELL_KNOT, CHARRED_EYEBALL, UNDERWORLD_INVERTED_CROSS_PENDANT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, CHRISTMAS_STAR_LANTERN, FADED_BROOCH, { ...NASAL_STONE, quantity: 4 }, PLATINUM_ARMOR, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
+  clovis: { level: 10, experience: 5, remainingStatPoints: 0, shillings: 182, items: [STARLIT_CROSS_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
   bloesar: { level: 6, experience: 25, remainingStatPoints: 10, shillings: 197, items: [CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 9, experience: 0, remainingStatPoints: 12, shillings: 8, items: [RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 7, experience: 80, remainingStatPoints: 8, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 7, experience: 80, remainingStatPoints: 0, shillings: 210, items: [AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -495,7 +497,7 @@ export function createDefaultState() {
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "stats": [14, 3, 12, 0, 14, 13]
+        "stats": [14, 3, 21, 0, 14, 13]
       }),
       createCharacter({
         id: 'getsou',
@@ -566,6 +568,8 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      CHARRED_EYEBALL,
+      UNDERWORLD_INVERTED_CROSS_PENDANT,
       BONE_ELIXIR,
       BELL_HAIRPIN,
       HIGH_PURPLE_SPIRIT_FLUID,
