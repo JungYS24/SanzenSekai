@@ -47,24 +47,24 @@ export function createCharacter(overrides = {}) {
 const FRESH_BREAD = { id: 'fresh-bread', name: '갓구운 빵', prefix: '', grade: '', slot: '소모품', desc: 'HP 8 회복.' };
 const SHARED_CLUE = { id: 'narrative-erosion-ash', name: '서사침식의 잿가루', slot: '단서', desc: '“나락의 문이 조금씩 열리고 있다”' };
 const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', desc: '공격력 +1', statBonuses: { 공격력: 1 }, source: '행운 갈무리 4' };
-const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', desc: '마력 +1', source: '행운 갈무리 4' };
+const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', source: '행운 갈무리 4', desc: "식어 버린 망자의 기운이 희미하게 남은 부적. 마력 +1.", statBonuses: { 마력: 1 } };
 
-const FIRE_HEART = { id: 'fire-heart', name: '불의 심장', grade: '서사', slot: '장신구', desc: '불꽃을 품은 심장 모양의 장신구.' };
-const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: '상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서.' };
-const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: '탐색·관찰·감지 판정 시 +1 ~ +2 보정 (주로 지능·행운·민첩 등 GM 지정 판정)' };
-const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: '용사가 어깨에 걸치는 장신구.' };
+const FIRE_HEART = { id: 'fire-heart', name: '불의 심장', grade: '서사', slot: '장신구', desc: "불꽃을 품은 심장 모양의 장신구. 마력 +5 / HP +3.", statBonuses: { 마력: 5, 체력: 3 } };
+const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: "상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서. 마력 +8 / 지능 +4.", statBonuses: { 마력: 8, 지능: 4 } };
+const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: "밤올빼미가 새겨진 뱃지. 지능 +2 / 행운 +1.", statBonuses: { 지능: 2, 행운: 1 } };
+const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: "용사가 어깨에 걸치는 장신구. HP +7 / 공격력 +4.", statBonuses: { 체력: 7, 공격력: 4 } };
 
 const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', statBonuses: { 공격력: 7, 민첩: 3 }, slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
-const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: '얼굴을 가리는 흰 가면. 지능 +1.' };
+const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: "얼굴을 가리는 흰 가면. 지능 +1.", statBonuses: { 지능: 1 } };
 const SMOKE_BOMB = { id: 'smoke-bomb', name: '연막탄', slot: '소모품', desc: '연기를 퍼뜨려 시야를 가리는 소모품.' };
 
 const RED_FANG = { id: 'one-eyed-wolf-red-fang', name: '외눈 늑대의 붉은 송곳니', slot: '재료', desc: '나락의 눈 근처에서 쓰러뜨린 외눈 늑대의 붉은 송곳니.' };
 const COOLED_VOID = { id: 'cooled-void-remnant', name: '식은 공허의 잔해', slot: '재료', desc: '나락의 눈 근처에서 갈무리한 공허의 잔해.' };
-const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: '오래 사용해 손때가 묻은 지팡이.' };
-const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: '손에 끼워 주먹으로 타격하는 무기.' };
+const WORN_STAFF = { id: 'worn-staff', name: '낡은 지팡이', slot: '보조무기', desc: "오래 사용해 손때가 묻은 지팡이. 마력 +1.", statBonuses: { 마력: 1 } };
+const KNUCKLE = { id: 'knuckle', name: '너클', slot: '보조무기', desc: "손에 끼워 주먹으로 타격하는 무기. 공격력 +1.", statBonuses: { 공격력: 1 } };
 
 const GOLDEN_SPEAR_CHAIN = { id: 'golden-spear-chain', name: '금창쇄', prefix: '초', grade: '전설', slot: '주무기', desc: '금빛 창. 공격력 +11 / 마력 +11.', statBonuses: { 공격력: 11, 마력: 11 } };
-const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: '렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱.' };
+const ARCANA_DECK = { id: 'arcana-deck', name: '아르카나 덱', slot: '주무기', desc: "렌 카쿠라가 주무기로 사용하는 아르카나 카드 덱. 마력 +4 / 행운 +2.", statBonuses: { 마력: 4, 행운: 2 } };
 
 const PLATINUM_ARMOR = { id: 'platinum-armor', name: '백금갑옷', prefix: '준', grade: '서사', slot: '갑옷', desc: 'HP +9.', statBonuses: { 체력: 9 } };
 const OFFICIAL_PASS = { id: 'official-pass', name: '정식통행패', slot: '증표', desc: '[ 1번대 데바 발급 ]' };
@@ -72,16 +72,16 @@ const OFFICIAL_PASS = { id: 'official-pass', name: '정식통행패', slot: '증
 const OLD_INFORMANT_SEAL = { id: 'old-informant-seal', name: '묵은 소식통인장', slot: '증표', desc: '오래된 소식통의 인장.' };
 const MAGPIE_WIRE = { id: 'magpie-wire', name: '까치 만능철사', slot: '도구', desc: '여러 용도로 쓸 수 있는 철사.' };
 
-const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적', grade: '희귀', slot: '장신구', desc: '까치가 어디선가 물어온 진홍빛 깃털. 전투·도주 시 선공을 잡기 유리해지며 민첩 판정에 +1~2 보정을 받는다. [민첩 +2]', statBonuses: { 민첩: 2 } };
+const RED_FEATHER_CHARM = { id: 'red-feather-charm', name: '붉은 깃털 부적', grade: '희귀', slot: '장신구', desc: "까치가 물어 온 진홍빛 깃털을 엮은 부적. 민첩 +2.", statBonuses: { 민첩: 2 } };
 
-const SILVER_TALON_GAUNTLETS = { id: 'silver-talon-gauntlets', name: '은갈퀴 건틀릿', slot: '주무기', desc: '메피스타의 은갈퀴 건틀릿.' };
+const SILVER_TALON_GAUNTLETS = { id: 'silver-talon-gauntlets', name: '은갈퀴 건틀릿', slot: '주무기', desc: "메피스타의 은갈퀴 건틀릿. 공격력 +6 / 민첩 +2.", statBonuses: { 공격력: 6, 민첩: 2 } };
 const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬던트', prefix: '준', grade: '서사', slot: '장신구', desc: '메피스타를 기억하는 자가 착용하는 그녀의 목걸이. 지능 +2 / 민첩 +2.', statBonuses: { 지능: 2, 민첩: 2 } };
 const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
 
-const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구","desc":"전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제하거나 정신·공포 판정 1회에 +4를 부여한다."};
-const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 청염 전수 판정 +2."};
-const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"물리 또는 죽음 속성 피해를 타격당 2만큼 줄인다. 두 속성이 겹쳐도 중복 경감하지 않으며 민첩 판정 −1."};
-const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기","desc":"검으로 공격할 때 피해 +2. 망령·영체·침식 파편에게는 피해 +4."};
+const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구", desc: "전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제한다. 마력 +4 / 지능 +3.", statBonuses: { 마력: 4, 지능: 3 } };
+const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기", desc: "턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 공격력 +4.", statBonuses: { 공격력: 4 } };
+const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷", desc: "물리 또는 죽음 속성 피해를 타격당 2 줄인다. 두 속성이 겹쳐도 한 번만 경감한다. HP +7.", statBonuses: { 체력: 7 } };
+const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기", desc: "망령·영체·침식 파편 상대 피해 +4. 공격력 +4.", statBonuses: { 공격력: 4 } };
 const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 망령·영체·침식 파편 상대 피해 +4."};
 const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', prefix: '준', grade: '희귀', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
 const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":3},"desc":"공격력 +3. 망령·영체·침식 파편 상대 피해 +4."};
@@ -93,8 +93,8 @@ const KARBIN_CRIMSON_ARMOR = {
 };
 const SHADOW_THUNDER_RING = { id: 'shadow-thunder-ring', name: '음번의 고리', prefix: '준', grade: '서사', slot: '투구', desc: '장착 시 마력 +3 / 민첩 +3.', statBonuses: { 마력: 3, 민첩: 3 }, source: '까치 상점' };
 const CHRISTMAS_CHIME = { id: 'christmas-snow-chime', name: '성탄 눈꽃 풍경', grade: '희귀', slot: '도구', desc: '세션당 한 번, 고요한 종소리로 눈이나 안개 속 아군의 위치를 확인하는 탐색 판정에 +1을 준다.', source: '쿠링스마스 선물상자 개봉 (행운 9)' };
-const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷","desc":"독·수면 저항 판정 +2."};
-const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구","desc":"안개·향기로 인한 환각 저항 판정 +2. 같은 원인에 침향의 로브와 중복 적용하지 않는다."};
+const INCENSE_ROBE = {"id":"incense-robe","name":"침향의 로브","prefix":"","grade":"희귀","slot":"갑옷", desc: "침향을 머금은 로브. HP +4 / 마력 +2.", statBonuses: { 체력: 4, 마력: 2 } };
+const BONE_CLOAK = {"id":"bone-cloak","name":"갑골 망토","prefix":"","grade":"희귀","slot":"장신구", desc: "갑골 조각을 엮어 만든 망토. HP +3 / 지능 +2.", statBonuses: { 체력: 3, 지능: 2 } };
 const INCENSE_PILLS = {"id":"dry-incense-pill","name":"메마른 침향 환약","prefix":"","grade":"희귀","slot":"소모품","desc":"전투 밖에서 1알을 복용하면 최대 HP와 마력의 40%를 각각 회복하고, 가벼운 피로 또는 출혈 1개를 해소한다. 회복량은 내림한다."};
 const WISP_BOTTLES = {"id":"cold-wisp-bottle","name":"도깨비불 유리병","prefix":"","grade":"일반~희귀","slot":"소모품","desc":"1개를 소모해 좁은 범위를 3턴 동안 밝히거나 그 범위의 서사침식 기운을 1턴 동안 밀어낸다."};
 const KARBIN_CHEST = {"id":"old-karbin-chest","name":"카르빈의 낡은 궤짝","prefix":"","grade":"희귀","slot":"랜덤 상자","desc":"개봉 시 GM의 갈무리 판정으로 일반~희귀 보상 1개를 얻는다."};
@@ -112,11 +112,11 @@ const GOLDEN_CROW_DIE = { id: 'golden-crow-die', name: '황금 까마귀 주사�
 
 const SILENT_WAX_ENVELOPE = { id: 'silent-wax-envelope', name: '침묵의 밀랍봉투', prefix: '초', grade: '희귀', slot: '문서', desc: '밀랍으로 봉인된 봉투.' };
 
-const STEAM_BOOSTER_LEG = { id: 'steam-booster-leg', name: '스팀부스터 레그', grade: '서사', slot: '하의', desc: '완성형 오토파츠 레그. 고압 증기로 순간 공중 기동과 급회피, 측면·배후 사격을 돕는다.' };
+const STEAM_BOOSTER_LEG = { id: 'steam-booster-leg', name: '스팀부스터 레그', grade: '서사', slot: '하의', desc: "완성형 오토파츠 레그. 고압 증기로 순간 공중 기동과 급회피, 측면·배후 사격을 돕는다. 민첩 +5 / HP +3.", statBonuses: { 민첩: 5, 체력: 3 } };
 
 const RED_KEY_FRAGMENT = { id: 'red-key-fragment', name: '붉은 열쇠조각', slot: '단서', desc: '붉은빛을 띠는 열쇠의 조각.' };
 
-const ONI_HORN = { id: 'tenpaoni-broken-red-horn', name: '텐파오니의 부러진 적각(赤角)', grade: '희귀', slot: '재료·장비', desc: '텐파오니에게서 수습한 부러진 붉은 뿔.' };
+const ONI_HORN = { id: 'tenpaoni-broken-red-horn', name: '텐파오니의 부러진 적각(赤角)', grade: '희귀', slot: '재료·장비', desc: "텐파오니에게서 수습한 부러진 붉은 뿔. 공격력 +2.", statBonuses: { 공격력: 2 } };
 const THUNDER_CORE = { id: 'charred-thunder-core', name: '그을린 우레의 핵', grade: '희귀', slot: '소모품', desc: '텐파오니의 전류가 깃든 그을린 핵.' };
 const RED_EROSION_ASH = { id: 'red-narrative-erosion-ash', name: '서사침식의 붉은 재', grade: '일반', slot: '재료·단서', desc: '텐파오니 토벌 뒤 수습한 붉은 서사침식의 재.' };
 const GOLDEN_ROD_SHARD = { id: 'charred-golden-rod-shard', name: '타다 남은 금쇄봉 파편', grade: '일반', slot: '재료', desc: '화산 전투 뒤 수습한 그을린 금쇄봉 조각.' };
@@ -128,9 +128,9 @@ const ASHEN_PETAL_PLUME = {"id":"ashen-cherry-thunder-plume","name":"잿빛 벚�
 const LAVA_SHELL = {"id":"lava-tortoise-shell-fragment","name":"용암 귀갑편","prefix":"","grade":"희귀","slot":"재료","desc":"화산열에 견디는 귀갑 조각. 내열 장비의 재료로 쓸 수 있다."};
 const RED_EYE_ORB = {"id":"oni-red-eye-orb","name":"적안(赤眼)의 구슬","prefix":"","grade":"희귀","slot":"도구","desc":"전투 외 사용 시 한 장면 동안 희미한 열원 탐지 판정 +1."};
 const EMBER_FLINT = {"id":"ember-flint","name":"불씨 부싯돌","prefix":"","grade":"일반","slot":"도구","desc":"작은 불씨를 피워 등불이나 모닥불을 점화한다."};
-const TIGER_SASH = {"id":"tenpaoni-tiger-sash","name":"텐파오니 호피(虎皮) 전대","prefix":"준","grade":"서사","slot":"장신구","desc":"텐파오니의 호피 전대. 화염 저항 판정 +2."};
+const TIGER_SASH = {"id":"tenpaoni-tiger-sash","name":"텐파오니 호피(虎皮) 전대","prefix":"준","grade":"서사","slot":"장신구", desc: "텐파오니의 호피 전대. HP +4 / 마력 +2.", statBonuses: { 체력: 4, 마력: 2 } };
 const CHARRED_PARCHMENT = {"id":"tenpaoni-charred-parchment","name":"그을린 양피지","prefix":"","grade":"희귀","slot":"스킬 강화","desc":"1회 사용해 상급 이하 공격 스킬 하나를 강화한다. 강화된 스킬은 전투당 첫 적중에 화염 추가 피해 +2를 준다."};
-const ONI_EYEPATCH = {"id":"tenpaoni-eye-patch","name":"오니의 안대","prefix":"","grade":"희귀","slot":"장신구","desc":"착용 시 섬광이나 눈부심에 저항하는 판정 +2."};
+const ONI_EYEPATCH = {"id":"tenpaoni-eye-patch","name":"오니의 안대","prefix":"","grade":"희귀","slot":"장신구", desc: "눈부심을 가려 주는 붉은 오니의 안대. 지능 +2 / 민첩 +1.", statBonuses: { 지능: 2, 민첩: 1 } };
 
 const RED_INK_BOTTLE = { id: 'red-ink-bottle', name: '붉은 잉크병', grade: '희귀', slot: '소모품·재료', desc: '서늘한 쇠 냄새가 배어 있는 진홍빛 잉크. 마법진이나 부적, 밀서를 작성할 때 사용하면 술식의 지속력이나 판정 성공률이 소폭 올라간다.' };
 const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시판 (甲骨의 啓示板)', prefix: '준', grade: '서사', slot: '보조 · 특수', desc: '거북의 등껍질과 짐승의 뼈를 정교하게 깎아 만든 작은 명판. 표면에는 알 수 없는 고대의 쐐기문자와 불에 그을린 균열이 촘촘히 새겨져 있으며, 손에 쥐면 미세하게 맥동한다. 뼈에 새긴 예조 — 전투나 탐색 전 1회, 곧 닥쳐올 위험(함정·기습·약점 등)이나 숨겨진 단서의 방향을 흐릿하게 감지할 수 있다. 착용 시 행운·지능 +2.', statBonuses: { 행운: 2, 지능: 2 } };
@@ -138,12 +138,12 @@ const ORACLE_BONE_TABLET = { id: 'oracle-bone-tablet', name: '갑골의 계시�
 const STARLIGHT_SILVER_GLOVES = { id: 'starlight-silver-gloves', name: '별빛을 품은 은장갑 (星光銀)', prefix: '초', grade: '희귀', slot: '장신구', desc: '밤길의 등불 — 어두운 곳에서 장갑을 가볍게 쥐면 손끝에서 희미한 별빛이 새어 나와 주변을 밝힌다. 행운 +2.', statBonuses: { 행운: 2 } };
 
 const HALF_BURNT_TALISMANS = { id: 'half-burnt-talisman-bundle', name: '반쯤 탄 부적 뭉치', slot: '재료', desc: '가장자리가 그을렸지만 일부 문양이 남아 있는 부적 묶음.' };
-const BONE_BLOOD_OATH_RING = { id: 'bone-blood-oath-ring', name: '갑골 혈맹 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양을 지우고 붉은 갑골문을 새긴 반지. 장착 시 세션당 1회, 혈흔이나 혈속성 술식의 흔적을 탐색하거나 혈계 계약의 위반 단서를 조사하는 판정에 +4를 받는다.', source: '혈성주조 (지능 8 / 행운 6)' };
-const MAGPIE_OATH_RING = { id: 'magpie-oath-ring', name: '까치의 맹세 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '까치 문양이 새겨진 반지. 착용 시 세션당 1회, 상대와 직접 맺은 약속의 이행을 협상하거나 위반의 단서를 조사하는 판정에 +3을 받는다.' };
+const BONE_BLOOD_OATH_RING = { id: 'bone-blood-oath-ring', name: '갑골 혈맹 반지', prefix: '준', grade: '서사', slot: '장신구', source: '혈성주조 (지능 8 / 행운 6)', desc: "붉은 갑골문에 혈맹의 맹세를 새긴 반지. 지능 +4 / 행운 +2.", statBonuses: { 지능: 4, 행운: 2 } };
+const MAGPIE_OATH_RING = { id: 'magpie-oath-ring', name: '까치의 맹세 반지', prefix: '준', grade: '서사', slot: '장신구', desc: "까치 문양이 새겨진 맹세의 반지. 지능 +3 / 행운 +2.", statBonuses: { 지능: 3, 행운: 2 } };
 
-const FADED_BROOCH = {"id":"faded-silver-brooch","name":"빛바랜 백은 브로치","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
-const GUARDIAN_CLOAK = {"id":"worn-guardian-cloak","name":"수호자의 낡은 망토","slot":"장비","source":"참백궁 부관 잡무실 창고"};
-const SEALSTONE_RING = {"id":"sealstone-ring","name":"봉인석 반지","slot":"장신구","source":"참백궁 부관 잡무실 창고"};
+const FADED_BROOCH = {"id":"faded-silver-brooch","name":"빛바랜 백은 브로치","slot":"장신구","source":"참백궁 부관 잡무실 창고", desc: "빛이 바랜 백은 브로치. 행운 +1.", statBonuses: { 행운: 1 } };
+const GUARDIAN_CLOAK = {"id":"worn-guardian-cloak","name":"수호자의 낡은 망토","slot":"장비","source":"참백궁 부관 잡무실 창고", desc: "수호자가 걸쳤던 낡은 망토. HP +3.", statBonuses: { 체력: 3 } };
+const SEALSTONE_RING = {"id":"sealstone-ring","name":"봉인석 반지","slot":"장신구","source":"참백궁 부관 잡무실 창고", desc: "작은 봉인석을 끼운 반지. 마력 +2.", statBonuses: { 마력: 2 } };
 const WHITE_JADE_NOTEBOOK = {"id":"white-jade-mana-notebook","name":"백옥(白玉) 마력 수첩","slot":"기록물","source":"참백궁 부관 잡무실 창고"};
 const SMOKE_CENSER = {"id":"smoke-censer","name":"연막 향로","slot":"도구","source":"참백궁 부관 잡무실 창고"};
 const THREAD_AND_NEEDLE = {"id":"thread-and-needle","name":"실타래와 바늘","slot":"도구","source":"참백궁 부관 잡무실 창고"};
@@ -153,9 +153,9 @@ const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","sl
 
 const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', grade: '전설', slot: '주무기', desc: '공격력 +14. 혈속계수 1.4배. 혈의포식.', statBonuses: { 공격력: 14 } };
 
-const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 별빛 브로치', prefix: '초', grade: '희귀', slot: '장신구', desc: '성탄 별빛을 머금어 은은하게 빛나는 브로치.', source: '쿠링스마스 선물상자 개봉 (행운 14)' };
+const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 별빛 브로치', prefix: '초', grade: '희귀', slot: '장신구', source: '쿠링스마스 선물상자 개봉 (행운 14)', desc: "성탄 별빛을 머금어 은은하게 빛나는 브로치. 행운 +3 / 마력 +2.", statBonuses: { 행운: 3, 마력: 2 } };
 const UNRAVELED_WOOL_SOCKS = { id: 'unraveled-wool-socks', name: '풀어진 털실 양말', grade: '일반', slot: '신발', desc: '장착 시 행운 +1.', statBonuses: { 행운: 1 }, source: '쿠링스마스 선물상자 개봉 (행운 3)' };
-const BEAR_CONSTELLATION_GLOVES = { id: 'bear-constellation-gloves', name: '아기곰자리 털장갑', prefix: '준', grade: '희귀', slot: '장신구', desc: '아기곰자리 자수가 놓인 털장갑. 추위로 손이 굳는 상황에서 손놀림 관련 민첩 판정 +1.' };
+const BEAR_CONSTELLATION_GLOVES = { id: 'bear-constellation-gloves', name: '아기곰자리 털장갑', prefix: '준', grade: '희귀', slot: '장신구', desc: "아기곰자리 자수가 놓인 따뜻한 털장갑. 민첩 +2.", statBonuses: { 민첩: 2 } };
 const AURORA_CHIME_CANDLE = { id: 'aurora-chime-candle', name: '오로라 종소리 촛불', grade: '희귀', slot: '소모품·특수', desc: '불을 붙이면 오로라빛과 작은 종소리가 퍼진다. 한 장면 동안 눈보라나 안개 속에서 길 찾기 판정 1회에 +2. 사용 후 소모된다.' };
 const SNOWMAN_WAX_BUTTON = { id: 'snowman-wax-button', name: '눈사람 촛농 단추', grade: '일반', slot: '잡동사니', desc: '눈사람 장식에서 떨어진 촛농 단추.' };
 const AURORA_WAVE_CLOAK = { id: 'aurora-wave-cloak', name: '유화선파(油畫線波) 망토', prefix: '준', grade: '서사', slot: '날개', desc: '민첩 +3. 민첩 수치에 따라 치명타율이 증가한다.', statBonuses: { 민첩: 3 } };
@@ -168,8 +168,8 @@ const CRUMPLED_CHRISTMAS_TAG = { id: 'crumpled-christmas-tag', name: '구겨진 
 const CHRISTMAS_SUGAR_RIBBON = { id: 'christmas-sugar-ribbon', name: '성탄 설탕 리본', grade: '일반', slot: '소모품', desc: '성탄 장식을 닮은 달콤한 사탕. 전투 밖에서 먹으면 HP를 8 회복한다.', source: '쿠링스마스 선물상자 개봉 (행운 4)' };
 const CHRISTMAS_PINE_CANDLE = { id: 'christmas-pine-candle', name: '성탄 솔향 초', prefix: '준', grade: '희귀', slot: '소모품', desc: '솔향이 나는 작은 양초. 불을 밝히면 한 장면 동안 주변을 은은하게 비춘다.', source: '쿠링스마스 선물상자 개봉 (행운 7)' };
 const MELTED_STAR_CANDY = { id: 'melted-star-candy', name: '녹아내린 별사탕 방울', grade: '일반', slot: '소모품' };
-const AURORA_CHIME_SCARF = { id: 'aurora-chime-scarf', name: '오로라 종소리 머플러', grade: '희귀', slot: '장신구' };
-const SNOWFLAKE_BELL = { id: 'snowflake-brass-bell', name: '눈꽃 무늬 놋쇠 방울', grade: '일반', slot: '장신구', desc: '흔들면 작은 종소리가 울릴 뿐 별다른 마력은 느껴지지 않으나, 한겨울의 찬 바람을 조금 막아 주는 소박한 기념품입니다.', source: '쿠링스마스 선물상자 개봉 (행운 3)' };
+const AURORA_CHIME_SCARF = { id: 'aurora-chime-scarf', name: '오로라 종소리 머플러', grade: '희귀', slot: '장신구', desc: "오로라빛 실로 짠 머플러. 마력 +2 / 민첩 +1.", statBonuses: { 마력: 2, 민첩: 1 } };
+const SNOWFLAKE_BELL = { id: 'snowflake-brass-bell', name: '눈꽃 무늬 놋쇠 방울', grade: '일반', slot: '장신구', source: '쿠링스마스 선물상자 개봉 (행운 3)', desc: "흔들면 작은 종소리가 울릴 뿐 별다른 마력은 느껴지지 않으나, 한겨울의 찬 바람을 조금 막아 주는 소박한 기념품입니다. 행운 +1.", statBonuses: { 행운: 1 } };
 const ASH_STAINED_HANDKERCHIEF = { id: 'ash-stained-handkerchief', name: '잿가루 묻은 낡은 손수건', grade: '일반', slot: '소모품', desc: '눅눅한 쇠 냄새와 탄 흔적이 배어 있는 천 조각으로, 불길한 잔향만 남긴 채 이미 효력이 다해 버린 물건입니다.', source: '불길한 궤짝 개봉 (행운 3)' };
 
 const DAWN_COMPASS = { id: 'dawn-path-compass', name: '새벽길 나침반', slot: '도구' };
@@ -177,7 +177,7 @@ const DAWN_COMPASS = { id: 'dawn-path-compass', name: '새벽길 나침반', slo
 const WANING_MOON_HOURGLASS = { id: 'waning-moon-hourglass', name: '잔월의 모래시계', slot: '도구' };
 const DARK_BLUE_DREAM_CHARM = { id: 'dark-blue-dream-charm', name: '검푸른 꿈 부적', slot: '부적' };
 
-const LITTLE_DEVIL_BADGE = { id: 'little-devil-badge', name: '소악마 뱃지', prefix: '준', grade: '희귀', slot: '장신구' };
+const LITTLE_DEVIL_BADGE = { id: 'little-devil-badge', name: '소악마 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: "작은 뿔이 달린 뱃지. 마력 +2.", statBonuses: { 마력: 2 } };
 const REINDEER_BOOTS = { id: 'reindeer-boots', name: '순록의 장화', prefix: '준', grade: '서사', slot: '장신구', desc: 'HP +5.', statBonuses: { 체력: 5 } };
 const CHRISTMAS_STAR_LANTERN = { id: 'christmas-star-lantern', name: '성탄별의 등잔', prefix: '준', grade: '서사', slot: '도구', desc: '작은 성탄별이 떠 있는 등잔. 세션당 1회, 불을 밝히면 한 장면 동안 주변을 비추고 어둠이나 안개 속에서 길 또는 단서를 찾는 탐색 판정 1회에 +3을 받는다.', source: '쿠링스마스 선물상자 개봉 (행운 13)' };
 const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '일반', slot: '재료' };
@@ -185,14 +185,14 @@ const CHRISTMAS_BELL = { id: 'christmas-bell', name: '성탄의 종', grade: '�
 const WHITE_FINE_SCREW = { id: 'white-fine-screw', name: '백고운의 나사', prefix: '준', grade: '전설', slot: '재료', desc: '땜장이의 신 시그 싱과 함께 맞춘 첫 번째 나사.' };
 
 const COMMON_WEAPONS = [
-  { id: 'magic-gun', name: '마도총', slot: '주무기', desc: '마력을 이용해 공격하는 총.' },
-  { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: '긴 자루 끝의 굽은 날로 베는 전투용 낫.' },
-  { id: 'spear', name: '창', slot: '주무기', desc: '긴 자루로 거리를 두고 찌르는 무기.' },
-  { id: 'staff', name: '지팡이', slot: '주무기', desc: '마력을 모아 주문을 시전하는 데 쓰는 지팡이.' },
-  { id: 'longsword', name: '장검', slot: '주무기', desc: '긴 칼날로 베거나 찌르는 검.' },
-  { id: 'tachi', name: '태도', slot: '주무기', desc: '굽은 칼날을 길게 뽑아 쓰는 검.' },
-  { id: 'grimoire', name: '마도서', slot: '주무기 또는 보조무기', desc: '주문을 기록하고 영창에 활용하는 책.' },
-  { id: 'gauntlet', name: '건틀릿', slot: '주무기', desc: '손을 보호하며 주먹으로 타격하는 격투 장비.' }
+  { id: 'magic-gun', name: '마도총', slot: '주무기', desc: "마력을 이용해 공격하는 총. 공격력 +1.", statBonuses: { 공격력: 1 } },
+  { id: 'death-scythe', name: '죽음의 낫', slot: '주무기', desc: "긴 자루 끝의 굽은 날로 베는 전투용 낫. 공격력 +1.", statBonuses: { 공격력: 1 } },
+  { id: 'spear', name: '창', slot: '주무기', desc: "긴 자루로 거리를 두고 찌르는 무기. 공격력 +1.", statBonuses: { 공격력: 1 } },
+  { id: 'staff', name: '지팡이', slot: '주무기', desc: "마력을 모아 주문을 시전하는 데 쓰는 지팡이. 마력 +1.", statBonuses: { 마력: 1 } },
+  { id: 'longsword', name: '장검', slot: '주무기', desc: "긴 칼날로 베거나 찌르는 검. 공격력 +1.", statBonuses: { 공격력: 1 } },
+  { id: 'tachi', name: '태도', slot: '주무기', desc: "굽은 칼날을 길게 뽑아 쓰는 검. 공격력 +1.", statBonuses: { 공격력: 1 } },
+  { id: 'grimoire', name: '마도서', slot: '주무기 또는 보조무기', desc: "주문을 기록하고 영창에 활용하는 책. 마력 +1.", statBonuses: { 마력: 1 } },
+  { id: 'gauntlet', name: '건틀릿', slot: '주무기', desc: "손을 보호하며 주먹으로 타격하는 격투 장비. 공격력 +1.", statBonuses: { 공격력: 1 } }
 ].map(item => ({ ...item, prefix: '', grade: '일반' }));
 
 function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses }) {
@@ -205,7 +205,7 @@ const UNDERWORLD_ROYAL_SEAL_FRAGMENT = {"id":"underworld-royal-seal-fragment","n
 const VIOLET_AFTERGLOW_RING = {"id":"violet-afterglow-ring","name":"보랏빛 잔광 반지","prefix":"초","grade":"희귀","slot":"장신구","desc":"장착 시 마력 +2.","statBonuses":{"마력":2}};
 const VIOLET_BLOODSTONE = {"id":"violet-bloodstone","name":"보랏빛 혈괴석","prefix":"","grade":"희귀","slot":"재료","desc":"피가 굳어 만들어진 보랏빛 광석. 혈속성 장비를 제작하거나 수복하는 데 쓰인다."};
 const AURORA_WAVE_STAR_LAMP = { id: 'aurora-wave-star-lamp', name: '유화선파(油畫線波) 별등', prefix: '초', grade: '희귀', slot: '도구', desc: '물결처럼 번지는 별빛으로 한 장면 동안 주변을 밝힌다. 세션당 한 번, 어둠이나 안개 속 탐색 판정에 +2.' };
-const BELL_HAIRPIN = { id: 'bell-hairpin', name: '방울 머리핀', grade: '일반', slot: '장신구', desc: '걸음을 옮길 때마다 작은 방울이 울리는 머리핀.' };
+const BELL_HAIRPIN = { id: 'bell-hairpin', name: '방울 머리핀', grade: '일반', slot: '장신구', desc: "걸음을 옮길 때마다 작은 방울이 울리는 머리핀. 행운 +1.", statBonuses: { 행운: 1 } };
 const ASHED_ABYSS_SEAL = { id: 'ashed-abyss-seal', name: '바스러진 나락 봉인편', grade: '일반', slot: '잡동사니', desc: '손끝에서 재처럼 부서지는 봉인 조각.', source: '나락의 궤짝 개봉 (행운 1)' };
 const DULL_ABYSS_SHARD = { id: 'dull-abyss-shard', name: '빛바랜 나락 결정', prefix: '준', grade: '희귀', slot: '재료', desc: '희미한 보랏빛이 남은 결정. 혈속성 장비 수복에 쓸 수 있다.', source: '나락의 궤짝 개봉 (행운 4)' };
 const ABYSS_LOOT_CHEST = {"id":"abyss-loot-chest","name":"나락의 궤짝","prefix":"준","grade":"서사","slot":"상자","desc":"나락의 봉인이 새겨진 궤짝. 하나씩 개봉하며 내용물은 행운 판정으로 정해진다."};
@@ -216,9 +216,9 @@ const PURPLE_MANA_STONE = {"id":"purple-mana-stone","name":"자줏빛 마력석"
 const CONDENSED_EROSION_BLOOD = {"id":"condensed-erosion-blood","name":"응축된 침식혈 병","prefix":"초","grade":"희귀","slot":"재료·단서","desc":"침식의 흔적이 응축된 혈액 표본. 침식의 근원을 분석하는 판정에 +2."};
 const SORCERY_BELL_KNOT = {"id":"sorcery-bell-knot","name":"주술 방울 매듭","prefix":"준","grade":"희귀","slot":"도구","desc":"방울과 주술 실로 만든 매듭. 세션당 1회, 주변의 잔류 주력을 감지하는 판정에 +1."};
 const CHARRED_EYEBALL = {"id":"charred-eyeball","name":"검게 탄 안구","prefix":"","grade":"희귀","slot":"재료·단서","desc":"검게 탄 표면 아래 보랏빛이 남아 있다. 잔류 주술의 흔적을 조사하는 데 쓰인다."};
-const UNDERWORLD_INVERTED_CROSS_PENDANT = {"id":"underworld-inverted-cross-pendant","name":"명왕의 역십자 펜던트","prefix":"준","grade":"서사","slot":"장신구","desc":"장착 시 저주·공포 저항 판정 +2. 같은 판정에 두 효과가 겹쳐도 한 번만 적용된다."};
+const UNDERWORLD_INVERTED_CROSS_PENDANT = {"id":"underworld-inverted-cross-pendant","name":"명왕의 역십자 펜던트","prefix":"준","grade":"서사","slot":"장신구", desc: "검은 역십자에 명왕의 마력이 깃든 펜던트. 마력 +3 / 지능 +2.", statBonuses: { 마력: 3, 지능: 2 } };
 const SEAL_RELEASE_KEY = {"id":"seal-release-key","name":"봉인 해제 열쇠","prefix":"초","grade":"희귀","slot":"열쇠·단서","desc":"나락의 문장이 새겨진 열쇠. 문장이 일치하는 봉인을 해제할 수 있다."};
-const HORO_SORCERY_NECKLACE = {"id":"horo-sorcery-necklace","name":"호로주술 목걸이","prefix":"초","grade":"희귀","slot":"장신구","desc":"장착 시 주술의 흔적 감지 및 해석 판정에 +2."};
+const HORO_SORCERY_NECKLACE = {"id":"horo-sorcery-necklace","name":"호로주술 목걸이","prefix":"초","grade":"희귀","slot":"장신구", desc: "주술이 깃든 호로주술 목걸이. 마력 +3 / 지능 +2.", statBonuses: { 마력: 3, 지능: 2 } };
 const HIGH_PURPLE_SPIRIT_FLUID = {"id":"high-purple-spirit-fluid","name":"상급 자줏빛 영액","prefix":"초","grade":"희귀","slot":"소모품","desc":"전투 밖에서 마시면 MP 6을 회복한다."};
 const PURPLE_CURSE_FRAGMENT = {"id":"purple-curse-fragment","name":"보랏빛 주력 파편","prefix":"준","grade":"희귀","slot":"재료","desc":"응집된 주력 조각. 주술 도구나 부적의 제작 재료로 사용한다."};
 const KIDNAPPER_HEART_CORE = {"id":"kidnapper-heart-core","name":"키드내퍼의 심장핵","prefix":"준","grade":"서사","slot":"재료","desc":"키드내퍼의 힘이 남은 심장 결정. 마력 구동 장비 제작의 핵심 재료다."};
@@ -227,7 +227,7 @@ const RUSTED_IRON_HORN = {"id":"rusted-iron-horn","name":"녹슨 쇠뿔","prefix
 const FIDELITY_SILVER_RING = { id: 'fidelity-silver-ring', name: '지조의 은반지', prefix: '준', grade: '서사', slot: '장신구', desc: '은빛 고리에 흔들리지 않는 맹세가 새겨져 있다. 장착 시 마력 +3 / 행운 +3.', statBonuses: { 마력: 3, 행운: 3 } };
 const BLUE_FLAME_ENGRAVING = { id: 'blue-flame-engraving', name: '청염(靑炎) 각인', grade: '서사', slot: '각인석', desc: '장비 하나에 청염을 새기는 일회용 각인석. 새긴 장비를 착용하면 일반 마력 보정 +3. 같은 각인 효과는 중첩되지 않는다.', statBonuses: { 마력: 3 } };
 
-const DRAGON_WISH_ORB = { id: 'dragon-wish-orb', name: '여의주(如意珠)', prefix: '준', grade: '전설', slot: '보조무기', desc: '용족의 혈류와 기운을 응축한 보옥. 장착자는 몬스터를 처치한 뒤 행운 갈무리 대신 그 몬스터의 마력을 흡수할 수 있다.' };
+const DRAGON_WISH_ORB = { id: 'dragon-wish-orb', name: '여의주(如意珠)', prefix: '준', grade: '전설', slot: '보조무기', desc: "용족의 혈류와 기운을 응축한 보옥. 장착자는 몬스터를 처치한 뒤 행운 갈무리 대신 그 몬스터의 마력을 흡수할 수 있다. 마력 +5.", statBonuses: { 마력: 5 } };
 
 const CONQUEROR_BONE_CLOAK = { id: 'conqueror-bone-cloak', name: '페이 스트림', grade: '서사', slot: '장신구', desc: '갑골문과 정복왕 문양이 수놓인 망토로, 장착 시 마력 +6(중첩 불가인 청염 각인 +3 포함)과 행운 +3을 얻는다. 안개·향기에 의한 환각 저항 +2(같은 원인의 침향의 로브 효과와 중첩 불가)를 받고, 세션당 한 번 정복·청염·혈 계통 판정 하나에 +2를 받는다.', statBonuses: { 마력: 6, 행운: 3 }, source: '합성 (지능 14 / 마력 17)' };
 
@@ -238,14 +238,14 @@ const BABY_LOTUS_FLOWER = {"id":"baby-lotus-flower","name":"🌸 아기연수꽃
 const NEUNGI_MUSHROOM = {"id":"neungi-mushroom","name":"🍄능이버섯","prefix":"","grade":"전설","slot":"재료","desc":"능이도사의 영기가 깃든 귀한 버섯.","source":"나가숲의 세 영수"};
 const YOKOZUNA_VENOM_GLAND = {"id":"yokozuna-venom-gland","name":"요코즈나 독샘","prefix":"초","grade":"희귀","slot":"재료","desc":"요코즈나에게서 수습한 독샘으로, 독성 연구와 마법 도구 제작에 쓰인다.","source":"나가숲의 세 영수"};
 const NAGA_RED_FANG = {"id":"naga-red-fang","name":"붉은 송곳니","prefix":"","grade":"희귀","slot":"재료","desc":"요코즈나에게서 갈무리한 붉은 송곳니.","source":"나가숲의 세 영수"};
-const ANCIENT_TREE_ARMOR = {"id":"ancient-tree-armor","name":"고목 갑주","prefix":"준","grade":"서사","slot":"갑옷","desc":"고목거북의 단단한 껍질로 만든 갑주.","source":"나가숲의 세 영수"};
+const ANCIENT_TREE_ARMOR = {"id":"ancient-tree-armor","name":"고목 갑주","prefix":"준","grade":"서사","slot":"갑옷","source":"나가숲의 세 영수", desc: "고목거북의 단단한 껍질로 만든 갑주. HP +8 / 마력 +2.", statBonuses: { 체력: 8, 마력: 2 } };
 const CRIMSON_STAMEN = {"id":"crimson-stamen","name":"붉은 꽃술","prefix":"","grade":"희귀","slot":"재료","desc":"연수식인꽃의 정기가 희미하게 남은 꽃술.","source":"나가숲의 세 영수"};
 const GIANT_SPINE = {"id":"giant-spine","name":"거대 척추뼈","prefix":"","grade":"희귀","slot":"재료","desc":"거대한 뱀의 척추뼈로, 장비의 골격을 만드는 데 쓰인다.","source":"나가숲의 세 영수"};
 const COIL_SINEW = {"id":"coil-sinew","name":"똬리 힘줄","prefix":"","grade":"일반","slot":"재료","desc":"뱀의 몸을 단단하게 감아 주던 탄력 있는 힘줄.","source":"나가숲의 세 영수"};
 const EARTH_SAP = {"id":"earth-sap","name":"대지 수액","prefix":"","grade":"희귀","slot":"재료","desc":"흙 내음을 머금은 고목거북의 수액.","source":"나가숲의 세 영수"};
 const COOL_BEAK = {"id":"cool-beak","name":"서늘한 부리","prefix":"","grade":"희귀","slot":"재료","desc":"차가운 바람의 기운이 남은 무영학의 부리.","source":"나가숲의 세 영수"};
-const ROTTED_PEARL_PENDANT = {"id":"rotted-pearl-pendant","name":"썩은 진주 팬던트","prefix":"","grade":"희귀","slot":"장신구","desc":"탁해진 진주에 나가의 옅은 영기가 남아 있다.","source":"나가숲의 세 영수"};
-const ICE_PETAL_BOOTS = {"id":"ice-petal-boots","name":"얼음 꽃잎 장화","prefix":"초","grade":"희귀","slot":"신발","desc":"얼음 꽃잎으로 장식한 장화로, 눈과 얼음 위에서 발을 디디기 쉽다.","source":"나가숲의 세 영수"};
+const ROTTED_PEARL_PENDANT = {"id":"rotted-pearl-pendant","name":"썩은 진주 팬던트","prefix":"","grade":"희귀","slot":"장신구","source":"나가숲의 세 영수", desc: "탁해진 진주에 나가의 옅은 영기가 남아 있다. 마력 +2 / 행운 +1.", statBonuses: { 마력: 2, 행운: 1 } };
+const ICE_PETAL_BOOTS = {"id":"ice-petal-boots","name":"얼음 꽃잎 장화","prefix":"초","grade":"희귀","slot":"신발","source":"나가숲의 세 영수", desc: "얼음 꽃잎으로 장식한 장화로, 눈과 얼음 위에서 발을 디디기 쉽다. 민첩 +3 / HP +2.", statBonuses: { 민첩: 3, 체력: 2 } };
 const SNOW_SPIRIT_STONE = {"id":"snow-spirit-stone","name":"눈꽃 정령석","prefix":"","grade":"희귀","slot":"재료","desc":"눈꽃처럼 갈라진 결정에 냉기가 깃들어 있다.","source":"나가숲의 세 영수"};
 const MOSS_CARAPACE = {"id":"moss-carapace","name":"이끼 등갑","prefix":"","grade":"희귀","slot":"재료","desc":"고목거북의 등에서 떨어져 나온 이끼 덮인 갑각.","source":"나가숲의 세 영수"};
 const CENTURY_ROOT = {"id":"century-root","name":"백년 뿌리","prefix":"","grade":"희귀","slot":"재료","desc":"오래 묵은 나무뿌리로, 대지 계열 술식 도구의 재료로 쓰인다.","source":"나가숲의 세 영수"};
@@ -255,7 +255,7 @@ const MIASMA_VINE = {"id":"miasma-vine","name":"독기 덩굴","prefix":"","grad
 const FROST_POWDER_CHEST = {"id":"frost-powder-chest","name":"서리 가루 궤짝","prefix":"","grade":"희귀","slot":"상자","desc":"틈새에서 서릿가루가 새는 궤짝으로, 개봉 시 내용물을 확인한다.","source":"나가숲의 세 영수"};
 const NEUNGI_SAGE_GIFT_BOX = {"id":"neungi-sage-gift-box","name":"능이도사 선물상자","prefix":"준","grade":"서사","slot":"상자","desc":"능이도사가 건넨 선물상자로, 개봉 시 내용물을 확인한다.","source":"나가숲의 세 영수"};
 const SPORE_MYCELIUM = {"id":"spore-mycelium","name":"포자 균사체","prefix":"","grade":"희귀","slot":"재료","desc":"버섯화된 연수식인꽃에서 수습한 포자와 균사의 덩어리.","source":"나가숲의 세 영수"};
-const SHADOWLESS_TAIL_HAT = {"id":"shadowless-tail-hat","name":"무영 꽁지 삿갓","prefix":"초","grade":"희귀","slot":"투구","desc":"무영학의 꽁지깃이 달린 삿갓으로, 바람이 불면 깃이 희미해진다.","source":"나가숲의 세 영수"};
+const SHADOWLESS_TAIL_HAT = {"id":"shadowless-tail-hat","name":"무영 꽁지 삿갓","prefix":"초","grade":"희귀","slot":"투구","source":"나가숲의 세 영수", desc: "무영학의 꽁지깃이 달린 삿갓으로, 바람이 불면 깃이 희미해진다. 민첩 +3 / 지능 +2.", statBonuses: { 민첩: 3, 지능: 2 } };
 const SPIRIT_ESSENCE_CRYSTAL = {"id":"spirit-essence-crystal","name":"정기 결정","prefix":"","grade":"희귀","slot":"재료","desc":"영수의 정기가 응축된 작은 결정.","source":"나가숲의 세 영수"};
 
 const FIRST_PLAYER_REWARDS = {
@@ -599,11 +599,11 @@ export function createDefaultState() {
       CHRISTMAS_SUGAR_RIBBON,
       CRUMPLED_CHRISTMAS_TAG,
       LITTLE_DEVIL_BADGE,
-      { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: '균형 잡힌 기본 철검.' },
-      { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: '어둠을 머금은 중갑. 방어력 +3.' },
-      { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: '붉은 기운이 깃든 대검. 근접 피해 +4.' },
-      { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: '운명의 흐름을 왜곡하는 매개체.' },
-      { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: '경계의 법칙을 담아낸 절대 유물.' },
+      { id: 'i1', name: '수련용 철검', prefix: '', grade: '일반', slot: '주무기', desc: "균형 잡힌 기본 철검. 공격력 +1.", statBonuses: { 공격력: 1 } },
+      { id: 'i2', name: '칠흑의 판금갑', prefix: '', grade: '희귀', slot: '갑옷', desc: "어둠을 머금은 판금 중갑. HP +6.", statBonuses: { 체력: 6 } },
+      { id: 'i3', name: '적명의 대검', prefix: '초', grade: '서사', slot: '주무기', desc: "붉은 기운이 깃든 대검. 공격력 +9 / HP +3.", statBonuses: { 공격력: 9, 체력: 3 } },
+      { id: 'i4', name: '뒤집힌 달의 아르카나', prefix: '준', grade: '전설', slot: '보조무기', desc: "운명의 흐름을 왜곡하는 매개체. 마력 +7 / 행운 +3.", statBonuses: { 마력: 7, 행운: 3 } },
+      { id: 'i5', name: '삼천세계의 심장', prefix: '초', grade: '신화', slot: '장신구', desc: "경계의 법칙을 담아낸 절대 유물. HP +12 / 마력 +10 / 지능 +5.", statBonuses: { 체력: 12, 마력: 10, 지능: 5 } },
       ...COMMON_WEAPONS,
       SCARRED_AKASHAR,
       GOLDEN_ROD,
