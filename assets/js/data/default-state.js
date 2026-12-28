@@ -265,8 +265,10 @@ const ABYSS_STAR_RING = { id: 'abyss-star-ring', name: '나락의 별무리 반�
 
 const KATANA_SAKURAI = { id: 'katana-sakurai', name: '카타나 사쿠라이', grade: '서사', slot: '주무기', desc: '공격력 +7 / 민첩 +4. 3번 연공할 때마다 벚잎이 흩날린다.', statBonuses: { 공격력: 7, 민첩: 4 } };
 
+const THORNBUSH_CLASSIC = { id: 'thornbush-classic', name: '가시덤불 클래식', grade: '서사', slot: '갑옷', desc: 'HP +13. 물리 공격을 받으면 공격자에게 가시 피해와 치유량 3% 감소를 부여한다. [태그: 녹진해지기]', statBonuses: { 체력: 13 } };
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [GIANT_SERPENT_SCALE, RED_FANG, COOLED_VOID, YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 175, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 524, items: [{ ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
@@ -346,7 +348,7 @@ export function createDefaultState() {
     characters: [
       createFirstPlayer('yaldabaoth', '얄다바오트', {
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
-        armor: KARBIN_CRIMSON_ARMOR,
+        armor: THORNBUSH_CLASSIC,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
         "currentHP": 16,
@@ -606,6 +608,13 @@ export function createDefaultState() {
       ASH_STAINED_HANDKERCHIEF,
       SNOWFLAKE_BELL,
       KARBIN_CRIMSON_ARMOR,
+      THORNBUSH_CLASSIC,
+      COOLED_VOID,
+      NAGA_RED_FANG,
+      CRIMSON_STAMEN,
+      ANCIENT_TREE_ARMOR,
+      GIANT_SERPENT_SCALE,
+      YOKOZUNA_VENOM_GLAND,
       SHADOW_THUNDER_RING,
       CHRISTMAS_BELL,
       CHRISTMAS_SUGAR_RIBBON,
