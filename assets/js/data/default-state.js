@@ -294,7 +294,7 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 12, experience: 190, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 59, items: [NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 59, items: [SPORE_ENGRAVING, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 8, experience: 5, remainingStatPoints: 14, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -566,7 +566,8 @@ export function createDefaultState() {
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING],
         boots: FROST_PEARL_BOOTS,
-        inventory: [SPORE_ENGRAVING, ASHEN_SHROUD, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        armor: ASHEN_SHROUD,
+        inventory: [NIGHT_OWL_BADGE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
