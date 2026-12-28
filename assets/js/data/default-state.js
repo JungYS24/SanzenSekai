@@ -52,7 +52,7 @@ const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망�
 const FIRE_HEART = { id: 'fire-heart', name: '청염심부 팬던트', grade: '서사', slot: '장신구', desc: "심장을 본뜬 팬던트. 마력 +5 / HP +3.", statBonuses: { 마력: 5, 체력: 3 } };
 const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: "상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서. 마력 +8 / 지능 +4.", statBonuses: { 마력: 8, 지능: 4 } };
 const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: "밤올빼미가 새겨진 뱃지. 지능 +2 / 행운 +1.", statBonuses: { 지능: 2, 행운: 1 } };
-const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: "용사가 어깨에 걸치는 장신구. HP +7 / 공격력 +4.", statBonuses: { 체력: 7, 공격력: 4 } };
+const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨 (改)', prefix: '초', grade: '서사', slot: '장신구', desc: "용사가 어깨에 걸치는 장신구. HP +12 / 공격력 +4. [태그: 용사의 냄새]", statBonuses: { 체력: 12, 공격력: 4 } };
 
 const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', statBonuses: { 공격력: 7, 민첩: 3 }, slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
 const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: "얼굴을 가리는 흰 가면. 지능 +1.", statBonuses: { 지능: 1 } };
@@ -289,12 +289,12 @@ const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot:
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 12, experience: 95, remainingStatPoints: 2, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 254, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
+  imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 12, experience: 190, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 59, items: [SPORE_ENGRAVING, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 1, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS] },
   clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 8, experience: 5, remainingStatPoints: 14, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -565,10 +565,10 @@ export function createDefaultState() {
         blessings: "개척왕의 가호",
         skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (改)\n패시브 · 빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적이 자신을 공격하면 빙결·동상 여부와 관계없이 피해 처리 직후 마력 굴림으로 카운터를 판정할 수 있다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
-        accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING],
+        accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: ASHEN_SHROUD,
-        inventory: [NIGHT_OWL_BADGE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        inventory: [CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
