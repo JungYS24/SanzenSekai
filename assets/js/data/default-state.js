@@ -3664,7 +3664,7 @@ export function createDefaultState() {
       {
         "id": "jubin-voice-within",
         "category": "side",
-        "date": "1788년 1월 16일 새벽녘",
+        "date": "1788년 1월 17일 새벽녘",
         "session": "몸속의 목소리",
         "participants": [
           "주빈"
@@ -4800,7 +4800,7 @@ export function createDefaultState() {
         "id": "extra-dimensional-white-butterfly",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
-        "date": "여신력 1788년 1월 16일 점심",
+        "date": "여신력 1788년 1월 16일 저녁 8시",
         "session": "새하얀 나비처럼",
         "participants": [
           "라파엘라(천사 · 안내자)",
@@ -4923,6 +4923,7 @@ export function createDefaultState() {
       },
       {
         "id": "extra-dimensional-twisted-mercy",
+        "date": "여신력 1788년 1월 16일 낮 5시",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
         "session": "뒤틀린 자애",
