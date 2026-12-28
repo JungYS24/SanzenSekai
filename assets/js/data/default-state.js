@@ -264,15 +264,15 @@ const BURNT_HEART = { id: 'burnt-heart', name: '타버린 심장', slot: '재료
 const ABYSS_STAR_RING = { id: 'abyss-star-ring', name: '나락의 별무리 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '장착 시 마력 +4 / 행운 +2.', statBonuses: { 마력: 4, 행운: 2 }, source: '나락의 궤짝 개봉 (행운 14)' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [RED_FANG, COOLED_VOID, YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [GIANT_SERPENT_SCALE, RED_FANG, COOLED_VOID, YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 175, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 524, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, KIDNAPPER_FANG, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 12, experience: 70, remainingStatPoints: 0, shillings: 92, items: [BONE_CLOAK, NIGHT_OWL_BADGE, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 10, remainingStatPoints: 8, shillings: 59, items: [GIANT_SERPENT_SCALE, NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
-  clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
+  aslan: { level: 12, experience: 70, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 12, experience: 10, remainingStatPoints: 0, shillings: 59, items: [NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [{ ...MOONLIGHT_PARCHMENT, quantity: 3 }, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 14, shillings: 8, items: [BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 8, experience: 80, remainingStatPoints: 2, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -386,7 +386,7 @@ export function createDefaultState() {
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: BLUE_RELIQUARY_DAGGER,
-        "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.",
+        "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "accessories": [FIRE_HEART, FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
@@ -410,7 +410,7 @@ export function createDefaultState() {
         helmet: SHADOW_THUNDER_RING,
         accessories: [ABYSS_STAR_RING, BLUE_FEATHER_EARRING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
-        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도\n대상 1기를 향해 조용한 검격을 내보낸다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n백우풍\n풍속성 도술 · 습득 판정: 지능 8 / 마력 3\n영기가 깃든 흰 깃털을 바람에 실어 전방에 흩뿌린다. 깃털이 휘날리는 동안 범위 안 적의 시야를 교란한다.",
+        "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도 (改)\n대상 1기에게 참격형 검격을 두 번 연속으로 날린다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n백우풍\n풍속성 도술 · 습득 판정: 지능 8 / 마력 3\n영기가 깃든 흰 깃털을 바람에 실어 전방에 흩뿌린다. 깃털이 휘날리는 동안 범위 안 적의 시야를 교란한다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KARBIN_SWORD,
         "stats": [29, 30, 9, 20, 5, 10]
@@ -436,8 +436,9 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
+        accessories: [BONE_CLOAK, NIGHT_OWL_BADGE, VIOLET_AFTERGLOW_RING],
         armor: PLATINUM_ARMOR,
-        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n한 번 가본 공간으로 안전하게 이동할 수 있는 관문을 연다. 지능 굴림 10 이상의 판정이 필요하다.",
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류\n소지한 모든 마력을 소모하여 불안정한 류 하나를 대상 1기에게 투사한다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n공간 이동 범위가 넓어져, 이미 가본 곳뿐 아니라 미답사 지역의 좌표도 지정해 관문을 열 수 있다. 지능 굴림 10 이상의 판정이 필요하다.",
         "currentHP": 10,
         "blessings": "뇌왕신탁 / 기신 지정가호",
         "weapon": GOLDEN_APOCALYPSE,
@@ -466,8 +467,8 @@ export function createDefaultState() {
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, HERO_SHOULDER, SILVER_TALON_PENDANT],
         familiar: BABY_LOTUS_FLOWER,
-        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.",
-        "stats": [20, 15, 17, 4, 18, 0],
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.",
+        "stats": [20, 23, 17, 4, 18, 0],
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
@@ -536,10 +537,11 @@ export function createDefaultState() {
       createFirstPlayer('beatrice', '베아트리체', {
         purpose: "명왕님의 명을 따라 삼천의 종막을 걷는 것",
         blessings: "개척왕의 가호",
-        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (패시브)\n빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 동상에 걸린 적이 자신을 공격하면 피해 처리 직후 피해 주사위를 굴려 카운터를 판정한다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
+        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (改)\n패시브 · 빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적이 자신을 공격하면 빙결·동상 여부와 관계없이 피해 처리 직후 마력 굴림으로 카운터를 판정할 수 있다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD],
-        inventory: [FROST_PEARL_BOOTS, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        boots: FROST_PEARL_BOOTS,
+        inventory: [CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -553,7 +555,7 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('mephista', '메피스타', {
-        skills: '무언의 파동막\nMP 10\n사용한 턴 동안 자신에게 가해지는 모든 간섭을 무효화한다.',
+        skills: '무언의 파동막\nMP 10\n사용한 턴 동안 자신에게 가해지는 모든 간섭을 무효화한다.\n\n휘어 가르기\n물리 공격\n은갈퀴 건틀릿을 휘둘러 곡선을 그리듯 대상 1기를 베어 물리 피해를 준다.',
         level: 6,
         experience: 100,
         remainingStatPoints: 12,
