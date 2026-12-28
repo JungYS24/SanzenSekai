@@ -49,7 +49,7 @@ const SHARED_CLUE = { id: 'narrative-erosion-ash', name: '서사침식의 잿가
 const JUBIN_REWARD = { id: 'old-brass-knuckle-wrap', name: '낡은 황동 너클 붕대', prefix: '', grade: '일반', slot: '보조무기 또는 장신구', desc: '공격력 +1', statBonuses: { 공격력: 1 }, source: '행운 갈무리 4' };
 const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망자의 부적', prefix: '', grade: '일반', slot: '장신구', source: '행운 갈무리 4', desc: "식어 버린 망자의 기운이 희미하게 남은 부적. 마력 +1.", statBonuses: { 마력: 1 } };
 
-const FIRE_HEART = { id: 'fire-heart', name: '불의 심장', grade: '서사', slot: '장신구', desc: "불꽃을 품은 심장 모양의 장신구. 마력 +5 / HP +3.", statBonuses: { 마력: 5, 체력: 3 } };
+const FIRE_HEART = { id: 'fire-heart', name: '청염심부 팬던트', grade: '서사', slot: '장신구', desc: "심장을 본뜬 팬던트. 마력 +5 / HP +3.", statBonuses: { 마력: 5, 체력: 3 } };
 const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: "상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서. 마력 +8 / 지능 +4.", statBonuses: { 마력: 8, 지능: 4 } };
 const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: "밤올빼미가 새겨진 뱃지. 지능 +2 / 행운 +1.", statBonuses: { 지능: 2, 행운: 1 } };
 const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨', prefix: '초', grade: '서사', slot: '장신구', desc: "용사가 어깨에 걸치는 장신구. HP +7 / 공격력 +4.", statBonuses: { 체력: 7, 공격력: 4 } };
