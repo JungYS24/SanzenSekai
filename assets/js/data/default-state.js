@@ -264,16 +264,16 @@ const BURNT_HEART = { id: 'burnt-heart', name: '타버린 심장', slot: '재료
 const ABYSS_STAR_RING = { id: 'abyss-star-ring', name: '나락의 별무리 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '장착 시 마력 +4 / 행운 +2.', statBonuses: { 마력: 4, 행운: 2 }, source: '나락의 궤짝 개봉 (행운 14)' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [RED_FANG, COOLED_VOID, YOKOZUNA_VENOM_GLAND, NAGA_RED_FANG, ANCIENT_TREE_ARMOR, CRIMSON_STAMEN, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 175, remainingStatPoints: 0, shillings: 113, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 524, items: [MOSS_CARAPACE, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, KIDNAPPER_FANG, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, AURORA_CHIME_SCARF, ASHEN_PETAL_PLUME, MAGPIE_OATH_RING, DAWN_COMPASS, GOLDEN_PASS, HALF_BURNT_TALISMANS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, COMMON_WEAPONS.find(item => item.name === '태도'), OFFICIAL_PASS, 
     FRESH_BREAD, RED_FANG,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 12, experience: 70, remainingStatPoints: 10, shillings: 92, items: [BONE_CLOAK, NIGHT_OWL_BADGE, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 10, remainingStatPoints: 8, shillings: 59, items: [GIANT_SERPENT_SCALE, BABY_LOTUS_FLOWER, NEUNGI_MUSHROOM, MOONLIGHT_PARCHMENT, SILVER_TALON_PENDANT, HORO_SORCERY_NECKLACE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
-  clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS, RED_FANG, COOLED_VOID] },
-  bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 64, items: [MOONLIGHT_PARCHMENT, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  aslan: { level: 12, experience: 70, remainingStatPoints: 0, shillings: 92, items: [BONE_CLOAK, NIGHT_OWL_BADGE, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, { ...VIOLET_AFTERGLOW_RING, quantity: 1 }, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 12, experience: 10, remainingStatPoints: 8, shillings: 59, items: [GIANT_SERPENT_SCALE, NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, FROST_POWDER_CHEST, SILVER_BUNDLE, NEUNGI_SAGE_GIFT_BOX, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
+  bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [{ ...MOONLIGHT_PARCHMENT, quantity: 3 }, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 14, shillings: 8, items: [BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 8, experience: 80, remainingStatPoints: 2, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -442,14 +442,7 @@ export function createDefaultState() {
         "blessings": "뇌왕신탁 / 기신 지정가호",
         "weapon": GOLDEN_APOCALYPSE,
         "subWeapon": ORACLE_BONE_TABLET,
-        "stats": [
-          12,
-          34,
-          24,
-          1,
-          0,
-          17
-        ],
+        "stats": [12, 34, 36, 1, 0, 17],
         "purpose": "신위에 오르는 것, 즉 신이 되는 것.",
         "legacy": [
           {
@@ -471,7 +464,8 @@ export function createDefaultState() {
         "currentHP": 14,
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": KARBIN_GAUNTLETS,
-        "accessories": [NIGHT_OWL_BADGE, HERO_SHOULDER],
+        "accessories": [HORO_SORCERY_NECKLACE, HERO_SHOULDER, SILVER_TALON_PENDANT],
+        familiar: BABY_LOTUS_FLOWER,
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.",
         "stats": [20, 15, 17, 4, 18, 0],
         "purpose": "즐기기 위해서."
@@ -578,6 +572,8 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      HORO_SORCERY_NECKLACE,
+      BABY_LOTUS_FLOWER,
       { id: 'saronite', name: '사로나이트', prefix: '준', grade: '서사', slot: '강화재료', desc: '나락 지하채굴장에서 채굴되는 기분 나쁜 기운을 품은 광석이다.' },
       WHITE_FEATHER_WIND_MANUAL,
       ROTTED_PEARL_PENDANT,
