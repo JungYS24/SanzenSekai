@@ -278,7 +278,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 12, experience: 10, remainingStatPoints: 0, shillings: 59, items: [NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [{ ...MOONLIGHT_PARCHMENT, quantity: 3 }, CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 14, shillings: 8, items: [BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 0, shillings: 8, items: [BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 8, experience: 80, remainingStatPoints: 2, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -394,7 +394,7 @@ export function createDefaultState() {
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "accessories": [FIRE_HEART, FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
-        "stats": [11, 10, 17, null, 10, 17]
+        "stats": [11, 17, 24, null, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         accessories: [SILVER_TALON_PENDANT],
@@ -509,7 +509,7 @@ export function createDefaultState() {
         accessories: [REINDEER_BOOTS],
         purpose: "상왕님의 명에 따라, 귀인을 돕고 삼천을 구하는 것",
         armor: PLATINUM_ARMOR,
-        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.",
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.\n\n백익의 인도\n중급 천상 지원 · MP 8\n등불의 빛으로 아군 1명에게 걸린 실명 또는 공포 중 하나를 해제하고 HP 4를 회복시킨다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 21, 0, 14, 13]
