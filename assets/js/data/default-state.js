@@ -269,19 +269,32 @@ const THORNBUSH_CLASSIC = { id: 'thornbush-classic', name: '가시덤불 클래�
 
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
+const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
+const WHITE_SPORE_CRYSTAL = {"id":"white-spore-crystal","name":"백포자 결정","grade":"희귀","slot":"강화재료","desc":"하얀 포자가 굳어 이루어진 결정.","source":"뿌리의 추억"};
+const ASHEN_SHROUD = {"id":"ashen-spirit-shroud","name":"식신 잿빛 수의","grade":"서사","slot":"갑옷","desc":"식신의 재가 스며든 회색 갑주. HP +10 / 마력 +3.","statBonuses":{"체력":10,"마력":3},"source":"뿌리의 추억"};
+const FROZEN_ROOT_CORE = {"id":"frozen-root-core","name":"동결뿌리 심핵","grade":"초희귀","slot":"강화재료","desc":"동결된 뿌리의 중심에서 수습한 영기 결정.","source":"뿌리의 추억"};
+const MYCELIUM_SACHET = {"id":"mycelium-sachet","name":"균사체 향낭","grade":"희귀","slot":"재료","desc":"은은한 버섯 향을 풍기는 균사체를 담은 향낭.","source":"뿌리의 추억"};
+const INCENSE_GREAVES = {"id":"incense-greaves","name":"침향의 각반","grade":"서사","slot":"하의","desc":"침향이 밴 짙은 천으로 다리를 감싸는 각반. HP +5 / 민첩 +3.","statBonuses":{"체력":5,"민첩":3},"source":"뿌리의 추억"};
+const BLUE_TIDE_EMBER = {"id":"blue-tide-ember","name":"청합의 잔화","grade":"초희귀","slot":"강화재료","desc":"청합의 아공간이 무너진 자리에 남은 푸른 불씨.","source":"뿌리의 추억"};
+const MAHARA_SEAL_TALISMAN = {"id":"mahara-seal-talisman","name":"마허라 봉인 부적","grade":"희귀","slot":"부적","desc":"마허라의 봉인 문양이 남은 부적.","source":"뿌리의 추억"};
+const SKILL_SCROLL_DEMON = {"id":"skill-scroll-demon","name":"두루마귀 🈶","grade":"서사","slot":"스킬 강화","desc":"1회 사용해 성급 이하 스킬 하나를 강화한다.","source":"뿌리의 추억"};
+const PALE_MOONLIGHT_CHEST = {"id":"pale-moonlight-chest","name":"창백한 달빛 궤짝","grade":"초희귀","slot":"상자","desc":"창백한 달빛이 틈새로 새어 나오는 궤짝.","source":"뿌리의 추억"};
+const MUSHROOM_EXTRACT = {"id":"mushroom-extract","name":"버섯 진액 병","grade":"희귀","slot":"재료","desc":"농축한 버섯 진액을 담은 작은 병.","source":"뿌리의 추억"};
+const WORN_PRAYER_BEADS = {"id":"worn-prayer-beads","name":"낡은 염주","grade":"일반","slot":"도구","desc":"오래 쥔 흔적이 남아 매끄럽게 닳은 염주.","source":"뿌리의 추억"};
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 12, experience: 130, remainingStatPoints: 2, shillings: 8, items: [INCENSE_GREAVES, RENJAN_BOX, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 11, experience: 175, remainingStatPoints: 0, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 254, items: [RENJAN_BOX, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
+  imis: { level: 11, experience: 190, remainingStatPoints: 0, shillings: 254, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, RENJAN_BOX, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 12, experience: 70, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 12, experience: 10, remainingStatPoints: 0, shillings: 59, items: [NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 0, shillings: 8, items: [BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 8, experience: 80, remainingStatPoints: 2, shillings: 118, items: [EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 0, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 8, experience: 80, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -537,7 +550,7 @@ export function createDefaultState() {
         },
         skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.",
         shillings: 1,
-        inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+        inventory: [MAHARA_SEAL_TALISMAN, SKILL_SCROLL_DEMON, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
@@ -547,7 +560,7 @@ export function createDefaultState() {
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING],
         boots: FROST_PEARL_BOOTS,
-        inventory: [CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        inventory: [SPORE_ENGRAVING, ASHEN_SHROUD, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -561,7 +574,7 @@ export function createDefaultState() {
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       }),
       createFirstPlayer('mephista', '메피스타', {
-        inventory: [{ ...RED_FEATHER_CHARM, quantity: 1 }],
+        inventory: [{ ...SKILL_SCROLL_DEMON, quantity: 1 }, { ...WORN_PRAYER_BEADS, quantity: 1 }, { ...RED_FEATHER_CHARM, quantity: 1 }],
         skills: '무언의 파동막\nMP 10\n사용한 턴 동안 자신에게 가해지는 모든 간섭을 무효화한다.\n\n휘어 가르기\n물리 공격\n은갈퀴 건틀릿을 휘둘러 곡선을 그리듯 대상 1기를 베어 물리 피해를 준다.',
         level: 6,
         experience: 100,
@@ -581,6 +594,10 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      SPORE_ENGRAVING,
+      ASHEN_SHROUD,
+      MAHARA_SEAL_TALISMAN,
+      WORN_PRAYER_BEADS,
       RED_FEATHER_CHARM,
       CHRISTMAS_STAR_BROOCH,
       HORO_SORCERY_NECKLACE,
