@@ -282,15 +282,17 @@ const PALE_MOONLIGHT_CHEST = {"id":"pale-moonlight-chest","name":"창백한 달�
 const MUSHROOM_EXTRACT = {"id":"mushroom-extract","name":"버섯 진액 병","grade":"희귀","slot":"재료","desc":"농축한 버섯 진액을 담은 작은 병.","source":"뿌리의 추억"};
 const WORN_PRAYER_BEADS = {"id":"worn-prayer-beads","name":"낡은 염주","grade":"일반","slot":"도구","desc":"오래 쥔 흔적이 남아 매끄럽게 닳은 염주.","source":"뿌리의 추억"};
 
+const GOLDEN_HEALING_CUP = { id: 'golden-healing-cup', name: '황금잔', grade: '서사', slot: '보조무기', desc: '체력을 회복시키는 포션이나 음료를 이 잔에 따라 마시면 HP 13을 회복한다. 쇳독이 오르지 않는 한 사용 횟수에 제한이 없다.' };
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 8, items: [INCENSE_GREAVES, RENJAN_BOX, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 12, experience: 95, remainingStatPoints: 2, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 254, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, RENJAN_BOX, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 12, experience: 190, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 59, items: [NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
+  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 59, items: [NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 8, experience: 5, remainingStatPoints: 14, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
@@ -364,6 +366,8 @@ export function createDefaultState() {
       createFirstPlayer('yaldabaoth', '얄다바오트', {
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: THORNBUSH_CLASSIC,
+        subWeapon: GOLDEN_HEALING_CUP,
+        legs: INCENSE_GREAVES,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
         "currentHP": 16,
@@ -450,8 +454,8 @@ export function createDefaultState() {
         stats: [9, 5, 9, 0, 4, 4],
         legacy: [{
           kind: '스킬',
-          name: '걷히지 않는 장막 (강화)',
-          description: '만월 계약 레거시 스킬\n계약자의 존재를 감추는 강력한 은폐 마법이다. 또한, 일정 시간 동안 탐지 마법이나 예지(預知) 능력조차 무력화할 수 있어 기습과 회피에 유리하다. 다만, 장막이 걷히기 전까지 공격을 시도할 수 없다.\n전투 중 장막을 적 1기에게 드리워 시야를 차단할 수 있다. 그 적은 다음 턴 종료까지 시야에 의존하는 명중·탐지 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.'
+          name: '걷히지 않는 장막 (改)',
+          description: '만월 계약 레거시 스킬\n계약자의 존재를 감추는 강력한 은폐 마법이다. 또한, 일정 시간 동안 탐지 마법이나 예지(預知) 능력조차 무력화할 수 있어 기습과 회피에 유리하다. 다만, 장막이 걷히기 전까지 공격을 시도할 수 없다.\n전투 중 장막을 적 최대 2기에게 드리워 시야를 차단할 수 있다. 각 대상은 자신의 다음 턴이 끝날 때까지 시야에 의존하는 명중·탐지 판정에 −3을 받는다. 같은 효과는 중첩되지 않는다.'
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
@@ -594,6 +598,8 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      GOLDEN_HEALING_CUP,
+      INCENSE_GREAVES,
       SPORE_ENGRAVING,
       ASHEN_SHROUD,
       MAHARA_SEAL_TALISMAN,
