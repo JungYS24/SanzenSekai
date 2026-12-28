@@ -153,7 +153,7 @@ const OMINOUS_CHEST = {"id":"ominous-chest","name":"불길한 궤짝 [🌀]","sl
 
 const SCARRED_AKASHAR = { id: 'scarred-akashar', name: '삭흔 아카샤르', grade: '전설', slot: '주무기', desc: '공격력 +14. 혈속계수 1.4배. 혈의포식.', statBonuses: { 공격력: 14 } };
 
-const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 별빛 브로치', prefix: '초', grade: '희귀', slot: '장신구', source: '쿠링스마스 선물상자 개봉 (행운 14)', desc: "성탄 별빛을 머금어 은은하게 빛나는 브로치. 행운 +3 / 마력 +2.", statBonuses: { 행운: 3, 마력: 2 } };
+const CHRISTMAS_STAR_BROOCH = { id: 'christmas-star-brooch', name: '성탄의 별빛 브로치', prefix: '초', grade: '희귀', slot: '장신구', source: '쿠링스마스 선물상자 개봉 (행운 14)', desc: "성탄 별빛을 머금어 은은하게 빛나는 브로치. 행운 +3 / 마력 +6.", statBonuses: { 행운: 3, 마력: 6 } };
 const UNRAVELED_WOOL_SOCKS = { id: 'unraveled-wool-socks', name: '풀어진 털실 양말', grade: '일반', slot: '신발', desc: '장착 시 행운 +1.', statBonuses: { 행운: 1 }, source: '쿠링스마스 선물상자 개봉 (행운 3)' };
 const BEAR_CONSTELLATION_GLOVES = { id: 'bear-constellation-gloves', name: '아기곰자리 털장갑', prefix: '준', grade: '희귀', slot: '장신구', desc: "아기곰자리 자수가 놓인 따뜻한 털장갑. 민첩 +2.", statBonuses: { 민첩: 2 } };
 const AURORA_CHIME_CANDLE = { id: 'aurora-chime-candle', name: '오로라 종소리 촛불', grade: '희귀', slot: '소모품·특수', desc: '불을 붙이면 오로라빛과 작은 종소리가 퍼진다. 한 장면 동안 눈보라나 안개 속에서 길 찾기 판정 1회에 +2. 사용 후 소모된다.' };
@@ -277,7 +277,7 @@ const FIRST_PLAYER_REWARDS = {
   aslan: { level: 12, experience: 70, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 12, experience: 10, remainingStatPoints: 0, shillings: 59, items: [NEUNGI_MUSHROOM, NIGHT_OWL_BADGE, { ...PURPLE_CURSE_FRAGMENT, quantity: 2 }, MAGPIE_WIRE, CHRISTMAS_CHIME, CHRISTMAS_STAR_LANTERN, SEALSTONE_RING, COMMON_WEAPONS.find(item => item.name === '건틀릿'), { ...BONE_SCROLL, quantity: 3 }, OFFICIAL_PASS] },
   clovis: { level: 11, experience: 85, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [CHRISTMAS_STAR_BROOCH, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  bloesar: { level: 6, experience: 55, remainingStatPoints: 10, shillings: 20, items: [ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 10, experience: 80, remainingStatPoints: 0, shillings: 8, items: [BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, RED_FEATHER_CHARM, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 8, experience: 80, remainingStatPoints: 2, shillings: 210, items: [GIANT_SPINE, COIL_SINEW, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -397,7 +397,7 @@ export function createDefaultState() {
         "stats": [11, 17, 24, null, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
-        accessories: [SILVER_TALON_PENDANT],
+        accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
         "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n그리옌트 예티\n상급 빙속성 소환수 · MP 17\n거대한 설인을 소환한다. 설인은 빠르게 달려가 적진 위로 뛰어올라 광역 빙속성 피해를 준다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.",
@@ -578,6 +578,7 @@ export function createDefaultState() {
     })),
     items: [
       KURINGSMAS_GIFT_BOX,
+      CHRISTMAS_STAR_BROOCH,
       HORO_SORCERY_NECKLACE,
       BABY_LOTUS_FLOWER,
       { id: 'saronite', name: '사로나이트', prefix: '준', grade: '서사', slot: '강화재료', desc: '나락 지하채굴장에서 채굴되는 기분 나쁜 기운을 품은 광석이다.' },
