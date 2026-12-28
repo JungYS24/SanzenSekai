@@ -13,7 +13,8 @@ function renderLine(line) {
   if (line.type === 'subheading') return `<h5 class="log-result-heading">${body}</h5>`;
   if (line.type === 'dialogue') {
     const speaker = line.speaker === 'yaldabaoth' ? ' speaker-yaldabaoth'
-      : line.speaker === 'clockmaker' ? ' speaker-clockmaker' : '';
+      : line.speaker === 'clockmaker' ? ' speaker-clockmaker'
+      : line.speaker === 'joker' ? ' speaker-joker' : '';
     return `<blockquote class="log-line dialogue${speaker}">${body}</blockquote>`;
   }
   if (line.type === 'narration') return `<p class="log-paragraph">${body}</p>`;
