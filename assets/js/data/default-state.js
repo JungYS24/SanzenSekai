@@ -346,7 +346,7 @@ export function createDefaultState() {
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: KARBIN_CRIMSON_ARMOR,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.",
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "weapon": SCARRED_AKASHAR,
@@ -396,7 +396,7 @@ export function createDefaultState() {
         accessories: [SILVER_TALON_PENDANT],
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
-        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n백설병의 돌격\n중급 소환형 공격 · 빙속성 · MP 7\n눈과 냉기로 빚은 하얀 병사 하나를 소환한다. 병사는 지정한 적에게 몸을 던져 빙속성 피해를 입힌 뒤 흩어진다.",
+        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n백설병의 돌격\n중급 소환형 공격 · 빙속성 · MP 7\n눈과 냉기로 빚은 하얀 병사 하나를 소환한다. 병사는 지정한 적에게 몸을 던져 빙속성 피해를 입힌 뒤 흩어진다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.",
         "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "천왕과 검신의 가호",
@@ -480,7 +480,7 @@ export function createDefaultState() {
         },
         armor: STARLIT_CROSS_ARMOR,
         familiar: { name: '황금 풍뎅이', grade: '서사', desc: '고대신 만라가 클로비스의 머리 위에 내려앉힌 황금 풍뎅이.' },
-        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡의 숨결 · 홍련화\n중급 화염 마호 · MP 8\n꽃잎 모양의 불꽃을 전방 부채꼴로 뿜어 범위 안의 적들에게 화염 피해를 준다. 적중한 적 중 1기에게 화상을 부여해 다음 턴 시작에 추가 화염 피해 2를 준다.",
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡의 숨결 · 홍련화\n중급 화염 마호 · MP 8\n꽃잎 모양의 불꽃을 전방 부채꼴로 뿜어 범위 안의 적들에게 화염 피해를 준다. 적중한 적 중 1기에게 화상을 부여해 다음 턴 시작에 추가 화염 피해 2를 준다.\n\n화룡의 날개 · 잔불의 품\n중급 화염 보호 마호 · MP 8\n불꽃 날개로 자신 또는 아군 1명을 감싼다. 대상의 다음 턴 종료 전 처음 받는 피해를 5만큼 줄이고, 그 보호막을 근접 공격으로 발동시킨 적에게 화염 피해 2를 준다.",
         "blessings": "운왕 신탁 / 투신 신탁 / 아기곰자리의 가호 / 고대신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '마도서'),
         "stats": [
@@ -528,7 +528,7 @@ export function createDefaultState() {
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
           helmet: toEquipmentSlot(WHITE_MASK)
         },
-        skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.",
+        skills: "월검류 7형 하현내려치기\n비파스택을 추가하고 월속 검기를 흩뿌린다.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.",
         shillings: 1,
         inventory: [SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
