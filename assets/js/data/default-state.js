@@ -284,10 +284,12 @@ const WORN_PRAYER_BEADS = {"id":"worn-prayer-beads","name":"낡은 염주","grad
 
 const GOLDEN_HEALING_CUP = { id: 'golden-healing-cup', name: '황금잔', grade: '서사', slot: '보조무기', desc: '체력을 회복시키는 포션이나 음료를 이 잔에 따라 마시면 HP 13을 회복한다. 쇳독이 오르지 않는 한 사용 횟수에 제한이 없다.' };
 
+const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot: '물약', desc: '턴에 관계없이 복용해 자신에게 걸린 상태이상 하나를 완전히 해제한다. 단, 상태이상을 건 자가 나찰수를 박은 경우에는 해제할 수 없다.' };
+
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 12, experience: 95, remainingStatPoints: 2, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 254, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, RENJAN_BOX, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
+  imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 254, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -379,7 +381,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
         purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
-        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.',
+        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 롱기누스의 번류창\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         weapon: GOLDEN_SPEAR_CHAIN,
