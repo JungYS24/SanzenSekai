@@ -545,7 +545,7 @@ export function createDefaultState() {
         remainingStatPoints: 12,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
-        name: '겟쇼우',
+        name: '도란',
         role: '마허라 8번대 제 7석',
         symbol: '🏐',
         currentHP: 28,
