@@ -583,22 +583,10 @@ export function createDefaultState() {
         remainingStatPoints: 16,
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
-      }),
-      createFirstPlayer('mephista', '메피스타', {
-        inventory: [{ ...SKILL_SCROLL_DEMON, quantity: 1 }, { ...WORN_PRAYER_BEADS, quantity: 1 }, { ...RED_FEATHER_CHARM, quantity: 1 }],
-        skills: '무언의 파동막\nMP 10\n사용한 턴 동안 자신에게 가해지는 모든 간섭을 무효화한다.\n\n휘어 가르기\n물리 공격\n은갈퀴 건틀릿을 휘둘러 곡선을 그리듯 대상 1기를 베어 물리 피해를 준다.',
-        level: 6,
-        experience: 210,
-        remainingStatPoints: 12,
-        purpose: '아이를 보호하는 것',
-        blessings: '정복왕의 사도',
-        stats: [13, 13, 13, 13, 13, 13],
-        weapon: SILVER_TALON_GAUNTLETS,
-        accessories: [SILVER_TALON_PENDANT]
       })
     ].map(character => ({
       ...character,
-      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'mephista', 'aslan', 'raphaela'].includes(character.id)
+      inventory: [...character.inventory, ...(['jubin', 'ren-kakura', 'clovis', 'lapis-aquila', 'imis', 'phillips-prio', 'bloesar', 'yaldabaoth', 'beatrice', 'aslan', 'raphaela'].includes(character.id)
         ? []
         : [character.id === 'getsou' ? { ...CHRISTMAS_BELL, quantity: 1 }
           : { ...KURINGSMAS_GIFT_BOX, quantity: 2 }])]
