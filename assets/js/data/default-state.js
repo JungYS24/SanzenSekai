@@ -288,18 +288,18 @@ const GOLDEN_HEALING_CUP = { id: 'golden-healing-cup', name: '황금잔', grade:
 const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot: '물약', desc: '턴에 관계없이 복용해 자신에게 걸린 상태이상 하나를 완전히 해제한다. 단, 상태이상을 건 자가 나찰수를 박은 경우에는 해제할 수 없다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 12, experience: 105, remainingStatPoints: 2, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
+  yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 13, experience: 120, remainingStatPoints: 4, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 13, experience: 50, remainingStatPoints: 2, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, SILVER_BUNDLE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 8, experience: 5, remainingStatPoints: 14, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 10, experience: 30, remainingStatPoints: 0, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 2 }, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
+  bloesar: { level: 10, experience: 25, remainingStatPoints: 18, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 2 }, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -448,7 +448,7 @@ export function createDefaultState() {
         role: '만월의 계약자',
         symbol: '🌌',
         level: 6,
-        experience: 15,
+        experience: 65,
         remainingStatPoints: 10,
         avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
         blessings: '만월의 아르카나',
@@ -539,9 +539,9 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
-        level: 8,
-        experience: 50,
-        remainingStatPoints: 8,
+        level: 10,
+        experience: 70,
+        remainingStatPoints: 12,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
         name: '겟쇼우',
@@ -576,9 +576,9 @@ export function createDefaultState() {
         currentHP: 41,
         maxHP: 41,
         combatAttack: 9,
-        level: 9,
-        experience: 20,
-        remainingStatPoints: 16,
+        level: 11,
+        experience: 40,
+        remainingStatPoints: 20,
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       })

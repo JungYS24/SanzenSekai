@@ -160,7 +160,7 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 #view-sheets .sheet-layout { grid-template-columns: minmax(0, 1fr); }
 
 #charList {
-  --roster-columns: 7;
+  --roster-columns: 4;
   --roster-gap: 8px;
   display: flex;
   flex-wrap: wrap;
@@ -186,7 +186,7 @@ button.timeline-item.record-select { border: 0; border-left: 3px solid var(--cri
 #charList .empty { flex-basis: 100%; }
 
 @media (max-width: 860px) {
-  #charList { --roster-columns: 5; --roster-gap: 6px; }
+  #charList { --roster-gap: 6px; }
 }
 
 /* 등록된 퍼스트 귀인 상세 카드 */
