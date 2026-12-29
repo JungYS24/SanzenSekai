@@ -245,6 +245,7 @@ const COIL_SINEW = {"id":"coil-sinew","name":"똬리 힘줄","prefix":"","grade"
 const EARTH_SAP = {"id":"earth-sap","name":"대지 수액","prefix":"","grade":"희귀","slot":"재료","desc":"흙 내음을 머금은 고목거북의 수액.","source":"나가숲의 세 영수"};
 const COOL_BEAK = {"id":"cool-beak","name":"서늘한 부리","prefix":"","grade":"희귀","slot":"재료","desc":"차가운 바람의 기운이 남은 무영학의 부리.","source":"나가숲의 세 영수"};
 const ROTTED_PEARL_PENDANT = {"id":"rotted-pearl-pendant","name":"썩은 진주 팬던트","prefix":"","grade":"희귀","slot":"장신구","source":"나가숲의 세 영수", desc: "탁해진 진주에 나가의 옅은 영기가 남아 있다. 마력 +2 / 행운 +1.", statBonuses: { 마력: 2, 행운: 1 } };
+const FROST_REPOSE_SOCKS = { id: 'frost-repose-socks', name: '서리영면 버선', prefix: '준', grade: '전설', slot: '신발', desc: '지능 +7 / 마력 +7 / HP +7. 종종 적을 잠듦 상태로 만든다.', statBonuses: { 지능: 7, 마력: 7, 체력: 7 } };
 const FROST_PEARL_BOOTS = { id: 'frost-pearl-boots', name: '서리 진주 장화', prefix: '준', grade: '서사', slot: '신발', desc: '눈꽃 정령석과 진주를 얼음 꽃잎 장화에 융합해 지능 +4 / 마력 +4를 얻고, 전투당 첫 빙속성 공격 적중 시 추가 피해 +1을 준다.', statBonuses: { 지능: 4, 마력: 4 }, source: '얼음 꽃잎 장화 강화' };
 const ICE_PETAL_BOOTS = {"id":"ice-petal-boots","name":"얼음 꽃잎 장화","prefix":"초","grade":"희귀","slot":"신발","source":"나가숲의 세 영수", desc: "얼음 꽃잎으로 장식한 장화로, 눈과 얼음 위에서 발을 디디기 쉽다. 민첩 +3 / HP +2.", statBonuses: { 민첩: 3, 체력: 2 } };
 const SNOW_SPIRIT_STONE = {"id":"snow-spirit-stone","name":"눈꽃 정령석","prefix":"","grade":"희귀","slot":"재료","desc":"눈꽃처럼 갈라진 결정에 냉기가 깃들어 있다.","source":"나가숲의 세 영수"};
@@ -287,18 +288,18 @@ const GOLDEN_HEALING_CUP = { id: 'golden-healing-cup', name: '황금잔', grade:
 const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot: '물약', desc: '턴에 관계없이 복용해 자신에게 걸린 상태이상 하나를 완전히 해제한다. 단, 상태이상을 건 자가 나찰수를 박은 경우에는 해제할 수 없다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 8, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 13, experience: 40, remainingStatPoints: 4, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 12, experience: 95, remainingStatPoints: 2, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 12, experience: 100, remainingStatPoints: 2, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 12, experience: 190, remainingStatPoints: 0, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
-  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 1, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS] },
-  clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, NEUNGI_MUSHROOM, FROST_PEARL_BOOTS, SILVER_BUNDLE, OATH_ARMOR, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, { ...NASAL_STONE, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
+  jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, SILVER_BUNDLE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 8, experience: 5, remainingStatPoints: 14, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 10, experience: 30, remainingStatPoints: 6, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, EARTH_SAP, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 3 }, CONDENSED_EROSION_BLOOD, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 10, experience: 30, remainingStatPoints: 0, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 2 }, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -497,6 +498,7 @@ export function createDefaultState() {
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
+        boots: FROST_REPOSE_SOCKS,
         stand: {
           name: '血竜 이카투스',
           skills: [
@@ -534,7 +536,7 @@ export function createDefaultState() {
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.\n\n백익의 인도\n중급 천상 지원 · MP 8\n등불의 빛으로 아군 1명에게 걸린 실명 또는 공포 중 하나를 해제하고 HP 4를 회복시킨다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "stats": [14, 3, 21, 0, 14, 13]
+        "stats": [14, 3, 27, 0, 14, 13]
       }),
       createCharacter({
         id: 'getsou',
@@ -617,6 +619,7 @@ export function createDefaultState() {
       ROTTED_PEARL_PENDANT,
       ICE_PETAL_BOOTS,
       FROST_PEARL_BOOTS,
+      FROST_REPOSE_SOCKS,
       SHADOWLESS_TAIL_HAT,
       SNOW_SPIRIT_STONE,
       CHARRED_EYEBALL,
