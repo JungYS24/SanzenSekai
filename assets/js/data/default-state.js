@@ -298,7 +298,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 12, experience: 160, remainingStatPoints: 0, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 11, experience: 135, remainingStatPoints: 2, shillings: 182, items: [MIASMA_VINE, SILVER_BUNDLE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 8, experience: 5, remainingStatPoints: 14, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, BURNT_HEART, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 11, experience: 90, remainingStatPoints: 2, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 10, experience: 30, remainingStatPoints: 0, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 2 }, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -375,7 +375,6 @@ export function createDefaultState() {
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
-        "weapon": SCARRED_AKASHAR,
         "stats": [20, 20, 20, 0, 14, 24],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
@@ -385,7 +384,6 @@ export function createDefaultState() {
         skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
-        weapon: GOLDEN_SPEAR_CHAIN,
         subWeapon: KARBIN_SPEAR,
         wings: AURORA_WAVE_CLOAK,
         helmet: SHADOW_THUNDER_RING,
@@ -4547,6 +4545,123 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "«데블 다이스»의 진짜 행방 추적."
+          }
+        ]
+      },
+      {
+        "id": "special-committee-gnisila-contract",
+        "category": "special-committee",
+        "chapter": "긴급여담",
+        "session": "그니실라의 계약",
+        "participants": [],
+        "cast": [
+          "그니실라 (다중인격)",
+          "메제펠리스 (육갑의 악마)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 서재 (육갑의 악마 메제펠리스의 억류된 사공간)"
+          },
+          {
+            "type": "narration",
+            "text": "시간대: 심야 ~ 1월 14일의 새벽녘으로 추정됨."
+          },
+          {
+            "type": "heading",
+            "text": "1. 사공간에서의 조우와 계약 제안"
+          },
+          {
+            "type": "narration",
+            "text": "기록될 여지가 없는 자신만의 사공간인 ‘서재’로 그니실라를 들인 육갑의 악마 메제펠리스는, 그니실라 안에 또 다른 인격이 공존한다는 사실을 흥미롭게 바라보며 본격적인 계약을 제안했다."
+          },
+          {
+            "type": "narration",
+            "text": "부활의 선택: 메제펠리스가 ‘새로운 육으로서의 부활’과 ‘라그니스로서의 부활’ 중 무엇을 원하느냐고 묻자, 그는 둘 다 해달라며 투정을 부렸으나 그니실라(🔹)는 “당연히 라그니스로서의 부활이다.”라고 못 박았다."
+          },
+          {
+            "type": "narration",
+            "text": "완전 현현의 의식: 메제펠리스는 지하의 피니티 프리오를 찾아가 ‘아지랑이 저주 때문에 푸른 심장을 바치고 결계를 해제할 혈명검이 필요하다’고 속인 뒤, 혈명검으로 저주받은 아이의 심장을 꺼내 푸른 심장과 함께 포식하면 완전 현현에 성공할 것이라는 잔혹한 절차를 일러주었다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 계약의 대가와 ‘신세계’의 이상"
+          },
+          {
+            "type": "narration",
+            "text": "메제펠리스가 요구한 계약의 대가는 단 하나, 여신제업으로 인해 서재에 갇힌 신세를 벗어나는 ‘자유’였다. 그니실라가 화신으로 강림한 뒤 첫마디로 “메제펠리스는 자유를 찾으라”라고 선언하기만 하면 되는 간단한 조건이었다."
+          },
+          {
+            "type": "narration",
+            "text": "그니실라가 꿈꾸는 세상: 계약을 앞둔 그니실라는 “간악한 신들도, 죄악을 범하는 귀인들도 모두 사라진 채 모두가 그저 인간으로서 살아가는 세상”을 만들겠다고 선언했다."
+          },
+          {
+            "type": "narration",
+            "text": "계약 성립: [화신 완전 강림 현현 계약] 투표(계약 1 / 필완 0)가 가결되며 두 존재는 손을 맞잡았다. 그니실라는 그 세계에서 메제펠리스 역시 평범한 인간이 되겠지만 영원히 자유로울 것이라 약조했다."
+          },
+          {
+            "type": "narration",
+            "text": "마지막 보험: 그니실라는 “내가 만일 뜻을 이루지 못하고 죽는다면, 결국 내가 틀렸음을 인정한 것이니 그 귀인들을 용서하라”는 기묘한 보험을 남기며 거래를 마무리했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 완전 현현을 위한 세 가지 조건"
+          },
+          {
+            "type": "narration",
+            "text": "거래를 마친 그니실라는 계획을 실행하기 위해 메제펠리스에게 세 가지 조건의 마련을 부탁했다."
+          },
+          {
+            "type": "narration",
+            "text": "나만이 해야 할 증거가 있어야 할 것"
+          },
+          {
+            "type": "narration",
+            "text": "신뢰를 쌓을 것"
+          },
+          {
+            "type": "narration",
+            "text": "필립스를 정신적으로 몰아붙일 환경이 조성될 것 (특히 1번과 3번을 강조)"
+          },
+          {
+            "type": "narration",
+            "text": "메제펠리스는 이를 수락하며, 모험 도중 원하는 스킬이 있다면 언제든 전수해 주겠다고 호응했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. [후일담] 완전 현현 직후의 공허와 엇갈린 자유"
+          },
+          {
+            "type": "narration",
+            "text": "이후 여신력 1월 17일, 마침내 완전 현현이 성사되었으나 그니실라의 반응은 의외로 싸늘했다."
+          },
+          {
+            "type": "narration",
+            "text": "공허한 힘: 메제펠리스는 성공을 자축했으나, 그니실라는 “분명 완전현현을 했으나, 아무것도 느껴지지 않군. 원래 신이 되었단 느낌은 이런 건가?”라며 묘한 위화감과 공허함을 드러냈다. 힘 자체는 분명히 얻었기에 몸 안의 파편을 꺼내 현현시킬 준비를 하려 했다."
+          },
+          {
+            "type": "narration",
+            "text": "남겨진 악마: 그니실라가 자유가 된 기분을 묻자, 메제펠리스는 나쁘지 않다며 좋은 분을 소개해 주겠다고 가볍게 답한 뒤—정작 자유를 얻었음에도 떠나지 않고 이 서재에 계속 남아 있겠다는 말을 남기고 “그럼 안녕~”이라는 인사와 함께 대화를 매듭지었다."
+          },
+          {
+            "type": "heading",
+            "text": "긴급여담 정산 요약"
+          },
+          {
+            "type": "narration",
+            "text": "계약 명칭: 화신 완전 강림 현현 계약 (성립 완료)"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라의 목표: 라그니스로서의 완전 현현 (피니티 프리오, 혈명검, 푸른 심장 및 아이의 심장 포식) → 귀인과 신이 사라진 인간들의 세상 구축"
+          },
+          {
+            "type": "narration",
+            "text": "메제펠리스의 대가: 그니실라 강림 직후 첫마디를 통한 자유 획득 (단, 자유를 얻은 뒤에도 서재에 잔류하기로 함)"
+          },
+          {
+            "type": "narration",
+            "text": "특이사항: 그니실라의 유언성 보험(“실패하고 죽는다면 귀인들을 용서하라”) / 완전 현현 직후 느낀 알 수 없는 공허감"
           }
         ]
       },
