@@ -16,7 +16,9 @@ function renderLine(line) {
       : line.speaker === 'clockmaker' ? ' speaker-clockmaker'
       : line.speaker === 'joker' ? ' speaker-joker' : '';
     const speakerColor = line.speaker === 'clovis' ? '#f5a4cf'
-      : line.speaker === 'doran' ? '#91d6ff' : '';
+      : line.speaker === 'doran' ? '#91d6ff'
+      : line.speaker === 'fragment-god' ? '#83baff'
+      : line.speaker === 'finale' ? '#b5b5bf' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
     return `<blockquote class="log-line dialogue${speaker}"${colorStyle}>${body}</blockquote>`;
   }

@@ -260,6 +260,7 @@ const SPORE_MYCELIUM = {"id":"spore-mycelium","name":"포자 균사체","prefix"
 const SHADOWLESS_TAIL_HAT = {"id":"shadowless-tail-hat","name":"무영 꽁지 삿갓","prefix":"초","grade":"희귀","slot":"투구","source":"나가숲의 세 영수", desc: "무영학의 꽁지깃이 달린 삿갓으로, 바람이 불면 깃이 희미해진다. 민첩 +3 / 지능 +2.", statBonuses: { 민첩: 3, 지능: 2 } };
 const SPIRIT_ESSENCE_CRYSTAL = {"id":"spirit-essence-crystal","name":"정기 결정","prefix":"","grade":"희귀","slot":"재료","desc":"영수의 정기가 응축된 작은 결정.","source":"나가숲의 세 영수"};
 
+const BARDBOLR_MASK = { id: 'bardbolr-mask', name: '🥥바드볼르의 가면', grade: '전설', slot: '투구', desc: '착용 조건: 길잡이. HP +8 / 민첩 +11. 길을 잡을 때 D값을 ±1씩 조정할 수 있다. 11인의 공천명 중 1인(Yellow)과 혼의 대화가 가능하다.', statBonuses: { 체력: 8, 민첩: 11 } };
 const BURNT_HEART = { id: 'burnt-heart', name: '타버린 심장', slot: '재료', desc: '불에 타 검게 남은 심장.' };
 
 const ABYSS_STAR_RING = { id: 'abyss-star-ring', name: '나락의 별무리 반지', prefix: '준', grade: '서사', slot: '장신구', desc: '장착 시 마력 +4 / 행운 +2.', statBonuses: { 마력: 4, 행운: 2 }, source: '나락의 궤짝 개봉 (행운 14)' };
@@ -290,7 +291,7 @@ const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot:
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 4, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, GOLDEN_CROW_DIE, OFFICIAL_PASS, 
+  imis: { level: 13, experience: 120, remainingStatPoints: 4, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -298,8 +299,8 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 18, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, RENJAN_BOX, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, { ...PURPLE_MANA_STONE, quantity: 2 }, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, PURPLE_MANA_STONE, BARDBOLR_MASK, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -683,6 +684,7 @@ export function createDefaultState() {
       MAGPIE_WIRE,
       ARCANA_DECK,
       GOLDEN_SPEAR_CHAIN,
+      BARDBOLR_MASK,
       DRAGON_WISH_ORB,
       WORN_STAFF,
       KNUCKLE,
@@ -5344,6 +5346,274 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "특이사항: 그니실라의 유언성 보험(“실패하고 죽는다면 귀인들을 용서하라”) / 완전 현현 직후 느낀 알 수 없는 공허감"
+          }
+        ]
+      },
+      {
+        "id": "special-committee-god-of-fragments",
+        "category": "special-committee",
+        "chapter": "화신 부활 특위",
+        "session": "파편들의 신",
+        "date": "여신력 1788년 1월 20일 밤",
+        "participants": [],
+        "cast": [
+          "종막",
+          "파편들의 신 (그니실라)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 비존재— 그니실라가 추방된 공간 (세간과 연결된 유일한 장소)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 귀인 자격 박탈과 비존재의 공간"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"어서 오세요…… 아지랑이군? 하하.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\".... 추방된…… 공간인가.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"방금 전부터, 당신은 귀인(貴人)의 자격을 박탈당하셨습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그렇겠지. 이미 내게서 파편은 떨어져 나갔으니. 분명 어딘가로 사라졌겠지. 내가 찾을 수도 없는 곳으로.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"이 차원은…… 불태우기에는 너무나도 안락하군. 마치 태어나기 이전의 상태를 느끼는 것 같아…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"뭐 하는 곳이지? 여긴.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"그저…… 세간과 연결된 유일한 장소지요. 안 그렇습니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그런가?\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 삼천세계의 무(無), 그리고 평범한 세상"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"저는 당신이 필요합니다. 저는 악마도, 인간도, 신도 아니지만…… 그저, 한 야망이 있습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"무엇이지?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"자, 피차 서로를 믿을 수밖에 없는 상황이니…… 저도 말씀드리지요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그러게나.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"이 삼천세계를 무(無)로 돌리는 것입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……무로?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……대답이 없군. 난 용건은 간단하다. 베아트리체의 안전과 짐이 귀인으로서 부활하는 것\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"간단하군요…… 하하하. 그 육체를 손에 넣었으니, 뭐 원하시는 거라도 있을까요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"간단하지. ……너는 분명 삼천세계를 무로 돌리고 싶다고 했던가? 나는, 이 이상 여신도, 신도, 귀인도 없는, 모두가 평범한 세상이 보고 싶군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"하하, 바로 그것입니다. 그거야말로 제가 원하는 세계입니다, 그니실라 경.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"계약은?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"계약이라뇨…… 그런 건 그저 믿음으로서 작용하는 것이지요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……그런가, 믿음, 인가. ……좋다. 믿도록 하지.\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 칠죄종의 구상과 남은 번대"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"좋소이다. 그니실라여…… 이제 무엇을 하고 싶소이까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……단지, 귀인들에게 시간을 주고 싶군. 서로 협력할 시간을. 각 구역에 칠죄종의 악마들을 놔두어 차례차례 협력하여 타파하게 하고,\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"아주 좋군요…… 아주 좋아요. 그 자리에 어울리시는 제목입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"필연적으로... 귀인들, 그리고 베아트리체…… 그들이 보는 앞에서 세상을 무로 돌리고 다시금 창조할 것이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"4번대, 5번대, 8번대의 악귀는 처치되었으니 나머지 번대에 악귀를 만들죠. 3번대에는 침식룡이 이미 있으니 말입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그래, 칠죄종들. 1, 2, 7번대가 남는군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"모든 것을 원하는 탐욕과 탐식, 자신을 퍼트리고자 하는 색욕과 질투, 모든 것을 자신의 밑이라고 믿는 오만과 나태, 그리고 자신의 칠죄에 분노하여 반발할 분노까지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"세상은 나란 존재의 등장으로 이제 혼란에 빠질 것이다. 그런 세상에서 지배자들은 있어야겠지.\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 세 악마의 탄생 — 에레티치, 코벳굴라, 엠프리오.."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"아지랑이 신교의 철저한 신도이자 전도자, 지휘자, 교단의 교주이며 2번대의 악귀이자 색욕과 질투를 상징하는 에레티치. 그에게는 금쇄창을 쥐어 줄 것이다. 그 반짝이는 금빛의 창으로서 이단을 꿰뚫어 죽이리. 그 최후는 결국 처참하리.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"호오…… 대단하십니다…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"7번대의 악귀이자 세상 모든 보물을 탐하는 자이며, 그 탐함이 신조차 탐하는 자이자 탐식과 탐욕을 상징하는 코벳굴라. 그에게는 덧없이 탐욕스러운 심장을 줄 것이다. 그 심장으로 모든 것을 탐하리. 그 최후는 결국 처참하리.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"마지막 1번대의 악귀는, 그래. 모든 것을 자신의 밑에 두고 모든 것을 자신의 것으로 두고 싶으며 스스로 움직이길 싫어하는 자. 엠프리오... 그녀에게는 막강하며 모두를 무릎 꿇힐 혈명검을 쥐어 주리라. 그 최후는 결국 처참하.....…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"너무나 아름답군요…… 너무나…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"이로써 지옥, 연옥, 천국을 상징하는 세 마리의 악마들이 탄생했다. 에레티치, 코벳-굴라, 엠프리오. 이들은 귀인들에게 크나큰 시련과 혼돈의 시대를 남길 것이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\", 금쇄창을 쥔 에레티치…… 그리고 ..... 삭흔검을 쥔 엠프리오는 그대가 집어삼켰던 아이의 껍데기로 만드는 게 어떨까요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\".... 좋다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"코벳 굴라는…… 그 얼간이의 아내였던 메피스타의 껍데기로 만들죠!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"...좋다.\""
+          },
+          {
+            "type": "heading",
+            "text": "5. 귀인들에게 내려진 시련"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그…… 그 아이들을 삼천에 불러들여라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"알겠습니다. 잘 꿰매어 해당하는 번대로 보내, 번대를 쑥대밭으로 만들어 드리죠! 그들은 그대를 아버지로 따를 것입니다! 하하하.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그래. 소식은 내가 실시간으로 들을 수 있도록 해 주게.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"저희 일차적인 목표는…… 귀인들의 완전 소멸. 어떨까요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"....그래 이힘이였어... 조커에겐 버림받았으나... 새로운 악마를 찾아도다...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\" 천국, 지옥, 연옥, 그리고 종막. \""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\" 허... 퍽, 재밌게 되겠군. \""
           }
         ]
       },
