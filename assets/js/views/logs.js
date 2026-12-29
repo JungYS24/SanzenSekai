@@ -15,7 +15,10 @@ function renderLine(line) {
     const speaker = line.speaker === 'yaldabaoth' ? ' speaker-yaldabaoth'
       : line.speaker === 'clockmaker' ? ' speaker-clockmaker'
       : line.speaker === 'joker' ? ' speaker-joker' : '';
-    return `<blockquote class="log-line dialogue${speaker}">${body}</blockquote>`;
+    const speakerColor = line.speaker === 'clovis' ? '#f5a4cf'
+      : line.speaker === 'doran' ? '#91d6ff' : '';
+    const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
+    return `<blockquote class="log-line dialogue${speaker}"${colorStyle}>${body}</blockquote>`;
   }
   if (line.type === 'narration') return `<p class="log-paragraph">${body}</p>`;
   if (line.type === 'closing') return `<p class="log-closing">${body}</p>`;
