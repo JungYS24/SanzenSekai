@@ -291,16 +291,16 @@ const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot:
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 4, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 10, experience: 25, remainingStatPoints: 18, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, PURPLE_MANA_STONE, BARDBOLR_MASK, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
-  raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, PURPLE_MANA_STONE, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, BARDBOLR_MASK, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -373,7 +373,7 @@ export function createDefaultState() {
         subWeapon: GOLDEN_HEALING_CUP,
         legs: INCENSE_GREAVES,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조\n혈속성 공예 스킬\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복하는 데 활용한다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "stats": [20, 20, 20, 0, 14, 24],
@@ -426,7 +426,7 @@ export function createDefaultState() {
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "천왕과 검신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
-        "stats": [38, 5, 16, 0, 3, 20],
+        "stats": [38, 9, 16, 0, 3, 32],
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
@@ -438,7 +438,7 @@ export function createDefaultState() {
         "skills": "🌪더 아트 오브 템페스트\n풍속성 중급마호\n거대한 바람을 이끌어내어 적 전진을 초토화 시킨다. 반동으로 다음 턴에 공격할 수 없다.\n\n풍검류 4형 · 참풍발도 (改)\n대상 1기에게 참격형 검격을 두 번 연속으로 날린다. 월계속성 가중치 1.3배.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n백우풍\n풍속성 도술 · 습득 판정: 지능 8 / 마력 3\n영기가 깃든 흰 깃털을 바람에 실어 전방에 흩뿌린다. 깃털이 휘날리는 동안 범위 안 적의 시야를 교란한다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
-        "stats": [29, 30, 9, 20, 5, 10]
+        "stats": [29, 34, 9, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         purpose: "찬란한 그믐달을 다시 보는 것",
@@ -533,7 +533,7 @@ export function createDefaultState() {
         accessories: [REINDEER_BOOTS, TIGER_SASH],
         purpose: "상왕님의 명에 따라, 귀인을 돕고 삼천을 구하는 것",
         armor: PLATINUM_ARMOR,
-        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.\n\n백익의 인도\n중급 천상 지원 · MP 8\n등불의 빛으로 아군 1명에게 걸린 실명 또는 공포 중 하나를 해제하고 HP 4를 회복시킨다.",
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.\n\n백익의 인도\n중급 천상 지원 · MP 8\n등불의 빛으로 아군 1명에게 걸린 실명 또는 공포 중 하나를 해제하고 HP 4를 회복시킨다.\n\n자애의 바람\n상급 목·풍속성 · MP 10\n여신의 따뜻한 자애를 불러와 일행 전원의 체력을 일정량 회복한다. 3턴 동안 일행이 받는 회복량을 높이고 치유 감소에 대한 저항을 부여한다.",
         "blessings": "천왕 신탁 / 투신 신탁",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 27, 0, 14, 13]
