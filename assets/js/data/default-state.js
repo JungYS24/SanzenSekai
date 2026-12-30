@@ -79,6 +79,7 @@ const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬�
 const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
 
 const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구", desc: "전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제한다. 마력 +4 / 지능 +3.", statBonuses: { 마력: 4, 지능: 3 } };
+const MUNOE_DAGGER = { id: 'munoe-dagger', name: '무뇌단검', prefix: '초', grade: '서사', slot: '보조무기', desc: '공격력 +6.', statBonuses: { 공격력: 6 } };
 const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기", desc: "턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 공격력 +4.", statBonuses: { 공격력: 4 } };
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷", desc: "물리 또는 죽음 속성 피해를 타격당 2 줄인다. 두 속성이 겹쳐도 한 번만 경감한다. HP +7.", statBonuses: { 체력: 7 } };
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기", desc: "망령·영체·침식 파편 상대 피해 +4. 공격력 +4.", statBonuses: { 공격력: 4 } };
@@ -303,8 +304,8 @@ const FIRST_PLAYER_REWARDS = {
   aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, PURPLE_MANA_STONE, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -416,14 +417,14 @@ export function createDefaultState() {
         helmet: SHADOWLESS_TAIL_HAT,
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
-        subWeapon: BLUE_RELIQUARY_DAGGER,
+        subWeapon: MUNOE_DAGGER,
         "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
-        "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
-        "accessories": [FIRE_HEART, FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
+        "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
         "stats": [11, 17, 24, null, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
+        traits: '동결뿌리 심핵을 자신의 심부에 이식했다.',
         accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
@@ -678,6 +679,7 @@ export function createDefaultState() {
       DULL_ABYSS_SHARD,
       BONE_SEAL,
       BLUE_RELIQUARY_DAGGER,
+      MUNOE_DAGGER,
       SILVER_TALON_PENDANT,
       SILVER_TALON_GAUNTLETS,
       KARBIN_SWORD,
