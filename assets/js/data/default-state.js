@@ -272,6 +272,7 @@ const KATANA_SAKURAI = { id: 'katana-sakurai', name: '카타나 사쿠라이', g
 
 const THORNBUSH_CLASSIC = { id: 'thornbush-classic', name: '가시덤불 클래식', grade: '서사', slot: '갑옷', desc: 'HP +13. 물리 공격을 받으면 공격자에게 가시 피해와 치유량 3% 감소를 부여한다. [태그: 녹진해지기]', statBonuses: { 체력: 13 } };
 
+const RESONANCE_EQUIPMENT_BOX = { id: 'resonance-equipment-box', name: '준전설급 장비박스', prefix: '준', grade: '전설', slot: '상자', desc: '공명을 깨우치고 특훈을 완료한 보상으로 받은 장비 상자.' };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -297,13 +298,13 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [RENJAN_BOX, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 300, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [RENJAN_BOX, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 50, items: [RENJAN_BOX, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
@@ -376,6 +377,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        resonanceAwakened: true,
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: THORNBUSH_CLASSIC,
         subWeapon: GOLDEN_HEALING_CUP,
@@ -451,7 +453,6 @@ export function createDefaultState() {
         "stats": [29, 34, 9, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
-        resonanceAwakened: true,
         purpose: "찬란한 그믐달을 다시 보는 것",
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
@@ -704,6 +705,7 @@ export function createDefaultState() {
       GOLDEN_SPEAR_CHAIN,
       BARDBOLR_MASK,
       KURURU_DICE,
+      RESONANCE_EQUIPMENT_BOX,
       DRAGON_WISH_ORB,
       WORN_STAFF,
       KNUCKLE,
