@@ -300,24 +300,24 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 300, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 724, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 50, items: [RENJAN_BOX, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 400, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 8, items: [RENJAN_BOX, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 308, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
 const FIRST_PLAYER_TITLES = {
   "aslan": "류를 깨우친 사내",
-  "jubin": "도넛을 문 사내",
+  "jubin": "마허라 8번대 8석",
   "yaldabaoth": "핏빛 남작",
-  "imis": "콧수염 남작",
+  "imis": "나가 2번대 4석",
   "lapis-aquila": "금갑의 용기사",
   "phillips-prio": "불타버린 시체",
   "clovis": "꽃향기의 여인",
@@ -383,7 +383,7 @@ export function createDefaultState() {
         subWeapon: GOLDEN_HEALING_CUP,
         legs: INCENSE_GREAVES,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.",
+        "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "stats": [20, 20, 20, 0, 14, 24],
@@ -419,6 +419,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        resonanceAwakened: true,
         helmet: SHADOWLESS_TAIL_HAT,
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
@@ -442,12 +443,13 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        resonanceAwakened: true,
         subWeapon: DRAGON_WISH_ORB,
         purpose: "거대한 은행을 설립하고 막대한 부를 쌓는 것",
         helmet: SHADOW_THUNDER_RING,
         accessories: [ABYSS_STAR_RING, MAGPIE_OATH_RING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
-        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.",
+        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
         "stats": [29, 34, 9, 20, 5, 10]
@@ -496,6 +498,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        resonanceAwakened: true,
         helmet: SHADOW_THUNDER_RING,
         traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
         avatar: 'assets/img/characters/portraits/jubin-renew.webp',
@@ -505,7 +508,7 @@ export function createDefaultState() {
         "blessings": "개척왕과 환신의 지정 가호",
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, HERO_SHOULDER, SILVER_TALON_PENDANT],
-        familiar: BABY_LOTUS_FLOWER,
+        familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.\n\n드림 포자\n중급 꿈 주술 · 주력 7\n꿈의 포자를 흩뿌려 시야 내 적 1기를 몽롱하게 만든다. 판정에 성공하면 대상의 다음 명중 판정에 −2를 부여한다. 이미 잠든 대상에게 사용하면 잠을 깨우지 않고 꿈에서 단서 하나를 엿볼 수 있다.",
         "stats": [20, 23, 17, 4, 18, 0],
         "purpose": "즐기기 위해서."
@@ -577,6 +580,7 @@ export function createDefaultState() {
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
+        resonanceAwakened: true,
         purpose: "명왕님의 명을 따라 삼천의 종막을 걷는 것",
         blessings: "개척왕의 가호",
         skills: '얼다바람 (改)\n중급 빙속마호 · MP 10\n얼음 결정이 섞인 찬바람을 넓은 부채꼴로 일으켜 범위 안의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 자기 턴이 끝날 때까지 이동·회피 관련 민첩 판정에 −3을 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (改)\n패시브 · 빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적이 자신을 공격하면 빙결·동상 여부와 관계없이 피해 처리 직후 마력 굴림으로 카운터를 판정할 수 있다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
@@ -584,7 +588,8 @@ export function createDefaultState() {
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: ASHEN_SHROUD,
-        inventory: [KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        shillings: 300,
+        inventory: [...[RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
