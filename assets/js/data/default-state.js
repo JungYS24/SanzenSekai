@@ -288,14 +288,19 @@ const GOLDEN_HEALING_CUP = { id: 'golden-healing-cup', name: '황금잔', grade:
 
 const PANACEA = { id: 'panacea', name: '만상통치약', grade: '서사', slot: '물약', desc: '턴에 관계없이 복용해 자신에게 걸린 상태이상 하나를 완전히 해제한다. 단, 상태이상을 건 자가 나찰수를 박은 경우에는 해제할 수 없다.' };
 
+const SARONITE = { id: 'saronite', name: '사로나이트', prefix: '준', grade: '서사', slot: '강화재료', desc: '나락 지하채굴장에서 채굴되는 기분 나쁜 기운을 품은 광석이다.' };
+const MINER_PICK_HEAD = { id: 'troll-miner-pick-head', name: '트롤 광부의 닳은 곡괭이날', grade: '일반', slot: '재료', desc: '사로나이트 광맥을 캐다가 무뎌진 곡괭이날. 금속 장비의 보강재로 쓰인다.' };
+const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의 녹슨 쇠고리', grade: '일반', slot: '재료', desc: '채굴장 바닥에서 수습한 쇠고리. 금속 부품을 수리할 때 쓰인다.' };
+const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
+
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE, MINER_PICK_HEAD, { ...SARONITE, quantity: 2 }] },
   imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE] },
+  aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
@@ -382,7 +387,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
         purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
-        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.',
+        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         subWeapon: KARBIN_SPEAR,
@@ -444,7 +449,7 @@ export function createDefaultState() {
         purpose: "찬란한 그믐달을 다시 보는 것",
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
-        inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...ARCANA_DECK, quantity: 1 }],
+        inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...ARCANA_DECK, quantity: 1 }, { ...MINER_GOGGLES_LENS, quantity: 1 }, { ...SARONITE, quantity: 2 }],
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         symbol: '🌌',
@@ -523,8 +528,8 @@ export function createDefaultState() {
         "legacy": [
           {
             "kind": "스킬",
-            "name": "기백 : 괴이 존속",
-            "description": "전투 중 상대 턴에 사용 가능: 상대의 정신을 괴이히 뒤틀거나 신체 일부를 괴이히 뒤틀리도록 합니다.\n[전투당 최대 4~6회 사용 가능]\n[기절한 네임드를 대상으로 발동 가능한 기백]\n\n“기백 — 괴이의 존속이 되어라 [ ラスガル ]” D2\n1 — 해당 네임드의 가육 가혼을 휘하 권속에 둡니다.\n2 — 해당 네임드는 본주의 사역마 권속이 됨과 동시에 완전 충성을 맹약합니다."
+            "name": "기백 : 괴이존속 (改)",
+            "description": "전투 중 상대 턴에 사용 가능: 상대의 정신을 괴이히 뒤틀거나 신체 일부를 괴이히 뒤틀리도록 합니다.\n[전투당 최대 4~6회 사용 가능]\n강화: 전투당 1회, 신체를 뒤트는 데 성공한 대상의 다음 공격 판정에 −2를 부여한다.\n[기절한 네임드를 대상으로 발동 가능한 기백]\n\n“기백 — 괴이의 존속이 되어라 [ ラスガル ]” D2\n1 — 해당 네임드의 가육 가혼을 휘하 권속에 둡니다.\n2 — 해당 네임드는 본주의 사역마 권속이 됨과 동시에 완전 충성을 맹약합니다."
           }
         ]
       }),
@@ -602,7 +607,10 @@ export function createDefaultState() {
       CHRISTMAS_STAR_BROOCH,
       HORO_SORCERY_NECKLACE,
       BABY_LOTUS_FLOWER,
-      { id: 'saronite', name: '사로나이트', prefix: '준', grade: '서사', slot: '강화재료', desc: '나락 지하채굴장에서 채굴되는 기분 나쁜 기운을 품은 광석이다.' },
+      SARONITE,
+      MINER_PICK_HEAD,
+      MINER_CHAIN_LINK,
+      MINER_GOGGLES_LENS,
       WHITE_FEATHER_WIND_MANUAL,
       ROTTED_PEARL_PENDANT,
       ICE_PETAL_BOOTS,
