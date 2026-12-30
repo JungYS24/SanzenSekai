@@ -219,7 +219,7 @@ export function renderSheets(q) {
               const total = base == null && bonus === 0 ? '—' : (base ?? 0) + bonus;
               return `
                 <div class="stat-box">
-                  <span class="stat-label">${escapeHtml(k)}</span>
+                  <span class="stat-label">${escapeHtml(c.resonanceAwakened && k === '마력' ? '렌(練)' : k)}</span>
                   <strong class="stat-value">${escapeHtml(total)}</strong>
                 </div>
               `;

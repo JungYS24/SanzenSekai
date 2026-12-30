@@ -86,6 +86,18 @@ export function formatCombatStats(c) {
   const currentMP = c.currentMP == null ? c.currentMP : c.currentMP + mpBonus;
   const maxMP = baseMP == null ? baseMP : baseMP + mpBonus;
   const mp = value(currentMP) + '/' + value(maxMP);
+  if (c.resonanceAwakened) {
+    const stats = ['공격력', '체력', '민첩'].map(key => {
+      const bonus = equipmentStatBonus(c, key);
+      const base = c.stats?.[key];
+      return base == null && bonus === 0 ? null : (base ?? 0) + bonus;
+    });
+    const maxKHP = stats.some(stat => stat == null)
+      ? null : Math.round(stats.reduce((sum, stat) => sum + stat, 0) / 3 * 100) / 100;
+    const khp = value(c.currentKHP ?? maxKHP) + '/' + value(maxKHP);
+    const ren = value(currentMP ?? maxMP) + '/' + value(maxMP);
+    return [c.symbol, 'KHP ' + khp + ' R:' + ren].filter(Boolean).join(' ');
+  }
   const baseAttack = c.combatAttack ?? c.stats?.['공격력'];
   const attack = baseAttack == null ? baseAttack : baseAttack + equipmentStatBonus(c, '공격력');
   return [c.symbol, 'HP' + hp + ' · A' + value(attack) + ' · M' + mp].filter(Boolean).join(' ');
