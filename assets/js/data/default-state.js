@@ -121,7 +121,7 @@ const THUNDER_CORE = { id: 'charred-thunder-core', name: '그을린 우레의 �
 const RED_EROSION_ASH = { id: 'red-narrative-erosion-ash', name: '서사침식의 붉은 재', grade: '일반', slot: '재료·단서', desc: '텐파오니 토벌 뒤 수습한 붉은 서사침식의 재.' };
 const GOLDEN_ROD_SHARD = { id: 'charred-golden-rod-shard', name: '타다 남은 금쇄봉 파편', grade: '일반', slot: '재료', desc: '화산 전투 뒤 수습한 그을린 금쇄봉 조각.' };
 
-const GOLDEN_ROD = {"id":"tenpaoni-golden-rod","name":"금쇄봉","prefix":"초","grade":"희귀","slot":"주무기 또는 보조무기","desc":"오니가 휘두르던 금빛 봉. 공격력 +3.","statBonuses":{"공격력":3}};
+const GOLDEN_ROD = {"id":"tenpaoni-golden-rod","name":"오니 금쇄봉","prefix":"초","grade":"희귀","slot":"주무기 또는 보조무기","desc":"오니가 휘두르던 금빛 봉. 공격력 +3.","statBonuses":{"공격력":3}};
 const NASAL_STONE = {"id":"tenpaoni-nasal-stone","name":"비강석","prefix":"","grade":"일반","slot":"재료","desc":"텐파오니에게서 수습한 광물질 결정."};
 const ONI_LIGAMENT = {"id":"tenpaoni-ligament","name":"오니의 인대","prefix":"","grade":"일반","slot":"재료","desc":"탄성이 강해 장비 이음새 보강에 쓰이는 인대."};
 const ASHEN_PETAL_PLUME = {"id":"ashen-cherry-thunder-plume","name":"잿빛 벚꽃 벼락깃","prefix":"","grade":"희귀","slot":"재료","desc":"붉은 벼락의 잔류 전류가 깃든 잿빛 벚꽃잎."};
@@ -295,7 +295,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE, MINER_PICK_HEAD, { ...SARONITE, quantity: 2 }] },
+  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE, MINER_PICK_HEAD, { ...SARONITE, quantity: 2 }] },
   imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
@@ -387,10 +387,11 @@ export function createDefaultState() {
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
         purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
-        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.',
+        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n[전용술식]\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
-        subWeapon: KARBIN_SPEAR,
+        weapon: KARBIN_SPEAR,
+        subWeapon: GOLDEN_ROD,
         wings: AURORA_WAVE_CLOAK,
         helmet: SHADOW_THUNDER_RING,
         "accessories": [BLUE_FEATHER_EARRING, TIGER_SASH],
@@ -469,7 +470,7 @@ export function createDefaultState() {
         familiar: { name: '킹 아그라타', desc: '♟️KHP8/8' },
         accessories: [BONE_CLOAK, NIGHT_OWL_BADGE, VIOLET_AFTERGLOW_RING],
         armor: PLATINUM_ARMOR,
-        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류 (改)\n마력 6 이상을 원하는 만큼 소모해 대상 1기에게 불안정한 류를 투사한다. 적중 시 소모한 MP 3마다 즉발 피해에 +1을 더한다(최대 +5). 대상은 다음 2턴 동안 자기 턴 시작 시 잔류 파동으로 피해 2를 받는다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n공간 이동 범위가 넓어져, 이미 가본 곳뿐 아니라 미답사 지역의 좌표도 지정해 관문을 열 수 있다. 지능 굴림 10 이상의 판정이 필요하다.\n\n렌 지배 술식 - 마도형이학 조형가\n패시브\n마력의 미세한 떨림까지 감응하며, 이를 뜻대로 다스리는 지배력을 얻는다. 술식과 주문, 온갖 마법은 눈에 담는 것만으로 그 이치를 읽는다. 술식 역산과 해주, 마법의 연구 및 창조 판정에 가산점을 얻는다.",
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류 (改)\n마력 6 이상을 원하는 만큼 소모해 대상 1기에게 불안정한 류를 투사한다. 적중 시 소모한 MP 3마다 즉발 피해에 +1을 더한다(최대 +5). 대상은 다음 2턴 동안 자기 턴 시작 시 잔류 파동으로 피해 2를 받는다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n공간 이동 범위가 넓어져, 이미 가본 곳뿐 아니라 미답사 지역의 좌표도 지정해 관문을 열 수 있다. 지능 굴림 10 이상의 판정이 필요하다.\n\n렌 지배 술식 - 마도형이학 조형가\n[전용술식]\n패시브\n마력의 미세한 떨림까지 감응하며, 이를 뜻대로 다스리는 지배력을 얻는다. 술식과 주문, 온갖 마법은 눈에 담는 것만으로 그 이치를 읽는다. 술식 역산과 해주, 마법의 연구 및 창조 판정에 가산점을 얻는다.",
         "currentHP": 10,
         "blessings": "뇌왕신탁 / 기신 지정가호",
         "weapon": GOLDEN_APOCALYPSE,

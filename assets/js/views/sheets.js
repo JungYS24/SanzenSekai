@@ -114,7 +114,7 @@ const SKILL_ELEMENTS = [
   [/엑스트라 힐링/, '회복', '#81ce94']
 ];
 
-function skillCard({ name, description = '', grade, type }) {
+function skillCard({ name, description = '', grade, type, exclusive }) {
   const record = name + '\n' + description;
   const rank = grade || record.match(/(?:초급|하급|중급|상급|성급|왕급|제급|신급)/)?.[0];
   const elements = SKILL_ELEMENTS.filter(([pattern]) => pattern.test(record));
@@ -124,7 +124,7 @@ function skillCard({ name, description = '', grade, type }) {
   return `
     <article class="legacy-card skill-card" style="--skill-rank:${color};--skill-element:${primary?.[2] || '#a5a0af'}">
       <h4>${escapeHtml(name)}</h4>
-      ${labels.length ? `<div class="legacy-meta">${labels.map(label => `<span>${escapeHtml(label)}</span>`).join('')}</div>` : ''}
+      ${labels.length || exclusive ? `<div class="legacy-meta">${labels.map(label => `<span>${escapeHtml(label)}</span>`).join('')}${exclusive ? '<span style="color:#dcc4ff;border-color:#9069c7">[전용술식]</span>' : ''}</div>` : ''}
       ${description ? `<div class="record-text">${escapeHtml(description)}</div>` : ''}
     </article>`;
 }
@@ -134,7 +134,9 @@ function parseSkillRecords(value) {
     const lines = block.trim().split('\n');
     const requirement = lines[0].startsWith('[') && lines.length > 1 ? lines.shift() : '';
     const name = lines.shift();
-    return { name, description: [requirement, ...lines].filter(Boolean).join('\n') };
+    const exclusive = lines[0] === '[전용술식]';
+    if (exclusive) lines.shift();
+    return { name, exclusive, description: [requirement, ...lines].filter(Boolean).join('\n') };
   });
 }
 
