@@ -5628,6 +5628,174 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "special-committee-three-fragment-demons",
+        "category": "special-committee",
+        "chapter": "화신 부활 특위",
+        "session": "파편의 세 악마",
+        "date": "여신력 1788년 1월 22일",
+        "participants": [],
+        "cast": [
+          "파편들의 신 · 그니실라",
+          "첫번째 파편 · 에레티치",
+          "두번째 파편 · 코벳굴라 (✡️)",
+          "마지막 파편 · 엠프리오(소녀)",
+          "종막"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 파편들의 섬(3)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 첫 번째 파편, 에레티치의 강림"
+          },
+          {
+            "type": "narration",
+            "text": "일렁이는 아지랑이와 매캐한 유황 냄새 사이로, 굳게 닫혀 있던 첫 번째 봉인이 바스러지듯 깨어났다. 칠흑 같은 어둠을 빚어 놓은 듯한 흑마의 콧김이 사방의 공기를 서늘하게 짓누르는 가운데, 눈부시도록 찬란하고 서늘한 금갑(金甲)을 온몸에 두른 사내가 천천히 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "그의 굳건한 손아귀에는 이단을 꿰뚫고 모든 빛을 삼킬 듯 번뜩이는 금쇄창이 묵직하게 들려 있었다. 창끝에서 피어오르는 금빛 잔광이 어둠 속의 침향 연기를 날카롭게 가르는 순간, 비존재의 너머에서 모든 것을 굽어보던 파편들의 신의 낮고 장엄한 음성이 허공을 타고 그의 귓가로 흘러내렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"아아, 이곳이 삼천이란 말인가.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "finale",
+            "text": "\"파편들의 신께 예를 갖추시게, 첫번째 파편이여.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"진정 원하는 바를 이뤘습니다, 아버지. 내 이곳에 당도하여 반드시 그 뜻을 이루어 드리겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……그래. 반갑다, 나의 아이야.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"불멸하는 화염 속에서 깨어난 저에겐 더 이상 적수가 없나이다. 부디 이 몸을 당신의 뜻에 사용하여 주시지요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그래. 좋다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"후후후. 우리의 승리를 위하여.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"내면의 아지랑이가 불타오르는군요. 폭주하는 이 화염…….\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 두 번째 파편, 코벳굴라의 현현"
+          },
+          {
+            "type": "narration",
+            "text": "어둠과 유황 냄새를 뚫고 비로소 완전한 윤곽을 드러낸 여인의 눈동자에는, 모든 보물과 영광—심지어 창조주의 권능마저 집어삼키고야 말겠다는 듯 짙고도 시커먼 탐욕과 탐식의 열기가 번뜩이고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"✡️ ……후훗, 속으셨습니까?\""
+          },
+          {
+            "type": "narration",
+            "text": "일그러진 아지랑이 너머로, 차갑고도 나른하게 휘어진 여인의 입가가 천천히 열렸다. 그녀의 가슴 한복판에서 붉고 흉측하게, 그러면서도 거부할 수 없이 찬란하게 맥동하는 덧없이 탐욕스러운 심장이 허공의 빛과 어둠마저 게걸스럽게 빨아들이기 시작했다."
+          },
+          {
+            "type": "narration",
+            "text": "바로 제7번대의 악귀이자, 세상의 모든 것을—신조차 탐하는 두 번째 파편, 코벳굴라였다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 화염과 탐욕의 신경전, 그리고 신의 일갈"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"✡️ ...에레티치... 그 경솔함을 자제하도록 해요.. 제가 당신보다 늦게 태어나다니.... 참... 기구하네요...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"하아, 화염 속에서 다시 태어난 나에게 경솔함이라니. 그런 모독은 지나치군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"✡️ 글쎄요? 청염이라면 제가 더 잘 다룰 거 같은걸요?... 당신이야말로 그 금쇄창을 제하면 껍데기일 뿐 아닌가요? 악의 기사.. 에레티치 경?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"그 입을 닫으시오 코벳굴라. 난 화염의 의지로 굳건하게 자리 잡은 완전체니.\""
+          },
+          {
+            "type": "narration",
+            "text": "그 순간, 두 파편 사이에서 튀어 오르던 살벌한 청염과 금빛 스파크를 단숨에 짓누르듯, 창조주의 압도적인 음성이 파편들의 섬 전체를 무겁게 울렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그만하거라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그 이상 싸우는 것은 의미 없으니.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"✡️ .....진정한 화염의 주인이시여...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\".........\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 세 번째 파편의 탄생과 장엄한 부름"
+          },
+          {
+            "type": "narration",
+            "text": "저주 속에서 태어나 단 한 번도 세상의 빛을 보지 못한 채, 사무치도록 차가운 고통 속에서 그저 작게 벌벌 떨기만 했던 아이. 한때는 맑고 순수한 천사와도 같았던 그 여린 껍데기 위로, 이제는 지독한 쇠 냄새와 핏빛 어둠이 기어오르며 서늘하고도 완벽한 악마의 윤곽을 빚어 내고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "기다랗게 드리워진 그림자 속에서, 삭혼검을 쥔 가녀린 손끝이 미세하게 떨리다 이내 차갑게 굳어졌다. 마지막 파편—엠프리오. 잔혹한 천사의 태제."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "emprio",
+            "text": "\" ....... \""
+          },
+          {
+            "type": "narration",
+            "text": "이로써 지옥, 연옥, 천국을 상징하는 세 개의 파편이 모두 현실의 무대 위에 도열했고, 비존재의 너머에서 모든 것을 굽어보던 아비의 낮고 장엄한 부름이 어둠을 갈랐다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……나의......아이들아.....\""
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-clockmakers-nightmare",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
