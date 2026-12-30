@@ -262,6 +262,7 @@ const SPORE_MYCELIUM = {"id":"spore-mycelium","name":"포자 균사체","prefix"
 const SHADOWLESS_TAIL_HAT = {"id":"shadowless-tail-hat","name":"무영 꽁지 삿갓","prefix":"초","grade":"희귀","slot":"투구","source":"나가숲의 세 영수", desc: "무영학의 꽁지깃이 달린 삿갓으로, 바람이 불면 깃이 희미해진다. 민첩 +3 / 지능 +2.", statBonuses: { 민첩: 3, 지능: 2 } };
 const SPIRIT_ESSENCE_CRYSTAL = {"id":"spirit-essence-crystal","name":"정기 결정","prefix":"","grade":"희귀","slot":"재료","desc":"영수의 정기가 응축된 작은 결정.","source":"나가숲의 세 영수"};
 
+const KURURU_DICE = { id: 'kururu-dice', name: '쿠르르 다이스', grade: '신화', slot: '특수', desc: '환력을 먹어치우는 연백옥색 주사위. 다이스가 보랏빛이 될 때마다 환신에게 소원을 빌 수 있으며, 그 소원은 반드시 이루어진다.' };
 const BARDBOLR_MASK = { id: 'bardbolr-mask', name: '🥥바드볼르의 가면', grade: '전설', slot: '투구', desc: '착용 조건: 길잡이. HP +8 / 민첩 +11. 길을 잡을 때 D값을 ±1씩 조정할 수 있다. 11인의 공천명 중 1인(Yellow)과 혼의 대화가 가능하다.', statBonuses: { 체력: 8, 민첩: 11 } };
 const BURNT_HEART = { id: 'burnt-heart', name: '타버린 심장', slot: '재료', desc: '불에 타 검게 남은 심장.' };
 
@@ -303,10 +304,10 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 92, items: [MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 50, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 8, items: [CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -422,7 +423,7 @@ export function createDefaultState() {
         "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
-        "stats": [11, 17, 24, null, 10, 17]
+        "stats": [11, 17, 24, 4, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         traits: '동결뿌리 심핵을 자신의 심부에 이식했다.',
@@ -579,7 +580,7 @@ export function createDefaultState() {
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: ASHEN_SHROUD,
-        inventory: [CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
+        inventory: [KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })),
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -699,6 +700,7 @@ export function createDefaultState() {
       ARCANA_DECK,
       GOLDEN_SPEAR_CHAIN,
       BARDBOLR_MASK,
+      KURURU_DICE,
       DRAGON_WISH_ORB,
       WORN_STAFF,
       KNUCKLE,
@@ -3090,6 +3092,288 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "dreaming-one-ii",
+        "category": "extra-dimensional",
+        "session": "꿈꾸는 자 II",
+        "participants": [
+          "라피스 아퀼라",
+          "아스란",
+          "이미스"
+        ],
+        "cast": [
+          "쿠링 쿠르르",
+          "서리발 자칼 두 마리"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소 — 오로라가 흩날리는 설산 중턱 → 오로라가 번지는 설산 정상."
+          },
+          {
+            "type": "heading",
+            "text": "1. 오로라가 흩날리는 설산"
+          },
+          {
+            "type": "narration",
+            "text": "찬란한 오로라가 흩날리는 설산 중턱에서 라피스 아퀼라와 아스란이 눈을 떴다. 두 사람은 오로라가 빛나는 설산 위쪽으로 올라 상부의 작은 설원 공터에 이르렀다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 다이얼의 응답과 서리발 자칼 습격"
+          },
+          {
+            "type": "narration",
+            "text": "손끝의 다이얼이 맑은 파동으로 응답하는 찰나, 설산 중턱에서 얼음 결정을 털 끝에 매단 서리발 자칼 두 마리가 내려왔다."
+          },
+          {
+            "type": "combat",
+            "text": "라피스가 창을 휘둘러 서리발 자칼 A(피의 늑대)의 목덜미를 꿰뚫었다. 때마침 나타난 이미스도 발도로 마무리를 도왔다. 겁에 질린 자칼 B는 눈안개 속으로 달아났다."
+          },
+          {
+            "type": "narration",
+            "text": "라피스의 창술과 피 냄새를 감지한 마환수들은 경계를 조금 풀고 푸른 눈으로 일행과 다이얼을 응시했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 꿈결 오로라와 쿠링 쿠르르의 격노"
+          },
+          {
+            "type": "narration",
+            "text": "정상 부근에 이르자 꿈결의 오로라가 사방으로 번지며 신격 쿠링 쿠르르의 거대한 흉상이 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "붉은 섬광에 휩싸인 쿠링 쿠르르는 마환수가 금지된 영약이며 검신의 아이를 살해하는 일도 불허한다고 호통쳤다. 힘을 합쳐도 모자랄 때 귀인들이 서로의 이익을 좇아 칼을 겨누고, 지금도 왕을 자처하는 두 귀인이 칼을 맞대고 있다고 질타했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 아퀼라의 서약과 마지막 진언"
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 독수리의 의지를 타고난 호인으로서 답하자 쿠링 쿠르르는 격노를 거두었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "“사람은 속일지라도 신을 속일 순 없을지어다.”"
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 금지된 영약인 마환수에 손대지 말라고 거듭 당부했다. 쿠링 쿠르르는 라피스에게 중차대한 도움이 필요할 때 손을 내밀어 조력하겠다고 약조했다."
+          },
+          {
+            "type": "result",
+            "text": "사명 — 삼천의 종막을 부르는 원흉 ‘아지랑이’의 불온한 불을 잠재울 것."
+          },
+          {
+            "type": "result",
+            "text": "핵심 병기 — 백궁(白宮)에 잠든 금합(金合)의 창. 불온한 불을 깨뜨릴 이 창을 다룰 적임자는 라피스다."
+          },
+          {
+            "type": "narration",
+            "text": "쿠링 쿠르르는 창을 얻을 방도를 스스로 찾고 귀인들이 반드시 힘을 합쳐야 한다고 당부했다."
+          },
+          {
+            "type": "closing",
+            "text": "마지막 진언이 끝나자 설산 정상을 감싸던 오로라와 연보랏빛 구르미가 걷혔다. 다이얼의 황금빛 잔열이 사그라들면서 현실의 삼천세계로 복귀하기 시작했다."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "combat",
+            "text": "서리발 자칼 A 처치(라피스 창격, 이미스 마무리 지원) / 자칼 B 도주."
+          },
+          {
+            "type": "narration",
+            "text": "금기 — 마환수(금지된 영약)에 손을 대지 말 것.\n주요 계시 — 아지랑이를 잠재우기 위해 백궁에 잠든 금합의 창을 확보할 것.\n당부 및 기약 — 귀인들은 힘을 합쳐야 하며, 쿠링 쿠르르는 라피스를 조력하기로 약조했다."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-dreamer-iii",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "꿈꾸는 자 III",
+        "date": "1788년 1월 23일",
+        "participants": [
+          "베아트리체 (히노우의 후손 되는 육을 가진 자)"
+        ],
+        "cast": [
+          "환신 쿠링 쿠르르"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 눈보라가 잦아든 설산 정상 (오로라의 중심)"
+          },
+          {
+            "type": "narration",
+            "text": "획득 아이템: 쿠르르 다이스 (연백옥색의 주사위)"
+          },
+          {
+            "type": "narration",
+            "text": "적용 축복: 거대한 십자가의 수호성"
+          },
+          {
+            "type": "heading",
+            "text": "1. 설산 등반과 오로라의 재회"
+          },
+          {
+            "type": "narration",
+            "text": "희부연 눈보라를 가르며 사뿐히 설산을 오르던 베아트리체는, 능선 위에서 앞길을 막아선 서리발 자칼과 치열한 공방을 벌인 끝에 서리숨결로 녀석을 얼려 쓰러뜨렸다. 거센 눈발이 잦아든 설산 위로 에메랄드빛과 보랏빛 오로라가 펼쳐지며, 환신 쿠링 쿠르르가 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 잘도 등반했군, 그 연약한 체구를 끌고 말이야.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "",
+            "text": "\"그래, 여기까지 잘 왔다. 히노우의 후손 되는 육을 가진 자여.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 쿠르르 다이스 하사"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 백 마디 말보다, 지금의 자네에겐 이게 필요하겠지… 실질적으로\""
+          },
+          {
+            "type": "narration",
+            "text": "쿠링은 베아트리체에게 연백옥색의 주사위를 선사한다."
+          },
+          {
+            "type": "narration",
+            "text": "(주사위를 건네받는다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"이것은…?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 쿠르르 다이스, 나의 걸작 중 걸작이지.. 이걸 받고 뜻하는 바에 대해 날개를 펴라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"하하, 이리 큰손일 줄은. 처음 알았는데요? 이전 육들에 대해서와 종막에 대한 단서만 얻어도 본전이라 생각했는데.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\" 쿠르르님의 뜻을 받듭니다.\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 삼천세계의 위기와 아지랑이의 3하위 악마"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 사태가 급박해졌다, 바로 내일 그 삼천이란 차원이 사라져도 이상할 게 없는 정도이지\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"코사키 그것이 역시 움직였나 보네요. 지금 함께하는 귀인은 클로비스인가요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 함께하는 귀인?… 무슨 뜻이지\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"코사키 그것이 자력으로 그리 큰 영향력을 못 행사하는 건 적명으로 충분히 알고 있어요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 좋을 대로 해라. 그 주사위는 환력이란 것을 먹어 치운다. 그 아지랑이의 악마가 데려온 3하위 악마를 먼저 처리하는 것을 목표로 해라… 그 주사위는 너희의 길을 밝혀 주기도 할 것이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"그럼 틀림없이 완전현현을 위해 빌붙고 있는 귀인이 있을 텐데. 여신 시해를 시도한 클로비스가 적절한 용의자 아니겠어요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"네, 쿠링님의 뜻대로.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 적어도 지금, 클로비스는 악마와 함께하고 있지 않다……\" (이하 소실)"
+          },
+          {
+            "type": "heading",
+            "text": "4. 거대한 십자가의 수호성과 신탁"
+          },
+          {
+            "type": "narration",
+            "text": "거대한 십자가의 수호성이 베아트리체에게 감돈다. (주사위 판정: 745 / 808)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"히노우의 후손 되는 육이라면… 그녀의 검을 배워야겠네요. 어디 있는지 아시나요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 환신 쿠링 쿠르르, 그대에게 신의 신탁을 내리지\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"…\" (예를 갖추며 허리를 숙인다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 잘 들어라, 그 주사위를 품고서… 아지랑이의 3악마를 꺼뜨리고 마지막 불씨까지 꺼뜨리거라…\""
+          },
+          {
+            "type": "heading",
+            "text": "5. 무장 및 성장 조언과 소멸"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"여기 있었다면 날개하고 무기는 챙겨 갈 생각이었는데 아쉽네요. 무리인가…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 언젠가 만나게 되겠지.. 스스로의 무기를 만들거라… 네놈들은 공예라는 것을 할 수 있으니 재료만 있다면…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\" 장비 이외에 스텟을 올릴 방법이 없을까요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kuring",
+            "text": "\"🐾 그 정진해야 할 뿐이지.. 렌쟌에서는 아직 비차원급 신기들을 얻을 수 있을 테니 그걸 노려 보아라\""
+          },
+          {
+            "type": "narration",
+            "text": "마지막 조언을 남긴 뒤, 쿠링 쿠르르의 모습은 에메랄드빛 오로라와 눈보라 속으로 서서히 아스라히 사라지며 여담이 종료되었다."
+          }
+        ]
+      },
+      {
         "id": "hermes-destruction-device-surgery",
         "category": "extra-dimensional",
         "session": "파괴장치 수술",
@@ -3454,106 +3738,6 @@ export function createDefaultState() {
           {
             "type": "closing",
             "text": "라파엘라는 여신의 온기와 당부를 품고, 귀인들과 삼천세계를 비추는 안내자의 사명을 다시 다잡았다."
-          }
-        ]
-      },
-      {
-        "id": "dreaming-one-ii",
-        "category": "extra-dimensional",
-        "session": "꿈꾸는 자 II",
-        "participants": [
-          "라피스 아퀼라",
-          "아스란",
-          "이미스"
-        ],
-        "cast": [
-          "쿠링 쿠르르",
-          "서리발 자칼 두 마리"
-        ],
-        "lines": [
-          {
-            "type": "narration",
-            "text": "장소 — 오로라가 흩날리는 설산 중턱 → 오로라가 번지는 설산 정상."
-          },
-          {
-            "type": "heading",
-            "text": "1. 오로라가 흩날리는 설산"
-          },
-          {
-            "type": "narration",
-            "text": "찬란한 오로라가 흩날리는 설산 중턱에서 라피스 아퀼라와 아스란이 눈을 떴다. 두 사람은 오로라가 빛나는 설산 위쪽으로 올라 상부의 작은 설원 공터에 이르렀다."
-          },
-          {
-            "type": "heading",
-            "text": "2. 다이얼의 응답과 서리발 자칼 습격"
-          },
-          {
-            "type": "narration",
-            "text": "손끝의 다이얼이 맑은 파동으로 응답하는 찰나, 설산 중턱에서 얼음 결정을 털 끝에 매단 서리발 자칼 두 마리가 내려왔다."
-          },
-          {
-            "type": "combat",
-            "text": "라피스가 창을 휘둘러 서리발 자칼 A(피의 늑대)의 목덜미를 꿰뚫었다. 때마침 나타난 이미스도 발도로 마무리를 도왔다. 겁에 질린 자칼 B는 눈안개 속으로 달아났다."
-          },
-          {
-            "type": "narration",
-            "text": "라피스의 창술과 피 냄새를 감지한 마환수들은 경계를 조금 풀고 푸른 눈으로 일행과 다이얼을 응시했다."
-          },
-          {
-            "type": "heading",
-            "text": "3. 꿈결 오로라와 쿠링 쿠르르의 격노"
-          },
-          {
-            "type": "narration",
-            "text": "정상 부근에 이르자 꿈결의 오로라가 사방으로 번지며 신격 쿠링 쿠르르의 거대한 흉상이 모습을 드러냈다."
-          },
-          {
-            "type": "narration",
-            "text": "붉은 섬광에 휩싸인 쿠링 쿠르르는 마환수가 금지된 영약이며 검신의 아이를 살해하는 일도 불허한다고 호통쳤다. 힘을 합쳐도 모자랄 때 귀인들이 서로의 이익을 좇아 칼을 겨누고, 지금도 왕을 자처하는 두 귀인이 칼을 맞대고 있다고 질타했다."
-          },
-          {
-            "type": "heading",
-            "text": "4. 아퀼라의 서약과 마지막 진언"
-          },
-          {
-            "type": "narration",
-            "text": "라피스가 독수리의 의지를 타고난 호인으로서 답하자 쿠링 쿠르르는 격노를 거두었다."
-          },
-          {
-            "type": "dialogue",
-            "text": "“사람은 속일지라도 신을 속일 순 없을지어다.”"
-          },
-          {
-            "type": "narration",
-            "text": "쿠링 쿠르르는 금지된 영약인 마환수에 손대지 말라고 거듭 당부했다. 쿠링 쿠르르는 라피스에게 중차대한 도움이 필요할 때 손을 내밀어 조력하겠다고 약조했다."
-          },
-          {
-            "type": "result",
-            "text": "사명 — 삼천의 종막을 부르는 원흉 ‘아지랑이’의 불온한 불을 잠재울 것."
-          },
-          {
-            "type": "result",
-            "text": "핵심 병기 — 백궁(白宮)에 잠든 금합(金合)의 창. 불온한 불을 깨뜨릴 이 창을 다룰 적임자는 라피스다."
-          },
-          {
-            "type": "narration",
-            "text": "쿠링 쿠르르는 창을 얻을 방도를 스스로 찾고 귀인들이 반드시 힘을 합쳐야 한다고 당부했다."
-          },
-          {
-            "type": "closing",
-            "text": "마지막 진언이 끝나자 설산 정상을 감싸던 오로라와 연보랏빛 구르미가 걷혔다. 다이얼의 황금빛 잔열이 사그라들면서 현실의 삼천세계로 복귀하기 시작했다."
-          },
-          {
-            "type": "heading",
-            "text": "비차원 여담 정산 요약"
-          },
-          {
-            "type": "combat",
-            "text": "서리발 자칼 A 처치(라피스 창격, 이미스 마무리 지원) / 자칼 B 도주."
-          },
-          {
-            "type": "narration",
-            "text": "금기 — 마환수(금지된 영약)에 손을 대지 말 것.\n주요 계시 — 아지랑이를 잠재우기 위해 백궁에 잠든 금합의 창을 확보할 것.\n당부 및 기약 — 귀인들은 힘을 합쳐야 하며, 쿠링 쿠르르는 라피스를 조력하기로 약조했다."
           }
         ]
       },
