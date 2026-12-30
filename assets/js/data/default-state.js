@@ -83,6 +83,7 @@ const MUNOE_DAGGER = { id: 'munoe-dagger', name: '무뇌단검', prefix: '초', 
 const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기", desc: "턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 공격력 +4.", statBonuses: { 공격력: 4 } };
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷", desc: "물리 또는 죽음 속성 피해를 타격당 2 줄인다. 두 속성이 겹쳐도 한 번만 경감한다. HP +7.", statBonuses: { 체력: 7 } };
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기", desc: "망령·영체·침식 파편 상대 피해 +4. 공격력 +4.", statBonuses: { 공격력: 4 } };
+const LIGHTNING_ROD = { id: 'lightning-current-rod', name: '번류의 피뢰침', prefix: '준', grade: '서사', slot: '주무기', desc: '사로나이트로 벼려 번류를 한 점에 모으는 창. 뇌속성 계수 ×1.1.' };
 const KARBIN_SPEAR = {"id":"karbin-black-iron-spear","name":"카르빈 흑철창","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":4},"desc":"공격력 +4. 망령·영체·침식 파편 상대 피해 +4."};
 const BLUE_FEATHER_EARRING = { id: 'blue-feather-earring', name: '푸른 깃털 귀걸이', prefix: '준', grade: '희귀', slot: '장신구', desc: '민첩 +2, 마력 +1.', statBonuses: { 민첩: 2, 마력: 1 } };
 const KARBIN_GAUNTLETS = {"id":"karbin-black-iron-gauntlets","name":"카르빈 흑철 건틀릿","prefix":"초","grade":"희귀","slot":"주무기","statBonuses":{"공격력":3},"desc":"공격력 +3. 망령·영체·침식 파편 상대 피해 +4."};
@@ -296,7 +297,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE, MINER_PICK_HEAD, { ...SARONITE, quantity: 2 }] },
+  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
@@ -391,7 +392,7 @@ export function createDefaultState() {
         skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n[전용술식]\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
-        weapon: KARBIN_SPEAR,
+        weapon: LIGHTNING_ROD,
         subWeapon: GOLDEN_ROD,
         wings: AURORA_WAVE_CLOAK,
         helmet: SHADOW_THUNDER_RING,
@@ -418,7 +419,7 @@ export function createDefaultState() {
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: MUNOE_DAGGER,
-        "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.",
+        "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
         "stats": [11, 17, 24, null, 10, 17]
@@ -672,6 +673,7 @@ export function createDefaultState() {
       STEAM_BOOSTER_LEG,
       YALDABAOTH_REWARD,
       KARBIN_SPEAR,
+      LIGHTNING_ROD,
       STARLIT_CROSS_ARMOR,
       BONE_CLOAK,
       CONQUEROR_BONE_CLOAK,
