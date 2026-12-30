@@ -296,7 +296,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 6, shillings: 0, items: [WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 21, items: [GOLDEN_ROD, KIDNAPPER_HEART_CORE, RUSTED_IRON_HORN, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, GOLDEN_ROD_SHARD, LAVA_SHELL, COMMON_WEAPONS.find(item => item.name === '창'), OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE, MINER_PICK_HEAD, { ...SARONITE, quantity: 2 }] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [SKILL_SCROLL_DEMON, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 224, items: [PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -304,7 +304,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 0, items: [SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, FROZEN_ROOT_CORE, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, PURPLE_MANA_STONE, BARDBOLR_MASK, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 4, shillings: 8, items: [BLUE_TIDE_EMBER, PURPLE_MANA_STONE, SPORE_MYCELIUM, SPIRIT_ESSENCE_CRYSTAL, BLUE_FLAME_ENGRAVING, CHRISTMAS_SUGAR_RIBBON, CHRISTMAS_PINE_CANDLE, WANING_MOON_HOURGLASS, DARK_BLUE_DREAM_CHARM, RESIDUAL_OIL, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS, RED_FANG, SCORCHED_PARCHMENT] },
   raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -440,7 +440,7 @@ export function createDefaultState() {
         helmet: SHADOW_THUNDER_RING,
         accessories: [ABYSS_STAR_RING, MAGPIE_OATH_RING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
-        "skills": "쌍룡검풍 (雙龍劍風)\n성급 풍속성 검술\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.",
+        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
         "stats": [29, 34, 9, 20, 5, 10]
@@ -498,7 +498,7 @@ export function createDefaultState() {
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, HERO_SHOULDER, SILVER_TALON_PENDANT],
         familiar: BABY_LOTUS_FLOWER,
-        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.",
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.\n\n드림 포자\n중급 꿈 주술 · 주력 7\n꿈의 포자를 흩뿌려 시야 내 적 1기를 몽롱하게 만든다. 판정에 성공하면 대상의 다음 명중 판정에 −2를 부여한다. 이미 잠든 대상에게 사용하면 잠을 깨우지 않고 꿈에서 단서 하나를 엿볼 수 있다.",
         "stats": [20, 23, 17, 4, 18, 0],
         "purpose": "즐기기 위해서."
       }),
@@ -534,6 +534,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
+        helmet: BARDBOLR_MASK,
         familiar: { name: '하얀 나비', prefix: '초', grade: '서사', desc: '언제나 가야 할 옳은 방향을 안내해 준다.' },
         accessories: [REINDEER_BOOTS, TIGER_SASH],
         purpose: "상왕님의 명에 따라, 귀인을 돕고 삼천을 구하는 것",
@@ -570,7 +571,7 @@ export function createDefaultState() {
       createFirstPlayer('beatrice', '베아트리체', {
         purpose: "명왕님의 명을 따라 삼천의 종막을 걷는 것",
         blessings: "개척왕의 가호",
-        skills: '얼다바람\n중급 빙속마호 · MP 6\n얼음 결정이 섞인 찬바람을 전방에 일으켜 좁은 범위의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 턴까지 이동 관련 민첩 판정에 −2를 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (改)\n패시브 · 빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적이 자신을 공격하면 빙결·동상 여부와 관계없이 피해 처리 직후 마력 굴림으로 카운터를 판정할 수 있다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
+        skills: '얼다바람 (改)\n중급 빙속마호 · MP 10\n얼음 결정이 섞인 찬바람을 넓은 부채꼴로 일으켜 범위 안의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 자기 턴이 끝날 때까지 이동·회피 관련 민첩 판정에 −3을 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (改)\n패시브 · 빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적이 자신을 공격하면 빙결·동상 여부와 관계없이 피해 처리 직후 마력 굴림으로 카운터를 판정할 수 있다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
