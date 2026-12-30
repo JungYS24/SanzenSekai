@@ -7,15 +7,15 @@ const SHOPS = [
     name: '🐧 까치 상점',
     hours: '오전 9시 ~ 오후 9시',
     wikiPrices: {
-      'smoke-bomb': 11,
+      'fresh-bread': 6,
       'magpie-wire': 9,
-      'blue-feather-earring': 17,
-      'red-ink-bottle': 23,
-      'silver-talon-pendant': 95
+      'christmas-sugar-ribbon': 13,
+      'spore-engraving': 55,
+      'frost-pearl-boots': 109
     },
     newItems: [
-      { name: '바람결 매듭끈', price: 24 },
-      { name: '백옥 약숟가락', price: 36 }
+      { name: '새벽옻나무 손잡이', price: 27 },
+      { name: '겹매듭 장비끈', price: 35 }
     ]
   },
   {
@@ -23,11 +23,11 @@ const SHOPS = [
     name: '🦉 올빼미 상점',
     hours: '오후 9시 ~ 다음 날 오전 4시',
     wikiPrices: {
-      'night-owl-badge': 29,
-      'silent-wax-envelope': 45,
-      'spore-engraving': 54,
-      'saronite': 89,
-      'frost-pearl-boots': 108
+      'blue-feather-earring': 18,
+      'red-ink-bottle': 24,
+      'troll-miner-goggles-lens': 38,
+      'saronite': 92,
+      'silver-talon-pendant': 98
     },
     newItems: [
       { name: '렌쟌박스', slot: '상자', price: 270, desc: '비차원의 무언가를 품은 궤짝' },
