@@ -75,6 +75,7 @@ function renderMainActs(logs) {
 
 const SIDE_SERIES = [
   { category: 'crescent-company', title: '초승달 컴퍼니', color: '#eac96e' },
+  { category: 'evening-primrose', title: '달맞이꽃', color: '#f5a4cf' },
   { category: 'special-committee', title: '화신 부활 특위', color: '#83baff' }
 ];
 
@@ -83,7 +84,7 @@ function renderSideSeries(logs) {
     const entries = logs.filter(log => log.category === series.category);
     if (!entries.length) return '';
     return `
-      <section class="log-series-${series.category}" aria-label="${escapeHtml(series.title)}" style="--log-series-color:${series.color}">
+      <section class="log-series-${series.category}" aria-label="${escapeHtml(series.title)}" style="--log-series-color:${series.color};--log-category-accent:${series.color}">
         <h3 class="log-category-title" style="color:var(--log-series-color)">${escapeHtml(series.title)}</h3>
         ${entries.map(renderLog).join('')}
       </section>

@@ -273,6 +273,7 @@ const KATANA_SAKURAI = { id: 'katana-sakurai', name: '카타나 사쿠라이', g
 const THORNBUSH_CLASSIC = { id: 'thornbush-classic', name: '가시덤불 클래식', grade: '서사', slot: '갑옷', desc: 'HP +13. 물리 공격을 받으면 공격자에게 가시 피해와 치유량 3% 감소를 부여한다. [태그: 녹진해지기]', statBonuses: { 체력: 13 } };
 
 const RESONANCE_EQUIPMENT_BOX = { id: 'resonance-equipment-box', name: '준전설급 장비박스', prefix: '준', grade: '전설', slot: '상자', desc: '공명을 깨우치고 특훈을 완료한 보상으로 받은 장비 상자.' };
+const SIX_HAND_OGRE_FIGURINE = { id: 'six-hand-ogre-figurine', name: '여섯깨비 조각품', grade: '서사', slot: '장식품', desc: '귀문함에서 찾은 여섯 손의 아수라 조각품.' };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -306,7 +307,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 400, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 237, items: [MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
+  clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 569, items: [SIX_HAND_OGRE_FIGURINE, MIASMA_VINE, SORCERY_BELL_KNOT, SEAL_RELEASE_KEY, CHRISTMAS_PINE_CANDLE, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 308, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -575,8 +576,8 @@ export function createDefaultState() {
           helmet: toEquipmentSlot(WHITE_MASK)
         },
         skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 비치는 파도\n달빛의 잔광을 머금은 수류의 검격을 펼친다. 물결처럼 부드럽게 흐르며 적을 휩쓴다.",
-        shillings: 51,
-        inventory: [MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+        shillings: 114,
+        inventory: [RENJAN_BOX, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
@@ -621,6 +622,7 @@ export function createDefaultState() {
       CHRISTMAS_STAR_BROOCH,
       HORO_SORCERY_NECKLACE,
       BABY_LOTUS_FLOWER,
+      SIX_HAND_OGRE_FIGURINE,
       SARONITE,
       MINER_PICK_HEAD,
       MINER_CHAIN_LINK,
@@ -4279,208 +4281,6 @@ export function createDefaultState() {
         ]
       },
       {
-        "id": "side-evening-primrose",
-        "category": "side",
-        "chapter": "여담",
-        "session": "달맞이꽃",
-        "participants": [
-          "도란 (겟쇼우 / 달의 도인 · 면회자)",
-          "죄인 클로비스"
-        ],
-        "cast": [],
-        "lines": [
-          {
-            "type": "narration",
-            "text": "장소: 세계수 지하감옥 (등불 밝은 독채)"
-          },
-          {
-            "type": "narration",
-            "text": "면회가 허락된 유일한 귀인으로서 지하감옥을 찾은 도란(겟쇼우)이 처음으로 백면의 가면을 벗고 진심을 전하며, 체념 속에 갇혀 있던 클로비스의 족쇄와 철문을 풀어 함께 삼천세계로 복귀함."
-          },
-          {
-            "type": "heading",
-            "text": "1. 빗속의 면회와 그니스의 현현"
-          },
-          {
-            "type": "narration",
-            "text": "추적추적 내리는 빗속을 지나 등불 밝은 감옥 앞에 멈춰 선 면회자는 젖은 망토 자락을 가볍게 정리한 뒤 조용히 입을 열었다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"펴…. 평온하셨습니까?\""
-          },
-          {
-            "type": "narration",
-            "text": "묵직한 족쇄가 절그럭거리며 움직임을 억누르는 가운데, 저항할 의지마저 체념한 듯 고개를 떨군 죄인 클로비스는 시선조차 주지 않은 채 나지막이 대꾸했다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…이런 곳에는 무슨 일로 찾아오신 거죠…\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…여신을 시해를한 자를 비웃기위해 오셨나요?\""
-          },
-          {
-            "type": "narration",
-            "text": "면회자는 그녀의 족쇄 울리는 소리에 시선을 내렸다가 이내 조용히 부인하며 본론을 꺼냈다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"아…. 아닙니다. 그런 이유로 찾아온 건 아니에요.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"펴…. 평온하셨냐는 말도, 이런 곳에서 지내시는 분께 드리기엔 조금 무례했을지도 모르겠네요. 본론을 말씀드리겠습니다. 그니스가 현현했습니다.\""
-          },
-          {
-            "type": "narration",
-            "text": "그러나 그 소식에도 클로비스의 표정에는 한 조각의 걱정도, 불안감도 보이지 않았다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…저와는 관계없는 자예요.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…누구를 죽이든, 무엇을 부수든, 그 모든 것은 이미 정해진 운명이랍니다.\""
-          },
-          {
-            "type": "heading",
-            "text": "2. 벗어 든 가면 — 「달의 도인, 도란」"
-          },
-          {
-            "type": "narration",
-            "text": "담담한 대답에 잠시 시선을 내린 면회자는 천천히 백면의 가면을 벗어 들었다. 드러난 맨얼굴로 그녀를 바라보며, 그는 처음으로 자신의 정체와 진심을 털어놓았다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"그…. 그렇군요.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"다…. 달의 도인…. 도란입니다. 현재는 겟쇼우라고 알려져있고요.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"우…. 운명을 따라가는것은 태어나서부터 지금까지 충분히했습니다 원치도않는 명을받으며 누군가를 섬기고 여기까지 왔습니다. 이제는 운명을 비틀고싶어서요, 하하….\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"재…. 재미없이 여기서 갇혀있는 상태로 운명을 받지마시고 같이 비틀어보지않겠습니까? 저도 더 이상은 갇혀살고싶지않아서요.\""
-          },
-          {
-            "type": "narration",
-            "text": "달의 도인은 처음으로 가면을 벗었다. 그의 말에 거짓은 없었고, 클로비스의 마음이 향한 유일한 귀인 역시 그녀를 생각하고 있었다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…보기보다 대담한 생각을 가지고 계셨네요. 저는 운명을 비틀기보다는, 이미 정해진 운명을 억지로라도 흘러가게 할 생각이랍니다.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…그렇다면 한 가지 여쭤보죠. 운명을 비튼다는 건 무엇을 말씀하시는 거죠?\""
-          },
-          {
-            "type": "narration",
-            "text": "도란은 손에 쥔 가면의 매끄러운 표면을 엄지로 천천히 쓸어내리며 어색하게 웃었다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"거…. 거장한 뜻이 있는건 아닙니다.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"…. 태어날 때부터 정해진 가문의 후계자라는 자리도, 누군가를 섬겨야 한다는 의무도…. 전부 제가 선택한 것은 아니었습니다. 그저 주어진 운명이라 여기며 따라왔을 뿐이지요.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"이제는 제 발걸음이 어디로 향할지, 누구를 위해 살아갈지…. 제 스스로 정하고 싶습니다. 그게 제가 말하는 운명을 비트는 일입니다.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"…. 그러니까 적어도 당신이 말하는 그 운명이라는 것도 이제는 제 선택으로 하고싶을 뿐입니다.\""
-          },
-          {
-            "type": "heading",
-            "text": "3. 대성공(20) — 철문과 수갑의 해제, 그리고 동행"
-          },
-          {
-            "type": "narration",
-            "text": "진심을 들은 클로비스는 고개를 들어 조용히 물었다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…저와 동행하는 길은 조금 지저분할 텐데, 괜찮으신가요.\""
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…그렇군요. 당신의 뜻은 잘 이해했답니다.\""
-          },
-          {
-            "type": "narration",
-            "text": "그녀는 육중한 수갑이 채워진 두 손을 힘없이 들어 올려 가볍게 흔들어 보이며 담담하게 덧붙였다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "clovis",
-            "text": "\"…하지만 이렇게 갇힌 신세라 어디로도 오도 가도 못하네요.\""
-          },
-          {
-            "type": "narration",
-            "text": "도란이 싱긋 미소 지었다."
-          },
-          {
-            "type": "dialogue",
-            "speaker": "doran",
-            "text": "\"제…. 제가 꽤나 좀도둑같은 특기가 있습니다. 가능할지 시도는 해봐야겠지요.\""
-          },
-          {
-            "type": "narration",
-            "text": "도란이 「까치의 만능 철사」를 이용해 철문과 수갑을 풀기 시도한 결과, 주사위 판정 20 (대성공)이 터졌다."
-          },
-          {
-            "type": "narration",
-            "text": "찰칵— 띠릭, 덜컥!"
-          },
-          {
-            "type": "narration",
-            "text": "기적 같은 손놀림에 녹슨 빗장이 맥없이 풀리며 무겁게 잠겨 있던 감옥의 철문이 안쪽으로 스르르 열렸다. 동시에 클로비스의 손목을 억누르던 육중한 수갑마저 풀려 바닥으로 굴러떨어졌고, 등불의 노란 빛이 열린 틈새를 따라 안쪽으로 길게 번져 들었다... 이제 조커의 차원문을 통해 그들은 다시 삼천으로 발을 들였다."
-          },
-          {
-            "type": "heading",
-            "text": "여담 결과"
-          },
-          {
-            "type": "result",
-            "text": "클로비스 탈환 성공: 도란(겟쇼우)의 판정 20(대성공)으로 감옥 철문과 수갑을 완벽히 해제."
-          },
-          {
-            "type": "result",
-            "text": "삼천세계 복귀: 갇혀 있던 클로비스와 가면을 벗은 도란(겟쇼우)이 각자의 선택으로 함께 지하감옥을 빠져나와 다시 삼천세계로 향함."
-          }
-        ]
-      },
-      {
         "id": "jubin-voice-within",
         "category": "side",
         "date": "1788년 1월 17일 새벽녘",
@@ -6362,7 +6162,7 @@ export function createDefaultState() {
       {
         "id": "extra-dimensional-twisted-mercy",
         "date": "여신력 1788년 1월 16일 낮 5시",
-        "category": "extra-dimensional",
+        "category": "evening-primrose",
         "chapter": "비차원 여담",
         "session": "뒤틀린 자애",
         "participants": [
@@ -6507,6 +6307,302 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "시계공 / 비건리 / 얄타퀴드 — 클로비스 제압 완료. 시계공이 뒷처리 및 지하감옥 봉인 담당."
+          }
+        ]
+      },
+      {
+        "id": "side-evening-primrose",
+        "category": "evening-primrose",
+        "chapter": "여담",
+        "session": "달맞이꽃",
+        "participants": [
+          "도란 (겟쇼우 / 달의 도인 · 면회자)",
+          "죄인 클로비스"
+        ],
+        "cast": [],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 세계수 지하감옥 (등불 밝은 독채)"
+          },
+          {
+            "type": "narration",
+            "text": "면회가 허락된 유일한 귀인으로서 지하감옥을 찾은 도란(겟쇼우)이 처음으로 백면의 가면을 벗고 진심을 전하며, 체념 속에 갇혀 있던 클로비스의 족쇄와 철문을 풀어 함께 삼천세계로 복귀함."
+          },
+          {
+            "type": "heading",
+            "text": "1. 빗속의 면회와 그니스의 현현"
+          },
+          {
+            "type": "narration",
+            "text": "추적추적 내리는 빗속을 지나 등불 밝은 감옥 앞에 멈춰 선 면회자는 젖은 망토 자락을 가볍게 정리한 뒤 조용히 입을 열었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"펴…. 평온하셨습니까?\""
+          },
+          {
+            "type": "narration",
+            "text": "묵직한 족쇄가 절그럭거리며 움직임을 억누르는 가운데, 저항할 의지마저 체념한 듯 고개를 떨군 죄인 클로비스는 시선조차 주지 않은 채 나지막이 대꾸했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…이런 곳에는 무슨 일로 찾아오신 거죠…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…여신을 시해를한 자를 비웃기위해 오셨나요?\""
+          },
+          {
+            "type": "narration",
+            "text": "면회자는 그녀의 족쇄 울리는 소리에 시선을 내렸다가 이내 조용히 부인하며 본론을 꺼냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"아…. 아닙니다. 그런 이유로 찾아온 건 아니에요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"펴…. 평온하셨냐는 말도, 이런 곳에서 지내시는 분께 드리기엔 조금 무례했을지도 모르겠네요. 본론을 말씀드리겠습니다. 그니스가 현현했습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 그 소식에도 클로비스의 표정에는 한 조각의 걱정도, 불안감도 보이지 않았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…저와는 관계없는 자예요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…누구를 죽이든, 무엇을 부수든, 그 모든 것은 이미 정해진 운명이랍니다.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 벗어 든 가면 — 「달의 도인, 도란」"
+          },
+          {
+            "type": "narration",
+            "text": "담담한 대답에 잠시 시선을 내린 면회자는 천천히 백면의 가면을 벗어 들었다. 드러난 맨얼굴로 그녀를 바라보며, 그는 처음으로 자신의 정체와 진심을 털어놓았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"그…. 그렇군요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"다…. 달의 도인…. 도란입니다. 현재는 겟쇼우라고 알려져있고요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"우…. 운명을 따라가는것은 태어나서부터 지금까지 충분히했습니다 원치도않는 명을받으며 누군가를 섬기고 여기까지 왔습니다. 이제는 운명을 비틀고싶어서요, 하하….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"재…. 재미없이 여기서 갇혀있는 상태로 운명을 받지마시고 같이 비틀어보지않겠습니까? 저도 더 이상은 갇혀살고싶지않아서요.\""
+          },
+          {
+            "type": "narration",
+            "text": "달의 도인은 처음으로 가면을 벗었다. 그의 말에 거짓은 없었고, 클로비스의 마음이 향한 유일한 귀인 역시 그녀를 생각하고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…보기보다 대담한 생각을 가지고 계셨네요. 저는 운명을 비틀기보다는, 이미 정해진 운명을 억지로라도 흘러가게 할 생각이랍니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…그렇다면 한 가지 여쭤보죠. 운명을 비튼다는 건 무엇을 말씀하시는 거죠?\""
+          },
+          {
+            "type": "narration",
+            "text": "도란은 손에 쥔 가면의 매끄러운 표면을 엄지로 천천히 쓸어내리며 어색하게 웃었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"거…. 거장한 뜻이 있는건 아닙니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"…. 태어날 때부터 정해진 가문의 후계자라는 자리도, 누군가를 섬겨야 한다는 의무도…. 전부 제가 선택한 것은 아니었습니다. 그저 주어진 운명이라 여기며 따라왔을 뿐이지요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"이제는 제 발걸음이 어디로 향할지, 누구를 위해 살아갈지…. 제 스스로 정하고 싶습니다. 그게 제가 말하는 운명을 비트는 일입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"…. 그러니까 적어도 당신이 말하는 그 운명이라는 것도 이제는 제 선택으로 하고싶을 뿐입니다.\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 대성공(20) — 철문과 수갑의 해제, 그리고 동행"
+          },
+          {
+            "type": "narration",
+            "text": "진심을 들은 클로비스는 고개를 들어 조용히 물었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…저와 동행하는 길은 조금 지저분할 텐데, 괜찮으신가요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…그렇군요. 당신의 뜻은 잘 이해했답니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "그녀는 육중한 수갑이 채워진 두 손을 힘없이 들어 올려 가볍게 흔들어 보이며 담담하게 덧붙였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "\"…하지만 이렇게 갇힌 신세라 어디로도 오도 가도 못하네요.\""
+          },
+          {
+            "type": "narration",
+            "text": "도란이 싱긋 미소 지었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "doran",
+            "text": "\"제…. 제가 꽤나 좀도둑같은 특기가 있습니다. 가능할지 시도는 해봐야겠지요.\""
+          },
+          {
+            "type": "narration",
+            "text": "도란이 「까치의 만능 철사」를 이용해 철문과 수갑을 풀기 시도한 결과, 주사위 판정 20 (대성공)이 터졌다."
+          },
+          {
+            "type": "narration",
+            "text": "찰칵— 띠릭, 덜컥!"
+          },
+          {
+            "type": "narration",
+            "text": "기적 같은 손놀림에 녹슨 빗장이 맥없이 풀리며 무겁게 잠겨 있던 감옥의 철문이 안쪽으로 스르르 열렸다. 동시에 클로비스의 손목을 억누르던 육중한 수갑마저 풀려 바닥으로 굴러떨어졌고, 등불의 노란 빛이 열린 틈새를 따라 안쪽으로 길게 번져 들었다... 이제 조커의 차원문을 통해 그들은 다시 삼천으로 발을 들였다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 결과"
+          },
+          {
+            "type": "result",
+            "text": "클로비스 탈환 성공: 도란(겟쇼우)의 판정 20(대성공)으로 감옥 철문과 수갑을 완벽히 해제."
+          },
+          {
+            "type": "result",
+            "text": "삼천세계 복귀: 갇혀 있던 클로비스와 가면을 벗은 도란(겟쇼우)이 각자의 선택으로 함께 지하감옥을 빠져나와 다시 삼천세계로 향함."
+          }
+        ]
+      },
+      {
+        "id": "evening-primrose-ghost-gate",
+        "category": "evening-primrose",
+        "chapter": "달맞이꽃 여정",
+        "session": "귀문(鬼門)",
+        "participants": [
+          "도란(겟쇼우 · 달의 도인)",
+          "클로비스"
+        ],
+        "cast": [
+          "필립스",
+          "슈나이더 슬렉(집사장)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 백궁 인근 → 나락(제5번대 아수라) → 아수라 별채 및 지하 구역"
+          },
+          {
+            "type": "heading",
+            "text": "1. 백궁 인근 복귀"
+          },
+          {
+            "type": "narration",
+            "text": "「까치의 만능 철사」로 판정 20(대성공)을 띄우며 철문과 수갑을 완벽히 해제해 함께 삼천세계로 복귀했다."
+          },
+          {
+            "type": "narration",
+            "text": "달맞이꽃이 사그라들고 두 사람은 백궁에서 조금 떨어진 공터에서 눈을 떴다. 아무런 명령 없이 스스로의 선택으로 세상을 돌아다닐 수 있게 된 밤, 두 사람은 나란히 달빛 아래로 발걸음을 옮겼다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 나락 진입과 별채 조우"
+          },
+          {
+            "type": "narration",
+            "text": "나락으로 들어선 클로비스와 도란은 손가락을 지지대로 빙글 돌고 있는 열쇠를 향해 푸른 월령(月靈)을 보내 억눌리고 봉인된 기운을 추적했다. 월령이 가리킨 곳은 아수라 별채였다."
+          },
+          {
+            "type": "narration",
+            "text": "별채 내부로 들어서자 먼저 와 있던 필립스와 조우했으나, 클로비스는 그에게 별다른 관심을 보이지 않고 열쇠를 사용할 곳을 찾아 주변을 살폈다. 마땅한 위치를 찾지 못한 순간, 집사장 슈나이더 슬렉이 미소를 띠며 모습을 드러냈다. 그는 클로비스가 쥔 것이 「귀문의 열쇠」임을 단번에 알아보고는, 촛대를 들어 두 사람을 조용히 계단 아래로 안내했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 아수라 별채 지하와 귀문함(鬼門函) 개방"
+          },
+          {
+            "type": "narration",
+            "text": "아수라 별채의 깊고 축축한 지하로 내려선 일행은 세 갈래로 나뉜 석재 길 중 한 갈래 끝에서 귀문함을 발견했다. 어두운 표면에 기괴하고 위압적인 여섯 손의 도깨비가 그려진 함이었다."
+          },
+          {
+            "type": "narration",
+            "text": "귀문의 열쇠로 귀문함을 열어젖히자, 촛불의 노란 잔광 아래에서 기묘하고도 장엄한 기운을 뿜어내는 자그마한 아수라 동상 하나와 눈부시게 쌓인 666실링의 보화가 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\" 🎼 그럼요. 아수라의 은혜는 그대의 것이랍니다.. 다만 하나의 동전을 이곳에 놔두십시오.. 모든 것을 가져가지 않는 것이 도의입니다.  \""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "💬 그러도록 할게요. 유산이라고 해도 전부 가져가는 건 도리가 아니니까요."
+          },
+          {
+            "type": "narration",
+            "text": "귀문함에 손을 뻗어 작은 아수라 동상과 665실링을 조심스럽게 꺼내 든다. 그중 333실링은 함께 찾아온 도란에게 건네주고, 나머지 332실링과 아수라 동상은 자신의 품에 챙긴다."
+          },
+          {
+            "type": "narration",
+            "text": "마지막으로 귀문함 앞에서 두 손을 가지런히 모아 합장한다. 두 눈을 살며시 감고 고개를 정중히 숙이며, 아수라의 유산을 얻은 것에 깊은 감사의 뜻을 표한다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "clovis",
+            "text": "💬 동행한 것만으로도 충분하답니다."
+          },
+          {
+            "type": "heading",
+            "text": "결과 요약"
+          },
+          {
+            "type": "result",
+            "text": "이동 경로: 세계수 지하감옥 탈출 → 백궁 인근 복귀 → 나락 진입 → 아수라 별채 지하 도달"
+          },
+          {
+            "type": "result",
+            "text": "획득 보상: 아수라 동상 × 1, 666실링의 보화 중 1실링을 남기고 도란 333실링, 클로비스 332실링을 나누어 가짐."
+          },
+          {
+            "type": "result",
+            "text": "진행 상태: 귀문의 열쇠를 사용해 아수라 별채 지하의 귀문함 개방 완료"
           }
         ]
       },
