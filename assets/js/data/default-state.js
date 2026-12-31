@@ -282,6 +282,8 @@ const TEGACHEOL_WATCH = {"id":"tegacheol-silver-watch","name":"테가철의 은�
 const MANA_ABSORPTION_STONE = {"id":"mana-absorption-stone","name":"흡마석","grade":"서사","slot":"재료","desc":"자연에서 발견되는 연보라색 광체. 약물, 독소, 기체, 액체 등을 흡수해 내부 구조에 저장한다. 주로 마력과 기척을 흡입하는 무구나 아이템을 만드는 데 쓰인다."};
 const FOAM_BLADE_PART = {"id":"foam-blade-part","name":"거품의 삭","prefix":"초","grade":"전설","slot":"파츠","desc":"실버 스테인리스로 주조한 요리체 파츠. 초당 수천 번 회전하며 무엇이든 거품으로 만든다. 잘못 다루면 손도 분쇄돼 거품이 될 수 있다. [보정치 +13 ×1.3]"};
 const ELECTRIC_PANTS = {"id":"electric-pants","name":"일렉싯 팬츠","prefix":"초","grade":"희귀","slot":"바지","desc":"전격 피격 내성 30%. 체력 +4 / 마력 +2.","statBonuses":{"체력":4,"마력":2}};
+const BLUE_MOON_TACHI = {"id":"blue-moon-tachi","name":"청염(靑炎)을 베는 태도 — 벽월(碧月)","prefix":"준","grade":"전설","slot":"주무기 · 도검","desc":"공격력 +3. 공격 주사위 최솟값 3. [태그: 청염의 잔화] 명중 시 대상에게 푸른 불씨를 남겨, 다음 1~2턴 동안 지속적인 추가 피해를 주고 정신 간섭·저주 저항을 약화시킨다.","statBonuses":{"공격력":3}};
+const ASH_CROW_WINGS = {"id":"ash-crow-wings","name":"회명(灰冥) 까마귀 날개","prefix":"준","grade":"전설","slot":"날개","desc":"민첩 +7. 공중 기동 및 은신·기습·민첩 판정 +3. [태그: 잿빛 장막]","statBonuses":{"민첩":7}};
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -307,18 +309,18 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 0, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 724, items: [MANA_ABSORPTION_STONE, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [MANA_ABSORPTION_STONE, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 400, items: [FOAM_BLADE_PART, ELECTRIC_PANTS, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 608, items: [SIX_HAND_OGRE_FIGURINE, SEAL_RELEASE_KEY, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
+  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
+  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  clovis: { level: 12, experience: 135, remainingStatPoints: 4, shillings: 608, items: [SIX_HAND_OGRE_FIGURINE, SEAL_RELEASE_KEY, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 118, items: [BLUE_MOON_TACHI, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -508,6 +510,8 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
+        legs: ELECTRIC_PANTS,
+        wings: ASH_CROW_WINGS,
         resonanceAwakened: true,
         helmet: SHADOW_THUNDER_RING,
         traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
@@ -555,6 +559,8 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('raphaela', '라파엘라', {
+        resonanceAwakened: true,
+        role: '데바 1번대 5석',
         helmet: BARDBOLR_MASK,
         familiar: { name: '하얀 나비', prefix: '초', grade: '서사', desc: '언제나 가야 할 옳은 방향을 안내해 준다.' },
         accessories: [REINDEER_BOOTS, TIGER_SASH],
@@ -567,9 +573,9 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
-        level: 10,
+        level: 11,
         experience: 70,
-        remainingStatPoints: 12,
+        remainingStatPoints: 14,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
         name: '도란',
@@ -606,9 +612,9 @@ export function createDefaultState() {
         currentHP: 41,
         maxHP: 41,
         combatAttack: 9,
-        level: 11,
+        level: 12,
         experience: 40,
-        remainingStatPoints: 20,
+        remainingStatPoints: 22,
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       })
@@ -729,6 +735,8 @@ export function createDefaultState() {
       MANA_ABSORPTION_STONE,
       FOAM_BLADE_PART,
       ELECTRIC_PANTS,
+      BLUE_MOON_TACHI,
+      ASH_CROW_WINGS,
       MOON_SHADOW_EARRING,
       DRAGON_WISH_ORB,
       WORN_STAFF,
@@ -1885,7 +1893,7 @@ export function createDefaultState() {
       {
         "id": "act-2-chapter-0-three-spirits",
         "category": "main",
-        "act": "2막",
+        "act": "2막 주인 잃은 참백궁",
         "chapterNumber": 0,
         "chapter": "제2막 0장",
         "session": "나가숲의 세 영수",
@@ -2054,7 +2062,7 @@ export function createDefaultState() {
           "호인 레이바라 (제8번대 마허라 당주)",
           "샹그리아 사사라키 (부관)"
         ],
-        "act": "2막",
+        "act": "2막 주인 잃은 참백궁",
         "chapterNumber": 1,
         "chapter": "제2막 1장",
         "lines": [
@@ -2187,7 +2195,7 @@ export function createDefaultState() {
           "슈나이더 슬렉 (집사장)",
           "피니티 프리오 (호수 위의 잔영)"
         ],
-        "act": "2막",
+        "act": "2막 주인 잃은 참백궁",
         "chapterNumber": 2,
         "chapter": "제2막 2장",
         "lines": [
@@ -2327,7 +2335,7 @@ export function createDefaultState() {
           "호인 레이바라",
           "법신"
         ],
-        "act": "2막",
+        "act": "2막 주인 잃은 참백궁",
         "chapterNumber": 3,
         "chapter": "제2막 3장",
         "lines": [
@@ -2599,7 +2607,7 @@ export function createDefaultState() {
           "비연 무자치",
           "비연 살무사"
         ],
-        "act": "2막",
+        "act": "2막 주인 잃은 참백궁",
         "chapterNumber": 4,
         "chapter": "제2막 4장",
         "lines": [
@@ -2688,7 +2696,7 @@ export function createDefaultState() {
           "엔젤릭들",
           "상왕 파르바티 살사"
         ],
-        "act": "2막",
+        "act": "2막 주인 잃은 참백궁",
         "chapterNumber": 5,
         "chapter": "제2막 5장",
         "lines": [
@@ -2739,6 +2747,163 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "참백궁에서 눈을 뜬 라파엘라는 \"연약한 소녀인 네가 정녕 데바신수의 권능을 이을 수 있겠느냐\"는 풀쉬메트의 엄격한 추궁 앞에서도 여신이나 상왕이 아닌 \"제 동료들을 위해서\" 싸우겠다는 단단한 진심을 밝혔다. 이에 천사의 본질을 인정한 풀쉬메트와 엔젤릭들이 내어 온 백수(白水) 앞에서, 라파엘라는 시선이 아닌 내면 한가운데로 마력의 점을 내려놓아 가장 순수한 자연의 렌(練)을 깨우쳤고, 곧장 찾아든 13가지 원소 가운데에서도 가장 상위에 자리해 다루기 까다로운 신성(神性)을 택해 한 달의 특훈 끝에 자유자재로 통제하는 경지에 이르렀다. 이윽고 세 시간의 긴 잠에서 깬 상왕 파르바티 살사가 \"그저 손끝에서 피워 올리는 빛만으로는 부족하다\"며, 동료들의 숨결과 고통을 같은 박자로 맞추어 빛을 낮추고 품을 줄 알아야 한다는 공명(共鳴)의 조언을 건네면서—과연 라파엘라는 등불과 백익에 깃든 별빛 속에서 진정한 공명을 달성해 냈을까?"
+          }
+        ]
+      },
+      {
+        "id": "act-2-chapter-6-tragedy-in-ashes",
+        "category": "main",
+        "session": "잿더미의 비극",
+        "participants": [
+          "라파엘라",
+          "라피스",
+          "이미스"
+        ],
+        "cast": [
+          "에레티치",
+          "그니실라",
+          "풀쉬메트",
+          "상왕 파르바티 살사",
+          "명왕 슈가 요시히로",
+          "호인 레이바라",
+          "샹그리아 사사라키",
+          "뇌신 쿠지야 아쿠사베"
+        ],
+        "act": "2막 주인 잃은 참백궁",
+        "chapterNumber": 6,
+        "chapter": "제2막 6장",
+        "lines": [
+          {
+            "type": "heading",
+            "text": "1. 어두운 냄새와 불온한 손님들"
+          },
+          {
+            "type": "narration",
+            "text": "데바 백궁에서 혹독한 수련을 마치고 진정한 공명(共鳴)의 경지에 닿은 라파엘라는, 제1번대 제5석으로서의 첫 숨결을 고르며 잠시 정적을 누리고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "그러나 그 평화는 채 몇 숨도 이어지지 못했다. 은은하게 감돌던 침향의 향기 사이로, 난데없이 짙고 역겨운 어두운 냄새와 매캐한 쇠 냄새가 참백궁의 순백 회랑까지 밀려 들어온 것이다. 곧이어 불길한 먹구름 아래로 잿빛 군단을 이끈 첫 번째 파편, 에레티치와 파편들의 신, 그니실라가 백궁의 문턱에 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "text": "에레티치: \"하하! 잿빛 군단을 이끌고 나 에레티치, 여기 섰노라!\""
+          },
+          {
+            "type": "narration",
+            "text": "순백의 위엄을 지키던 풀쉬메트가 백금 갑옷의 서늘한 기운을 뿜어내며 창을 고쳐 쥐고 앞으로 나섰다."
+          },
+          {
+            "type": "dialogue",
+            "text": "풀쉬메트: \"……어두움의 군대…… 소속을 밝혀라…… 백궁에 출입한 불온한 아이들아!\""
+          },
+          {
+            "type": "dialogue",
+            "text": "에레티치: \"그래. 소속을 밝히마. 파편들의 첫 번째 아이 에레티치다. 내 창이 네놈의 피를 원하는구나.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 플레어 슬래쉬와 푸르른 업화"
+          },
+          {
+            "type": "narration",
+            "text": "말이 끝나기가 무섭게, 에레티치의 분노에 가득 찬 창끝이 맹렬한 불길에 휩싸이더니 백궁의 마당을 갈라 버릴 듯한 「플레어 슬래쉬(Flare Slash)」를 시전했다. 붉은 화염의 궤적이 순백의 기둥들을 집어삼키듯 쇄도하자, 이를 목격한 라파엘라가 참지 못하고 앞으로 나서며 외쳤다."
+          },
+          {
+            "type": "dialogue",
+            "text": "라파엘라: \"그만둬! 이 끔찍한 녀석들.\""
+          },
+          {
+            "type": "narration",
+            "text": "그 절박한 외침을 비웃듯, 하늘 위에 떠 있던 그니실라가 차갑고 기괴한 침묵을 깨며 낮은 음성을 흘렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "그니실라: \"업화로 돌아가거라.\""
+          },
+          {
+            "type": "narration",
+            "text": "콰아아앙—!"
+          },
+          {
+            "type": "narration",
+            "text": "그 한마디와 함께 모든 빛을 집어삼킬 듯한 푸르른 업화(業火)가 전장 전체로 거세게 발산되었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "에레티치: \"아둔한 녀석. 백궁을 넘기고 순순히 물러날 것을.\""
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 오만한 웃음과 함께 잿빛 돌격대를 소환하여 일행을 사방에서 에워싸자, 물러설 곳 없는 포위망 속에서 라피스가 창을 고쳐 쥐고 용감하게 앞을 가로막으며 맞서 싸웠다."
+          },
+          {
+            "type": "dialogue",
+            "text": "에레티치: \"하하하하! 벌레 같은 놈들. 죽기 싫다면 물러나는 것이 좋을 터, 이것이 내 마지막 자비다.\""
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 무자비한 「불의 심판」을 시전하자, 거대한 화염의 폭풍이 포위망 한가운데로 내리꽂혔다. 처절한 굉음 속에 라피스가 쓰러지자 라파엘라가 비명처럼 그의 이름을 부르며 달려갔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "라파엘라: \"라, 라피스!\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라는 피와 그을음으로 엉망이 된 라피스의 곁에 무릎을 꿇고, 서둘러 치유의 오러를 문지르며 그를 부축해 급히 외진 곳으로 몸을 피했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 아천세계의 개전(開戰)"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁이 흑염과 업화로 불타오르던 바로 그 순간, 굳게 닫혀 있던 백옥 문이 열리며 제1번대 상왕 파르바티 살사가 모습을 드러냈고, 그 옆의 검은 마법진에서는 제5번대 명왕 슈가 요시히로가 소환되었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "상왕 파르바티 살사: \"🐘……시끄럽구나. 감히 이 백궁의 문턱까지 기어와, 내 낮잠을 방해할 셈이냐?\""
+          },
+          {
+            "type": "dialogue",
+            "text": "명왕 슈가 요시히로: \"🍥……이거 참, 예정보다 훨씬 요란한 손님들이 찾아오셨군요. 백궁을 태우는 불길이 제법 거셉니다만—상왕 폐하, 이번 판은 조금 일찍 시작된 모양입니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "두 신장의 시선이 불타는 백궁과 침략자들을 향해 마주 닿는 찰나, 전장을 뒤덮는 거대한 영역이 동시에 개전되었다."
+          },
+          {
+            "type": "dialogue",
+            "text": "명왕 슈가 요시히로: \"🍥 개전 · 아수라 · 명왕삼천지계(冥王三千之界)\""
+          },
+          {
+            "type": "dialogue",
+            "text": "상왕 파르바티 살사: \"……참으로 시끄럽구나. 잠시 눈 좀 붙이거라.\""
+          },
+          {
+            "type": "narration",
+            "text": "상왕 파르바티 살사가 나른하게 눈꺼풀을 내리깔자, 침향의 연기를 뚫고 태산 같은 백색 코끼리가 조용히 걸어 나와 발을 디딘다—「白象寂滅天宮(백상적멸천궁)」."
+          },
+          {
+            "type": "heading",
+            "text": "4. 파편 속으로 스러진 왕, 그리고 늦어버린 구원"
+          },
+          {
+            "type": "narration",
+            "text": "거대한 백색 코끼리가 잿빛 군단을 짓밟으며 전세를 단숨에 역전시켰으나, 그 찬란함은 오래가지 못했다. 궁지에 몰린 그니실라가 자신의 파편을 무리하게 폭주시키며 상왕 파르바티 살사를 그대로 파편 속으로 흡수해 버린 것이다."
+          },
+          {
+            "type": "narration",
+            "text": "그 끔찍한 격돌의 여파 속에서 명왕 슈가 요시히로 역시 얼굴 한쪽이 반파되는 큰 피해를 입고 정신을 잃었고, 풀쉬메트마저 기절하며 참백궁의 수호자들은 모두 무너져 내렸다."
+          },
+          {
+            "type": "narration",
+            "text": "뒤늦게 이미스가 잔해 너머로 두 대상을 지목해 날카로운 검풍을 날렸으나, 칼날이 허공을 갈랐을 때 이미 에레티치와 그니실라는 푸르른 아지랑이 너머로 자취를 감춘 뒤였다."
+          },
+          {
+            "type": "narration",
+            "text": "이윽고 매캐한 연기가 가라앉은 폐허 위로 마력 마법진이 개전되며 제8번대의 호인 레이바라와 샹그리아 사사라키, 그리고 붉은 뇌전을 흩뿌리는 제4번대 뇌신 쿠지야 아쿠사베가 급히 당도했으나—무너져 내린 백궁과 잿더미가 된 마당 위에는 이미 모든 상황이 종료된 뒤의 참혹한 정적만이 감돌고 있었다."
           }
         ]
       },
