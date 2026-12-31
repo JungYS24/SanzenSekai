@@ -6813,6 +6813,470 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "special-committee-kidnapped-fiancee",
+        "category": "special-committee",
+        "chapter": "화신 부활 특위",
+        "session": "납치된 약혼자",
+        "date": "여신력 1788년 3월 6일 침식룡 토벌 직후",
+        "participants": [],
+        "cast": [
+          "파편들의 신 · 그니실라",
+          "첫번째 파편 · 에레티치",
+          "두번째 파편 · 코벳굴라",
+          "종막",
+          "가녀린 소녀 (베아트리체)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 파편들의 섬"
+          },
+          {
+            "type": "heading",
+            "text": "1. 소환 성공과 ‘약혼자’ 선언"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"후후후\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"됐군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"성공했나이까!\""
+          },
+          {
+            "type": "narration",
+            "text": "......."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"성공했다. 만…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"우선 하나 말해둬도 될까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"살려줘.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"비체, 아니…… 오랜만이군 베아트리체.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"안녕?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"내 노예로 삼을 예정이니 걱정은 (말도록).\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"죽일 생각 따윈 없으니 안심하도록.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"난 왜 납치한 거야.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"에레티치. 아쉽게도 내 그녀다. 건드리진 말도록.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"용옥 때문도 있다. 네가 그걸 꿀꺽. 삼켜버렸으니.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"그게 뭐길래?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"이런…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"네가 먹어버린 것. 그리고 내가 필요한 것이지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"당장 저것을 흡수하고 소멸시켜 버리소서.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"괜찮다. 살려는 줄 것이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"후환을 없애야 뒷일이 편할 것이옵니다 아버지여.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"죽이지 않고도 용옥을 흡수할 방법은 충분하니.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그리고 에레티치. 베아트리체는…….\""
+          },
+          {
+            "type": "narration",
+            "text": "(잠시 멈칫하더니,)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"나의 약혼자다.\""
+          },
+          {
+            "type": "narration",
+            "text": "(결단을 내린 듯 말한다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"……!!!!\""
+          },
+          {
+            "type": "narration",
+            "text": "(기류를 만들고 있는 자들을 응시하고 놀라다가.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"????????\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"누구 마음대로?!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"이제 이해는 됐나?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"아니 저기? 응?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"축하합니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "(작게 손박수를 보냅니다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"다들 이제 가봐도 좋다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지. 축하드리옵니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"아니 시대가 어떤 때인데 납치혼이야!!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"그리고 누가 마음대로 소녀야!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"그 입을 다물어라. 어딜 숭고하신 분 앞에서 떠드느냐.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 종막의 난입과 환신의 주사위"
+          },
+          {
+            "type": "narration",
+            "text": "(그때 골목에서 누군가 나온다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"아이고.. 용옥만 가져오라고 했는데.. 귀인까지 가져와 버리시다니……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"에헤이.. 이래선.. 저희의 기지가 탄로 나버렸잖습니까?……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"……! 종막……!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"없애버리겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"……라그니스, 그대에겐 죄송하지만… 이 여자애… 배를 갈라야겠는데요.. 그 용옥이란 거 좀 중요한 물건이라 말입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"……!\""
+          },
+          {
+            "type": "narration",
+            "text": "(쿠링 다이스의 빛 상태를 보고 보라빛이면 던지려고 한다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"조용히 배를 갈라서 다시 봉합해서 돌려보내겠습니다. 허락해 주시겠어요? 그니실라?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"괜찮다. 그 전에 따로 둘 만의 대화를 하고 싶다만…… 괜찮나?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"어서 저 주사위를 빼앗으세요!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"일단 주사위부터 뺏으라고!!\""
+          },
+          {
+            "type": "combat",
+            "text": "(파편들의 신 · 그니실라님이 주사위를 던졌습니다. (1~404))"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "\"전부 나한테 앞으로 접근을 금지하겠어. 그리고 나 여기서 내보내 줘. 안전하게!!\""
+          },
+          {
+            "type": "narration",
+            "text": "(종막은 격정적으로 말한다.)"
+          },
+          {
+            "type": "combat",
+            "text": "(가녀린 소녀님이 주사위를 던졌습니다. (1~8) → 1)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"주사위를 뺏으라고!!!!!\""
+          },
+          {
+            "type": "narration",
+            "text": "(가녀린 소녀님이 퇴장당했습니다.)"
+          },
+          {
+            "type": "narration",
+            "text": "(채팅방 정보(등장인물)가 변경되었습니다. by 종막)"
+          },
+          {
+            "type": "heading",
+            "text": "3. 드러난 반전과 다음 계획"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……가버린 건가.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "\"도망쳐 버렸네?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"이런 빌어먹을!!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"환신의 주사위입니다.. 저것……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"허. 일이 재밌게 흘러가는군.\""
+          },
+          {
+            "type": "narration",
+            "text": "(그는 용옥을 빼앗겼다. 헌데…… 후련한 목소리로 오히려 답했다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"제기랄……! 저 영리한 여자……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"아, 아버지시여… 용옥을…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"후.. 그니실라..당신 일을 어떻게 하신 겁니까?!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"제기랄…… 에레티치나 코벳굴라를 보냈어야 했는데… 후… 뭐 어쩔 수 없죠……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"일이 꼬였지만 그래도 코벳굴라가 왔으니…… ……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"근데 저 연약한 소녀가 어찌 아버지의 약혼자란 말입니까? \""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"내가 여행을 다니며 감정을..확인했기 때문이지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"같이 여행을 하며…… 흐. 됐다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"오늘은 좀 휴식들을 취하거라. 기분이다. 단지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"…… 날이 오늘만 있는 건 아니죠.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"저들의 다음 목적은 엠프리오일 겝니다. 아직 우리에겐 시간이 더 필요합니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"엠프리오의 스킬셋을 강력하게 교정해 주십쇼……\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그러지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"용옥도 넘어갔으니, 시련의 단계도 올라가도 상관없단 소리겠지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지.\""
+          },
+          {
+            "type": "heading",
+            "text": "후일담"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"또한 다음 시련은 종막, 네 말대로 내 직접 개입하마. 파편에 정신을 깃들어.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"우선 오펠 사사라키의 생포에 집중하는 것이 어떻사옵니까.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"어차피 그것은 시간이 꽤 걸릴 일이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"그렇다면 명을 내려주소서.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"무엇보다도 그 교묘한 자는 치밀하게 계획하지 않는다면 눈치채지 못할 것이니.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"넌 마저 팔부신군, 나락의 눈을 뒤흔들어라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지.\""
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-clockmakers-nightmare",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
