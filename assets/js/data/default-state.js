@@ -321,17 +321,17 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [RENJAN_BOX, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [ASURA_ELIXIR, { ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [ASURA_ELIXIR, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [GODDESS_MANA_CRYSTAL, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [{ ...ASURA_ELIXIR, quantity: 5 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [ASURA_ELIXIR, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -613,6 +613,7 @@ export function createDefaultState() {
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
+        khpBonus: 5,
         resonanceAwakened: true,
         purpose: "명왕님의 명을 따라 삼천의 종막을 걷는 것",
         blessings: "개척왕의 가호 / 환신의 신탁",
