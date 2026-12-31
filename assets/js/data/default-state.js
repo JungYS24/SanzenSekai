@@ -6822,7 +6822,7 @@ export function createDefaultState() {
         "id": "extra-dimensional-white-butterfly-reunion",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
-        "session": "하얀 나비의 조유",
+        "session": "여신혈청 도둑",
         "participants": [
           "라파엘라",
           "블뢰사르 프로스트",
