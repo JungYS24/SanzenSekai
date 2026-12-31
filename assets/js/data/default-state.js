@@ -328,15 +328,15 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 124, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 124, items: [{ ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -598,6 +598,7 @@ export function createDefaultState() {
       }),
       createCharacter({
         id: 'getsou',
+        resonanceAwakened: true,
         level: 11,
         experience: 70,
         remainingStatPoints: 0,
@@ -615,10 +616,11 @@ export function createDefaultState() {
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
           helmet: toEquipmentSlot(GOBLIN_CAP)
         },
-        skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 비치는 파도\n달빛의 잔광을 머금은 수류의 검격을 펼친다. 물결처럼 부드럽게 흐르며 적을 휩쓴다.",
-        shillings: 0,
-        inventory: [WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+        skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 비치는 파도\n달빛의 잔광을 머금은 수류의 검격을 펼친다. 물결처럼 부드럽게 흐르며 적을 휩쓴다.\n\n월영무애(月影無碍)\n[전용술식]\n전용 증폭 술식\n공격력, 체력, 민첩, 마력, 행운, 지능을 모두 합산하여 공격·방어·회피를 비롯한 모든 행동 판정에 활용한다. 특정 능력치에 구애받지 않고 자신의 모든 힘을 원하는 행동에 쏟아붓는다. 달의 그림자처럼 무엇에도 얽매이지 않고, 스스로 선택한 길을 나아가기 위한 술식이다.",
+        shillings: 300,
+        inventory: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
+          .concat({ ...SKILL_SCROLL_DEMON, quantity: 3 })
       }),
       createFirstPlayer('beatrice', '베아트리체', {
         khpBonus: 5,
@@ -632,7 +634,7 @@ export function createDefaultState() {
         armor: ASHEN_SHROUD,
         shillings: 191,
         wings: CLOUD_SEA_WINGS,
-        inventory: [{ ...GOBLIN_DUMPLING, quantity: 8 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [{ ...GOBLIN_DUMPLING, quantity: 5 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
