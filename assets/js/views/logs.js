@@ -27,7 +27,7 @@ function renderLine(line) {
       : line.speaker === 'beatrice' ? '#ffbed9'
       : line.speaker === 'bloesar' ? '#91d6ff'
       : line.speaker === 'raphaela' ? '#f5a4cf'
-      : line.speaker === 'elunas' ? '#bce98c' : '';
+      : line.speaker === 'elunas' || line.speaker === 'gel-cipher' ? '#bce98c' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
     return `<blockquote class="log-line dialogue${speaker}"${colorStyle}>${body}</blockquote>`;
   }

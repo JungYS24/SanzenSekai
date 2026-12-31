@@ -326,18 +326,18 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 15, experience: 100, remainingStatPoints: 4, shillings: 724, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 124, items: [{ ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [{ ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -463,6 +463,7 @@ export function createDefaultState() {
         "stats": [11, 17, 24, 4, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
+        resonanceAwakened: true,
         traits: '동결뿌리 심핵을 자신의 심부에 이식했다.\n상태 — 노여움의 타락 [5일 내로 여신 마력결정을 취식하지 않으면 혼멸]',
         accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
@@ -641,9 +642,9 @@ export function createDefaultState() {
         currentHP: 41,
         maxHP: 41,
         combatAttack: 9,
-        level: 12,
-        experience: 40,
-        remainingStatPoints: 22,
+        level: 13,
+        experience: 20,
+        remainingStatPoints: 24,
         stats: [13, 7, 20, 16, 13, 16],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       })
@@ -8128,6 +8129,169 @@ export function createDefaultState() {
           {
             "type": "result",
             "text": "다음 목표: 30레벨 달성 후 뇌신 쿠지야 아쿠사베 재방문 / 침식룡의 둥지 단서 확인."
+          }
+        ]
+      },
+      {
+        "id": "crescent-shugen-riddle",
+        "category": "crescent-company",
+        "chapter": "여담",
+        "session": "슈겐의 수수께끼",
+        "date": "여신력 1788년 3월 4일 저녁",
+        "participants": [
+          "라피스",
+          "얄타퀴드",
+          "필립스"
+        ],
+        "cast": [
+          "경계의 수리 × 3",
+          "길잡이 딱정벌레",
+          "마족 소녀 겔 사이퍼"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 무대: 적명 · 마국 경계 외곽(빛바랜 노을의 경계선) → 서쪽 능선 → 사막 한가운데 붉은 슈겐문(포털) → 포털 내부(40피트 밀실)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 빛바랜 노을의 경계선과 경계의 수리"
+          },
+          {
+            "type": "narration",
+            "text": "차원이 아스라히 흩어지고 조커와의 대화가 귓가에 옅은 잔향으로 멀어지던 끝에, 얄타퀴드, 라피스, 필립스 세 사람은 노을이 빛바랜 쓸쓸한 경계선 위에서 깨어났다. 북쪽으로 불과 100피트 앞에 거대한 마국(魔國)의 경계가 장벽처럼 웅크리고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드는 “그럼, 서쪽 방향부터 가도록 하지.”라는 말과 함께 서쪽으로 발걸음을 옮겼으나, 곧 머리 위로 급강하한 경계의 수리 세 마리의 기습을 받았다. 이에 얄타퀴드가 나서며 시범을 보였다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"새로이 시범을 보이도록 하마.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "\"영구적인 소모가 아니라, 불안정할 터이지만…… 잘될 터이지.\""
+          },
+          {
+            "type": "narration",
+            "text": "혈류창조를 응용해 등 뒤에 여덟 개의 혈못(창)을 소환·조정하여 쏘아 낸 일격에 경계의 수리 두 마리가 단숨에 추락해 털썩 주저앉았다. 이어 얄타퀴드가 자신의 《렌(練)》을 개방해 거대한 홀로마틱을 등단시키자, 압도당한 마지막 수리 한 마리 역시 겁을 먹고 허공에서 크게 물러섰다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 지식의 파편과 쇠똥구리의 인도"
+          },
+          {
+            "type": "narration",
+            "text": "전열을 가다듬은 얄타퀴드는 박스에서 나온 지식의 파편을 들어 올렸고, 표면에 새겨진 '붕대를 감은 꼬마 신'의 문양을 확인했다. 일행이 데블다이스의 정확한 위치와 안내를 청하자, 파편이 공명하며 단 한 줄의 답을 띄웠다."
+          },
+          {
+            "type": "dialogue",
+            "text": "[ 붉은 슈겐의 포털 내부, 게로가 소지 중 ]"
+          },
+          {
+            "type": "narration",
+            "text": "그와 동시에 공중에 쇠똥구리(딱정벌레) 한 마리가 피어올랐다. 본능적으로 길잡이임을 깨달은 일행이 “따라갑시다!”라며 뒤를 밟자, 딱정벌레는 마국 경계 너머 광활한 사막 한가운데 우뚝 선 붉은 슈겐문(포털) 앞으로 세 사람을 인도했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 슈겐의 수수께끼와 보랏빛 개방"
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드가 먼저 “답은 악마로 하자.”고 선언했으나, 열린 문틈의 붉은 룬 문자들이 꿈틀거리며 기이한 룬음(音)이 사막을 울렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "[ 무엇을 가지러 이곳까지 온 게냐…… 수수께끼를 맞히면 들여보내 주도록 하지. ]"
+          },
+          {
+            "type": "dialogue",
+            "text": "[ 나는 누구일까? ]"
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드가 “흐음, 어려워 보이는군.”이라며 고심했다."
+          },
+          {
+            "type": "narration",
+            "text": "귀인. 슈겐. 악의 세력? 삼천세계! 등등 다양한 답이 나온다."
+          },
+          {
+            "type": "narration",
+            "text": "그중 필립스가 육갑 악마라는 답을 내놓는다."
+          },
+          {
+            "type": "narration",
+            "text": "답에 근접한 사이, 라피스가 낮고 또렷하게 “악마”라고 정답을 맞혔다. 그러자 굳게 닫혀 있던 슈겐문이 짙고 불길한 보랏빛으로 강하게 맥동하며 안쪽의 통로를 열었다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 포털 내부의 대치 — 겔 사이퍼와 좌표 전송 실패"
+          },
+          {
+            "type": "narration",
+            "text": "보랏빛 안개가 감도는 포털 내부로 들어선 일행 앞에는, 연두색 머리에 검은 망토를 두른 마족 소녀 겔 사이퍼가 서 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "\"뭐하러 온 거여?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "\"역시…… 불가능해, 꺼져……. 이걸 가져 봤자 세계선만 들쑤시고 자멸하게 되겠지. 그래서 내가 지키고 있는 거야……. 고대신님의 유물을 너희 귀인들에게서…… 이 유물을 사용할 수 있는 건 귀인뿐이거든……. 이걸 탐내는 녀석도 그렇고…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "\"만라의 연이건 신뢰건…… 금지야, 금지! 만라님께서 직접 금지하신 거야. 귀인이 이걸 사용하는 건. 백날 떠들어도 불가능해!!!!\""
+          },
+          {
+            "type": "narration",
+            "text": "그 완강한 거부 속에서 라피스는 시선이 끌린 틈을 타, [좌표 전송](차원 이동형 스킬 · 대상 최대 2명: 라피스, 데블다이스)을 발동해 유물을 훔쳐 달아나려 시도했다. 그러나 허공을 가른 손끝에 잡힌 것은 아무것도 없었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "\"하! 방금 뭐 하려던 거야, 도둑질? 것도 내 품에서 데블다이스를 훔쳐서 도망치려고? 꿈 깨, 귀인! 내가 바보인 줄 알아? 그런 위험천만한 고대신의 유물을 이 몸에 직접 지니고 다닐 리가 없잖아!\""
+          },
+          {
+            "type": "heading",
+            "text": "5. 텅 빈 40피트 밀실, 그리고 사라진 라피스와 겔"
+          },
+          {
+            "type": "narration",
+            "text": "이후 일행은 어두운 공간 내부를 샅샅이 뒤졌으나, 그곳은 가로세로 40피트짜리 작은 공간에 불과했고 건축물도, 숨겨진 유물도 없이 완전히 텅 비어 있었다. 겔 사이퍼는 일행이 공간을 뒤지든 말든 일절 신경 쓰지 않았다."
+          },
+          {
+            "type": "narration",
+            "text": "그리고 마침내—라피스가 겔 사이퍼를 데리고 포털 바깥으로 강제 소환되듯 사라져 버렸고, 포털 내부에 남겨진 얄타퀴드와 필립스를 감싸던 기류 역시 모래처럼 흩어지며 점점 아득하게 흐려져 갔다."
+          },
+          {
+            "type": "heading",
+            "text": "결과 및 다음 과제 요약"
+          },
+          {
+            "type": "narration",
+            "text": "지식의 파편('붕대를 감은 꼬마 신' 문양)을 통해 데블다이스의 소재가 '붉은 슈겐의 포털 내부, 게로 소지 중'으로 안내되었으나, 실제 포털 내부의 소녀는 겔 사이퍼였으며 유물을 직접 지니고 있지 않았음."
+          },
+          {
+            "type": "narration",
+            "text": "데블다이스는 고대신 만라가 귀인의 사용을 직접 금지한 유물이며, 이를 탐내는 또 다른 귀인이 존재함."
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드: 혈류창조 응용(8개의 혈못) 시범 성공, 《렌》 개방을 통한 거대한 홀로마틱 등단."
+          },
+          {
+            "type": "narration",
+            "text": "파티 분리: 라피스가 겔 사이퍼를 대동하여 포털 외부로 소환·이탈함."
+          },
+          {
+            "type": "narration",
+            "text": "잔류 인원: 얄타퀴드, 필립스 (기류가 아득해지며 다른 공간으로 전이되는 중)."
           }
         ]
       }
