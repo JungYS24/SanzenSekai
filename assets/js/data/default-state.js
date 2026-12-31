@@ -325,6 +325,8 @@ const DRAGON_BLOOD_BOOTS = {"id":"dragon-blood-boots","name":"용혈의 부츠",
 const DRAGON_GOLD_POUCH = {"id":"erosion-dragon-gold-pouch","name":"금화 주머니","prefix":"","grade":"희귀","slot":"재화 주머니","desc":"침식룡 토벌 보수로 받은 금화 주머니. 금액은 개봉할 때 확인한다.","source":"침식룡 토벌전"};
 const HOPELESS_BLUE_EARLIP = { id: 'hopeless-blue-earlip', name: '호프리스 블루 이어립', prefix: '초', grade: '전설', slot: '장신구', desc: '뫼비우스 문양의 귀걸이. MP +8 / 행운 +8. [태그: ♾️호프리스] 아군 전열에서 위아래에 있는 아군의 렌을 모두 소모해 그중 한 명을 부활시키고 내 렌을 모두 회복한다. 재사용 대기 8일.', statBonuses: { 마력: 8, 행운: 8 } };
 const DEATH_GOD_NOTE = { id: 'death-god-note', name: '사신의 쪽찌', slot: '쪽지', desc: '장의사 하트가 건넨 쪽지. 돈신과 극조의 위치 및 사역 비법이 적혀 있다.' };
+const ASH_STAFF = { id: 'ash-staff', name: '재의 지팡이', prefix: '초', grade: '희귀', slot: '보조무기', desc: '회색빛이 감도는 메탈 지팡이. 내부에 주사사 오펠이 직접 설계한 마법진이 새겨져 사용자의 마력을 끌어올린다. [언커먼] ATK +6 / 마력 +6.', statBonuses: { 공격력: 6, 마력: 6 } };
+const GOLDEN_SPEAR_HERO_WEIGHT = { id: 'golden-spear-hero-weight', name: '금창용사의 무게', grade: '전설', slot: '장신구', desc: '용사의 견장에 재료의 기운을 융합해 후각을 시각·후각·미각·촉각·청각으로 확장했다. ATK +8 / 행운 +4 / 체력 +4. [태그: 용사의 오감] 착용자는 희미한 흔적, 기척, 진동과 잔류 기운을 오감으로 감지하고 방향을 가늠할 수 있다.', statBonuses: { 공격력: 8, 행운: 4, 체력: 4 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -350,14 +352,14 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [FINALITY_DRAGON_EYE, RENJAN_BOX, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [ASH_STAFF, FINALITY_DRAGON_EYE, RENJAN_BOX, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 15, experience: 100, remainingStatPoints: 4, shillings: 724, items: [NORTHERN_GALE_CLOAK, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [DEATH_GOD_NOTE, BLACK_KING_MEDAL, ANCIENT_TRANSIT_TOME, DRAGON_BLOOD_CHAIN_SPEAR, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [GOLDEN_SPEAR_HERO_WEIGHT, DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, SHADOW_RING, DRAGON_BLOOD_GREAVES, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
@@ -561,9 +563,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('jubin', '주빈', {
         legs: TAKANUKE,
-        wings: ASH_CROW_WINGS,
         resonanceAwakened: true,
-        helmet: SHADOW_THUNDER_RING,
         traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
         avatar: 'assets/img/characters/portraits/jubin-renew.webp',
         armor: PLATINUM_ARMOR,
@@ -571,7 +571,7 @@ export function createDefaultState() {
         "currentHP": 14,
         "blessings": "[ 사신 신탁 ]",
         "weapon": KARBIN_GAUNTLETS,
-        "accessories": [HORO_SORCERY_NECKLACE, HERO_SHOULDER, SILVER_TALON_PENDANT],
+        "accessories": [HORO_SORCERY_NECKLACE, SILVER_TALON_PENDANT],
         familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.\n\n드림 포자\n중급 꿈 주술 · 주력 7\n꿈의 포자를 흩뿌려 시야 내 적 1기를 몽롱하게 만든다. 판정에 성공하면 대상의 다음 명중 판정에 −2를 부여한다. 이미 잠든 대상에게 사용하면 잠을 깨우지 않고 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
         "stats": [20, 23, 17, 4, 18, 0],
@@ -641,11 +641,10 @@ export function createDefaultState() {
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
           helmet: toEquipmentSlot(GOBLIN_CAP)
         },
-        skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 비치는 파도\n달빛의 잔광을 머금은 수류의 검격을 펼친다. 물결처럼 부드럽게 흐르며 적을 휩쓴다.\n\n월영무애(月影無碍)\n[전용술식]\n전용 증폭 술식\n공격력, 체력, 민첩, 마력, 행운, 지능을 모두 합산하여 공격·방어·회피를 비롯한 모든 행동 판정에 활용한다. 특정 능력치에 구애받지 않고 자신의 모든 힘을 원하는 행동에 쏟아붓는다. 달의 그림자처럼 무엇에도 얽매이지 않고, 스스로 선택한 길을 나아가기 위한 술식이다.",
-        shillings: 300,
+        skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 굽이치는 파도 (改)\n월성급 월속 검술 · 렌 16\n달빛을 실은 거대한 파도로 전방의 적 최대 3기를 벤다. 각 대상에게 월속 피해 ×1.5를 주고, 대상의 방어 보정 중 절반을 무시한다. 다음 턴 시작 시 파도가 되돌아와 첫 타격에 적중한 적을 한 번 더 베며, 첫 타격의 판정값으로 피해 ×0.75를 준다. 되돌아오는 파도에는 턴과 렌을 추가로 소모하지 않는다.\n\n월영무애(月影無碍)\n[전용술식]\n전용 증폭 술식\n공격력, 체력, 민첩, 마력, 행운, 지능을 모두 합산하여 공격·방어·회피를 비롯한 모든 행동 판정에 활용한다. 특정 능력치에 구애받지 않고 자신의 모든 힘을 원하는 행동에 쏟아붓는다. 달의 그림자처럼 무엇에도 얽매이지 않고, 스스로 선택한 길을 나아가기 위한 술식이다.",
+        shillings: 30,
         inventory: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
-          .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
-          .concat({ ...SKILL_SCROLL_DEMON, quantity: 3 })
+          .map(item => ({ ...item, quantity: item === SMOKE_BOMB || item === RENJAN_BOX ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
         khpBonus: 5,
@@ -846,6 +845,8 @@ export function createDefaultState() {
       GOLDEN_APOCALYPSE,
       NIGHT_OWL_BADGE,
       HERO_SHOULDER,
+      GOLDEN_SPEAR_HERO_WEIGHT,
+      ASH_STAFF,
       ...new Map(Object.values(FIRST_PLAYER_REWARDS)
         .flatMap(({ items }) => items.map(item => [item.id, item]))).values()
         .filter(item => item !== PLATINUM_ARMOR && item !== KNUCKLE && !COMMON_WEAPONS.includes(item))
