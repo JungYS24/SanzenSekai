@@ -323,14 +323,14 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [ASURA_ELIXIR, { ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [ASURA_ELIXIR, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [ASURA_ELIXIR, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 443, items: [{ ...SPORE_ENGRAVING, quantity: 3 }, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
+  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 443, items: [SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [ASURA_ELIXIR, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -416,6 +416,7 @@ export function createDefaultState() {
         "statMethod": "D20 굴리기"
       }),
       createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
+        khpBonus: 5,
         resonanceAwakened: true,
         purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
         skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n[전용술식]\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.\n\n백색전류\n뇌속성 회복·랭크업 스킬\n대상 1기에게 새하얀 번류를 흘려보내 체력을 회복시키고, 3턴 동안 대상의 공격력과 치명타율을 랭크업한다.',
@@ -458,7 +459,7 @@ export function createDefaultState() {
         "stats": [11, 17, 24, 4, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
-        traits: '동결뿌리 심핵을 자신의 심부에 이식했다.',
+        traits: '동결뿌리 심핵을 자신의 심부에 이식했다.\n상태 — 노여움의 타락 [5일 내로 여신 마력결정을 취식하지 않으면 혼멸]',
         accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
@@ -471,6 +472,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        legs: INCENSE_GREAVES,
         boots: WHITE_MOON_BOOTS,
         resonanceAwakened: true,
         subWeapon: DRAGON_WISH_ORB,
