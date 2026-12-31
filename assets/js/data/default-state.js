@@ -299,6 +299,7 @@ const ASURA_ELIXIR = { id: 'asura-elixir', name: '아수라 묘약', prefix: '�
 const GOLDEN_WORLD_SCARAB = { id: 'golden-world-scarab', name: '황금만상 풍뎅이 (귀속)', prefix: '준', grade: '신화', slot: '사역마', desc: '만라가 내린 황금 풍뎅이. 클로비스에게 귀속된다. 마력 +17. [만상의 금빛] 전투당 1회, 클로비스가 받는 피해를 최대 8 줄인다. [황금 길잡이] 세션당 1회, 탐색 판정에 +3을 부여한다.', statBonuses: { 마력: 17 } };
 const RONERO_HOLOMATIC = {"id":"ronero-holomatic","name":"로네로 홀로마틱","grade":"전설","slot":"전투 소모품","desc":"전투 중 사용하면 66인의 로네로 중 1척의 신기류를 축조해 홀로마틱으로 소환한다. 소환된 기류는 정신적 측면에서 아군 편에 서서 싸울 가능성이 높다. [스킬 액션 L U]"};
 const KNOWLEDGE_SHARD = {"id":"knowledge-shard","name":"지식의 파편","grade":"희귀","slot":"소모품","desc":"작은 갈색 조각. 원하는 질문을 생각하며 조각을 흩뜨려 부수면 답이 나타난다. 파편을 모아 □□□ □□을 제작할 수도 있다."};
+const GOBLIN_CAP = { id: 'goblin-cap', name: '도깨비 감투', grade: '서사', slot: '모자', desc: '투명하여 형태를 알아볼 수 없는 도깨비의 감투. 전 스탯 +2. [태그 액션: 홀롱깨비의 감투놀이] 몸 전체를 투명하게 만들고 민첩을 최대치로 높인다. 지속시간 150초, 시전 대기 7일. 마족은 시전 대기가 없다.', statBonuses: { 체력: 2, 공격력: 2, 마력: 2, 민첩: 2, 행운: 2, 지능: 2 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -331,8 +332,8 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [{ ...RENJAN_BOX, quantity: 2 }, SKELETAL_REINS, OFFICIAL_PASS] },
+  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 124, items: [{ ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [ASURA_ELIXIR, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -610,11 +611,11 @@ export function createDefaultState() {
         equipment: {
           ...createEmptyEquip(),
           mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
-          helmet: toEquipmentSlot(WHITE_MASK)
+          helmet: toEquipmentSlot(GOBLIN_CAP)
         },
         skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 비치는 파도\n달빛의 잔광을 머금은 수류의 검격을 펼친다. 물결처럼 부드럽게 흐르며 적을 휩쓴다.",
         shillings: 0,
-        inventory: [SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+        inventory: [WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
@@ -766,6 +767,7 @@ export function createDefaultState() {
       BLUE_DRAGON_EYE,
       SLOW_WALKERS_SHOES,
       TEGACHEOL_WATCH,
+      GOBLIN_CAP,
       MANA_ABSORPTION_STONE,
       FOAM_BLADE_PART,
       ELECTRIC_PANTS,
