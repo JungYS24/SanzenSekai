@@ -276,6 +276,7 @@ const RESONANCE_EQUIPMENT_BOX = { id: 'resonance-equipment-box', name: '준전�
 const SIX_HAND_OGRE_FIGURINE = { id: 'six-hand-ogre-figurine', name: '여섯깨비 조각품', grade: '서사', slot: '장식품', desc: '귀문함에서 찾은 여섯 손의 아수라 조각품.' };
 const FEATHER_LEGGINGS = { id: 'feather-leggings', name: '친편 깃털 레깅스', prefix: '준', grade: '전설', slot: '바지', desc: 'HP +7 / 마력 +3. 회피 판정의 주사위 최솟값이 3으로 고정된다.', statBonuses: { 체력: 7, 마력: 3 } };
 const HUNGRY_BOOTS = { id: 'hungry-boots', name: '굶주린 자의 부츠', prefix: '준', grade: '전설', slot: '신발', desc: '공격력 +8 / 민첩 +4. 허기 상태일 때 공격 계수 ×1.3.', statBonuses: { 공격력: 8, 민첩: 4 } };
+const MOON_SHADOW_EARRING = { id: 'moon-shadow-wave-earring', name: '월영 파도 귀걸이 (月影波紋 耳環)', prefix: '준', grade: '전설', slot: '장신구', desc: '마력 +5. [태그: 월영] 턴을 소모해 일격을 물결처럼 부드럽게 흘려보낼 수 있다.', statBonuses: { 마력: 5 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -303,7 +304,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 0, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 724, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 724, items: [RENJAN_BOX, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -389,7 +390,7 @@ export function createDefaultState() {
         "skills": "적혈포식 [혈속성]\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
-        "stats": [20, 20, 20, 5, 15, 24],
+        "stats": [20, 20, 20, 8, 15, 24],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
@@ -718,6 +719,7 @@ export function createDefaultState() {
       RESONANCE_EQUIPMENT_BOX,
       FEATHER_LEGGINGS,
       HUNGRY_BOOTS,
+      MOON_SHADOW_EARRING,
       DRAGON_WISH_ORB,
       WORN_STAFF,
       KNUCKLE,
