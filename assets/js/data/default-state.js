@@ -277,6 +277,11 @@ const SIX_HAND_OGRE_FIGURINE = { id: 'six-hand-ogre-figurine', name: '여섯깨�
 const FEATHER_LEGGINGS = { id: 'feather-leggings', name: '친편 깃털 레깅스', prefix: '준', grade: '전설', slot: '바지', desc: 'HP +7 / 마력 +3. 회피 판정의 주사위 최솟값이 3으로 고정된다.', statBonuses: { 체력: 7, 마력: 3 } };
 const HUNGRY_BOOTS = { id: 'hungry-boots', name: '굶주린 자의 부츠', prefix: '준', grade: '전설', slot: '신발', desc: '공격력 +8 / 민첩 +4. 허기 상태일 때 공격 계수 ×1.3.', statBonuses: { 공격력: 8, 민첩: 4 } };
 const MOON_SHADOW_EARRING = { id: 'moon-shadow-wave-earring', name: '월영 파도 귀걸이 (月影波紋 耳環)', prefix: '준', grade: '전설', slot: '장신구', desc: '마력 +5. [태그: 월영] 턴을 소모해 일격을 물결처럼 부드럽게 흘려보낼 수 있다.', statBonuses: { 마력: 5 } };
+const BLUE_DRAGON_EYE = {"id":"blue-dragon-eye","name":"용의 푸른눈","grade":"전설","slot":"마안","desc":"각룡의 눈에서 추출한 특별한 마안으로 하늘의 힘을 담고 있다. 착용하려면 한쪽 눈을 적출하고 이 마안을 넣어야 한다. 착용 시 선택한 특수 스탯 하나 +50 / 공격력 +17. 수속성 제어력이 크게 상승한다.","statBonuses":{"공격력":17}};
+const TEGACHEOL_WATCH = {"id":"tegacheol-silver-watch","name":"테가철의 은시계","grade":"EPICSDG","slot":"전투 아이템 · 소모품","desc":"사자의 파편이 그려진 은시계. 사력으로 운용되는 이형 팬텀 나사를 조이면 60% 확률로 자신의 마비를 치료하고 추가 행동 기회를 얻는다. 상대가 주금속성자라면 추가 공격 기회도 얻는다. (Onthe:RX)"};
+const MANA_ABSORPTION_STONE = {"id":"mana-absorption-stone","name":"흡마석","grade":"서사","slot":"재료","desc":"자연에서 발견되는 연보라색 광체. 약물, 독소, 기체, 액체 등을 흡수해 내부 구조에 저장한다. 주로 마력과 기척을 흡입하는 무구나 아이템을 만드는 데 쓰인다."};
+const FOAM_BLADE_PART = {"id":"foam-blade-part","name":"거품의 삭","prefix":"초","grade":"전설","slot":"파츠","desc":"실버 스테인리스로 주조한 요리체 파츠. 초당 수천 번 회전하며 무엇이든 거품으로 만든다. 잘못 다루면 손도 분쇄돼 거품이 될 수 있다. [보정치 +13 ×1.3]"};
+const ELECTRIC_PANTS = {"id":"electric-pants","name":"일렉싯 팬츠","prefix":"초","grade":"희귀","slot":"바지","desc":"전격 피격 내성 30%. 체력 +4 / 마력 +2.","statBonuses":{"체력":4,"마력":2}};
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -304,15 +309,15 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 14, experience: 60, remainingStatPoints: 0, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 13, experience: 95, remainingStatPoints: 4, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 724, items: [RENJAN_BOX, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 13, experience: 120, remainingStatPoints: 0, shillings: 724, items: [MANA_ABSORPTION_STONE, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 14, experience: 40, remainingStatPoints: 4, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 400, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 13, experience: 180, remainingStatPoints: 2, shillings: 400, items: [FOAM_BLADE_PART, ELECTRIC_PANTS, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 35, remainingStatPoints: 4, shillings: 608, items: [SIX_HAND_OGRE_FIGURINE, SEAL_RELEASE_KEY, FADED_BROOCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 308, items: [{ ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 12, experience: 110, remainingStatPoints: 0, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 11, experience: 150, remainingStatPoints: 2, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -719,6 +724,11 @@ export function createDefaultState() {
       RESONANCE_EQUIPMENT_BOX,
       FEATHER_LEGGINGS,
       HUNGRY_BOOTS,
+      BLUE_DRAGON_EYE,
+      TEGACHEOL_WATCH,
+      MANA_ABSORPTION_STONE,
+      FOAM_BLADE_PART,
+      ELECTRIC_PANTS,
       MOON_SHADOW_EARRING,
       DRAGON_WISH_ORB,
       WORN_STAFF,
