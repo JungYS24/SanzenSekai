@@ -297,6 +297,8 @@ const GOLD_SPIRIT_SHARD = {"id":"gold-spirit-shard","name":"금색 정령의 파
 const FROST_MOON_BLADE = { id: 'frost-moon-blade', name: '서리월도 (霜月刀)', grade: '서사', slot: '무기', desc: '레벨 제한 5. 적중 시 냉기를 발산해 상대를 둔화시키고, 일정 확률로 빙결 또는 응축 상태를 부여한다. 공격력 +7 / 민첩 +2. [추가개방]', statBonuses: { 공격력: 7, 민첩: 2 } };
 const ASURA_ELIXIR = { id: 'asura-elixir', name: '아수라 묘약', prefix: '준', grade: '전설', slot: '비약', desc: '5번대 아수라의 비급으로 전해지는 묘약. 복용 시 공명 KHP 절대값 +5. 한 번에 여러 병을 복용하면 침식의 저주로 혼이 소멸한다.' };
 const GOLDEN_WORLD_SCARAB = { id: 'golden-world-scarab', name: '황금만상 풍뎅이 (귀속)', prefix: '준', grade: '신화', slot: '사역마', desc: '만라가 내린 황금 풍뎅이. 클로비스에게 귀속된다. 마력 +17. [만상의 금빛] 전투당 1회, 클로비스가 받는 피해를 최대 8 줄인다. [황금 길잡이] 세션당 1회, 탐색 판정에 +3을 부여한다.', statBonuses: { 마력: 17 } };
+const RONERO_HOLOMATIC = {"id":"ronero-holomatic","name":"로네로 홀로마틱","grade":"전설","slot":"전투 소모품","desc":"전투 중 사용하면 66인의 로네로 중 1척의 신기류를 축조해 홀로마틱으로 소환한다. 소환된 기류는 정신적 측면에서 아군 편에 서서 싸울 가능성이 높다. [스킬 액션 L U]"};
+const KNOWLEDGE_SHARD = {"id":"knowledge-shard","name":"지식의 파편","grade":"희귀","slot":"소모품","desc":"작은 갈색 조각. 원하는 질문을 생각하며 조각을 흩뜨려 부수면 답이 나타난다. 파편을 모아 □□□ □□을 제작할 수도 있다."};
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -323,8 +325,8 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
-  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [ASURA_ELIXIR, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [{ ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -472,6 +474,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        khpBonus: 5,
         legs: INCENSE_GREAVES,
         boots: WHITE_MOON_BOOTS,
         resonanceAwakened: true,
@@ -753,6 +756,8 @@ export function createDefaultState() {
       FEATHER_LEGGINGS,
       HUNGRY_BOOTS,
       ASURA_ELIXIR,
+      RONERO_HOLOMATIC,
+      KNOWLEDGE_SHARD,
       WHITE_MOON_BOOTS,
       GODDESS_SERUM,
       GODDESS_MANA_CRYSTAL,
