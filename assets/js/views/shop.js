@@ -1,3 +1,4 @@
+import { BASE_GRADES } from '../config.js';
 import { store } from '../store.js';
 import { escapeHtml, rarityBadge, gradeColor } from '../utils.js';
 
@@ -7,37 +8,32 @@ const SHOPS = [
     name: '🐧 까치 상점',
     hours: '오전 9시 ~ 오후 9시',
     wikiPrices: {
-      'fresh-bread': 6,
-      'magpie-wire': 9,
-      'christmas-sugar-ribbon': 13,
       'spore-engraving': 55,
-      'frost-pearl-boots': 109
-    },
-    soldOutWikiIds: ['frost-pearl-boots'],
-    newItems: [
-      { name: '새벽옻나무 손잡이', price: 27 },
-      { name: '겹매듭 장비끈', price: 35 }
-    ]
+      'frost-pearl-boots': 109,
+      'dawn-weaver-gauntlet': 640
+    }
   },
   {
     id: 'owl',
     name: '🦉 올빼미 상점',
     hours: '오후 9시 ~ 다음 날 오전 4시',
     wikiPrices: {
-      'blue-feather-earring': 18,
-      'red-ink-bottle': 24,
-      'troll-miner-goggles-lens': 38,
       'saronite': 92,
-      'silver-talon-pendant': 98
-    },
-    newItems: [
-      { name: '렌쟌박스', slot: '상자', price: 270, stock: 2, desc: '비차원의 무언가를 품은 궤짝' },
-      { name: '수리궤짝', slot: '상자', price: 200 }
-    ]
+      'silver-talon-pendant': 98,
+      'moonlight-obsidian-lantern': 680
+    }
   }
 ];
 
 let selectedShop = SHOPS[0].id;
+
+const SHOP_GRADES = new Set(['초희귀', ...BASE_GRADES.slice(2).flatMap(grade => [`준${grade}`, grade, `초${grade}`])]);
+
+function isShopGrade(item) {
+  const grade = (item.grade ?? '').replace(/\s+/g, '');
+  const fullGrade = BASE_GRADES.includes(grade) ? `${item.prefix ?? ''}${grade}` : grade;
+  return SHOP_GRADES.has(fullGrade);
+}
 
 function renderProduct(item) {
   return `
@@ -57,12 +53,12 @@ export function renderShop(q = '') {
   const { items } = store.state;
   const catalog = new Map(items.map(item => [item.id, item]));
   const shop = SHOPS.find(shop => shop.id === selectedShop);
-  const products = [
-    ...Object.entries(shop.wikiPrices)
-      .filter(([id]) => catalog.has(id))
-      .map(([id, price]) => ({ ...catalog.get(id), price, soldOut: shop.soldOutWikiIds?.includes(id) })),
-    ...shop.newItems
-  ].filter(item => !q || [item.name, item.desc, item.slot].some(value => String(value || '').toLowerCase().includes(q)));
+  const products = Object.entries(shop.wikiPrices)
+    .flatMap(([id, price]) => {
+      const item = catalog.get(id);
+      return item && isShopGrade(item) ? [{ ...item, price }] : [];
+    })
+    .filter(item => !q || [item.name, item.desc, item.slot].some(value => String(value || '').toLowerCase().includes(q)));
   const tabs = document.getElementById('shopTabs');
   tabs.innerHTML = SHOPS.map(entry => `
     <button type="button" class="log-tab" data-shop="${entry.id}" aria-pressed="${entry === shop}"

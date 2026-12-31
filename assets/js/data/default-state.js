@@ -327,6 +327,8 @@ const DRAGON_GOLD_POUCH = {"id":"erosion-dragon-gold-pouch","name":"금화 주�
 const HOPELESS_BLUE_EARLIP = { id: 'hopeless-blue-earlip', name: '호프리스 블루 이어립', prefix: '초', grade: '전설', slot: '장신구', desc: '뫼비우스 문양의 귀걸이. MP +8 / 행운 +8. [태그: ♾️호프리스] 아군 전열에서 위아래에 있는 아군의 렌을 모두 소모해 그중 한 명을 부활시키고 내 렌을 모두 회복한다. 재사용 대기 8일.', statBonuses: { 마력: 8, 행운: 8 } };
 const DEATH_GOD_NOTE = { id: 'death-god-note', name: '사신의 쪽찌', slot: '쪽지', desc: '장의사 하트가 건넨 쪽지. 돈신과 극조의 위치 및 사역 비법이 적혀 있다.' };
 const ASH_STAFF = { id: 'ash-staff', name: '재의 지팡이', prefix: '초', grade: '희귀', slot: '보조무기', desc: '회색빛이 감도는 메탈 지팡이. 내부에 주사사 오펠이 직접 설계한 마법진이 새겨져 사용자의 마력을 끌어올린다. [언커먼] ATK +6 / 마력 +6.', statBonuses: { 공격력: 6, 마력: 6 } };
+const DAWN_WEAVER_GAUNTLET = { id: 'dawn-weaver-gauntlet', name: '여명을 엮는 건틀릿', grade: '전설', slot: '주무기', desc: '새벽빛이 손등의 금실을 따라 흐르는 건틀릿. ATK +10 / 민첩 +4.', statBonuses: { 공격력: 10, 민첩: 4 } };
+const MOONLIGHT_OBSIDIAN_LANTERN = { id: 'moonlight-obsidian-lantern', name: '월광 흑요등', grade: '전설', slot: '보조무기', desc: '흑요석 틈새로 은빛 불꽃을 피워 올리는 등잔. 마력 +10 / 지능 +4.', statBonuses: { 마력: 10, 지능: 4 } };
 const GOLDEN_SPEAR_HERO_WEIGHT = { id: 'golden-spear-hero-weight', name: '금창용사의 무게', grade: '전설', slot: '장신구', desc: '용사의 견장에 재료의 기운을 융합해 후각을 시각·후각·미각·촉각·청각으로 확장했다. ATK +8 / 행운 +4 / 체력 +4. [태그: 용사의 오감] 착용자는 희미한 흔적, 기척, 진동과 잔류 기운을 오감으로 감지하고 방향을 가늠할 수 있다.', statBonuses: { 공격력: 8, 행운: 4, 체력: 4 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
@@ -360,7 +362,7 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [GOLDEN_SPEAR_HERO_WEIGHT, DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, SHADOW_RING, DRAGON_BLOOD_GREAVES, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
@@ -574,7 +576,7 @@ export function createDefaultState() {
         "currentHP": 14,
         "blessings": "[ 사신 신탁 ]",
         "weapon": KARBIN_GAUNTLETS,
-        "accessories": [HORO_SORCERY_NECKLACE, SILVER_TALON_PENDANT],
+        "accessories": [HORO_SORCERY_NECKLACE, GOLDEN_SPEAR_HERO_WEIGHT, SILVER_TALON_PENDANT],
         familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
         "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.\n\n드림 포자\n중급 꿈 주술 · 주력 7\n꿈의 포자를 흩뿌려 시야 내 적 1기를 몽롱하게 만든다. 판정에 성공하면 대상의 다음 명중 판정에 −2를 부여한다. 이미 잠든 대상에게 사용하면 잠을 깨우지 않고 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
         "stats": [20, 23, 17, 4, 18, 0],
@@ -850,6 +852,8 @@ export function createDefaultState() {
       NIGHT_OWL_BADGE,
       HERO_SHOULDER,
       GOLDEN_SPEAR_HERO_WEIGHT,
+      DAWN_WEAVER_GAUNTLET,
+      MOONLIGHT_OBSIDIAN_LANTERN,
       ASH_STAFF,
       ...new Map(Object.values(FIRST_PLAYER_REWARDS)
         .flatMap(({ items }) => items.map(item => [item.id, item]))).values()
