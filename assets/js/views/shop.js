@@ -13,6 +13,7 @@ const SHOPS = [
       'spore-engraving': 55,
       'frost-pearl-boots': 109
     },
+    soldOutWikiIds: ['frost-pearl-boots'],
     newItems: [
       { name: '새벽옻나무 손잡이', price: 27 },
       { name: '겹매듭 장비끈', price: 35 }

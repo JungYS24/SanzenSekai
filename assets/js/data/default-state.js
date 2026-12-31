@@ -285,7 +285,7 @@ const ELECTRIC_PANTS = {"id":"electric-pants","name":"일렉싯 팬츠","prefix"
 const BLUE_MOON_TACHI = {"id":"blue-moon-tachi","name":"청염(靑炎)을 베는 태도 — 벽월(碧月)","prefix":"준","grade":"전설","slot":"주무기 · 도검","desc":"공격력 +3. 공격 주사위 최솟값 3. [태그: 청염의 잔화] 명중 시 대상에게 푸른 불씨를 남겨, 다음 1~2턴 동안 지속적인 추가 피해를 주고 정신 간섭·저주 저항을 약화시킨다.","statBonuses":{"공격력":3}};
 const ASH_CROW_WINGS = {"id":"ash-crow-wings","name":"회명(灰冥) 까마귀 날개","prefix":"준","grade":"전설","slot":"날개","desc":"민첩 +7. 공중 기동 및 은신·기습·민첩 판정 +3. [태그: 잿빛 장막]","statBonuses":{"민첩":7}};
 const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金)의 운해익(雲海翼)', prefix: '준', grade: '전설', slot: '날개', desc: '순백의 금합(金合) 깃털을 엮어 빚은 한 쌍의 날개. 펼칠 때마다 맑은 종소리와 함께 은빛 안개가 흩어진다. 회피 주사위 최솟값 3. [태그: 정화의 깃결] 전투당 1회, 아군 1명에게 걸린 해로운 효과를 해제한다.' };
-const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서.' };
+const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서. MP +3.', statBonuses: { 마력: 3 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -311,7 +311,7 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 2 }, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [MANA_ABSORPTION_STONE, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
@@ -319,7 +319,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 135, remainingStatPoints: 4, shillings: 608, items: [SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
+  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -396,7 +396,7 @@ export function createDefaultState() {
         subWeapon: GOLDEN_HEALING_CUP,
         legs: FEATHER_LEGGINGS,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 (改)\n혈속성\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다. 이미 출혈 중인 대상에게 적중하면 추가 혈속성 피해 3을 주고 자신의 KHP를 3 더 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.",
+        "skills": "적혈포식 (改)\n혈속성\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다. 이미 출혈 중인 대상에게 적중하면 추가 혈속성 피해 3을 주고 자신의 KHP를 3 더 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다. 창조한 물건에 혈속성 계수 ×1.1을 부여할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주 (改)\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.",
         "currentHP": 16,
         "blessings": "복왕의 혈맹사도 / 마신의 지정 가호",
         "stats": [20, 20, 20, 8, 15, 24],
@@ -549,8 +549,8 @@ export function createDefaultState() {
           2,
           16,
           0,
-          21,
-          22
+          24,
+          23
         ],
         "purpose": "그저 이 세계가 굴러가는 모습을 보고 싶어서.",
         "legacy": [
@@ -607,9 +607,9 @@ export function createDefaultState() {
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: ASHEN_SHROUD,
-        shillings: 300,
+        shillings: 191,
         wings: CLOUD_SEA_WINGS,
-        inventory: [...[RENJAN_BOX, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
