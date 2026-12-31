@@ -294,6 +294,7 @@ const TAKANUKE = {"id":"takanuke","name":"타카누케","grade":"전설","slot":
 const DRAGON_RED_EYE = {"id":"dragon-red-eye","name":"각룡의 적안","grade":"전설","slot":"마안","desc":"[영웅급 전설] 각룡주갑 번뇌운을 토벌하고 생기 있는 눈을 적출하면 얻을 수 있다. 착용자의 오른쪽 눈을 적출하고 삽입해 착용한다. 착용 시 적의 약점을 상시 파악하며 자신의 공격은 항상 치명타가 된다."};
 const HONEY_LANCE = {"id":"honey-lance","name":"랜스 오브 허니","grade":"서사","slot":"한손 무구","desc":"레벨 제한 4. 괴팍한 정예 허니바오의 애장품인 꿀 바른 창. 공격력 +3 / 비거리 확대. 간혹 창끝에서 떨어지는 꿀이 체력을 회복시킨다. [추가 개방] 최대 체력 +2.","statBonuses":{"공격력":3}};
 const GOLD_SPIRIT_SHARD = {"id":"gold-spirit-shard","name":"금색 정령의 파편","grade":"서사","slot":"무구 재료","desc":"[타입: 금] 금속성 정령수의 강력한 마력을 상징하는 황금빛 파편. 금속성 제어력에 따라 황금빛 시너지를 일으킬 수 있다."};
+const FROST_MOON_BLADE = { id: 'frost-moon-blade', name: '서리월도 (霜月刀)', grade: '서사', slot: '무기', desc: '레벨 제한 5. 적중 시 냉기를 발산해 상대를 둔화시키고, 일정 확률로 빙결 또는 응축 상태를 부여한다. 공격력 +7 / 민첩 +2. [추가개방]', statBonuses: { 공격력: 7, 민첩: 2 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -319,16 +320,16 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [RENJAN_BOX, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [MANA_ABSORPTION_STONE, WHITE_MOON_BOOTS, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [INCENSE_GREAVES, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [GODDESS_MANA_CRYSTAL, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -462,10 +463,11 @@ export function createDefaultState() {
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "천왕과 검신의 가호",
         "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
-        "stats": [38, 9, 16, 0, 3, 32],
+        "stats": [38, 9, 16, 0, 3, 36],
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        boots: WHITE_MOON_BOOTS,
         resonanceAwakened: true,
         subWeapon: DRAGON_WISH_ORB,
         purpose: "거대한 은행을 설립하고 막대한 부를 쌓는 것",
@@ -754,6 +756,7 @@ export function createDefaultState() {
       MANA_ABSORPTION_STONE,
       FOAM_BLADE_PART,
       ELECTRIC_PANTS,
+      FROST_MOON_BLADE,
       TAKANUKE,
       DRAGON_RED_EYE,
       HONEY_LANCE,
