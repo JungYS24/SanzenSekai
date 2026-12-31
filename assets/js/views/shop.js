@@ -31,7 +31,7 @@ const SHOPS = [
       'silver-talon-pendant': 98
     },
     newItems: [
-      { name: '렌쟌박스', slot: '상자', price: 270, desc: '비차원의 무언가를 품은 궤짝' },
+      { name: '렌쟌박스', slot: '상자', price: 270, stock: 2, desc: '비차원의 무언가를 품은 궤짝' },
       { name: '수리궤짝', slot: '상자', price: 200 }
     ]
   }
@@ -48,7 +48,7 @@ function renderProduct(item) {
       </div>` : ''}
       <div class="wiki-card-name">${escapeHtml(item.name)}</div>
       ${item.desc ? `<div class="wiki-card-desc">${escapeHtml(item.desc)}</div>` : ''}
-      <div class="wiki-card-foot"><strong>${item.soldOut ? '매진 · ' : ''}${escapeHtml(item.price)}실링</strong></div>
+      <div class="wiki-card-foot"><strong>${item.soldOut ? '매진 · ' : ''}${escapeHtml(item.price)}실링</strong>${item.stock != null ? `<span>잔여 수량 ${escapeHtml(item.stock)}개</span>` : ''}</div>
     </article>
   `;
 }
