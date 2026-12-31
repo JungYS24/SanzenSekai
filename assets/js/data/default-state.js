@@ -289,6 +289,7 @@ const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金
 const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서. MP +3.', statBonuses: { 마력: 3 } };
 const WHITE_MOON_BOOTS = { id: 'white-moon-boots', name: '조운(潮雲) 백월화(白月靴)', prefix: '준', grade: '전설', slot: '신발', desc: '민첩 +7 / 월속성 계수 ×1.3. [태그: 잔광 도약] 엄청난 높이까지 뛰어오른다. [가벼운 착지]', statBonuses: { 민첩: 7 } };
 const GODDESS_MANA_CRYSTAL = { id: 'goddess-mana-crystal', name: '여신 마력결정', grade: '???', slot: '재료', desc: '샤리아의 통증을 담은 결정.' };
+const BLUE_FLAME_DEATH_WINGS = { id: 'blue-flame-death-wings', name: '청염(靑炎)의 사익(死翼)', prefix: '준', grade: '전설', slot: '날개', desc: 'HP +6 / 민첩 +6. 펼칠 때마다 서늘한 쇠 냄새와 함께 푸른 불티가 흩날리며, 주위의 탁한 주력과 원념을 불태운다.', statBonuses: { 체력: 6, 민첩: 6 } };
 const GODDESS_SERUM = { id: 'goddess-serum', name: '여신의 혈청', prefix: '준', grade: '전설', slot: '재료', desc: '(금단)' };
 const TAKANUKE = {"id":"takanuke","name":"타카누케","grade":"전설","slot":"바지","desc":"[고유 전설 · タカヌケ] 덧댄 천으로 감싼 가죽바지. 떨어지는 아룡의 비늘과 흑사자 모피를 사용했다. 공격력 +14 / HP +14. [대성 3착 시너지] 액션 ‘땅그림잣분신’을 획득하고, 허리춤에서 필요한 미지 물품을 꺼내 쓸 수 있다.","statBonuses":{"공격력":14,"체력":14}};
 const DRAGON_RED_EYE = {"id":"dragon-red-eye","name":"각룡의 적안","grade":"전설","slot":"마안","desc":"[영웅급 전설] 각룡주갑 번뇌운을 토벌하고 생기 있는 눈을 적출하면 얻을 수 있다. 착용자의 오른쪽 눈을 적출하고 삽입해 착용한다. 착용 시 적의 약점을 상시 파악하며 자신의 공격은 항상 치명타가 된다."};
@@ -361,7 +362,7 @@ const FIRST_PLAYER_REWARDS = {
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [GOLDEN_SPEAR_HERO_WEIGHT, DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, SHADOW_RING, DRAGON_BLOOD_GREAVES, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [HOPELESS_BLUE_EARLIP, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -490,6 +491,7 @@ export function createDefaultState() {
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         resonanceAwakened: true,
+        wings: BLUE_FLAME_DEATH_WINGS,
         traits: '동결뿌리 심핵을 자신의 심부에 이식했다.\n상태 — 노여움의 타락 [5일 내로 여신 마력결정을 취식하지 않으면 혼멸]',
         accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
@@ -814,6 +816,7 @@ export function createDefaultState() {
       KNOWLEDGE_SHARD,
       WHITE_MOON_BOOTS,
       GODDESS_SERUM,
+      BLUE_FLAME_DEATH_WINGS,
       GODDESS_MANA_CRYSTAL,
       CLOUD_SEA_WINGS,
       GOBLIN_SCARLET_LETTERS,
