@@ -288,6 +288,7 @@ const ASH_CROW_WINGS = {"id":"ash-crow-wings","name":"회명(灰冥) 까마귀 �
 const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金)의 운해익(雲海翼)', prefix: '준', grade: '전설', slot: '날개', desc: '순백의 금합(金合) 깃털을 엮어 빚은 한 쌍의 날개. 펼칠 때마다 맑은 종소리와 함께 은빛 안개가 흩어진다. 회피 주사위 최솟값 3. [태그: 정화의 깃결] 전투당 1회, 아군 1명에게 걸린 해로운 효과를 해제한다.' };
 const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서. MP +3.', statBonuses: { 마력: 3 } };
 const WHITE_MOON_BOOTS = { id: 'white-moon-boots', name: '조운(潮雲) 백월화(白月靴)', prefix: '준', grade: '전설', slot: '신발', desc: '민첩 +7 / 월속성 계수 ×1.3. [태그: 잔광 도약] 엄청난 높이까지 뛰어오른다. [가벼운 착지]', statBonuses: { 민첩: 7 } };
+const GODDESS_MANA_CRYSTAL = { id: 'goddess-mana-crystal', name: '여신 마력결정', grade: '???', slot: '재료', desc: '샤리아의 통증을 담은 결정.' };
 const GODDESS_SERUM = { id: 'goddess-serum', name: '여신의 혈청', prefix: '준', grade: '전설', slot: '재료', desc: '(금단)' };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
@@ -316,13 +317,13 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 15, experience: 60, remainingStatPoints: 2, shillings: 30, items: [{ ...RENJAN_BOX, quantity: 2 }, INCENSE_GREAVES, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 95, remainingStatPoints: 6, shillings: 321, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [MANA_ABSORPTION_STONE, MOON_SHADOW_EARRING, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 14, experience: 120, remainingStatPoints: 2, shillings: 724, items: [MANA_ABSORPTION_STONE, WHITE_MOON_BOOTS, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, PANACEA, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 392, items: [MOON_SHADOW_EARRING, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
+  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [GODDESS_MANA_CRYSTAL, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -493,7 +494,6 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
-        boots: WHITE_MOON_BOOTS,
         resonanceAwakened: true,
         familiar: { name: '킹 아그라타', desc: '♟️KHP8/8' },
         accessories: [BONE_CLOAK, NIGHT_OWL_BADGE, VIOLET_AFTERGLOW_RING],
@@ -582,15 +582,15 @@ export function createDefaultState() {
         id: 'getsou',
         level: 11,
         experience: 70,
-        remainingStatPoints: 14,
+        remainingStatPoints: 0,
         blessings: '검신의 가호',
         avatar: 'assets/img/characters/portraits/getsou-renew.webp',
         name: '도란',
         role: '마허라 8번대 제 7석',
         symbol: '🏐',
-        currentHP: 28,
+        currentHP: 30,
         currentMP: 20,
-        stats: { 체력: 28, 공격력: 22, 마력: 20, 민첩: 16, 행운: 3, 지능: 9 },
+        stats: { 체력: 30, 공격력: 35, 마력: 20, 민첩: 17, 행운: 3, 지능: 9 },
         purpose: '태어날 때부터 명을 따르며 살아왔다. 가문에 대한 충성심은 크지 않으며, 기회가 닿으면 가문을 벗어나 자유롭게 세상을 누비고 소소한 즐거움을 누리는 것이 목표다.',
         equipment: {
           ...createEmptyEquip(),
@@ -740,6 +740,7 @@ export function createDefaultState() {
       HUNGRY_BOOTS,
       WHITE_MOON_BOOTS,
       GODDESS_SERUM,
+      GODDESS_MANA_CRYSTAL,
       CLOUD_SEA_WINGS,
       GOBLIN_SCARLET_LETTERS,
       BLUE_DRAGON_EYE,
