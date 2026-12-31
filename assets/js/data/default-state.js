@@ -323,6 +323,8 @@ const DRAGON_BLOOD_GREAVES = {"id":"dragon-blood-greaves","name":"용혈의 각�
 const DRAGON_BLOOD_CHAIN_SPEAR = {"id":"dragon-blood-chain-spear","name":"용혈의 쇄창","prefix":"초","grade":"서사","slot":"주무기","desc":"용혈로 벼린 창날을 쇠사슬에 연결한 무구. 공격력 +8 / 민첩 +2.","source":"침식룡 토벌전","statBonuses":{"공격력":8,"민첩":2}};
 const DRAGON_BLOOD_BOOTS = {"id":"dragon-blood-boots","name":"용혈의 부츠","prefix":"초","grade":"서사","slot":"신발","desc":"침식룡 가죽에 용혈을 스며들게 한 부츠. 민첩 +5 / HP +4.","source":"침식룡 토벌전","statBonuses":{"민첩":5,"체력":4}};
 const DRAGON_GOLD_POUCH = {"id":"erosion-dragon-gold-pouch","name":"금화 주머니","prefix":"","grade":"희귀","slot":"재화 주머니","desc":"침식룡 토벌 보수로 받은 금화 주머니. 금액은 개봉할 때 확인한다.","source":"침식룡 토벌전"};
+const HOPELESS_BLUE_EARLIP = { id: 'hopeless-blue-earlip', name: '호프리스 블루 이어립', prefix: '초', grade: '전설', slot: '장신구', desc: '뫼비우스 문양의 귀걸이. MP +8 / 행운 +8. [태그: ♾️호프리스] 아군 전열에서 위아래에 있는 아군의 렌을 모두 소모해 그중 한 명을 부활시키고 내 렌을 모두 회복한다. 재사용 대기 8일.', statBonuses: { 마력: 8, 행운: 8 } };
+const DEATH_GOD_NOTE = { id: 'death-god-note', name: '사신의 쪽찌', slot: '쪽지', desc: '장의사 하트가 건넨 쪽지. 돈신과 극조의 위치 및 사역 비법이 적혀 있다.' };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -355,11 +357,11 @@ const FIRST_PLAYER_REWARDS = {
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [BLACK_KING_MEDAL, ANCIENT_TRANSIT_TOME, DRAGON_BLOOD_CHAIN_SPEAR, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [DEATH_GOD_NOTE, BLACK_KING_MEDAL, ANCIENT_TRANSIT_TOME, DRAGON_BLOOD_CHAIN_SPEAR, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, SHADOW_RING, DRAGON_BLOOD_GREAVES, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [HOPELESS_BLUE_EARLIP, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -495,7 +497,7 @@ export function createDefaultState() {
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "[ 사신 신탁 ]",
         "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
-        "stats": [38, 9, 16, 0, 3, 36],
+        "stats": [42, 13, 20, 4, 7, 40],
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
@@ -785,6 +787,8 @@ export function createDefaultState() {
       HUNGRY_BOOTS,
       ASURA_ELIXIR,
       GOBLIN_DUMPLING,
+      HOPELESS_BLUE_EARLIP,
+      DEATH_GOD_NOTE,
       EROSION_REVERSE_SCALE,
       BLUE_HAZE_CORE,
       GNISILA_BLACK_PLUME,
@@ -7363,6 +7367,360 @@ export function createDefaultState() {
             "type": "dialogue",
             "speaker": "bloesar",
             "text": "\" 뭐 문제라도 있겠어요? \""
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-death-god-oracle",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "사신(死神)의 신탁",
+        "titleTone": "red",
+        "date": "여신력 1788년 3월 6일 새벽녘",
+        "participants": [
+          "블뢰사르 프로스트",
+          "라파엘라",
+          "주빈 (한때 적왕이라 불렸던 사내)"
+        ],
+        "cast": [
+          "장의사 하트 (사신 하트)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 적명 · 마국 크라임 ‘쿤시’ 외곽 — 장의사 하트의 수술방(지하방)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 보라색 하늘과 네온의 도시 ‘쿤시’"
+          },
+          {
+            "type": "narration",
+            "text": "어둠과 안개의 경계가 물러나고, 블뢰사르 프로스트, 라파엘라, 그리고 주빈이 동시에 눈을 떴다. 발밑은 차가운 아스팔트였고, 고개를 들어 올려다본 하늘에는 기묘하고 짙은 보라색 하늘이 낮게 드리워져 있었다. 높은 건물 외벽마다 번쩍이는 네온사인과 귀를 찌르는 경적음, 그리고 마족들의 찢어질 듯한 울음소리(끼이이이이익…)가 뒤엉킨 거리 한복판 표지판에는 이 도시의 이름이 선명히 새겨져 있었다—‘쿤시’."
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라의 곁을 지키던 하얀 나비가 일행을 인도해 네온 외곽 골목 끝, 지하로 향하는 계단으로 내려가자, 생활감과 살벌함이 기묘하게 공존하는 지하방이 나타났다. 소파와 커피포트, 다트 판, 노란 오리 인형이 놓인 남자 혼자 사는 방이었지만, 곳곳에는 손질된 산탄총과 총기류, 메스, 검붉은 핏자국이 어지럽게 널려 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "내부에는 아무도 없었고, 주빈은 탁자 위의 이쿼시스 하나를 집어 피웠다. 연기가 번져 나가자 블뢰사르에게 역정을 내던 라파엘라가 기침을 터뜨렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"우린 부탁해야 되는 입장이라구. 콜록! 콜록.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 오리 박스 남자의 귀가 — 장의사 하트"
+          },
+          {
+            "type": "narration",
+            "text": "바로 그때, 녹슨 문손잡이가 끼이익 돌아가며 오리가 그려진 박스를 머리에 장착한 정장 차림의 남자가 피 묻은 식칼을 휴짓조각으로 닦으며 들어왔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아, 내 집에 나도 모르는 손님이 들어왔었구만?\""
+          },
+          {
+            "type": "narration",
+            "text": "식칼 끝에서 닦여 나온 붉은 휴짓조각이 바닥으로 툭 떨어지며 담배 연기와 쇠 비린내가 뒤엉킨 긴장감이 감돌았으나, 주빈(한때 적왕이라 불렸던 사내)은 웃으며 두 팔을 벌렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"보여? 딱 봐도 무해해 보이지 -. 오랜만입니다. 하트 -. 보고 싶었다고~…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"안녕하십니까. 장의사 맞습니까.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"주빈 군, 이야샤 양에 대한 소식은 없나요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"최근에 들리는 이야기는 좀처럼 없고…. 잘 살고 있다는 건 알고 있으니깐, 당신 딸은 걱정하지 마 -.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"자, 그럼 바로 본론으로 들어갈까요…? 그전에 아직 천사님의 꾀꼬리 같은 선율을 들어 보지 못했으니 조금 정도 기다려 보지요… 그러면 안심이구만…\""
+          },
+          {
+            "type": "narration",
+            "text": "주빈이 재떨이에 담배를 끄고 본론을 꺼내자, 하트는 목신과 여신의 힘에 대한 이야기를 흘렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"그 점에 있어선… 목신이 아닌 저를 찾아온 건 주빈 군의 나이스 아이디어랄까요? 목신은 엘루나스의 개가 되어 버린 지 오래거든요.. 신관이란 자리가 그토록 분에 찼던 건지 말입니다. 하하? 농담입니다. 그 여신의 힘은… 당연히 사라지죠.. 말하자면 말끔히 제령되는 겁니다. 그 힘을 발산하고 싶었다면… 유감이네요. 저에겐 마력결정이 없으니 당신들의 방향은 제가 아닌 엘루나스였어야 할 겁니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"…헛다리군..\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 선물과 대가, 그리고 사신 하트의 거래"
+          },
+          {
+            "type": "narration",
+            "text": "하트는 옅은 웃음을 흘리며 세 사람에게 각기 선물을 제안했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"음.. 그리고 주빈 군에게는 무슨 선물이 좋을까?.. 쿠링미미라도 달아 드릴까요? 저의 멋진 솜씨로?\" (식칼을 휘저어)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"저 인간 괴물 중에 괴물인걸. 난 뭐 원래부터 당신 따라다녔잖아 -. 네 마리 다 구하겠다고 -. 돈신이랑 극조가 필요해 -.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"반가워요, 하트. 저 바보 녀석. 아, 음. 장신구……?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"여신의 피.. 그것이 섞인 제 피라면.. 앞으로 태어날 아이들이란 거.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"그냥 의학을 가르쳐요. 그럼 온전히 살릴 수 있는 거 아닙니까? 당신 절대 실패 없는 의사잖아.\""
+          },
+          {
+            "type": "narration",
+            "text": "이내 하트가 자리에서 벌떡 일어나며 조건을 선언했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"쓰읍 후우… 더 이상 거부하신다면… 저로서도 해 드릴 수 있는 건 없습니다. 자 그럼 조건 성립! 블뢰사르 군에게는 메가미타락을 정화시켜 주는 수술 후 저의 혈청을 주입해 드리죠, 보다 강대한 피가 되도록 -. 주빈 군에게는 돈신과 극조의 위치 그리고 사역 비법을 전달해 드리죠. 라파엘라 양에게는 이 초전설급 귀걸이 · 《호프리스 블루 이어립》을 선물해 드리겠습니다!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"여신의 성혈이기에, 그리고 잠시뿐이지만 피가 이어진 거니까요. 가족에게는 악착같이.. 그게 저에게는 본능이니까요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"모든 선물과 제공에 대한 대가는… 스스로가 지닌 모든 가호를 내려놓고 저 사신 하트의 유일한 신탁을 받는 것입니다…. 부디… 부탁드립니다. 모두 현명하신 분들이라 생각합니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"문젠 없을 겁니다. 나 믿어 봐요. 절대 나쁜 인간 아닙니다. 당신 해부학이잖아. 의사인 사신이 훨씬 더 옳은 걸 겁니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"그렇다면 다행인데……. 아 몰라, 그냥 해!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"수용하시지요, 저도 엘루나스를 비호합니다. 여러분 3분에게는 역시 좋은 예감이 들었습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "거래가 성립되자, 하트는 품에서 쪽지를 꺼내 주빈에게 건네고, 주머니에 든 초전설급 귀걸이 《호프리스 블루 이어립》을 꺼내 라파엘라에게 선물했다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 혈청 주입과 블뢰사르의 공명(共鳴)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"다시 한번 이 몸 장의사 하트를 믿어 주셔서 영광입니다. 수술은 한 번에 후딱 끝냅시다. 블뢰사르 군 그 소파에 누우세요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"저걸로 하는데… 저거 초신화급 메스임 -.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"저는 심핵 이식도 셀프로 했으니..\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"그 식칼로 수술하는 건 아니죠?\""
+          },
+          {
+            "type": "narration",
+            "text": "하트는 자신의 손목을 걷어내고 주사기를 꺼내 쭈욱 주입한 뒤, 품속 수건으로 식칼을 닦아 냈다. 라파엘라가 소파에 누운 채 식칼로 집도하는 모습에 경악하는 사이, 주빈이"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"저게 해부학과 의학에 극의까지 오른 남자입니다\""
+          },
+          {
+            "type": "narration",
+            "text": "라며 안심시켰다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"금방 끝납니다. 조금 따끔해요!\" (주사위 1~4 판정: 1) \"오토토 안정화 성공입니다….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"그러면 다행인데…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"실패라는 개념이 없죠.\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 직후, 하트가 혈청을 주사하자마자 예상치 못한 이상 반응이 터져 나왔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아… 뭐야…. 공명을 깨우치지 않은 건가… 이건…. 48시간 이내에 죽습니다. 블뢰사르 군의 육체는… 아… 아 그래, 귀인이니깐 가능할지도….? 어떻습니까? 블뢰사르 군.. 해 볼 수 있겠습니까? 지금 공명을 깨우치지 않으면…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"…뭐? 48시간? 최대 몇..\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"얼른 깨우쳐 바보야! 할 수 있어!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"블뢰사르 33 뜰 때까지 계속 주사위 굴려요! 블뢰사르 할 수 있어!!\""
+          },
+          {
+            "type": "narration",
+            "text": "주빈의 기도와 라파엘라의 응원 속에, 블뢰사르는 마음을 가다듬고 집중하며 공명에 도전했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"마음을..\" (사력 집중 D6 판정: 5)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"자 블뢰사르 군의 계통은… 호오.. 지배술식…. 인형 제조를 좋아하는 자네에게 딱 맞는 술식이군요?\""
+          },
+          {
+            "type": "narration",
+            "text": "쿠우우웅—."
+          },
+          {
+            "type": "narration",
+            "text": "거칠게 부풀어 올랐던 울긋불긋한 열꽃 사이로, 마침내 하트의 혈(血)이 멈추지 않고 블뢰사르 프로스트의 온몸을 타고 흐르기 시작했다. 핏줄 속을 도는 성혈의 파동에 지하방의 눅눅한 화약 냄새와 쇠 비린내가 밀려났고, 라파엘라의 등불 곁 하얀 나비의 날갯짓마저 조용히 떨렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"된 건가요..?\" (하트를 보고 이빨을 뿌득.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"만세!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"아하하…….\" (주빈과 하이파이브를 하곤 책상에 피 묻은 손바닥을 문질러 닦아 버림)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"라파엘라 왜요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"아냐.\" (주빈에게 답하곤 하트를 돌아봄)"
+          },
+          {
+            "type": "heading",
+            "text": "5. 사신(死神) 하트의 세 가지 조언과 이별"
+          },
+          {
+            "type": "narration",
+            "text": "그때, 지하방 안의 세 사람의 몸이 빛에 스러지듯 아스라해지기 시작했다. 떠날 시간이 다가온 것을 직감한 장의사 하트가 마지막 말을 남겼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"슬슬 시간이군요… 혹시 사신의 사도가 되고 싶어 하는 자들이 있다면 이리로 데려오세요. 전 누구든 환영이니깐요. 세 가지 조언을 드리죠.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"하나 · 정복왕의 사도를 경계해라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"둘 · 조커가 죽으면 나를 불러라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-jubin",
+            "text": "\"필립스 얄다 -.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"셋 · 신은 뒤바뀌지만 종막은 그대로다.\""
+          },
+          {
+            "type": "narration",
+            "text": "세 가지 묵직한 신탁이 지하방의 정적 속으로 스며든 뒤, 세 사람의 형체는 아스라한 빛무리와 함께 쿤시의 네온사인 너머로 조용히 흩어졌다."
+          },
+          {
+            "type": "subheading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "result",
+            "text": "블뢰사르 프로스트 — 메가미타락 정화 수술 및 하트의 혈청 주입 완료, 《공명》 및 지배술식(인형 제조 적합) 각성."
+          },
+          {
+            "type": "result",
+            "text": "라파엘라 — 초전설급 귀걸이 《호프리스 블루 이어립》 획득."
+          },
+          {
+            "type": "result",
+            "text": "주빈 — 돈신과 극조의 위치 및 사역 비법이 적힌 쪽지 획득."
+          },
+          {
+            "type": "result",
+            "text": "대가 — 일행 전원이 기존 가호를 내려놓고 사신 하트의 유일한 신탁을 수용함."
+          },
+          {
+            "type": "result",
+            "text": "하트의 세 가지 조언 — 정복왕의 사도를 경계할 것. 조커가 죽으면 하트를 부를 것(주빈은 필립스와 얄다를 지목). 신은 뒤바뀌지만 종막은 그대로일 것."
           }
         ]
       },

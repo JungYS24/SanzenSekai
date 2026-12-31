@@ -26,6 +26,9 @@ function renderLine(line) {
       : line.speaker === 'kuring' ? '#d6baff'
       : line.speaker === 'beatrice' ? '#ffbed9'
       : line.speaker === 'bloesar' ? '#91d6ff'
+      : line.speaker === 'oracle-jubin' ? '#ddb994'
+      : line.speaker === 'oracle-bloesar' ? '#c6a0ff'
+      : line.speaker === 'undertaker-heart' ? '#ffad67'
       : line.speaker === 'raphaela' ? '#f5a4cf'
       : line.speaker === 'elunas' || line.speaker === 'gel-cipher' ? '#bce98c' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
@@ -40,7 +43,7 @@ function renderLine(line) {
 function renderLog(l) {
   return `
     <details class="log-entry chronicle-entry log-disclosure">
-      <summary class="log-summary"><span class="log-title">${l.chapterNumber != null ? `<span class="log-chapter">${escapeHtml(l.chapterNumber)}장 · </span>` : ''}${escapeHtml(l.session)}</span></summary>
+      <summary class="log-summary"><span class="log-title"${l.titleTone === 'red' ? ' style="color:#ff6b76"' : ''}>${l.chapterNumber != null ? `<span class="log-chapter">${escapeHtml(l.chapterNumber)}장 · </span>` : ''}${escapeHtml(l.session)}</span></summary>
       <div class="log-expanded">
         <header class="log-entry-head">
           <div class="log-heading">
