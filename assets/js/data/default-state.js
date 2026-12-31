@@ -470,7 +470,7 @@ export function createDefaultState() {
         "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n그리옌트 예티\n상급 빙속성 소환수 · MP 17\n거대한 설인을 소환한다. 설인은 빠르게 달려가 적진 위로 뛰어올라 광역 빙속성 피해를 준다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.\n\n현자의 해부학\n중급\n수술, 인체 연구 및 접합 시술이 가능하다.",
         "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
-        "blessings": "천왕과 검신의 가호",
+        "blessings": "[ 사신 신탁 ]",
         "weapon": COMMON_WEAPONS.find(item => item.name === '장검'),
         "stats": [38, 9, 16, 0, 3, 36],
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
@@ -544,7 +544,7 @@ export function createDefaultState() {
         armor: PLATINUM_ARMOR,
         "subWeapon": JUBIN_REWARD,
         "currentHP": 14,
-        "blessings": "개척왕과 환신의 지정 가호",
+        "blessings": "[ 사신 신탁 ]",
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, HERO_SHOULDER, SILVER_TALON_PENDANT],
         familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
@@ -592,7 +592,7 @@ export function createDefaultState() {
         purpose: "상왕님의 명에 따라, 귀인을 돕고 삼천을 구하는 것",
         armor: PLATINUM_ARMOR,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n천사의 노래 🎶\n천상의 목소리로 노래를 부른다. 아군 전원의 피해량과 치명타 확률이 큰 폭으로 오르고, 3턴간 종종 회복 버프가 발동된다.\n\n스타더스트\n중급 · MP 10\n하늘에서 먼지 유성우를 소환해 흩뿌리고 적진을 강타한다.\n\n엔젤링\n턴 소모 없음\n전투 시작 시 아군 1명에게 엔젤링을 건다. 대상이 처음 받는 물리 공격의 피해를 거의 무효화한다.\n\n백익의 인도\n중급 천상 지원 · MP 8\n등불의 빛으로 아군 1명에게 걸린 실명 또는 공포 중 하나를 해제하고 HP 4를 회복시킨다.\n\n자애의 바람\n상급 목·풍속성 · MP 10\n여신의 따뜻한 자애를 불러와 일행 전원의 체력을 일정량 회복한다. 3턴 동안 일행이 받는 회복량을 높이고 치유 감소에 대한 저항을 부여한다.",
-        "blessings": "천왕 신탁 / 투신 신탁",
+        "blessings": "[ 사신 신탁 ]",
         "weapon": COMMON_WEAPONS.find(item => item.name === '지팡이'),
         "stats": [14, 3, 27, 0, 14, 13]
       }),
