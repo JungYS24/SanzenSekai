@@ -287,6 +287,8 @@ const BLUE_MOON_TACHI = {"id":"blue-moon-tachi","name":"청염(靑炎)을 베는
 const ASH_CROW_WINGS = {"id":"ash-crow-wings","name":"회명(灰冥) 까마귀 날개","prefix":"준","grade":"전설","slot":"날개","desc":"민첩 +7. 공중 기동 및 은신·기습·민첩 판정 +3. [태그: 잿빛 장막]","statBonuses":{"민첩":7}};
 const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金)의 운해익(雲海翼)', prefix: '준', grade: '전설', slot: '날개', desc: '순백의 금합(金合) 깃털을 엮어 빚은 한 쌍의 날개. 펼칠 때마다 맑은 종소리와 함께 은빛 안개가 흩어진다. 회피 주사위 최솟값 3. [태그: 정화의 깃결] 전투당 1회, 아군 1명에게 걸린 해로운 효과를 해제한다.' };
 const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서. MP +3.', statBonuses: { 마력: 3 } };
+const WHITE_MOON_BOOTS = { id: 'white-moon-boots', name: '조운(潮雲) 백월화(白月靴)', prefix: '준', grade: '전설', slot: '신발', desc: '민첩 +7 / 월속성 계수 ×1.3. [태그: 잔광 도약] 엄청난 높이까지 뛰어오른다. [가벼운 착지]', statBonuses: { 민첩: 7 } };
+const GODDESS_SERUM = { id: 'goddess-serum', name: '여신의 혈청', prefix: '준', grade: '전설', slot: '재료', desc: '(금단)' };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -318,10 +320,10 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 392, items: [{ ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 118, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
@@ -450,7 +452,7 @@ export function createDefaultState() {
         accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
-        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n그리옌트 예티\n상급 빙속성 소환수 · MP 17\n거대한 설인을 소환한다. 설인은 빠르게 달려가 적진 위로 뛰어올라 광역 빙속성 피해를 준다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.",
+        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n그리옌트 예티\n상급 빙속성 소환수 · MP 17\n거대한 설인을 소환한다. 설인은 빠르게 달려가 적진 위로 뛰어올라 광역 빙속성 피해를 준다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.\n\n현자의 해부학\n중급\n수술, 인체 연구 및 접합 시술이 가능하다.",
         "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "천왕과 검신의 가호",
@@ -491,6 +493,7 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
+        boots: WHITE_MOON_BOOTS,
         resonanceAwakened: true,
         familiar: { name: '킹 아그라타', desc: '♟️KHP8/8' },
         accessories: [BONE_CLOAK, NIGHT_OWL_BADGE, VIOLET_AFTERGLOW_RING],
@@ -735,6 +738,8 @@ export function createDefaultState() {
       RESONANCE_EQUIPMENT_BOX,
       FEATHER_LEGGINGS,
       HUNGRY_BOOTS,
+      WHITE_MOON_BOOTS,
+      GODDESS_SERUM,
       CLOUD_SEA_WINGS,
       GOBLIN_SCARLET_LETTERS,
       BLUE_DRAGON_EYE,
@@ -6810,6 +6815,198 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "협력 가능: 광대, 작은 달 / 극도 경계: 메제펠리스, 코사키"
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-white-butterfly-reunion",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "하얀 나비의 조유",
+        "participants": [
+          "라파엘라",
+          "블뢰사르 프로스트",
+          "어린 여신 엘루나스 트리아"
+        ],
+        "cast": [],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 앨루나스, 자애의 뜰"
+          },
+          {
+            "type": "heading",
+            "text": "1. 하얀 나비들의 재회"
+          },
+          {
+            "type": "narration",
+            "text": "참백궁의 비극과 데바의 음울을 겪고 돌아온 라파엘라와 블뢰사르 프로스트는 뿌연 안개가 낮게 깔린 자애의 뜰에서 서서히 눈을 떴다."
+          },
+          {
+            "type": "narration",
+            "text": "파르르……."
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라의 천사의 등불 주변을 맴돌며 조용히 숨을 고르던 하얀 나비가, 뜰 안의 맑은 공기를 맡자마자 투명한 날개를 힘차게 떨며 허공으로 솟구쳐 올랐다. 그러자 정원 깊은 곳에서 은빛 가루를 흩뿌리며 날아든 친구 하얀 나비들이 일제히 마중 나오듯 모여들었다. 오랜만의 재회에 신이 난 나비들은 서로의 날개를 스치며 순백의 작은 소용돌이를 그려 냈고, 추적추적 내리던 빗줄기마저 그 춤사위를 방해하지 않으려는지 한층 가늘고 고요하게 잦아들었다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 눈물의 포옹과 삼천의 매캐한 냄새"
+          },
+          {
+            "type": "narration",
+            "text": "나비 무리가 터 준 빛의 길을 따라 안개 너머에 당도한 두 사람 앞에, 백옥 같은 머릿결의 어린 여신 엘루나스 트리아가 고요히 서 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라는 참백궁의 잿더미와 무력감을 떨쳐 내려는 듯, 조심스럽고도 간절한 품으로 여신을 꼭 끌어안았다. 이어 가녀린 손바닥 위에 경외와 그리움을 듬뿍 담아 조심히 입맞춤을 내렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"보고 싶었어요. 정말로.\""
+          },
+          {
+            "type": "narration",
+            "text": "엘루나스 역시 작은 두 팔로 그녀의 품에 가만히 안기며 눈을 감았다. 그러나 잠시 후, 품에 안겨 있던 여신이 고개를 살짝 들어 올리며 맑지만 불안하게 흔들리는 눈동자로 안개 너머 삼천세계의 경계를 바라보았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "elunas",
+            "text": "\"……방금, 삼천에서 시커먼 냄새가 났는데…… 매캐한 냄새가 나던데, 괜찮은 걸까요?\""
+          },
+          {
+            "type": "narration",
+            "text": "어린 여신의 작은 어깨가 빗소리 속에서 미세하게 떨렸다. 라파엘라와 블뢰사르가 겪고 돌아온 참백궁의 흑염과 잿더미, 그리고 그니실라의 푸르른 아지랑이가 남긴 불길한 잔향이 이 고요한 자애의 뜰에까지 스며든 것이었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 상왕의 억류와 내려진 사명"
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라는 가늘게 떨리는 숨을 고르며 침울하고도 무거운 눈빛으로 입을 열었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"······, 상왕님이 파편에 갇혀 그만 끌려가셨어요. 많은 이들이 죽거나 다쳤구요.\""
+          },
+          {
+            "type": "narration",
+            "text": "순간, 자애의 뜰에 내리던 빗줄기마저 숨을 죽인 듯 고요해졌다. 곁을 맴돌던 하얀 나비들 역시 슬픔을 감지한 듯 은빛 가루를 낮게 가라앉혔다. 그러나 라파엘라는 금세 입술을 굳게 깨물며 등불을 쥔 손끝에 단단히 힘을 주었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"그치만 나비가 인도하는 길을 무슨 일이 있더라도 걸을 거예요. 반드시.\""
+          },
+          {
+            "type": "narration",
+            "text": "그 흔들림 없는 다짐을 들은 엘루나스의 얼굴에 짙은 충격과 비통함이 번졌다. 그녀의 작은 손이 라파엘라의 소매 끝을 꽉 부여잡았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "elunas",
+            "text": "\"이럴 수가…… 파르바티가……. 억류된 파르바티를 반드시 살려 내야 하겠어…… 라파엘라여. 그리고 거기 있는 귀인…… 귀인들이 힘을 합쳐야 하느니라.\""
+          },
+          {
+            "type": "narration",
+            "text": "여신의 엄숙한 당부가 떨어지자마자, 하얀 나비들이 일제히 하늘로 솟구쳐 오르더니 정원의 경계 너머—삼천세계로 돌아가는 맑고 환한 빛의 길을 향해 나란히 줄지어 날아오르기 시작했다."
+          },
+          {
+            "type": "narration",
+            "text": "그때 블뢰사르가 곁에서 무리한 청을 하나 한다."
+          },
+          {
+            "type": "narration",
+            "text": "블뢰사르가 무례임을 알면서도 청을 꺼내자, 어린 여신 엘루나스 트리아는 그를 ‘프로스트의 현자’로 알아보면서도 ‘금단의 창제’에 대한 소문을 언급하며 경계심을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "elunas",
+            "text": "\"허나 썩 내키진 않는군요…… 금단의 창제를 한다는 소문을 들었는데 말이죠.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "elunas",
+            "text": "\"그 피로 무엇을 할지.. 얘기해 주시고.. 저 여신 엘루나스 트리아 앞에 맹세하세요.. 진실로…. 악마들을 쓰러트리고 삼천을 구하고 억류된 천사왕을 구하겠노라고….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "elunas",
+            "text": "\"그 맹세를 지키지 않을 경우 지워지지 않는 저주가 그대를 함께할 것입니다………. 괜찮나요?\""
+          },
+          {
+            "type": "narration",
+            "text": "이에 블뢰사르는 한 치의 망설임 없이 자신의 목적과 맹세를 밝혔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "bloesar",
+            "text": "\"말했습니다. 제 몸에 투여할 것입니다. 악마도 토벌할 것이고 천사왕의 구출도 도우겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "bloesar",
+            "text": "\"맹세하죠. 그 문제는 제가 세울 둥지에도 방해되는 요소이기에.\""
+          },
+          {
+            "type": "narration",
+            "text": "맹세를 받아들인 엘루나스는 마지못해 고개를 끄덕이며, 가녀린 팔을 조심스럽게 내보였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "elunas",
+            "text": "\"좋아요… 그런 것이라면…. 저의 혈청을 가져가도 좋아요….\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 블뢰사르는 지체 없이 품에서 주사기를 꺼내 들어, 여신의 팔에서 순수한 신성이 깃든 혈액을 채취했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "bloesar",
+            "text": "\"네, 알겠습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "블뢰사르는 소중한 여신의 혈청을 채취하자, 감사인사도 하나 없이 싸가지 없이 획 뒤돌아 나가버렸다...."
+          },
+          {
+            "type": "heading",
+            "text": "비차원 여담 정산 요약"
+          },
+          {
+            "type": "narration",
+            "text": "핵심 사건: 라파엘라와 블뢰사르가 자애의 뜰에서 깨어나 여신 엘루나스 트리아와 재회하고, 참백궁의 비극과 상왕 파르바티 살사의 억류 사실을 전함."
+          },
+          {
+            "type": "narration",
+            "text": "내려진 사명: 삼천세계로 돌아가 귀인들과 힘을 합쳐 파편에 갇힌 상왕 파르바티 살사를 구출할 것."
+          },
+          {
+            "type": "narration",
+            "text": "서사 분위기: 하얀 나비들의 순수한 재회와, 삼천에서 스며든 매캐한 잿내음 및 상왕의 소멸이 대비되는 비장하고 애틋한 여운."
+          },
+          {
+            "type": "narration",
+            "text": "여신의 혈청: 소량 추출 후 블뢰사르가 가져감."
+          },
+          {
+            "type": "heading",
+            "text": "후일담"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"안 그래도 여신님의 몸이 예전 같지 않은데 피까지 뽑아 갔으니, 너무 불편해.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "bloesar",
+            "text": "\" 뭐 문제라도 있겠어요? \""
           }
         ]
       },
