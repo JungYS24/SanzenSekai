@@ -210,7 +210,7 @@ export function renderSheets(q) {
           </header>
           ${progression(c)}
           <div class="sheet-facts">
-            <div><span class="field-label">가호 / 신탁</span><strong class="record-value"${c.blessings === '[ 사신 신탁 ]' ? ' style="color:#ff737e"' : ''}>${escapeHtml(c.blessings || '미등록')}</strong>${c.blessings === '[ 사신 신탁 ]' ? '<small style="display:block;color:#aaa;font-size:0.75rem;margin-top:4px">모든 주사위 최소치 4</small>' : ''}</div>
+            <div><span class="field-label">가호 / 신탁</span><strong class="record-value"${c.blessings === '[ 사신 신탁 ]' ? ' style="color:#ff737e"' : ''}>${escapeHtml(c.blessings || '미등록')}</strong>${c.blessings === '[ 사신 신탁 ]' ? '<small style="display:block;color:#aaa;font-size:0.75rem;margin-top:4px">전투 중 주사위 최소치 4</small>' : ''}</div>
             <div><span class="field-label">주무기</span><strong class="record-value">${escapeHtml(c.equipment?.mainWeapon?.name || '미등록')}</strong></div>
           </div>
           <h3 class="section-subtitle stats-heading">기초 스탯${c.remainingStatPoints > 0 ? ` <small>잔여 스탯 ${escapeHtml(c.remainingStatPoints)}</small>` : ''}</h3>
