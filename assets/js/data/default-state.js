@@ -296,6 +296,7 @@ const HONEY_LANCE = {"id":"honey-lance","name":"랜스 오브 허니","grade":"�
 const GOLD_SPIRIT_SHARD = {"id":"gold-spirit-shard","name":"금색 정령의 파편","grade":"서사","slot":"무구 재료","desc":"[타입: 금] 금속성 정령수의 강력한 마력을 상징하는 황금빛 파편. 금속성 제어력에 따라 황금빛 시너지를 일으킬 수 있다."};
 const FROST_MOON_BLADE = { id: 'frost-moon-blade', name: '서리월도 (霜月刀)', grade: '서사', slot: '무기', desc: '레벨 제한 5. 적중 시 냉기를 발산해 상대를 둔화시키고, 일정 확률로 빙결 또는 응축 상태를 부여한다. 공격력 +7 / 민첩 +2. [추가개방]', statBonuses: { 공격력: 7, 민첩: 2 } };
 const ASURA_ELIXIR = { id: 'asura-elixir', name: '아수라 묘약', prefix: '준', grade: '전설', slot: '비약', desc: '5번대 아수라의 비급으로 전해지는 묘약. 복용 시 공명 KHP 절대값 +5. 한 번에 여러 병을 복용하면 침식의 저주로 혼이 소멸한다.' };
+const GOLDEN_WORLD_SCARAB = { id: 'golden-world-scarab', name: '황금만상 풍뎅이 (귀속)', prefix: '준', grade: '신화', slot: '사역마', desc: '만라가 내린 황금 풍뎅이. 클로비스에게 귀속된다. 마력 +17. [만상의 금빛] 전투당 1회, 클로비스가 받는 피해를 최대 8 줄인다. [황금 길잡이] 세션당 1회, 탐색 판정에 +3을 부여한다.', statBonuses: { 마력: 17 } };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -329,7 +330,7 @@ const FIRST_PLAYER_REWARDS = {
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
-  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [GODDESS_MANA_CRYSTAL, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
+  clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 443, items: [{ ...SPORE_ENGRAVING, quantity: 3 }, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [ASURA_ELIXIR, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
@@ -545,7 +546,6 @@ export function createDefaultState() {
         "purpose": "즐기기 위해서."
       }),
       createFirstPlayer('clovis', '클로비스', {
-        boots: FROST_REPOSE_SOCKS,
         stand: {
           name: '血竜 이카투스',
           skills: [
@@ -554,7 +554,7 @@ export function createDefaultState() {
           ]
         },
         armor: STARLIT_CROSS_ARMOR,
-        familiar: { name: '황금 풍뎅이', grade: '서사', desc: '고대신 만라가 클로비스의 머리 위에 내려앉힌 황금 풍뎅이.' },
+        familiar: GOLDEN_WORLD_SCARAB,
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡(花龍)의 숨결 · 홍련화\n중급 꽃 마호 · MP 8\n붉은 연꽃잎을 전방 부채꼴로 흩뿌려 범위 안의 적에게 피해를 준다. 적중한 적 1기에게 꽃잎이 달라붙어 다음 턴 시작에 추가 피해 2를 준다.\n\n화룡(花龍)의 날개 · 꽃잎의 품\n중급 꽃 보호 마호 · MP 8\n겹겹의 꽃잎으로 자신 또는 아군 1명을 감싼다. 대상의 다음 턴 종료 전 처음 받는 피해를 5 줄이고, 근접 공격으로 보호막을 발동시킨 적에게 가시가 튀어 피해 2를 준다.",
         "blessings": "고대신의 가호 / 여신의 저주",
         weapon: GOBLIN_SCARLET_LETTERS,
@@ -666,6 +666,7 @@ export function createDefaultState() {
       ICE_PETAL_BOOTS,
       FROST_PEARL_BOOTS,
       FROST_REPOSE_SOCKS,
+      GOLDEN_WORLD_SCARAB,
       SHADOWLESS_TAIL_HAT,
       SNOW_SPIRIT_STONE,
       CHARRED_EYEBALL,
