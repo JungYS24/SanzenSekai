@@ -301,6 +301,28 @@ const GOLDEN_WORLD_SCARAB = { id: 'golden-world-scarab', name: '황금만상 풍
 const RONERO_HOLOMATIC = {"id":"ronero-holomatic","name":"로네로 홀로마틱","grade":"전설","slot":"전투 소모품","desc":"전투 중 사용하면 66인의 로네로 중 1척의 신기류를 축조해 홀로마틱으로 소환한다. 소환된 기류는 정신적 측면에서 아군 편에 서서 싸울 가능성이 높다. [스킬 액션 L U]"};
 const KNOWLEDGE_SHARD = {"id":"knowledge-shard","name":"지식의 파편","grade":"희귀","slot":"소모품","desc":"작은 갈색 조각. 원하는 질문을 생각하며 조각을 흩뜨려 부수면 답이 나타난다. 파편을 모아 □□□ □□을 제작할 수도 있다."};
 const GOBLIN_CAP = { id: 'goblin-cap', name: '도깨비 감투', grade: '서사', slot: '모자', desc: '투명하여 형태를 알아볼 수 없는 도깨비의 감투. 전 스탯 +2. [태그 액션: 홀롱깨비의 감투놀이] 몸 전체를 투명하게 만들고 민첩을 최대치로 높인다. 지속시간 150초, 시전 대기 7일. 마족은 시전 대기가 없다.', statBonuses: { 체력: 2, 공격력: 2, 마력: 2, 민첩: 2, 행운: 2, 지능: 2 } };
+const EROSION_REVERSE_SCALE = {"id":"erosion-reverse-scale","name":"침식역린 조각","prefix":"","grade":"서사","slot":"강화재료","desc":"침식룡의 역린에서 떨어진 조각. 침식 저항 장비를 강화하는 데 쓰인다.","source":"침식룡 토벌전"};
+const BLUE_HAZE_CORE = {"id":"blue-haze-core","name":"푸른 아지랑이의 핵","prefix":"초","grade":"서사","slot":"강화재료","desc":"침식룡의 껍질 속에 응축된 푸른 아지랑이. 마력 방출을 증폭하는 무구에 쓸 수 있다.","source":"침식룡 토벌전"};
+const GNISILA_BLACK_PLUME = {"id":"gnisila-black-plume","name":"그니실라의 검은 깃결","prefix":"","grade":"서사","slot":"재료·단서","desc":"그니실라의 그림자가 남긴 검은 깃결. 아지랑이의 잔향을 추적하는 단서가 된다.","source":"침식룡 토벌전"};
+const BLACK_KING_MEDAL = {"id":"black-king-goblin-medal","name":"흑왕의 도깨비 훈장","prefix":"준","grade":"서사","slot":"장신구","desc":"흑왕이 침식룡 토벌을 기려 내린 훈장. HP +3 / 행운 +2.","source":"침식룡 토벌전","statBonuses":{"체력":3,"행운":2}};
+const WHITE_DRAGON_FANG = {"id":"erosion-white-dragon-fang","name":"침식백룡의 송곳니","prefix":"","grade":"서사","slot":"무구 재료","desc":"침식룡의 턱에서 수습한 흰 송곳니. 관통형 무구를 벼리는 데 쓰인다.","source":"침식룡 토벌전"};
+const HAZE_BREATH_BOTTLE = {"id":"haze-breath-bottle","name":"아지랑이 숨결 병","prefix":"준","grade":"서사","slot":"전투 소모품","desc":"병을 열어 잔류 숨결을 흩뿌린다. 적 1기의 다음 명중 판정에 −2를 부여한다.","source":"침식룡 토벌전"};
+const FINALITY_DRAGON_EYE = {"id":"finality-dragon-eye","name":"만상종결의 용안","prefix":"준","grade":"전설","slot":"강화재료","desc":"침식룡의 눈에서 응결된 결정. 결계나 침식으로 가려진 약점을 드러내는 장비의 재료다.","source":"침식룡 토벌전"};
+const BLACKSTONE_SCALE_ARMOR = {"id":"blackstone-scale-armor","name":"흑석 비늘 갑주","prefix":"초","grade":"서사","slot":"갑옷","desc":"흑석처럼 굳은 용의 비늘로 엮은 갑주. HP +12 / 마력 +2.","source":"침식룡 토벌전","statBonuses":{"체력":12,"마력":2}};
+const EPIC_DEMON_SCROLL = {"id":"epic-demon-scroll","name":"서사의 두루마귀","prefix":"초","grade":"서사","slot":"스킬 강화","desc":"1회 소모해 성급 이하 스킬 하나를 강화한다. 강화 효과는 GM 판정으로 정한다.","source":"침식룡 토벌전"};
+const EROSION_HEART_STONE = {"id":"erosion-heart-stone","name":"침룡의 심장석","prefix":"","grade":"서사","slot":"강화재료","desc":"침식룡의 심장에서 응고된 검푸른 광석. 마력 저장 장비의 핵으로 쓸 수 있다.","source":"침식룡 토벌전"};
+const NORTHERN_GALE_CLOAK = {"id":"northern-gale-cloak","name":"북부 칼바람의 망토","prefix":"준","grade":"전설","slot":"날개","desc":"북부의 칼바람을 머금은 망토. 민첩 +6 / HP +3.","source":"침식룡 토벌전","statBonuses":{"민첩":6,"체력":3}};
+const BLACK_FLAME_ENGRAVING = {"id":"black-flame-engraving","name":"흑염의 각인","prefix":"","grade":"서사","slot":"각인석","desc":"1회 소모해 무기 하나에 흑염을 새긴다. 각인한 무기의 전투당 첫 적중에 흑염 피해 +2.","source":"침식룡 토벌전"};
+const EROSION_ASH = {"id":"narrative-erosion-ash","name":"서사침식 잿가루","prefix":"","grade":"일반","slot":"재료·단서","desc":"침식룡이 쓰러진 자리에 남은 잿가루. 서사침식의 잔류 기운을 조사하는 데 쓰인다.","source":"침식룡 토벌전"};
+const YAKSHA_DAGGER = {"id":"yaksha-dagger","name":"야차의 비수","prefix":"초","grade":"서사","slot":"보조무기","desc":"검은 오니 투사들이 쓰는 비수. 공격력 +6 / 민첩 +2.","source":"침식룡 토벌전","statBonuses":{"공격력":6,"민첩":2}};
+const ABYSS_CLAW_KNUCKLES = {"id":"abyss-claw-knuckles","name":"심연의 발톱 너클","prefix":"","grade":"서사","slot":"주무기","desc":"침식룡의 발톱을 박은 너클. 공격력 +6 / 민첩 +1.","source":"침식룡 토벌전","statBonuses":{"공격력":6,"민첩":1}};
+const SHADOW_RING = {"id":"raid-shadow-ring","name":"그림자 반지","prefix":"초","grade":"서사","slot":"장신구","desc":"나락의 그림자를 품은 반지. 민첩 +4 / 마력 +3.","source":"침식룡 토벌전","statBonuses":{"민첩":4,"마력":3}};
+const DOTORI_DIE = {"id":"dotori-die","name":"도톨이 주사위","prefix":"","grade":"희귀","slot":"소모품","desc":"굴림 직후 1회 소모해 주사위 하나를 다시 굴릴 수 있다. 새 결과를 사용한다.","source":"침식룡 토벌전"};
+const ANCIENT_TRANSIT_TOME = {"id":"ancient-transit-tome","name":"고대 전이진서","prefix":"준","grade":"서사","slot":"마법서","desc":"고대 전이진의 구조를 기록한 책. 전이진을 해석하거나 복원하는 지능 판정에 +2.","source":"침식룡 토벌전"};
+const DRAGON_BLOOD_GREAVES = {"id":"dragon-blood-greaves","name":"용혈의 각반","prefix":"초","grade":"서사","slot":"바지","desc":"용혈을 입혀 굳힌 각반. HP +8 / 민첩 +3.","source":"침식룡 토벌전","statBonuses":{"체력":8,"민첩":3}};
+const DRAGON_BLOOD_CHAIN_SPEAR = {"id":"dragon-blood-chain-spear","name":"용혈의 쇄창","prefix":"초","grade":"서사","slot":"주무기","desc":"용혈로 벼린 창날을 쇠사슬에 연결한 무구. 공격력 +8 / 민첩 +2.","source":"침식룡 토벌전","statBonuses":{"공격력":8,"민첩":2}};
+const DRAGON_BLOOD_BOOTS = {"id":"dragon-blood-boots","name":"용혈의 부츠","prefix":"초","grade":"서사","slot":"신발","desc":"침식룡 가죽에 용혈을 스며들게 한 부츠. 민첩 +5 / HP +4.","source":"침식룡 토벌전","statBonuses":{"민첩":5,"체력":4}};
+const DRAGON_GOLD_POUCH = {"id":"erosion-dragon-gold-pouch","name":"금화 주머니","prefix":"","grade":"희귀","slot":"재화 주머니","desc":"침식룡 토벌 보수로 받은 금화 주머니. 금액은 개봉할 때 확인한다.","source":"침식룡 토벌전"};
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -326,18 +348,18 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [{ ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [FINALITY_DRAGON_EYE, RENJAN_BOX, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, WHITE_FINE_SCREW, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 100, remainingStatPoints: 4, shillings: 724, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 15, experience: 100, remainingStatPoints: 4, shillings: 724, items: [NORTHERN_GALE_CLOAK, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [{ ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [BLACK_KING_MEDAL, ANCIENT_TRANSIT_TOME, DRAGON_BLOOD_CHAIN_SPEAR, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 3 }, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [{ ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, SHADOW_RING, DRAGON_BLOOD_GREAVES, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -635,7 +657,7 @@ export function createDefaultState() {
         armor: ASHEN_SHROUD,
         shillings: 191,
         wings: CLOUD_SEA_WINGS,
-        inventory: [{ ...GOBLIN_DUMPLING, quantity: 5 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [...[BLUE_HAZE_CORE, BLACKSTONE_SCALE_ARMOR, EROSION_HEART_STONE, ABYSS_CLAW_KNUCKLES, DRAGON_GOLD_POUCH].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -763,6 +785,28 @@ export function createDefaultState() {
       HUNGRY_BOOTS,
       ASURA_ELIXIR,
       GOBLIN_DUMPLING,
+      EROSION_REVERSE_SCALE,
+      BLUE_HAZE_CORE,
+      GNISILA_BLACK_PLUME,
+      BLACK_KING_MEDAL,
+      WHITE_DRAGON_FANG,
+      HAZE_BREATH_BOTTLE,
+      FINALITY_DRAGON_EYE,
+      BLACKSTONE_SCALE_ARMOR,
+      EPIC_DEMON_SCROLL,
+      EROSION_HEART_STONE,
+      NORTHERN_GALE_CLOAK,
+      BLACK_FLAME_ENGRAVING,
+      EROSION_ASH,
+      YAKSHA_DAGGER,
+      ABYSS_CLAW_KNUCKLES,
+      SHADOW_RING,
+      DOTORI_DIE,
+      ANCIENT_TRANSIT_TOME,
+      DRAGON_BLOOD_GREAVES,
+      DRAGON_BLOOD_CHAIN_SPEAR,
+      DRAGON_BLOOD_BOOTS,
+      DRAGON_GOLD_POUCH,
       RONERO_HOLOMATIC,
       KNOWLEDGE_SHARD,
       WHITE_MOON_BOOTS,
