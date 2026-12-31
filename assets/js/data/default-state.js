@@ -505,6 +505,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        avatar: 'assets/img/characters/portraits/imis-dragon.webp',
         khpBonus: 5,
         legs: INCENSE_GREAVES,
         boots: WHITE_MOON_BOOTS,
@@ -567,7 +568,7 @@ export function createDefaultState() {
         legs: TAKANUKE,
         resonanceAwakened: true,
         traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
-        avatar: 'assets/img/characters/portraits/jubin-renew.webp',
+        avatar: 'assets/img/characters/portraits/jubin-dragon.webp',
         armor: PLATINUM_ARMOR,
         "subWeapon": JUBIN_REWARD,
         "currentHP": 14,

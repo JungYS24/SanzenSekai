@@ -3,16 +3,28 @@ import { store } from '../store.js';
 import { BASE_GRADES } from '../config.js';
 import { escapeHtml, rarityBadge, gradeColor } from '../utils.js';
 
+const ITEM_GRADES = BASE_GRADES.flatMap(grade =>
+  grade === '일반' ? [grade] : [`준${grade}`, grade, `초${grade}`]
+);
+
+function itemGrade(item) {
+  const grade = (item.grade ?? '').trim();
+  const fullGrade = `${item.prefix ?? ''}${grade}`.replace(/\s+/g, '');
+  if (fullGrade === '준일반' || fullGrade === '초일반') return '일반';
+  if (ITEM_GRADES.includes(grade) && !BASE_GRADES.includes(grade)) return grade;
+  return ITEM_GRADES.includes(fullGrade) ? fullGrade : grade;
+}
+
 export function renderItems(q) {
   const { items, itemFilter } = store.state;
 
-  document.getElementById('itemFilterBar').innerHTML = ['전체', ...BASE_GRADES].map(f => `
+  document.getElementById('itemFilterBar').innerHTML = ['전체', ...ITEM_GRADES].map(f => `
     <button class="filter-chip ${itemFilter === f ? 'active' : ''}" data-action="filter-items" data-value="${f}" aria-pressed="${itemFilter === f}">${f}</button>
   `).join('');
 
   const filtered = items.filter(item =>
-    (itemFilter === '전체' || item.grade === itemFilter) &&
-    (!q || [item.name, item.desc, item.slot, item.prefix + item.grade].some(t => String(t).toLowerCase().includes(q)))
+    (itemFilter === '전체' || itemGrade(item) === itemFilter) &&
+    (!q || [item.name, item.desc, item.slot, itemGrade(item)].some(t => String(t).toLowerCase().includes(q)))
   );
 
   document.getElementById('itemWikiGrid').innerHTML = filtered.map(item => `
