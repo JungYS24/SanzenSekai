@@ -277,7 +277,8 @@ const SIX_HAND_OGRE_FIGURINE = { id: 'six-hand-ogre-figurine', name: '여섯깨�
 const FEATHER_LEGGINGS = { id: 'feather-leggings', name: '친편 깃털 레깅스', prefix: '준', grade: '전설', slot: '바지', desc: 'HP +7 / 마력 +3. 회피 판정의 주사위 최솟값이 3으로 고정된다.', statBonuses: { 체력: 7, 마력: 3 } };
 const HUNGRY_BOOTS = { id: 'hungry-boots', name: '굶주린 자의 부츠', prefix: '준', grade: '전설', slot: '신발', desc: '공격력 +8 / 민첩 +4. 허기 상태일 때 공격 계수 ×1.3.', statBonuses: { 공격력: 8, 민첩: 4 } };
 const MOON_SHADOW_EARRING = { id: 'moon-shadow-wave-earring', name: '월영 파도 귀걸이 (月影波紋 耳環)', prefix: '준', grade: '전설', slot: '장신구', desc: '마력 +5. [태그: 월영] 턴을 소모해 일격을 물결처럼 부드럽게 흘려보낼 수 있다.', statBonuses: { 마력: 5 } };
-const BLUE_DRAGON_EYE = {"id":"blue-dragon-eye","name":"용의 푸른눈","grade":"전설","slot":"마안","desc":"각룡의 눈에서 추출한 특별한 마안으로 하늘의 힘을 담고 있다. 착용하려면 한쪽 눈을 적출하고 이 마안을 넣어야 한다. 착용 시 선택한 특수 스탯 하나 +50 / 공격력 +17. 수속성 제어력이 크게 상승한다.","statBonuses":{"공격력":17}};
+const BLUE_DRAGON_EYE = {"id":"blue-dragon-eye","name":"쪼그라든 푸른눈","prefix":"준","grade":"서사","slot":"재료","desc":"각룡의 푸른눈이 쪼그라들어 남은 재료."};
+const SLOW_WALKERS_SHOES = {"id":"slow-walkers-shoes","name":"느린자의 걸음","prefix":"초","grade":"희귀","slot":"신발","desc":"나무늘봉 털로 주조한 생가죽 신발. 민첩 −10 / 공격력 +10 / HP +10. 회피율 저하 및 느릿함 전이 보너스.","statBonuses":{"민첩":-10,"공격력":10,"체력":10}};
 const TEGACHEOL_WATCH = {"id":"tegacheol-silver-watch","name":"테가철의 은시계","grade":"EPICSDG","slot":"전투 아이템 · 소모품","desc":"사자의 파편이 그려진 은시계. 사력으로 운용되는 이형 팬텀 나사를 조이면 60% 확률로 자신의 마비를 치료하고 추가 행동 기회를 얻는다. 상대가 주금속성자라면 추가 공격 기회도 얻는다. (Onthe:RX)"};
 const MANA_ABSORPTION_STONE = {"id":"mana-absorption-stone","name":"흡마석","grade":"서사","slot":"재료","desc":"자연에서 발견되는 연보라색 광체. 약물, 독소, 기체, 액체 등을 흡수해 내부 구조에 저장한다. 주로 마력과 기척을 흡입하는 무구나 아이템을 만드는 데 쓰인다."};
 const FOAM_BLADE_PART = {"id":"foam-blade-part","name":"거품의 삭","prefix":"초","grade":"전설","slot":"파츠","desc":"실버 스테인리스로 주조한 요리체 파츠. 초당 수천 번 회전하며 무엇이든 거품으로 만든다. 잘못 다루면 손도 분쇄돼 거품이 될 수 있다. [보정치 +13 ×1.3]"};
@@ -595,7 +596,7 @@ export function createDefaultState() {
         },
         skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 비치는 파도\n달빛의 잔광을 머금은 수류의 검격을 펼친다. 물결처럼 부드럽게 흐르며 적을 휩쓴다.",
         shillings: 114,
-        inventory: [RENJAN_BOX, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+        inventory: [SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
@@ -737,6 +738,7 @@ export function createDefaultState() {
       CLOUD_SEA_WINGS,
       GOBLIN_SCARLET_LETTERS,
       BLUE_DRAGON_EYE,
+      SLOW_WALKERS_SHOES,
       TEGACHEOL_WATCH,
       MANA_ABSORPTION_STONE,
       FOAM_BLADE_PART,
@@ -6140,6 +6142,308 @@ export function createDefaultState() {
             "type": "dialogue",
             "speaker": "fragment-god",
             "text": "\"……나의......아이들아.....\""
+          }
+        ]
+      },
+      {
+        "id": "special-committee-white-palace-raid",
+        "category": "special-committee",
+        "chapter": "화신 부활 특위",
+        "session": "백궁기습, 감행",
+        "date": "여신력 1788년 2월 7일 (백궁 기습 결행: 3월 2일 밤)",
+        "participants": [],
+        "cast": [
+          "파편들의 신 · 그니실라",
+          "첫번째 파편 · 에레티치",
+          "종막",
+          "상왕 (포박됨)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 파편들의 섬"
+          },
+          {
+            "type": "heading",
+            "text": "1. 신도 규합과 ‘잿빛 돌격대’ 창설 (1788년 2월 7일)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"우선, 신도들을 모아 이 혼란의 시대 속 삼천에 내가 신으로 섰음을 알려라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지, 명을 받들겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그리하면 귀인들, 그자들은 분명 알아서 너에게 찾아올 것이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"신도들을 모아 조직을 갖추고 신앙과 충성을 강화하겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그러거라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"그들은 아버지를 위해서라면 목숨마저 기꺼이 내려놓을 것입니다. 마치 과거 마도왕이 그러했듯.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그렇겠지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"신도들을 규합하여 군대를 창설해 이른바 잿빛 돌격대를 구축하겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"아버지, 저들을 향한 증오의 불길이 꺼지질 않나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그렇더냐. 하지만 지금은 참아라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그것은 그들이 너를 자연스레 찾아왔을 때 차근차근 터트려도 될 증오일 터이니.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지, 명심하겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"군대를 조직하여 백궁부터 쳐부수는 것은 어떻사옵니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그러자꾸나. 단, 중요한 인물들은 죽이지 말도록.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 종막의 등장과 백궁 기습 모의 (1788년 3월 2일 밤)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"백궁을 공격하시겠습니까? 군대를 조직하여…… 재밌어지겠군요. 끌끌끌.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"자, 내일 저희 백궁을 불태우러 향합시다…… 시간은 언제가 괜찮으신가요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"저는 자유롭사옵니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"나 또한 자유롭다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"크하하.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"자유롭다라…… 그럼 준비를 마치고 기습적으로 일을 감행합시다. 저들이 준비할 틈을 주지 말고 말입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"그리고 그니실라여 그대도 직접 움직(이소서)…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"그니실라이시여…… 상왕을 멸하시고 그 사리육신으로 파편들을 더욱 강대하게 만드소서…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"그니실라시여, 출정의 북을 울리소서.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"그니실라시여…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"내 당장 이 창으로 살육의 향연을 만들겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"그래. 출정의 북을 울리마. 상왕을 잡아들여 내 앞에 놓거라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "\"우선 스킬 셋부터 한번 익혀둡시다.\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 백궁 기습 이후 — 상왕의 포박과 처분"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"아버지시여, 이제 저 상왕을 데리고 무엇을 하시겠나이까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"힘을 흡수한다. 죽이지는 않을 것이다. 어찌 중요한 인질을 죽이겠더냐.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"아예 죽여버려 후환을 없애는 것이 낫지 않겠사옵니까?\""
+          },
+          {
+            "type": "narration",
+            "text": "(상왕을 파편 속에서 꺼내본다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"괜찮다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"그 천사도 이쁘장하니 데려왔다면 좋았을 것을, 아쉽군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"허. 그것도 좋구나. 하지만 어차피 귀인들은 이미 이…….\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 상왕과의 대치 — 업보와 선택지"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "high-king",
+            "text": "\"🐘 ……법륜이…… 두렵지도…… 않느냐…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"두렵…… 다고……?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "high-king",
+            "text": "\"🐘 ……하늘이 노하실 게다…… 이 간악한 녀석들…….\""
+          },
+          {
+            "type": "narration",
+            "text": "(파편 속에 갇힌 상왕은 그니실라를 노려보았다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"난 귀인! 그것도 내 아들이란 것에게 배신당했다!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"필립스! 그 놈이 청염의 주인을 죽인 것이 내 업보가 되었다!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"내가 그 녀석이 건네준 심장을 먹은 게 내 업보가 되었다!\""
+          },
+          {
+            "type": "narration",
+            "text": "(옆에서 상황을 지켜보며 금쇄창에 묻은 피를 닦아낸다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"멋대로 세상에 멋대로 태어나져서는 강제로 신을 자처해진 것도 결국 내 업보로 귀인들을 몰아갔단 말이다!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"네놈이 그걸 이해하느냔 말이다…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……아들아. 들어가서 정비를 하고 있거라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "\"예 아버지.\""
+          },
+          {
+            "type": "narration",
+            "text": "(갑주를 벗고는 돌아간다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"……대답해 봐라 상왕. 내가 이딴 길을 안 걸을 방도가 있긴 했느냐?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "\"애초에 내 길에 선택지가 있긴 했더냐?\""
+          },
+          {
+            "type": "heading",
+            "text": "로그 요약"
+          },
+          {
+            "type": "narration",
+            "text": "1788년 2월 7일 — 그니실라의 명으로 에레티치가 신도들을 규합해 잿빛 돌격대를 창설하고, 백궁 기습을 건의해 승인을 받음 (중요 인물은 죽이지 말 것)."
+          },
+          {
+            "type": "narration",
+            "text": "1788년 3월 2일 밤 — 종막이 합류해 백궁 기습을 모의하고, 그니실라가 출정의 북을 울리며 상왕 생포를 명령함."
+          },
+          {
+            "type": "narration",
+            "text": "기습 직후 — 상왕을 파편 속에 가두어 힘만 흡수하고 핵심 인질로 살려 두기로 결정함 (에레티치는 처형을 건의했으나 반려됨)."
+          },
+          {
+            "type": "narration",
+            "text": "대치 및 마무리 — 상왕이 법륜과 하늘의 노여움을 경고하자, 그니실라는 아들(필립스)의 배신과 청염의 주인 살해·심장 포식으로 빚어진 자신의 업보와 선택지 없던 길을 토로하며 에레티치를 정비하러 돌려보냄."
           }
         ]
       },
