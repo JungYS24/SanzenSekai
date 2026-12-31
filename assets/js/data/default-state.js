@@ -290,6 +290,10 @@ const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 
 const WHITE_MOON_BOOTS = { id: 'white-moon-boots', name: '조운(潮雲) 백월화(白月靴)', prefix: '준', grade: '전설', slot: '신발', desc: '민첩 +7 / 월속성 계수 ×1.3. [태그: 잔광 도약] 엄청난 높이까지 뛰어오른다. [가벼운 착지]', statBonuses: { 민첩: 7 } };
 const GODDESS_MANA_CRYSTAL = { id: 'goddess-mana-crystal', name: '여신 마력결정', grade: '???', slot: '재료', desc: '샤리아의 통증을 담은 결정.' };
 const GODDESS_SERUM = { id: 'goddess-serum', name: '여신의 혈청', prefix: '준', grade: '전설', slot: '재료', desc: '(금단)' };
+const TAKANUKE = {"id":"takanuke","name":"타카누케","grade":"전설","slot":"바지","desc":"[고유 전설 · タカヌケ] 덧댄 천으로 감싼 가죽바지. 떨어지는 아룡의 비늘과 흑사자 모피를 사용했다. 공격력 +14 / HP +14. [대성 3착 시너지] 액션 ‘땅그림잣분신’을 획득하고, 허리춤에서 필요한 미지 물품을 꺼내 쓸 수 있다.","statBonuses":{"공격력":14,"체력":14}};
+const DRAGON_RED_EYE = {"id":"dragon-red-eye","name":"각룡의 적안","grade":"전설","slot":"마안","desc":"[영웅급 전설] 각룡주갑 번뇌운을 토벌하고 생기 있는 눈을 적출하면 얻을 수 있다. 착용자의 오른쪽 눈을 적출하고 삽입해 착용한다. 착용 시 적의 약점을 상시 파악하며 자신의 공격은 항상 치명타가 된다."};
+const HONEY_LANCE = {"id":"honey-lance","name":"랜스 오브 허니","grade":"서사","slot":"한손 무구","desc":"레벨 제한 4. 괴팍한 정예 허니바오의 애장품인 꿀 바른 창. 공격력 +3 / 비거리 확대. 간혹 창끝에서 떨어지는 꿀이 체력을 회복시킨다. [추가 개방] 최대 체력 +2.","statBonuses":{"공격력":3}};
+const GOLD_SPIRIT_SHARD = {"id":"gold-spirit-shard","name":"금색 정령의 파편","grade":"서사","slot":"무구 재료","desc":"[타입: 금] 금속성 정령수의 강력한 마력을 상징하는 황금빛 파편. 금속성 제어력에 따라 황금빛 시너지를 일으킬 수 있다."};
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -321,8 +325,8 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 492, items: [MOON_SHADOW_EARRING, { ...RENJAN_BOX, quantity: 3 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [RENJAN_BOX, FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
+  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 492, items: [MOON_SHADOW_EARRING, ELECTRIC_PANTS, DRAGON_RED_EYE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, SNOWMAN_WAX_BUTTON, SMOKE_CENSER, WHITE_JADE_NOTEBOOK, COMMON_WEAPONS.find(item => item.name === '마도서'), THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, MINER_CHAIN_LINK, { ...SARONITE, quantity: 2 }] },
+  jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [GODDESS_MANA_CRYSTAL, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 4, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
@@ -517,7 +521,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('jubin', '주빈', {
-        legs: ELECTRIC_PANTS,
+        legs: TAKANUKE,
         wings: ASH_CROW_WINGS,
         resonanceAwakened: true,
         helmet: SHADOW_THUNDER_RING,
@@ -749,6 +753,10 @@ export function createDefaultState() {
       MANA_ABSORPTION_STONE,
       FOAM_BLADE_PART,
       ELECTRIC_PANTS,
+      TAKANUKE,
+      DRAGON_RED_EYE,
+      HONEY_LANCE,
+      GOLD_SPIRIT_SHARD,
       BLUE_MOON_TACHI,
       ASH_CROW_WINGS,
       MOON_SHADOW_EARRING,
