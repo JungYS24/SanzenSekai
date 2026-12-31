@@ -9,9 +9,15 @@ const SHOPS = [
     hours: '오전 9시 ~ 오후 9시',
     wikiPrices: {
       'spore-engraving': 55,
+      'worn-moonlight-parchment': 85,
       'frost-pearl-boots': 109,
+      'shadow-thunder-ring': 135,
+      'ash-staff': 165,
       'dawn-weaver-gauntlet': 640
-    }
+    },
+    specials: [
+      { name: '렌쟌박스', prefix: '준', grade: '전설', slot: '상자', desc: '비차원의 무언가를 품은 궤짝', price: 300, stock: 3 }
+    ]
   },
   {
     id: 'owl',
@@ -20,8 +26,14 @@ const SHOPS = [
     wikiPrices: {
       'saronite': 92,
       'silver-talon-pendant': 98,
+      'mana-absorption-stone': 115,
+      'gold-spirit-shard': 150,
+      'frost-moon-blade': 210,
       'moonlight-obsidian-lantern': 680
-    }
+    },
+    specials: [
+      { name: '수리궤짝', prefix: '초', grade: '희귀', slot: '상자', price: 200 }
+    ]
   }
 ];
 
@@ -53,12 +65,15 @@ export function renderShop(q = '') {
   const { items } = store.state;
   const catalog = new Map(items.map(item => [item.id, item]));
   const shop = SHOPS.find(shop => shop.id === selectedShop);
-  const products = Object.entries(shop.wikiPrices)
-    .flatMap(([id, price]) => {
+  const products = [
+    ...Object.entries(shop.wikiPrices).flatMap(([id, price]) => {
       const item = catalog.get(id);
-      return item && isShopGrade(item) ? [{ ...item, price }] : [];
-    })
-    .filter(item => !q || [item.name, item.desc, item.slot].some(value => String(value || '').toLowerCase().includes(q)));
+      return item ? [{ ...item, price }] : [];
+    }),
+    ...shop.specials
+  ].filter(item => isShopGrade(item) &&
+    (!q || [item.name, item.desc, item.slot].some(value => String(value || '').toLowerCase().includes(q)))
+  ).sort((a, b) => a.price - b.price);
   const tabs = document.getElementById('shopTabs');
   tabs.innerHTML = SHOPS.map(entry => `
     <button type="button" class="log-tab" data-shop="${entry.id}" aria-pressed="${entry === shop}"
