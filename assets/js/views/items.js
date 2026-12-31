@@ -1,11 +1,7 @@
 // 아이템 위키 — 등급 필터 + 카드 그리드
 import { store } from '../store.js';
-import { BASE_GRADES } from '../config.js';
+import { BASE_GRADES, ITEM_GRADES } from '../config.js';
 import { escapeHtml, rarityBadge, gradeColor } from '../utils.js';
-
-const ITEM_GRADES = BASE_GRADES.flatMap(grade =>
-  grade === '일반' ? [grade] : [`준${grade}`, grade, `초${grade}`]
-);
 
 function itemGrade(item) {
   const grade = (item.grade ?? '').trim();

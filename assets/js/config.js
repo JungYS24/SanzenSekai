@@ -25,6 +25,9 @@ export const EQUIP_SLOTS = [
 ];
 
 export const BASE_GRADES = ['일반', '희귀', '서사', '전설', '신화'];
+export const ITEM_GRADES = BASE_GRADES.flatMap(grade =>
+  grade === '일반' ? [grade] : [`준${grade}`, grade, `초${grade}`]
+);
 export const GRADE_PREFIXES = ['준', '', '초'];
 
 export const GRADE_COLORS = {

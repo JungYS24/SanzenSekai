@@ -1,6 +1,6 @@
 // 공개 데이터는 저장소에서 배포된 원본만 사용합니다.
 // 이전 브라우저 저장본을 읽거나 삭제하지 않고, 레코드는 불변으로 유지합니다.
-import { BASE_GRADES, SHEET_TABS } from './config.js';
+import { ITEM_GRADES, SHEET_TABS } from './config.js';
 import { createDefaultState } from './data/default-state.js';
 
 function deepFreeze(value) {
@@ -36,7 +36,7 @@ export const store = Object.freeze({
     return true;
   },
   filterItems(value) {
-    if (!['전체', ...BASE_GRADES].includes(value)) return false;
+    if (!['전체', ...ITEM_GRADES].includes(value)) return false;
     itemFilter = value;
     return true;
   }
