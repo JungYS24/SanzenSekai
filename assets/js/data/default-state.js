@@ -295,6 +295,7 @@ const DRAGON_RED_EYE = {"id":"dragon-red-eye","name":"각룡의 적안","grade":
 const HONEY_LANCE = {"id":"honey-lance","name":"랜스 오브 허니","grade":"서사","slot":"한손 무구","desc":"레벨 제한 4. 괴팍한 정예 허니바오의 애장품인 꿀 바른 창. 공격력 +3 / 비거리 확대. 간혹 창끝에서 떨어지는 꿀이 체력을 회복시킨다. [추가 개방] 최대 체력 +2.","statBonuses":{"공격력":3}};
 const GOLD_SPIRIT_SHARD = {"id":"gold-spirit-shard","name":"금색 정령의 파편","grade":"서사","slot":"무구 재료","desc":"[타입: 금] 금속성 정령수의 강력한 마력을 상징하는 황금빛 파편. 금속성 제어력에 따라 황금빛 시너지를 일으킬 수 있다."};
 const FROST_MOON_BLADE = { id: 'frost-moon-blade', name: '서리월도 (霜月刀)', grade: '서사', slot: '무기', desc: '레벨 제한 5. 적중 시 냉기를 발산해 상대를 둔화시키고, 일정 확률로 빙결 또는 응축 상태를 부여한다. 공격력 +7 / 민첩 +2. [추가개방]', statBonuses: { 공격력: 7, 민첩: 2 } };
+const ASURA_ELIXIR = { id: 'asura-elixir', name: '아수라 묘약', prefix: '준', grade: '전설', slot: '비약', desc: '5번대 아수라의 비급으로 전해지는 묘약. 복용 시 공명 KHP 절대값 +5. 한 번에 여러 병을 복용하면 침식의 저주로 혼이 소멸한다.' };
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -330,8 +331,8 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 14, experience: 180, remainingStatPoints: 4, shillings: 400, items: [FOAM_BLADE_PART, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, PURPLE_CURSE_FRAGMENT, OFFICIAL_PASS, MAGPIE_WIRE] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 608, items: [GODDESS_MANA_CRYSTAL, SEAL_RELEASE_KEY, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 10, experience: 25, remainingStatPoints: 0, shillings: 20, items: [GODDESS_SERUM, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [{ ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 13, experience: 110, remainingStatPoints: 2, shillings: 308, items: [{ ...ASURA_ELIXIR, quantity: 5 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 12, experience: 150, remainingStatPoints: 4, shillings: 218, items: [ASURA_ELIXIR, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -399,6 +400,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        khpBonus: 5,
         resonanceAwakened: true,
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: THORNBUSH_CLASSIC,
@@ -441,6 +443,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        khpBonus: 5,
         weapon: BLUE_MOON_TACHI,
         boots: HUNGRY_BOOTS,
         resonanceAwakened: true,
@@ -745,6 +748,7 @@ export function createDefaultState() {
       RESONANCE_EQUIPMENT_BOX,
       FEATHER_LEGGINGS,
       HUNGRY_BOOTS,
+      ASURA_ELIXIR,
       WHITE_MOON_BOOTS,
       GODDESS_SERUM,
       GODDESS_MANA_CRYSTAL,
@@ -4647,6 +4651,129 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "마지막으로 클로비스가 입이 무거우니 대화가 새어 나갈 걱정은 하지 말라고 안심시키자, 라그니스가 \"고맙군.\"이라며 짧게 감사를 표하며 심야의 대담이 마무리된다."
+          }
+        ]
+      },
+      {
+        "id": "side-sacrilege",
+        "category": "side",
+        "chapter": "여담",
+        "session": "모독 (冒瀆)",
+        "date": "여신력 1788년 3월 4일 오후",
+        "participants": [
+          "필립스",
+          "라파엘라",
+          "얄타퀴드"
+        ],
+        "cast": [
+          "명왕 슈가 요시히로",
+          "집사장 슈나이더 슬렉",
+          "악마 카벳굴라 (메피스타의 형상)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "작중 무대: 제5번대 아수라 별채 (야외 산등성이) → 「나락의 눈」 서특실 → 카벳굴라 강림 현장"
+          },
+          {
+            "type": "heading",
+            "text": "1. 야외 산등성이 — 묘비 아래, 안식과 청염(靑炎)"
+          },
+          {
+            "type": "narration",
+            "text": "백궁의 소동이 지나간 뒤, 필립스, 라파엘라, 얄타퀴드는 아수라 별채 뜰 옆 산등성이에 세워진 메피스타와 피니티의 간이 묘비 앞에 하얀 국화꽃을 들고 머물렀다. 라파엘라는 \"부디 좋은 곳에서…… 편히 쉬길.\"이라며 눈물을 삼켰고, 필립스는 상실을 내려놓고 형제와 진리만을 따르리라 다짐했다."
+          },
+          {
+            "type": "narration",
+            "text": "바로 그때 묘비 틈새에서 사특한 기운이 없는 푸른 청염(靑炎)이 피어올랐다. 메피스타의 혼이 아직 구천을 떠돌고 있음을 직감한 필립스는 \"나의 지옥은 이곳, 삼천세계이군. 여신이여, 나를 불태워라. 어찌 내 반려인에게까지 그러는가.\"라며 깊은 괴로움에 잠겼다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"🎼 넋을 달래는 것은 그쯤 두시지요…… 삼천에는 아직 살아가야 할 자들이 많습니다.\" · \"🎼명왕께서 하실 말씀이 있으신 모양입니다. 부디 알현하러 가시지요…….\" 노집사...."
+          },
+          {
+            "type": "heading",
+            "text": "2. 「나락의 눈」 서특실 — 명왕 알현과 검은 묘약"
+          },
+          {
+            "type": "narration",
+            "text": "노집사의 인도로 들어선 서특실에서 일행은 좌안이 반파되어 안대를 쓰고 오른손에 붕대를 감은 명왕 슈가 요시히로를 조우했다. 명왕은 나락 지하에 아지랑이 부활 제물이 있었음을 자책하며, 붉은 벨벳 안감에 담긴 검은 묘약 세 병을 내놓았다."
+          },
+          {
+            "type": "narration",
+            "text": "상처가 벌어져 고통을 호소하던 명왕은 아지랑이가 세 개의 파편악을 빚어냈음을 알리며 침식룡 토벌을 당부했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\" 🍥아수라 묘약이라는 것입니다.. 적어도.... 공명을 깨우는데 큰 도움이 될테지요..... 공명을 깨우친 자들은 총 8명이지요.... 우선, 얄타 라파엘라..필립스 하나씩 받으시고... 필립스 당신에게 5병을 맡기겠습니다.. 부디 다른 ........ 귀인들에게 전달해주세요.... 큭... \""
+          },
+          {
+            "type": "narration",
+            "text": "슈나이더 슬렉이 안정을 취하라며 말리는 가운데, 노집사는 흩어진 귀인들을 소집해 검은 묘약으로 공명을 늘리고, 이미 기별을 둔 3번대와 함께 침식룡을 토벌해 달라고 간청했다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 카벳굴라 강림과 소멸 — 두 형제의 깊은 치욕"
+          },
+          {
+            "type": "narration",
+            "text": "그러나 평온은 오래가지 않았다. 메피스타의 모습을 한 악마 카벳굴라가 모습을 드러내며 서늘한 원망과 함께 청염(靑炎)을 사방으로 흩뿌렸다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"흉내? 드디어 저조차 믿지 못하시는 것입니까? 그대가 나를 저버린다고 생각하지 못했는데…….\""
+          },
+          {
+            "type": "narration",
+            "text": "그 기만적인 언사에 필립스와 얄타퀴드의 분노가 폭발했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"메피스타를 모욕하지 마라───!!!! 당장, 그녀의 몸에서 나오거라, 악마여!!!\""
+          },
+          {
+            "type": "dialogue",
+            "text": "\"나의 형제를 우롱하는 건가, 사특한 악마여.\""
+          },
+          {
+            "type": "narration",
+            "text": "두 형제가 흑염과 살기로 맞서자, 카벳굴라는 끝내 자신을 부정한다며 짙은 조소와 함께 마지막 약속을 남겼다."
+          },
+          {
+            "type": "dialogue",
+            "text": "\"죽는다면 사랑하는 자에게 죽는 것이 좋겠지요…… '카르빈의 폐허 아래'서 기다릴 테니, 부디 날 죽이러 와주세요.\""
+          },
+          {
+            "type": "narration",
+            "text": "말을 마친 카벳굴라는 푸른 청염의 불티로 부서지며 서서히 사라졌다. 아내 메피스타의 껍데기와 목소리를 우롱하고, 아버지 갑골왕 바란사가의 마지막 처소인 카르빈의 폐허 아래를 결전지로 입에 올린 악마의 오만함 속에서—이날 필립스와 얄타퀴드 두 형제의 치욕(冒瀆)은 돌이킬 수 없을 만큼 깊어졌다."
+          },
+          {
+            "type": "heading",
+            "text": "핵심 정산 및 다음 과제"
+          },
+          {
+            "type": "narration",
+            "text": "확보 단서 및 물품"
+          },
+          {
+            "type": "narration",
+            "text": "검은 묘약 (8병): 공명을 증폭시킬 수 있는 영약."
+          },
+          {
+            "type": "narration",
+            "text": "메피스타의 혼 / 카벳굴라의 도발: 구천을 떠도는 진실된 청염과 별개로, 메피스타의 형상을 뒤집어쓴 악마 카벳굴라가 「카르빈의 폐허 아래」에서 두 형제를 기다리겠다고 선언하고 소멸함."
+          },
+          {
+            "type": "narration",
+            "text": "다음 목표"
+          },
+          {
+            "type": "narration",
+            "text": "흩어진 귀인들을 소집하고 검은 묘약으로 공명을 높여, 3번대와 함께 침식룡을 토벌할 것."
+          },
+          {
+            "type": "narration",
+            "text": "카르빈의 폐허 아래에서 기다리는 악마 카벳굴라를 처단하고 모독의 대가를 치르게 할 것."
           }
         ]
       },

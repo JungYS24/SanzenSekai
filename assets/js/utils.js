@@ -92,9 +92,10 @@ export function formatCombatStats(c) {
       const base = c.stats?.[key];
       return base == null && bonus === 0 ? null : (base ?? 0) + bonus;
     });
+    const khpBonus = c.khpBonus ?? 0;
     const maxKHP = stats.some(stat => stat == null)
-      ? null : Math.round(stats.reduce((sum, stat) => sum + stat, 0) / 3);
-    const currentKHP = c.currentKHP == null ? maxKHP : Math.round(c.currentKHP);
+      ? null : Math.round(stats.reduce((sum, stat) => sum + stat, 0) / 3) + khpBonus;
+    const currentKHP = c.currentKHP == null ? maxKHP : Math.round(c.currentKHP) + khpBonus;
     const khp = value(currentKHP) + '/' + value(maxKHP);
     const ren = value(currentMP ?? maxMP) + '/' + value(maxMP);
     return [c.symbol, 'KHP ' + khp + ' R:' + ren].filter(Boolean).join(' ');
