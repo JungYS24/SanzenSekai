@@ -379,12 +379,12 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 16, experience: 360, remainingStatPoints: 4, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 14, experience: 275, remainingStatPoints: 6, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, GOLDEN_ROD, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 360, remainingStatPoints: 0, shillings: 941, items: [SLOTH_ENGRAVING, TRIA_BOX, AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 15, experience: 360, remainingStatPoints: 0, shillings: 941, items: [SLOTH_ENGRAVING, TRIA_BOX, AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 300, remainingStatPoints: 6, shillings: 698, items: [COLD_TEAR_PENDANT, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  aslan: { level: 15, experience: 300, remainingStatPoints: 6, shillings: 698, items: [{ ...RENJAN_BOX, quantity: 1 }, COLD_TEAR_PENDANT, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [{ ...RENJAN_BOX, quantity: 2 }, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 265, remainingStatPoints: 0, shillings: 317, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 285, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 14, experience: 410, remainingStatPoints: 4, shillings: 196, items: [TRIA_BOX, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
@@ -706,13 +706,13 @@ export function createDefaultState() {
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
-        currentHP: 52,
-        maxHP: 52,
-        combatAttack: 20,
+        currentHP: 63,
+        maxHP: 63,
+        combatAttack: 31,
         level: 13,
         experience: 180,
         remainingStatPoints: 10,
-        stats: [24, 18, 20, 16, 19, 24],
+        stats: [35, 29, 20, 16, 19, 24],
         weapon: ICE_MOON_RELIQUARY_TACHI
       })
     ].map(character => ({
