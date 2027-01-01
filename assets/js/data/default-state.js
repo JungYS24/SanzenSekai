@@ -377,7 +377,7 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 360, remainingStatPoints: 4, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 16, experience: 360, remainingStatPoints: 4, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 14, experience: 275, remainingStatPoints: 6, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, GOLDEN_ROD, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 15, experience: 360, remainingStatPoints: 0, shillings: 941, items: [SLOTH_ENGRAVING, TRIA_BOX, AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
@@ -462,7 +462,8 @@ export function createDefaultState() {
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
         armor: THORNBUSH_CLASSIC,
         subWeapon: GOLDEN_HEALING_CUP,
-        legs: FEATHER_LEGGINGS,
+        legs: DRAGON_BLOOD_GREAVES,
+        boots: HUNGRY_BOOTS,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
         "skills": "적혈포식 (改)\n혈속성\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다. 이미 출혈 중인 대상에게 적중하면 추가 혈속성 피해 3을 주고 자신의 KHP를 3 더 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다. 창조한 물건에 혈속성 계수 ×1.1을 부여할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주 (改)\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.\n\n핏빛 응고막\n중급 혈속성 방어기 · 렌 7\n자신 또는 아군 1명에게 응고된 혈기의 막을 씌운다. 다음 턴이 끝나기 전 처음 받는 피해를 5 줄인다.",
         "currentHP": 16,
@@ -504,10 +505,10 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
-        legs: DRAGON_BLOOD_GREAVES,
+        legs: FEATHER_LEGGINGS,
         khpBonus: 5,
         weapon: BLUE_MOON_TACHI,
-        boots: HUNGRY_BOOTS,
+        boots: DRAGON_BLOOD_BOOTS,
         resonanceAwakened: true,
         helmet: SHADOWLESS_TAIL_HAT,
         purpose: "아내와 아이를 되찾는 것",
