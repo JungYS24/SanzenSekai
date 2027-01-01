@@ -9257,6 +9257,404 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "extra-dimensional-no-bad-pigs",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "세상에 나쁜 돼지는 없다",
+        "date": "여신력 1788년 3월 9일",
+        "participants": [
+          "한때 적왕이라 불렸던 사내(주빈)",
+          "소녀(베아트리체)",
+          "한때 염왕이라 불렸던 사내(아스란)",
+          "백색 깃털의 홍룡",
+          "식신 마허라"
+        ],
+        "cast": [
+          "토실돼지(돈신 豚神) / 흑마왕 오돈",
+          "사신 하트"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 무대: 그라니칸 대사막 → 우물 잔재 아래 전이진 → 붉은 달이 떠오른 전이 공간"
+          },
+          {
+            "type": "heading",
+            "text": "1. 그라니칸 대사막의 각성과 백색 깃털의 홍룡"
+          },
+          {
+            "type": "narration",
+            "text": "마허라 성채에서의 수련과 완전 현현된 식신의 부름을 뒤로하고, 주빈이 서늘한 기척을 풍기며 일어선 곳은 뜨거운 모래바람이 부는 그라니칸 대사막이었다. 그 곁에는 베아트리체와 아스란이 함께 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "주빈이 허공에 백색 깃털의 홍룡(紅龍)을 띄우자, 세 사람은 홍룡의 등에 올라타 아득한 사막의 상공을 유영했다. 그 위에서 베아트리체가 성탄불 등잔을 소환해 맑은 불빛으로 단숨에 우물의 위치를 찾아냈고, 홍룡은 그대로 무너진 우물 잔재 아래로 착지했다."
+          },
+          {
+            "type": "narration",
+            "text": "그러나 바스러진 돌담과 모래 사이에서 발견한 것은 맑은 오아시스가 아니라, 지독하고 썩은 악취를 내뿜으며 불길하게 발동 중인 전이진(轉移陣) 하나였다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 붉은 달 아래, 킁킁거리는 돈신"
+          },
+          {
+            "type": "narration",
+            "text": "전이진 너머로 발을 디딘 일행 앞에는 칠흑 같은 밤하늘 위로 떠오른 붉은 달과, 그 아래 덩그러니 앉아 있는 작고 통통한 토실돼지(돈신) 하나가 기다리고 있었다. 돈신은 베아트리체를 킁킁거린다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"...애 원래 이래?\""
+          },
+          {
+            "type": "narration",
+            "text": "토실돼지는 전혀 흑화하지 않았다. 귀엽고 무해한 토실돼지일 뿐이다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"계약하자고 꼬셔보시죠.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"그쪽이 너무 이뻐서 맘에 든거 같은데...?\""
+          },
+          {
+            "type": "narration",
+            "text": "돈신이 베아트리체의 다리에 코를 파묻자, 당황한 베아트리체가 조심스럽게 말을 건넸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"그, 음 계약할래?\" / \"?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "odon",
+            "text": "\"킁킁!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"변태잖아!!!\""
+          },
+          {
+            "type": "narration",
+            "text": "결국 베아트리체의 손에 맞은 토실돼지는 대굴데굴 굴러떨어졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"베아....계약하자고 말해줘요...\" / \"각광의 영약!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"돼지가 순수하게 인간을 좋아하는 마음으로 다가올 수도 있는 것 아닙니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"으으윽... 하아아... 때려서 미안해.\""
+          },
+          {
+            "type": "narration",
+            "text": "눈물을 삼킨 토실돼지는 꿋꿋하게 다시 베아트리체를 향해 다가갔고, 베아트리체가 방어에 나섰다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"가랑이로는 못들어가게 막기.\""
+          },
+          {
+            "type": "combat",
+            "text": "주사위 D값 8 — 특성 [무한 굴레코 → D값 8 등장 시 변용] 발동."
+          },
+          {
+            "type": "heading",
+            "text": "3. 흑마왕 오돈의 강림과 「폭식의 전차」"
+          },
+          {
+            "type": "narration",
+            "text": "귀엽고 무해하던 토실돼지는 온데간데없이, 붉은 달을 등진 압도적인 흑마왕 오돈 (KHP 888|888)으로 변용했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"조졌.\" / \"계약하자고 하지...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "odon",
+            "text": "\"미천한 자식이 감히 내 주둥이를....\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"계약하려고 왔긴한데!!\""
+          },
+          {
+            "type": "narration",
+            "text": "아스란은 베아트리체를 앞세운다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"아니 야!! 정당방위 아니야?? 어후...\""
+          },
+          {
+            "type": "narration",
+            "text": "분노한 오돈은 곧장 필살기 [폭식의 전차]를 발동했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "odon",
+            "text": "\"죽어라!!!! 폭식의 전차\""
+          },
+          {
+            "type": "narration",
+            "text": "땅을 울리며 전방으로 돌진해 적을 밀쳐내고, 경로의 모든 적에게 공격력의 두 배 피해를 준다. 일정 확률로 적을 굶주림 상태에 빠뜨려 방어력을 낮춘다."
+          },
+          {
+            "type": "narration",
+            "text": "하늘에 떠 있던 백색 깃털의 홍룡만이 간신히 피해를 피했을 뿐, 폭식의 전차가 매섭게 일행을 휘저어 단숨에 반파시켜 버렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"자, 잠시만 미안해!\" / \"계약하려고 왔어!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "(하늘을 본다.) \"사신...좀 도와주면 안됨?\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 마허라의 불완전 현현과 「배부른 쾅쾅파」"
+          },
+          {
+            "type": "narration",
+            "text": "다급해진 주빈이 마침내 식신을 불러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"식신 나와라!!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "mahara",
+            "text": "\"..........으으윽.....몸이 뻐근하군......\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"쟤좀 진정시켜봐.....부탁이야...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "odon",
+            "text": "\"호오라..마허라.... 270년만이구만... 살아있던게냐\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-beatrice",
+            "text": "\"내, 내가 쓰담쓰담도 해주고 간식도 줄테니까 진정좀해!!\""
+          },
+          {
+            "type": "narration",
+            "text": "그러나 주빈의 렌(練)이 부족했던 탓에 소환된 식신 마허라는, 꿈에서 만났던 완전한 모습이 아니라 어딘가 기형적인 불완전한 형상이었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"아....\" / \"렌이 부족하시다!!!!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "mahara",
+            "text": "\".... 오돈... 얼마나 쳐먹은게냐....\""
+          },
+          {
+            "type": "combat",
+            "text": "마허라의 [견골식갑!!] — 주사위 1~35 → 18."
+          },
+          {
+            "type": "narration",
+            "text": "마허라가 응수해 보았으나, 곧바로 흑마왕 오돈의 거대한 필살기가 전장을 집어삼켰다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "odon",
+            "text": "\"배부른 쾅쾅파\""
+          },
+          {
+            "type": "narration",
+            "text": "배에서 불꽃이 번지듯 강력한 파동을 쏘아내 앞의 적들에게 화염 피해를 주고, 적중한 적에게 화상을 남긴다."
+          },
+          {
+            "type": "combat",
+            "text": "오돈의 주사위 1~888 → 649."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "mahara",
+            "text": "\"무슨..얼토당토 않는..\""
+          },
+          {
+            "type": "narration",
+            "text": "식신과 일행 전원은 쾅쾅파의 불꽃과 화상 속에서 전멸했다."
+          },
+          {
+            "type": "heading",
+            "text": "여담 결과 요약"
+          },
+          {
+            "type": "narration",
+            "text": "이동 경로: 그라니칸 대사막 → 백색 깃털의 홍룡 비행 → 성탄불 등잔으로 우물 잔재 발견 → 우물 전이진 진입 → 붉은 달 아래"
+          },
+          {
+            "type": "narration",
+            "text": "조우 보스: 토실돼지(돈신 豚神) → 특성 [무한 굴레코] 발동으로 흑마왕 오돈 (KHP 888|888) 변용"
+          },
+          {
+            "type": "narration",
+            "text": "소환 기록: 주빈이 식신 마허라를 소환했으나 렌 부족으로 불완전(기형적) 현현"
+          },
+          {
+            "type": "narration",
+            "text": "전투 결과: 흑마왕 오돈의 「배부른 쾅쾅파」 (주사위 649)에 의해 식신 및 일행 전원 전멸"
+          },
+          {
+            "type": "heading",
+            "text": "후일담"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ ... 무슨 일이야 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "나 / 돈신한테 바로 죽었어요..."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그러니깐 라파엘라를 데려가라고 했잖아 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "라파엘라 데려가면 / 바로 되는거였나요"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그녀의 기술중에 소생도 있다고 ... ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "아니 그거 애초에 / KHP가 888이던데"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그야 아니지 ... 돈신을 죽여야 길들일 수 있거든 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그러니깐 약한 상태일때 한번에 죽였어야지 ... ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "좀 / 도와주면 안되나요...."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 왜 방심한거야 ... ] / [ 내가 등장해서 썰어달라고 ...? ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "그 상태로 바로 계약이 될줄 알았죠... / 쪽지에선 / 아기 꿀꿀이 상태로 길들이라며..."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그런 둔갑하나에 넘어가다니.... 뭐 어쩔 수 없지 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"썰어줄수 있어요?\" / \"돈신 장난아니게 강하던데.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그야 뭐... 해줄 순 있는데 이몸이 너무 세서.. 도륙낼거 같은데... 그럼 사역을 못할거 아니야 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"에.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 네놈들이 죽여야 사역이 생기지 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"힘조절 해서 부탁 안되나요.\" / \"막타만 좀 요렇게...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 힘조절이라... 아쉽지만 내가 전투중엔 그게 잘 안되거든... ] / [ 그게 내가 내 주사위에건 [속박] 같은 거라... 말이지.. ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"진짜 딱 한번만 부탁해요...\" / \"내 운에 맡겨볼게요...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 소모소모... 신인이 그런 자잘한 일에 등장하는...것도 그렇지 대외적으로.... ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"신탁자 후계자 눈 딱 감고 도와주면 안되나....\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 공개적으로 부두교와 척을 지는 행위가 되거든.... 하하 아무튼 잘해봐 . 반드시 라파엘라를 데려가 다음엔 ]"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-jubin",
+            "text": "\"ㅠㅠ...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "pig-heart",
+            "text": "[ 그러니깐! 난 널 후계자로 삼을 생각 따위...... ]"
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-twisted-mercy",
         "date": "여신력 1788년 1월 16일 낮 5시",
         "category": "evening-primrose",

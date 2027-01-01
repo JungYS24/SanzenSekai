@@ -33,6 +33,11 @@ function renderLine(line) {
       : line.speaker === 'raphaela' ? '#f5a4cf'
       : line.speaker === 'ren-six-eyes' ? '#d6baff'
       : line.speaker === 'full-moon-six-eyes' ? '#ff737e'
+      : line.speaker === 'pig-jubin' ? '#c4976a'
+      : line.speaker === 'pig-beatrice' ? '#91d6ff'
+      : line.speaker === 'odon' ? '#ee5a9d'
+      : line.speaker === 'mahara' ? '#b5b5bf'
+      : line.speaker === 'pig-heart' ? '#ff737e'
       : line.speaker === 'lapis-log' ? '#f3d477'
       : line.speaker === 'elunas' || line.speaker === 'gel-cipher' ? '#bce98c' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';

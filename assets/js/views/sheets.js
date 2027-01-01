@@ -55,7 +55,7 @@ function legacyRecord(entry) {
 }
 
 
-const TAB_LABELS = { equipment: '장비', skills: '스킬', inventory: '아이템', bound: '귀속' };
+const TAB_LABELS = { equipment: '장비', skills: '스킬', inventory: '아이템' };
 
 function progression(c) {
   return `
@@ -155,12 +155,6 @@ function sheetTabs(c, tab) {
       ${!c.skills && !skills.length && !c.traits ? '<p class="empty">등록된 스킬이 없습니다.</p>' : ''}`;
   } else if (tab === 'inventory') {
     content = inventoryPanel(c);
-  } else if (tab === 'bound') {
-    const equipped = EQUIP_SLOTS.filter(slot => c.equipment?.[slot.key]?.bound && !c.lockedSlots?.includes(slot.key));
-    const inventory = (c.inventory || []).filter(item => item.bound);
-    content = equipped.length || inventory.length
-      ? `<div class="equip-grid">${equipped.map(slot => equipSlot(slot, c.equipment[slot.key])).join('')}</div>${inventory.length ? `<div class="inventory-grid">${inventory.map(inventoryCard).join('')}</div>` : ''}`
-      : '<p class="empty">귀속 아이템이 없습니다.</p>';
   } else {
     const equippedLegacy = legacy.filter(e => e.equippedSlot || (e.kind !== '스킬' && e.kind !== '아이템'));
     content = `
