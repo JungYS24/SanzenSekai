@@ -8357,11 +8357,13 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"당신이 만월이었군요. 반갑습니다, 저는 디컴벨 벤 아스란 입니다.\""
+            "text": "아스란: \"당신이 만월이었군요. 반갑습니다, 저는 디컴벨 벤 아스란 입니다.\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "dialogue",
-            "text": "렌: \"제 동료이자...\""
+            "text": "렌: \"제 동료이자...\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "narration",
@@ -8369,39 +8371,48 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "렌: \"믿을 만한 사람입니다.\""
+            "text": "렌: \"믿을 만한 사람입니다.\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"벤이라면.... 왕족이겠군.... 환영하다, 점복과 아르카나의 세계에 온 것을\""
+            "text": "만월: \"벤이라면.... 왕족이겠군.... 환영하다, 점복과 아르카나의 세계에 온 것을\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"마치 어디선가 마주친 것 같은 기분이 드는군..... 뭐 되었도다....\""
+            "text": "만월: \"마치 어디선가 마주친 것 같은 기분이 드는군..... 뭐 되었도다....\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"......\""
+            "text": "아스란: \"......\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"짐에겐 한 가지 야망이 있다.....\""
+            "text": "만월: \"짐에겐 한 가지 야망이 있다.....\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"어떤가? ··· 그리고 혼란스러울 삼천의 정점에 서서 혼란을 수습해주고 ··· 다시 이 언더왈츠에 돌아오도록 하지. 그 수습 이후 ··· 삼천의 왕좌에는 그대가 앉거라... 디컴베루요....\""
+            "text": "만월: \"어떤가? ··· 그리고 혼란스러울 삼천의 정점에 서서 혼란을 수습해주고 ··· 다시 이 언더왈츠에 돌아오도록 하지. 그 수습 이후 ··· 삼천의 왕좌에는 그대가 앉거라... 디컴베루요....\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"원한다면 렌, 자네도 왕후가 되어 삼천을 통치하여도 좋다네 ···· 어떤가... 짐의 야망이... 어떻다고 생각하나 ···\""
+            "text": "만월: \"원한다면 렌, 자네도 왕후가 되어 삼천을 통치하여도 좋다네 ···· 어떤가... 짐의 야망이... 어떻다고 생각하나 ···\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "렌: \"훌륭한 야망이라 생각하옵니다. 제 한 몸 불사지르는 한이 있더라도 꼭 이뤄드리겠습니다.\""
+            "text": "렌: \"훌륭한 야망이라 생각하옵니다. 제 한 몸 불사지르는 한이 있더라도 꼭 이뤄드리겠습니다.\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"하하하하 ··· 신세계는 반드시 온다 ··· 그러기엔 카쿠라 ···· 자네 혼자의 힘으로는 무리일지도 모르...\""
+            "text": "만월: \"하하하하 ··· 신세계는 반드시 온다 ··· 그러기엔 카쿠라 ···· 자네 혼자의 힘으로는 무리일지도 모르...\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "heading",
@@ -8413,11 +8424,13 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"...마법이든, 아이템이든, 뭐든 좋습니다. 당신의 힘을 내려주시죠.\""
+            "text": "아스란: \"...마법이든, 아이템이든, 뭐든 좋습니다. 당신의 힘을 내려주시죠.\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"훗 좋다 ·· 짐과 계약이라도 맺겠다는 것인가.... 너를 만월의 계약자로 칭하며 나의 힘을 선사해주마 ···\""
+            "text": "만월: \"훗 좋다 ·· 짐과 계약이라도 맺겠다는 것인가.... 너를 만월의 계약자로 칭하며 나의 힘을 선사해주마 ···\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "narration",
@@ -8425,11 +8438,12 @@ export function createDefaultState() {
           },
           {
             "type": "combat",
-            "text": "(만월 주사위 1~4 → 2)"
+            "text": "(사신 주사위 1~4 → 2)"
           },
           {
             "type": "dialogue",
-            "text": "만월: \". . . 어리석은 · · · 불빛이....\""
+            "text": "만월: \". . . 어리석은 · · · 불빛이....\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "narration",
@@ -8441,19 +8455,23 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "만월: \"......💢\""
+            "text": "만월: \"......💢\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "렌: \"흐음...\""
+            "text": "렌: \"흐음...\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"........ 그대에게 힘을 주는 것은 조금 어렵겠군. 그렇다면 제군들이여.... '나의 눈'을 주겠도다\""
+            "text": "만월: \"........ 그대에게 힘을 주는 것은 조금 어렵겠군. 그렇다면 제군들이여.... '나의 눈'을 주겠도다\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"눈이라면?\""
+            "text": "아스란: \"눈이라면?\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "narration",
@@ -8481,27 +8499,33 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"신기한 눈을 가지고 계셨군요.\""
+            "text": "아스란: \"신기한 눈을 가지고 계셨군요.\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"심안을 사용하면 ·· 말하는 상대의 진위를 정확히 파악할 수 있다... 사안을 사용하면 눈에 보이는 대상을 즉사시킬 수 있다.\""
+            "text": "만월: \"심안을 사용하면 ·· 말하는 상대의 진위를 정확히 파악할 수 있다... 사안을 사용하면 눈에 보이는 대상을 즉사시킬 수 있다.\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"두 안구 모두 적용되는 상대가 가진 렌의 총량에 따라 발동 여부가 결정된다... 그러니.... 렌의 수행도 동반해야 할 것이다 ····\""
+            "text": "만월: \"두 안구 모두 적용되는 상대가 가진 렌의 총량에 따라 발동 여부가 결정된다... 그러니.... 렌의 수행도 동반해야 할 것이다 ····\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"알겠습니다.\""
+            "text": "아스란: \"알겠습니다.\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"카쿠라... 제군은 아직 렌도 공명도 깨우치지 않은 듯 하군 ···\""
+            "text": "만월: \"카쿠라... 제군은 아직 렌도 공명도 깨우치지 않은 듯 하군 ···\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "렌: \"신중하게 사용해야겠군요, 눈빛 하나로 그 사람의 인생을 정하는거...\""
+            "text": "렌: \"신중하게 사용해야겠군요, 눈빛 하나로 그 사람의 인생을 정하는거...\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "heading",
@@ -8517,7 +8541,8 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "만월: \"가구를 붙잡아라!!!!!!!!!!\""
+            "text": "만월: \"가구를 붙잡아라!!!!!!!!!!\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "narration",
@@ -8525,27 +8550,33 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "렌: \"가구를 붙잡습니다.\""
+            "text": "렌: \"가구를 붙잡습니다.\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"짐과 같은 '이형 술식'이니라...... 컨트롤하는 것은 불가능에 가까우나 ··· 그 잠재성은 우주와 성질이 같지\""
+            "text": "만월: \"짐과 같은 '이형 술식'이니라...... 컨트롤하는 것은 불가능에 가까우나 ··· 그 잠재성은 우주와 성질이 같지\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "렌: \"위험한 겁니까?\""
+            "text": "렌: \"위험한 겁니까?\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"당연하지 ···!! 방금 시공이 뒤틀린 것을 느끼지 못했더냐?!\""
+            "text": "만월: \"당연하지 ···!! 방금 시공이 뒤틀린 것을 느끼지 못했더냐?!\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"어서 공명을 깨우쳐라 ···· 그렇지 않으면 ·· 그 이형을 감당하지 못한 채.... 숙명을 이루지 못하고 사망할 게야 ··\""
+            "text": "만월: \"어서 공명을 깨우쳐라 ···· 그렇지 않으면 ·· 그 이형을 감당하지 못한 채.... 숙명을 이루지 못하고 사망할 게야 ··\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "렌: \"흐으음... 알겠습니다.\""
+            "text": "렌: \"흐으음... 알겠습니다.\"",
+            "speaker": "ren-six-eyes"
           },
           {
             "type": "narration",
@@ -8553,15 +8584,18 @@ export function createDefaultState() {
           },
           {
             "type": "dialogue",
-            "text": "아스란: \"주사위를 속이다니...\""
+            "text": "아스란: \"주사위를 속이다니...\"",
+            "speaker": "aslan-log"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"잘했다 ·· 그 사안과 함께라면... 그 이형을 컨트롤할 수도 있겠지 ··\""
+            "text": "만월: \"잘했다 ·· 그 사안과 함께라면... 그 이형을 컨트롤할 수도 있겠지 ··\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "dialogue",
-            "text": "만월: \"그대들의 눈의 힘이라면 ·· 주사위뿐이 아니지 .... 신을 속이는 것 역시 가능하겠지\""
+            "text": "만월: \"그대들의 눈의 힘이라면 ·· 주사위뿐이 아니지 .... 신을 속이는 것 역시 가능하겠지\"",
+            "speaker": "full-moon-six-eyes"
           },
           {
             "type": "narration",

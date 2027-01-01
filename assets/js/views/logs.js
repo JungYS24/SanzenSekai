@@ -30,6 +30,8 @@ function renderLine(line) {
       : line.speaker === 'oracle-bloesar' ? '#c6a0ff'
       : line.speaker === 'undertaker-heart' ? '#ffad67'
       : line.speaker === 'raphaela' ? '#f5a4cf'
+      : line.speaker === 'ren-six-eyes' ? '#d6baff'
+      : line.speaker === 'full-moon-six-eyes' ? '#ff737e'
       : line.speaker === 'lapis-log' ? '#f3d477'
       : line.speaker === 'elunas' || line.speaker === 'gel-cipher' ? '#bce98c' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
