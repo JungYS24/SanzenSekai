@@ -536,12 +536,13 @@ export function createDefaultState() {
         "stats": [29, 34, 13, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        weapon: ARCANA_DECK,
         leftEye: '사안(死眼)',
         resonanceAwakened: true,
         purpose: "찬란한 그믐달을 다시 보는 것",
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
-        inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...ARCANA_DECK, quantity: 1 }, { ...MINER_GOGGLES_LENS, quantity: 1 }, { ...SARONITE, quantity: 2 }],
+        inventory: [{ ...KARBIN_CHEST, quantity: 1 }, { ...MINER_GOGGLES_LENS, quantity: 1 }, { ...SARONITE, quantity: 2 }],
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         symbol: '🌌',
