@@ -357,7 +357,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [ASH_STAFF, FINALITY_DRAGON_EYE, RENJAN_BOX, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 100, remainingStatPoints: 4, shillings: 724, items: [NORTHERN_GALE_CLOAK, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 15, experience: 100, remainingStatPoints: 0, shillings: 724, items: [RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -365,7 +365,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, SHADOW_RING, DRAGON_BLOOD_GREAVES, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [HOPELESS_BLUE_EARLIP, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -478,6 +478,7 @@ export function createDefaultState() {
         ]
       }),
       createFirstPlayer('phillips-prio', '필립스 프리오', {
+        legs: DRAGON_BLOOD_GREAVES,
         khpBonus: 5,
         weapon: BLUE_MOON_TACHI,
         boots: HUNGRY_BOOTS,
@@ -488,7 +489,7 @@ export function createDefaultState() {
         subWeapon: MUNOE_DAGGER,
         "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.\n\n진리의 백염\n[전용술식]\n전용 화염술식\n필립스가 자신을 불태워 만들어 낸 불꽃. 스스로 진리에 다가가 화염의 핵심을 깨닫고 얻은 필립스만의 술식으로, 영혼의 본질을 태울 수 있다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
-        "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT],
+        "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT, SHADOW_RING],
         "stats": [11, 17, 24, 4, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
@@ -507,6 +508,7 @@ export function createDefaultState() {
         "purpose": "피 섞인 자손의 탄생 그리고 누구도 건드릴 수 없는 둥지를 만드는 것."
       }),
       createFirstPlayer('imis', '이미스', {
+        wings: NORTHERN_GALE_CLOAK,
         avatar: 'assets/img/characters/portraits/imis-dragon.webp',
         khpBonus: 5,
         legs: INCENSE_GREAVES,
@@ -520,7 +522,7 @@ export function createDefaultState() {
         "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
-        "stats": [29, 34, 9, 20, 5, 10]
+        "stats": [29, 34, 13, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         purpose: "찬란한 그믐달을 다시 보는 것",
