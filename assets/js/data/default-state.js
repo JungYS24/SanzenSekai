@@ -81,6 +81,7 @@ const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피�
 
 const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구", desc: "전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제한다. 마력 +4 / 지능 +3.", statBonuses: { 마력: 4, 지능: 3 } };
 const MUNOE_DAGGER = { id: 'munoe-dagger', name: '무뇌단검', prefix: '초', grade: '서사', slot: '보조무기', desc: '공격력 +6.', statBonuses: { 공격력: 6 } };
+const ICE_MOON_RELIQUARY_TACHI = { id: 'ice-moon-reliquary-tachi', name: '빙월사리도(氷月舍利刀)', prefix: '초', grade: '서사', slot: '주무기', desc: '태도. 칼등에는 청염의 사리단검에서 추출한 맑고 시퍼런 영혼의 구슬이 박혀 있다. 공격력 +10 / 마력 +4. 냉기 계열 판정 시 주사위 최소치 4를 보장한다.', statBonuses: { 공격력: 10, 마력: 4 } };
 const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기", desc: "턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 공격력 +4.", statBonuses: { 공격력: 4 } };
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷", desc: "물리 또는 죽음 속성 피해를 타격당 2 줄인다. 두 속성이 겹쳐도 한 번만 경감한다. HP +7.", statBonuses: { 체력: 7 } };
 const KARBIN_SWORD = {"id":"karbin-black-iron-sword","name":"카르빈 흑철검","prefix":"초","grade":"희귀","slot":"주무기", desc: "망령·영체·침식 파편 상대 피해 +4. 공격력 +4.", statBonuses: { 공격력: 4 } };
@@ -674,7 +675,7 @@ export function createDefaultState() {
         armor: FROST_SCALE_SHROUD,
         shillings: 16,
         wings: CLOUD_SEA_WINGS,
-        inventory: [...[FROST_MOON_BLADE, BLUE_RELIQUARY_DAGGER, BLUE_HAZE_CORE, ABYSS_CLAW_KNUCKLES].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [{ ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -685,7 +686,7 @@ export function createDefaultState() {
         experience: 20,
         remainingStatPoints: 10,
         stats: [13, 7, 20, 16, 19, 24],
-        weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
+        weapon: ICE_MOON_RELIQUARY_TACHI
       })
     ].map(character => ({
       ...character,
@@ -779,6 +780,7 @@ export function createDefaultState() {
       DULL_ABYSS_SHARD,
       BONE_SEAL,
       BLUE_RELIQUARY_DAGGER,
+      ICE_MOON_RELIQUARY_TACHI,
       MUNOE_DAGGER,
       SILVER_TALON_PENDANT,
       SILVER_TALON_GAUNTLETS,
