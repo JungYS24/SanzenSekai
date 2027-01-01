@@ -328,6 +328,7 @@ const DRAGON_BLOOD_CHAIN_SPEAR = {"id":"dragon-blood-chain-spear","name":"용혈
 const DRAGON_BLOOD_BOOTS = {"id":"dragon-blood-boots","name":"용혈의 부츠","prefix":"초","grade":"서사","slot":"신발","desc":"침식룡 가죽에 용혈을 스며들게 한 부츠. 민첩 +5 / HP +4.","source":"침식룡 토벌전","statBonuses":{"민첩":5,"체력":4}};
 const DRAGON_GOLD_POUCH = {"id":"erosion-dragon-gold-pouch","name":"금화 주머니","prefix":"","grade":"희귀","slot":"재화 주머니","desc":"침식룡 토벌 보수로 받은 금화 주머니. 금액은 개봉할 때 확인한다.","source":"침식룡 토벌전"};
 const KING_EAGLE_TALON = { id: 'king-eagle-talon', name: '왕독수리 발톱', prefix: '초', grade: '희귀', slot: '재료', desc: '적명 그라니칸 경계지대에 서식하는 왕독수리의 발톱이다.' };
+const MECHANIC_TOOL_BUNDLE = { id: 'mechanic-tool-bundle', name: '기계공 꾸러미', prefix: '초', grade: '희귀', slot: '잡업뭉치', desc: '이동식 엔지니어링을 가능케 하는 휴대용 칼붙이들. 수리·엔지니어링 판정 시 D +1. [ONTHERX]' };
 const SPARK_GAUNTLET = { id: 'spark-gauntlet', name: '찌릿 건틀렛', grade: '서사', slot: '주무기', desc: '[히든 무구 · 일속성] 역사로 전해 내려오는 용비늘 무구를 본떠 만든 푸른 밀랍색 보형 건틀렛. 안정적인 착용감을 주며 ATK +6 / 민첩 +6을 부여한다. 공격할 때 낮은 확률로 장갑에 푸른 번개가 일어나 같은 턴에 한 번 더 공격할 수 있다.', statBonuses: { 공격력: 6, 민첩: 6 } };
 const HOPELESS_BLUE_EARLIP = { id: 'hopeless-blue-earlip', name: '호프리스 블루 이어립', prefix: '초', grade: '전설', slot: '장신구', desc: '뫼비우스 문양의 귀걸이. MP +8 / 행운 +8. [태그: ♾️호프리스] 아군 전열에서 위아래에 있는 아군의 렌을 모두 소모해 그중 한 명을 부활시키고 내 렌을 모두 회복한다. 재사용 대기 8일.', statBonuses: { 마력: 8, 행운: 8 } };
 const DEATH_BINDING_COLLAR = { id: 'death-binding-collar', name: '사목줄', grade: '서사', slot: '주술 도구', desc: '대상이 스스로 목줄을 채우면 사속박 주술이 성립한다. 그 목줄을 염원의 끈으로 당기면 사속박 대상은 사망한다.' };
@@ -373,7 +374,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 254, items: [ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 8, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 8, items: [AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -662,8 +663,8 @@ export function createDefaultState() {
         },
         skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 굽이치는 파도 (改)\n월성급 월속 검술 · 렌 16\n달빛을 실은 거대한 파도로 전방의 적 최대 3기를 벤다. 각 대상에게 월속 피해 ×1.5를 주고, 대상의 방어 보정 중 절반을 무시한다. 다음 턴 시작 시 파도가 되돌아와 첫 타격에 적중한 적을 한 번 더 베며, 첫 타격의 판정값으로 피해 ×0.75를 준다. 되돌아오는 파도에는 턴과 렌을 추가로 소모하지 않는다.\n\n월영무애(月影無碍)\n[전용술식]\n전용 증폭 술식\n공격력, 체력, 민첩, 마력, 행운, 지능을 모두 합산하여 공격·방어·회피를 비롯한 모든 행동 판정에 활용한다. 특정 능력치에 구애받지 않고 자신의 모든 힘을 원하는 행동에 쏟아붓는다. 달의 그림자처럼 무엇에도 얽매이지 않고, 스스로 선택한 길을 나아가기 위한 술식이다.",
         shillings: 30,
-        inventory: [RENJAN_BOX, WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
-          .map(item => ({ ...item, quantity: item === SMOKE_BOMB || item === RENJAN_BOX ? 2 : 1 }))
+        inventory: [RENJAN_BOX, MECHANIC_TOOL_BUNDLE, WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+          .map(item => ({ ...item, quantity: item === SMOKE_BOMB ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
         khpBonus: 5,
@@ -682,13 +683,13 @@ export function createDefaultState() {
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
-        currentHP: 41,
-        maxHP: 41,
-        combatAttack: 9,
+        currentHP: 49,
+        maxHP: 49,
+        combatAttack: 17,
         level: 13,
         experience: 20,
         remainingStatPoints: 10,
-        stats: [13, 7, 20, 16, 19, 24],
+        stats: [21, 15, 20, 16, 19, 24],
         weapon: ICE_MOON_RELIQUARY_TACHI
       })
     ].map(character => ({
@@ -811,6 +812,7 @@ export function createDefaultState() {
       HOPELESS_BLUE_EARLIP,
       KING_EAGLE_TALON,
       SPARK_GAUNTLET,
+      MECHANIC_TOOL_BUNDLE,
       DEATH_GOD_NOTE,
       DEATH_BINDING_COLLAR,
       AQUILA_INSIGNIA_HELM,
