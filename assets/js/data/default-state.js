@@ -275,6 +275,7 @@ const KATANA_SAKURAI = { id: 'katana-sakurai', name: '카타나 사쿠라이', g
 const THORNBUSH_CLASSIC = { id: 'thornbush-classic', name: '가시덤불 클래식', grade: '서사', slot: '갑옷', desc: 'HP +13. 물리 공격을 받으면 공격자에게 가시 피해와 치유량 3% 감소를 부여한다. [태그: 녹진해지기]', statBonuses: { 체력: 13 } };
 
 const RESONANCE_EQUIPMENT_BOX = { id: 'resonance-equipment-box', name: '준전설급 장비박스', prefix: '준', grade: '전설', slot: '상자', desc: '공명을 깨우치고 특훈을 완료한 보상으로 받은 장비 상자.' };
+const WHITE_WING_HELM = { id: 'white-wing-helm', name: '백익의 기도 투구', prefix: '준', grade: '전설', slot: '투구', desc: '마력 +5. 한 전투에 한 번, 아군을 치유할 때 대상 1명의 HP를 추가로 4 회복한다.', statBonuses: { 마력: 5 } };
 const SIX_HAND_OGRE_FIGURINE = { id: 'six-hand-ogre-figurine', name: '여섯깨비 조각품', grade: '서사', slot: '장식품', desc: '귀문함에서 찾은 여섯 손의 아수라 조각품.' };
 const FEATHER_LEGGINGS = { id: 'feather-leggings', name: '친편 깃털 레깅스', prefix: '준', grade: '전설', slot: '바지', desc: 'HP +7 / 마력 +3. 회피 판정의 주사위 최솟값이 3으로 고정된다.', statBonuses: { 체력: 7, 마력: 3 } };
 const HUNGRY_BOOTS = { id: 'hungry-boots', name: '굶주린 자의 부츠', prefix: '준', grade: '전설', slot: '신발', desc: '공격력 +8 / 민첩 +4. 허기 상태일 때 공격 계수 ×1.3.', statBonuses: { 공격력: 8, 민첩: 4 } };
@@ -370,12 +371,12 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 100, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 0, shillings: 150, items: [YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  aslan: { level: 15, experience: 100, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 0, shillings: 0, items: [YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 8, items: [AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 513, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 513, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -562,7 +563,7 @@ export function createDefaultState() {
         legs: ELECTRIC_PANTS,
         resonanceAwakened: true,
         familiar: { name: '킹 아그라타', desc: '♟️KHP8/8' },
-        accessories: [BONE_CLOAK, NIGHT_OWL_BADGE, VIOLET_AFTERGLOW_RING],
+        accessories: [BONE_CLOAK, MOON_SHADOW_EARRING, VIOLET_AFTERGLOW_RING],
         armor: PLATINUM_ARMOR,
         "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류 (改)\n마력 6 이상을 원하는 만큼 소모해 대상 1기에게 불안정한 류를 투사한다. 적중 시 소모한 MP 3마다 즉발 피해에 +1을 더한다(최대 +5). 대상은 다음 2턴 동안 자기 턴 시작 시 잔류 파동으로 피해 2를 받는다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n공간 이동 범위가 넓어져, 이미 가본 곳뿐 아니라 미답사 지역의 좌표도 지정해 관문을 열 수 있다. 지능 굴림 10 이상의 판정이 필요하다.\n\n렌 지배 술식 - 마도형이학 조형가 (改)\n[전용술식]\n패시브\n마력의 미세한 떨림까지 감응하며, 이를 뜻대로 다스리는 지배력을 얻는다. 술식과 주문, 온갖 마법은 눈에 담는 것만으로 그 이치를 읽는다. 술식 역산과 해주, 마법의 연구 및 창조 판정에 가산점을 얻는다. 마력 운용 계열 판정의 주사위 최소치는 4다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.\n\n백색전류\n뇌속성 회복·랭크업 스킬\n대상 1기에게 새하얀 번류를 흘려보내 체력을 회복시키고, 3턴 동안 대상의 공격력과 치명타율을 랭크업한다.",
         "currentHP": 10,
@@ -598,7 +599,7 @@ export function createDefaultState() {
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, GOLDEN_SPEAR_HERO_WEIGHT, SILVER_TALON_PENDANT],
         familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
-        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n몽환 주박 (改)\n융합 꿈 주술 · 주력 10\n건틀릿에 검버섯 주령을 피워 적 1기를 타격하고 꿈의 포자로 그림자를 얽는다. 명중하면 대상의 다음 명중 판정과 다음 이동·회피 관련 민첩 판정에 각각 −3을 부여한다. 잠든 대상에게는 타격을 생략하고 잠을 깨우지 않은 채 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n몽환 주박 (改 · 강화)\n융합 꿈 주술 · 주력 10\n건틀릿에 검버섯 주령을 피워 적 1기를 타격하고 꿈의 포자로 그림자를 얽는다. 명중하면 대상의 다음 명중 판정과 다음 이동·회피 관련 민첩 판정에 각각 −4을 부여한다. 잠든 대상에게는 타격을 생략하고 잠을 깨우지 않은 채 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
         "stats": [20, 23, 17, 4, 18, 8],
         "purpose": "즐기기 위해서."
       }),
@@ -811,6 +812,7 @@ export function createDefaultState() {
       BARDBOLR_MASK,
       KURURU_DICE,
       RESONANCE_EQUIPMENT_BOX,
+      WHITE_WING_HELM,
       FEATHER_LEGGINGS,
       HUNGRY_BOOTS,
       ASURA_ELIXIR,
