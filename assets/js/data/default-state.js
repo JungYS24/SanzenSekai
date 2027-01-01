@@ -297,6 +297,7 @@ const TAKANUKE = {"id":"takanuke","name":"타카누케","grade":"전설","slot":
 const DRAGON_RED_EYE = {"id":"dragon-red-eye","name":"각룡의 적안","grade":"전설","slot":"마안","desc":"[영웅급 전설] 각룡주갑 번뇌운을 토벌하고 생기 있는 눈을 적출하면 얻을 수 있다. 착용자의 오른쪽 눈을 적출하고 삽입해 착용한다. 착용 시 적의 약점을 상시 파악하며 자신의 공격은 항상 치명타가 된다."};
 const HONEY_LANCE = {"id":"honey-lance","name":"랜스 오브 허니","grade":"서사","slot":"한손 무구","desc":"레벨 제한 4. 괴팍한 정예 허니바오의 애장품인 꿀 바른 창. 공격력 +3 / 비거리 확대. 간혹 창끝에서 떨어지는 꿀이 체력을 회복시킨다. [추가 개방] 최대 체력 +2.","statBonuses":{"공격력":3}};
 const GOLD_SPIRIT_SHARD = {"id":"gold-spirit-shard","name":"금색 정령의 파편","grade":"서사","slot":"무구 재료","desc":"[타입: 금] 금속성 정령수의 강력한 마력을 상징하는 황금빛 파편. 금속성 제어력에 따라 황금빛 시너지를 일으킬 수 있다."};
+const BLOOD_THUNDER_MOON_TACHI = { id: 'blood-thunder-moon-tachi', name: '혈전(血電)의 흡월도', prefix: '초', grade: '서사', slot: '주무기', desc: '태도. 공격력 +12 / 마력 +8 / 민첩 −2. 혈속성 또는 뇌·일속성 공격 시 추가 +2 보정을 받는다.', statBonuses: { 공격력: 12, 마력: 8, 민첩: -2 } };
 const FROST_MOON_BLADE = { id: 'frost-moon-blade', name: '서리월도 (霜月刀)', grade: '서사', slot: '무기', desc: '레벨 제한 5. 적중 시 냉기를 발산해 상대를 둔화시키고, 일정 확률로 빙결 또는 응축 상태를 부여한다. 공격력 +7 / 민첩 +2. [추가개방]', statBonuses: { 공격력: 7, 민첩: 2 } };
 const GOBLIN_DUMPLING = { id: 'goblin-dumpling', name: '도깨비 경단', grade: '서사', slot: '취식', desc: '야차번대 특제로 빚은 경단. 섭취 시 KHP 10을 회복한다. [태그: 도깨비 경단섭취]' };
 const ASURA_ELIXIR = { id: 'asura-elixir', name: '아수라 묘약', prefix: '준', grade: '전설', slot: '비약', desc: '5번대 아수라의 비급으로 전해지는 묘약. 복용 시 공명 KHP 절대값 +5. 한 번에 여러 병을 복용하면 침식의 저주로 혼이 소멸한다.' };
@@ -362,7 +363,7 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 30, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, ASH_STAFF, FINALITY_DRAGON_EYE, SPARK_GAUNTLET, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 30, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 724, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
@@ -441,6 +442,7 @@ export function createDefaultState() {
     rulesMemo: '• 기본 판정: 룰에 맞춰 자유롭게 수정해 사용하세요.\n• 장비 세트: 총 12개 슬롯 착용 가능.\n• 기본 인벤토리: 최대 20개 보관 가능.\n• 아이템 등급 순서(낮음→높음): 준일반 < 일반 < 초일반 < 준희귀 < 희귀 < 초희귀 < 준서사 < 서사 < 초서사 < 준전설 < 전설 < 초전설 < 준신화 < 신화 < 초신화',
     characters: [
       createFirstPlayer('yaldabaoth', '얄다바오트', {
+        weapon: BLOOD_THUNDER_MOON_TACHI,
         khpBonus: 5,
         resonanceAwakened: true,
         "accessories": [BONE_BLOOD_OATH_RING, CONQUEROR_BONE_CLOAK, BONE_SEAL],
@@ -849,6 +851,7 @@ export function createDefaultState() {
       FOAM_BLADE_PART,
       ELECTRIC_PANTS,
       FROST_MOON_BLADE,
+      BLOOD_THUNDER_MOON_TACHI,
       TAKANUKE,
       DRAGON_RED_EYE,
       HONEY_LANCE,
