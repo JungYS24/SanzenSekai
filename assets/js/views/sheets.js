@@ -1,7 +1,7 @@
 // 캐릭터 시트 — 인물 삽화, 가호, 기초 스탯, 레거시, 장비
 import { store } from '../store.js';
 import { EQUIP_SLOTS, STAT_KEYS, SHEET_TABS } from '../config.js';
-import { escapeHtml, rarityBadge, gradeColor, percent, formatCombatStats, equipmentStatBonus } from '../utils.js';
+import { escapeHtml, rarityBadge, gradeColor, percent, formatCombatStats, totalStatBonus } from '../utils.js';
 
 function textPanel(value, label) {
   return `
@@ -212,12 +212,13 @@ export function renderSheets(q) {
           <div class="sheet-facts">
             <div><span class="field-label">가호 / 신탁</span><strong class="record-value"${c.blessings === '[ 사신 신탁 ]' ? ' style="color:#ff737e"' : ''}>${escapeHtml(c.blessings || '미등록')}</strong>${c.blessings === '[ 사신 신탁 ]' ? '<small style="display:block;color:#aaa;font-size:0.75rem;margin-top:4px">전투 중 주사위 최소치 4</small>' : ''}</div>
             <div><span class="field-label">주무기</span><strong class="record-value">${escapeHtml(c.equipment?.mainWeapon?.name || '미등록')}</strong></div>
+            ${c.leftEye ? `<div><span class="field-label">좌안</span><strong class="record-value">${escapeHtml(c.leftEye)}</strong></div>` : ''}
           </div>
           <h3 class="section-subtitle stats-heading">기초 스탯${c.remainingStatPoints > 0 ? ` <small>잔여 스탯 ${escapeHtml(c.remainingStatPoints)}</small>` : ''}</h3>
           <div class="stat-grid first-stats">
             ${STAT_KEYS.map(k => {
               const base = c.stats?.[k];
-              const bonus = equipmentStatBonus(c, k);
+              const bonus = totalStatBonus(c, k);
               const total = base == null && bonus === 0 ? '—' : (base ?? 0) + bonus;
               return `
                 <div class="stat-box">

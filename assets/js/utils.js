@@ -74,21 +74,25 @@ export function equipmentStatBonus(character, stat) {
   );
 }
 
+export function totalStatBonus(character, stat) {
+  return equipmentStatBonus(character, stat) + (character.passiveStatBonuses?.[stat] ?? 0);
+}
+
 export function formatCombatStats(c) {
   const value = n => n == null ? '—' : String(n);
-  const hpBonus = equipmentStatBonus(c, '체력');
+  const hpBonus = totalStatBonus(c, '체력');
   const baseHP = c.maxHP ?? c.stats?.['체력'];
   const currentHP = c.currentHP == null ? c.currentHP : c.currentHP + hpBonus;
   const maxHP = baseHP == null ? baseHP : baseHP + hpBonus;
   const hp = value(currentHP) + '/' + value(maxHP);
-  const mpBonus = equipmentStatBonus(c, '마력');
+  const mpBonus = totalStatBonus(c, '마력');
   const baseMP = c.stats?.['마력'];
   const currentMP = c.currentMP == null ? c.currentMP : c.currentMP + mpBonus;
   const maxMP = baseMP == null ? baseMP : baseMP + mpBonus;
   const mp = value(currentMP) + '/' + value(maxMP);
   if (c.resonanceAwakened) {
     const stats = ['공격력', '체력', '민첩'].map(key => {
-      const bonus = equipmentStatBonus(c, key);
+      const bonus = totalStatBonus(c, key);
       const base = c.stats?.[key];
       return base == null && bonus === 0 ? null : (base ?? 0) + bonus;
     });
@@ -101,6 +105,6 @@ export function formatCombatStats(c) {
     return [c.symbol, 'KHP ' + khp + ' R:' + ren].filter(Boolean).join(' ');
   }
   const baseAttack = c.combatAttack ?? c.stats?.['공격력'];
-  const attack = baseAttack == null ? baseAttack : baseAttack + equipmentStatBonus(c, '공격력');
+  const attack = baseAttack == null ? baseAttack : baseAttack + totalStatBonus(c, '공격력');
   return [c.symbol, 'HP' + hp + ' · A' + value(attack) + ' · M' + mp].filter(Boolean).join(' ');
 }
