@@ -199,8 +199,8 @@ const COMMON_WEAPONS = [
   { id: 'gauntlet', name: '건틀릿', slot: '주무기', desc: "손을 보호하며 주먹으로 타격하는 격투 장비. 공격력 +1.", statBonuses: { 공격력: 1 } }
 ].map(item => ({ ...item, prefix: '', grade: '일반' }));
 
-function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses }) {
-  return { name, prefix, grade, effect: desc, ...(statBonuses ? { statBonuses } : {}) };
+function toEquipmentSlot({ name, prefix = '', grade = '', desc = '', statBonuses, bound = false }) {
+  return { name, prefix, grade, effect: desc, ...(bound ? { bound } : {}), ...(statBonuses ? { statBonuses } : {}) };
 }
 
 // 캠페인 지급 기록. 장비는 자동 착용하지 않고 인벤토리에 보관합니다.
@@ -303,7 +303,7 @@ const BLOOD_THUNDER_MOON_TACHI = { id: 'blood-thunder-moon-tachi', name: '혈전
 const FROST_MOON_BLADE = { id: 'frost-moon-blade', name: '서리월도 (霜月刀)', grade: '서사', slot: '무기', desc: '레벨 제한 5. 적중 시 냉기를 발산해 상대를 둔화시키고, 일정 확률로 빙결 또는 응축 상태를 부여한다. 공격력 +7 / 민첩 +2. [추가개방]', statBonuses: { 공격력: 7, 민첩: 2 } };
 const GOBLIN_DUMPLING = { id: 'goblin-dumpling', name: '도깨비 경단', grade: '서사', slot: '취식', desc: '야차번대 특제로 빚은 경단. 섭취 시 KHP 10을 회복한다. [태그: 도깨비 경단섭취]' };
 const ASURA_ELIXIR = { id: 'asura-elixir', name: '아수라 묘약', prefix: '준', grade: '전설', slot: '비약', desc: '5번대 아수라의 비급으로 전해지는 묘약. 복용 시 공명 KHP 절대값 +5. 한 번에 여러 병을 복용하면 침식의 저주로 혼이 소멸한다.' };
-const GOLDEN_WORLD_SCARAB = { id: 'golden-world-scarab', name: '황금만상 풍뎅이 (귀속)', prefix: '준', grade: '신화', slot: '사역마', desc: '만라가 내린 황금 풍뎅이. 클로비스에게 귀속된다. 마력 +17. [만상의 금빛] 전투당 1회, 클로비스가 받는 피해를 최대 8 줄인다. [황금 길잡이] 세션당 1회, 탐색 판정에 +3을 부여한다.', statBonuses: { 마력: 17 } };
+const GOLDEN_WORLD_SCARAB = { id: 'golden-world-scarab', name: '황금만상 풍뎅이 (귀속)', bound: true, prefix: '준', grade: '신화', slot: '사역마', desc: '만라가 내린 황금 풍뎅이. 클로비스에게 귀속된다. 마력 +17. [만상의 금빛] 전투당 1회, 클로비스가 받는 피해를 최대 8 줄인다. [황금 길잡이] 세션당 1회, 탐색 판정에 +3을 부여한다.', statBonuses: { 마력: 17 } };
 const RONERO_HOLOMATIC = {"id":"ronero-holomatic","name":"로네로 홀로마틱","grade":"전설","slot":"전투 소모품","desc":"전투 중 사용하면 66인의 로네로 중 1척의 신기류를 축조해 홀로마틱으로 소환한다. 소환된 기류는 정신적 측면에서 아군 편에 서서 싸울 가능성이 높다. [스킬 액션 L U]"};
 const KNOWLEDGE_SHARD = {"id":"knowledge-shard","name":"지식의 파편","grade":"희귀","slot":"소모품","desc":"작은 갈색 조각. 원하는 질문을 생각하며 조각을 흩뜨려 부수면 답이 나타난다. 파편을 모아 □□□ □□을 제작할 수도 있다."};
 const GOBLIN_CAP = { id: 'goblin-cap', name: '도깨비 감투', grade: '서사', slot: '모자', desc: '투명하여 형태를 알아볼 수 없는 도깨비의 감투. 전 스탯 +2. [태그 액션: 홀롱깨비의 감투놀이] 몸 전체를 투명하게 만들고 민첩을 최대치로 높인다. 지속시간 150초, 시전 대기 7일. 마족은 시전 대기가 없다.', statBonuses: { 체력: 2, 공격력: 2, 마력: 2, 민첩: 2, 행운: 2, 지능: 2 } };
@@ -367,7 +367,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 217, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
-  'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [GOLDEN_ROD, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 911, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
@@ -470,7 +470,7 @@ export function createDefaultState() {
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         weapon: LIGHTNING_ROD,
-        subWeapon: GOLDEN_ROD,
+        subWeapon: { ...KURURU_DICE, bound: true },
         wings: AURORA_WAVE_CLOAK,
         helmet: SHADOW_THUNDER_RING,
         "accessories": [BLUE_FEATHER_EARRING, TIGER_SASH],

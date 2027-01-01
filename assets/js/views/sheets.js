@@ -29,7 +29,7 @@ function equipSlot(slot, eq = {}, locked = false) {
   return `
     <div class="equip-slot ${locked ? 'equip-locked' : ''}"${eq.grade ? ` style="border-left-color:${gradeColor(eq.grade)};"` : ''}>
       <div class="equip-slot-head">
-        <span>${escapeHtml(slot.label)}</span>
+        <span>${escapeHtml(slot.label)}${!locked && eq.bound ? ' · 귀속' : ''}</span>
         ${locked ? '<span class="lock-label">🔒 잠김</span>' : eq.grade ? rarityBadge(eq.prefix, eq.grade) : ''}
       </div>
       <strong class="record-value">${escapeHtml(locked ? '잠금 상태' : eq.name || '미등록')}</strong>
@@ -55,7 +55,7 @@ function legacyRecord(entry) {
 }
 
 
-const TAB_LABELS = { equipment: '장비', skills: '스킬', inventory: '아이템' };
+const TAB_LABELS = { equipment: '장비', skills: '스킬', inventory: '아이템', bound: '귀속' };
 
 function progression(c) {
   return `
@@ -155,6 +155,12 @@ function sheetTabs(c, tab) {
       ${!c.skills && !skills.length && !c.traits ? '<p class="empty">등록된 스킬이 없습니다.</p>' : ''}`;
   } else if (tab === 'inventory') {
     content = inventoryPanel(c);
+  } else if (tab === 'bound') {
+    const equipped = EQUIP_SLOTS.filter(slot => c.equipment?.[slot.key]?.bound && !c.lockedSlots?.includes(slot.key));
+    const inventory = (c.inventory || []).filter(item => item.bound);
+    content = equipped.length || inventory.length
+      ? `<div class="equip-grid">${equipped.map(slot => equipSlot(slot, c.equipment[slot.key])).join('')}</div>${inventory.length ? `<div class="inventory-grid">${inventory.map(inventoryCard).join('')}</div>` : ''}`
+      : '<p class="empty">귀속 아이템이 없습니다.</p>';
   } else {
     const equippedLegacy = legacy.filter(e => e.equippedSlot || (e.kind !== '스킬' && e.kind !== '아이템'));
     content = `
