@@ -461,6 +461,7 @@ export function createDefaultState() {
         "statMethod": "D20 굴리기"
       }),
       createFirstPlayer('lapis-aquila', '벨스고르 아퀼라', {
+        symbol: '🛎',
         role: '전생했더니 친척형제몸인건에 대하여',
         avatar: 'assets/img/characters/portraits/vesgor-aquila.webp',
         khpBonus: 5,
