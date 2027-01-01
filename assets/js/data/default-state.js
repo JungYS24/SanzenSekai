@@ -51,6 +51,8 @@ const YALDABAOTH_REWARD = { id: 'cooled-dead-talisman', name: '식어버린 망�
 
 const FIRE_HEART = { id: 'fire-heart', name: '청염심부 팬던트', grade: '서사', slot: '장신구', desc: "심장을 본뜬 팬던트. 마력 +5 / HP +3.", statBonuses: { 마력: 5, 체력: 3 } };
 const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록', grade: '전설', slot: '주무기', desc: "상상한 주문을 영창할 수 있게 하는 세 권의 고대 마도서. 마력 +8 / 지능 +4.", statBonuses: { 마력: 8, 지능: 4 } };
+const HITOGAMI = { id: 'hitogami', name: 'ヒトガミ', grade: '??', slot: '특수', desc: '팔거나 손에 쥘 수 없다.', whiteCard: true };
+const DUCK_PRINT_BOX = { id: 'duck-print-box', name: '오리가 그려진 상자', grade: '전설', slot: '투구', desc: '전 스탯 +4. 이쿼시스 한 개비를 모두 피우면 렌이 전부 회복된다.', statBonuses: { 체력: 4, 공격력: 4, 마력: 4, 민첩: 4, 행운: 4, 지능: 4 } };
 const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: "밤올빼미가 새겨진 뱃지. 지능 +2 / 행운 +1.", statBonuses: { 지능: 2, 행운: 1 } };
 const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨 (改)', prefix: '초', grade: '서사', slot: '장신구', desc: "용사가 어깨에 걸치는 장신구. HP +12 / 공격력 +4. [태그: 용사의 냄새]", statBonuses: { 체력: 12, 공격력: 4 } };
 
@@ -383,7 +385,7 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 300, remainingStatPoints: 6, shillings: 698, items: [{ ...RENJAN_BOX, quantity: 1 }, COLD_TEAR_PENDANT, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 15, experience: 300, remainingStatPoints: 6, shillings: 698, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, COLD_TEAR_PENDANT, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [{ ...RENJAN_BOX, quantity: 2 }, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 265, remainingStatPoints: 0, shillings: 317, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 285, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
@@ -465,7 +467,7 @@ export function createDefaultState() {
         legs: DRAGON_BLOOD_GREAVES,
         boots: HUNGRY_BOOTS,
         "avatar": "assets/img/characters/portraits/yaltaquide-renew.webp",
-        "skills": "적혈포식 (改)\n혈속성\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다. 이미 출혈 중인 대상에게 적중하면 추가 혈속성 피해 3을 주고 자신의 KHP를 3 더 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다. 창조한 물건에 혈속성 계수 ×1.1을 부여할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주 (改)\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.\n\n핏빛 응고막\n중급 혈속성 방어기 · 렌 7\n자신 또는 아군 1명에게 응고된 혈기의 막을 씌운다. 다음 턴이 끝나기 전 처음 받는 피해를 5 줄인다.",
+        "skills": "적혈포식 (改)\n혈속성\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다. 이미 출혈 중인 대상에게 적중하면 추가 혈속성 피해 3을 주고 자신의 KHP를 3 더 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다. 창조한 물건에 혈속성 계수 ×1.1을 부여할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주 (改)\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.\n\n그릇된 자의 낙인\n렌 20 소모\n모든 적에게 그릇된 자의 낙인을 씌운다. 각 적은 D2에서 2가 나오면 낙인을 회피한다. 낙인에 걸린 대상은 모든 물리 타격에 강한 추가 피해를 받는다.\n\n핏빛 응고막\n중급 혈속성 방어기 · 렌 7\n자신 또는 아군 1명에게 응고된 혈기의 막을 씌운다. 다음 턴이 끝나기 전 처음 받는 피해를 5 줄인다.",
         "currentHP": 16,
         "blessings": "[ 사신 신탁 ]",
         "stats": [20, 20, 20, 8, 15, 24],
@@ -576,6 +578,7 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
+        helmet: DUCK_PRINT_BOX,
         legs: ELECTRIC_PANTS,
         resonanceAwakened: true,
         familiar: { name: '킹 아그라타', desc: '♟️KHP8/8' },
@@ -903,6 +906,7 @@ export function createDefaultState() {
       FIRE_HEART,
       GOLDEN_APOCALYPSE,
       NIGHT_OWL_BADGE,
+      DUCK_PRINT_BOX,
       HERO_SHOULDER,
       GOLDEN_SPEAR_HERO_WEIGHT,
       DAWN_WEAVER_GAUNTLET,

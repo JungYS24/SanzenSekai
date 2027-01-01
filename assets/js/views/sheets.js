@@ -69,17 +69,17 @@ function progression(c) {
 
 function inventoryCard(item) {
   return `
-    <article class="inventory-card">
+    <article class="inventory-card"${item.whiteCard ? ' style="background:#fff;color:#24212a;border-color:#ddd"' : ''}>
       <div class="inventory-card-head">
-        <strong class="inventory-name">${escapeHtml(item.name)}</strong>
+        <strong class="inventory-name"${item.whiteCard ? ' style="color:inherit"' : ''}>${escapeHtml(item.name)}</strong>
         <span class="item-quantity">×${escapeHtml(item.quantity)}</span>
       </div>
       <div class="inventory-meta">
-        ${item.grade ? rarityBadge(item.prefix, item.grade) : ''}
+        ${item.whiteCard ? '<span class="inventory-tag" style="color:inherit">등급 ??</span>' : item.grade ? rarityBadge(item.prefix, item.grade) : ''}
         ${item.slot ? `<span class="inventory-tag">${escapeHtml(item.slot)}</span>` : ''}
         ${item.source ? `<span class="inventory-tag">${escapeHtml(item.source)}</span>` : ''}
       </div>
-      ${item.desc ? `<p class="record-text">${escapeHtml(item.desc)}</p>` : ''}
+      ${item.desc ? `<p class="record-text"${item.whiteCard ? ' style="color:inherit"' : ''}>${escapeHtml(item.desc)}</p>` : ''}
     </article>`;
 }
 
