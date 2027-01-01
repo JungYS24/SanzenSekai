@@ -8627,6 +8627,381 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "extra-dimensional-conqueror-apostles",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "복왕의 사도들",
+        "participants": [],
+        "cast": [
+          "바르한 폰 알렉서스 (정복왕/복왕)",
+          "바르한 폰 필립스 (전 필립스 프리오)",
+          "피의남작 (얄타퀴드/얄다바오트)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 배경: 진리 (푸른 불꽃이 일렁이는 진리의 공간)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 정복왕의 하사품과 진리의 전도자"
+          },
+          {
+            "type": "narration",
+            "text": "푸른 불꽃이 일렁이는 진리의 공간에서, 정복왕 바르한 폰 알렉서스가 두 사도에게 하사품을 내렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『자 받아라... 짐의 하사품들이다.........』"
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드와 필립스는 각각 아래와 같은 보상과 권능을 하사받았다."
+          },
+          {
+            "type": "narration",
+            "text": "• 「지조의 은반지」 (준서사 장신구)"
+          },
+          {
+            "type": "narration",
+            "text": "• 「청염(靑炎) 각인」"
+          },
+          {
+            "type": "narration",
+            "text": "• 패시브 — 「진리의 전도자」"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“감사히 잘 받겠습니다, 정복왕이시여.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"정복왕께서 내려주신 고귀한 하사품을 받겠나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“진리의 전도자된 자로서 최선을 다하겠나이다.”"
+          },
+          {
+            "type": "narration",
+            "text": "정복왕은 두 사람의 공을 치하하면서도 삼천세계에 남은 종막에 대한 경계를 늦추지 말 것을 당부했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『그대들이 해낸 일에 비하면 미약할지 모르지.. 훗날 천왕을 삼...』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『유능한 사도다... 필립스여... 얄다바오트여... 허나.. 방심하지 말아라... 삼천에는 아직 종막이 존재한다.......』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"명심하며, 삼천세계의 종막을 거두어내겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“반드시 삼천세계의 종막을 저희가 막아내겠습니다.”"
+          },
+          {
+            "type": "heading",
+            "text": "2. 그르친 일과 잃을 것이 없는 자들의 다짐"
+          },
+          {
+            "type": "narration",
+            "text": "[ 그니실라 현현 이후 ]"
+          },
+          {
+            "type": "narration",
+            "text": "시간이 흘러, 다시 진리의 공간으로 정복왕을 찾은 필립스는 무거운 기색으로 그를 불렀다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“정복왕이시여, ... 계십니까….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『일을 그르쳤군.......』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『여인의 품은 달콤했던가.. 아둔한 자여.....』"
+          },
+          {
+            "type": "narration",
+            "text": "정복왕의 서늘한 질책 앞에 필립스는 모든 것을 잃은 참담한 심정과 함께, 그럼에도 꺾이지 않는 복수심을 토해 냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“죄송합니다... 가족을 지키고 싶었습니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“너무 강력해서 금쇄창과 형제의 아카샤가 없이는 그니스를 못 이깁니다...”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“그리고 제게도 아무것도 남지 않았습니다——.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“그 말은, 더 이상 잃을 게 없다는 말이기도 하지요.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『허나 상관없다.. 본좌야 말로 진정한 청염의 주인... 그 녀석은 그저 니세모노에 지나지 않은 존재일 뿐.......』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...거짓된... 자라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“거짓된 자... 정복왕이시여. 진리만이 그를 막을 수 있을 거 같습니다.”"
+          },
+          {
+            "type": "narration",
+            "text": "이어 필립스는 그니스를 완전히 소멸시키기 위해 새로운 힘과 정복의 길을 걷겠다는 결의를 다졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“정복왕이시여, 청염뿐만 아니라 저는 그니스를 없앨 새로운 힘을 얻을 겁니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“내 가족들을 모두 없앤 철천지 원수를 완전 소멸시킬 새로운 힘. 마도가 아니더라도, 화염계가 아니더라도 말입니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“형제와 그 길을 함께 하는 걸 지켜봐주시길.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"의지를 지닌 채, 우리는 나아갈 것이니...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“그것이 정복의 길일 것이다.”"
+          },
+          {
+            "type": "heading",
+            "text": "3. 배신과 파문 — 추방된 얄다바오트"
+          },
+          {
+            "type": "narration",
+            "text": "[ 얄다바오트 사신과 신탁을 맺자 진리의 복왕이 격정한다. ]"
+          },
+          {
+            "type": "narration",
+            "text": "그러나 결의는 오래가지 못했다. 혈맹의 맹약을 저버린 얄다바오트(피의남작)를 향해 정복왕의 격노가 쏟아졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『얄다바오트 이 녀석............』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『감히 썩은 사체의 말에 휘둘려... 혈맹의 맹약을..... 져버린다』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"어떠한 벌도 달게 받겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"저는 그저 동료가 고통받는 모습을 보기 싫었을 뿐입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『난.... 짐을 배반한 자를 반드시 죽인다』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『반드시 네놈의 혼멸을 직접 명하지.. 내 직접 현현하는 날에 내 친히 네놈의 목을 따서 불멸의 바다로 던질 것이다......!』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...그 날이 온다면\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"받아들이겠습니다. 정복왕이시여.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『마치 데인에릭손처럼 두 번 다시 이 차원땅에 발도 못 붙이게 할 것이야 영원히 괴롭히며 저주된 세상을 만끽하고 소중한 자들을 차례 차례 부숴 씹어먹을 것이다....!』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『어리석은 녀석..!』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『어리석은 녀석..!!!!!!!!!!!』"
+          },
+          {
+            "type": "narration",
+            "text": "(※ 피의남작(얄다바오트)이 진리의 공간에서 추방당함)"
+          },
+          {
+            "type": "heading",
+            "text": "4. 새로운 이름 「바르한 폰 필립스」와 만라의 요람"
+          },
+          {
+            "type": "narration",
+            "text": "형제마저 떠나보내고 홀로 남은 필립스에게, 정복왕은 자신의 고독을 투영하며 그를 양자로 거두어 새로운 가문명을 내렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『필립스여. 이제 너에겐 형제 따위 없다』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“진리로 가는 길에 가족도, 형제도 잃어서 고독하겠지만, 복왕 폐하를 의지하며 따르겠나이다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『짐에게 남은 것은... 너뿐이군... 마치 네가 느끼는 고독처럼.. 쓰리구나....』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『이 나를 아버지라고 불러보거라.......』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『프리오라는 헛된 가취를 버리고... 나의 가문명을 써보겠느냐.........?』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“그니실라에서부터 프리오, 그리고 새로운 어버이로 바뀌는군요. 가문명을 받고 아버지를 받들겠나이다.”"
+          },
+          {
+            "type": "narration",
+            "text": "(필립스가 진리의 백염을 복왕에게 보여 드린다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“진리를 추구하며 발현한 저만의 화염이옵니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『좋다 이제부터 네놈의 이름은 바르한 폰 필립스이다.』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“바르한 폰 필립스, 진리를 향해 나아가겠나이다.”"
+          },
+          {
+            "type": "narration",
+            "text": "이후 바르한 폰 필립스는 그니스를 소멸시키고 반려인 메피스타를 성불시킬 죽음과 명계의 근원적 힘을 청했고, 정복왕은 자신의 또 다른 힘 목록을 펼쳐 선택하게 했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“그니스를 소멸시키고, 제 반려인인 메피스타를 성불시킬 죽음과 명계를 뜻하는 멸의 힘, 그 근원의 힘을 얻고 싶습니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『힘... 힘인가... 좋다... 나의 또 다른 힘 중 하나를 너에게 하사하마....』"
+          },
+          {
+            "type": "subheading",
+            "text": "제시된 힘의 목록"
+          },
+          {
+            "type": "narration",
+            "text": "• 투관의 방패"
+          },
+          {
+            "type": "narration",
+            "text": "• 청율의 나팔소리"
+          },
+          {
+            "type": "narration",
+            "text": "• 푸른 불꽃 어스름"
+          },
+          {
+            "type": "narration",
+            "text": "• 만라의 요람"
+          },
+          {
+            "type": "narration",
+            "text": "• 왕의 길 | 오오노 미치 王の道"
+          },
+          {
+            "type": "narration",
+            "text": "• 아오이 호노 青い炎 · Blue Man"
+          },
+          {
+            "type": "narration",
+            "text": "• 가형 분신"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "“만라의 요람을 얻고 싶습니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『 이녀석 가장 다루기 어려운 힘을 원하다니......』"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "alexsus",
+            "text": "『 좋다 나의 영역을 잘 구현해보거라......!』"
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-twisted-mercy",
         "date": "여신력 1788년 1월 16일 낮 5시",
         "category": "evening-primrose",
