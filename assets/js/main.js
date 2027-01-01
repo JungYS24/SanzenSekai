@@ -1,4 +1,5 @@
 // 공개 열람 전용 앱: 데이터 수정/저장/삭제 경로를 제공하지 않습니다.
+import { toast } from './utils.js';
 import { store } from './store.js';
 import { SHEET_TABS } from './config.js';
 import { startRouter, navigate, currentView } from './router.js';
@@ -21,14 +22,26 @@ function render(view = currentView()) {
   RENDERERS[view]?.(query());
 }
 
-// 허용되는 동작은 화면 이동, 캐릭터 및 탭 선택, 필터뿐입니다.
+// 열람 화면의 탐색과 클립보드 복사 동작입니다.
 function selectSheetTab(value) {
   if (store.selectSheetTab(value)) {
     render();
     document.getElementById('sheet-tab-' + value)?.focus();
   }
 }
+async function copyCombatStats(button) {
+  const text = button.closest('.combat-statline')?.querySelector('[data-combat-stats]')?.textContent;
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('전투 수치를 복사했어요.');
+  } catch {
+    toast('클립보드에 복사하지 못했어요.');
+  }
+}
+
 const ACTIONS = new Map([
+  ['copy-combat-stats', copyCombatStats],
   ['open-char', el => { if (store.selectCharacter(el.dataset.id)) navigate('sheets'); }],
   ['select-char', el => { if (store.selectCharacter(el.dataset.id)) render(); }],
   ['select-sheet-tab', el => selectSheetTab(el.dataset.value)],

@@ -221,7 +221,10 @@ export function renderSheets(q) {
           <header class="sheet-heading">
             <p class="sheet-role">${escapeHtml(c.role)}</p>
             <h2>${escapeHtml(c.name)}</h2>
-            <p class="combat-statline">${escapeHtml(formatCombatStats(c))}</p>
+            <p class="combat-statline" style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap">
+              <span data-combat-stats>${escapeHtml(formatCombatStats(c))}</span>
+              <button type="button" data-action="copy-combat-stats" aria-label="전투 수치 복사" title="전투 수치 복사" style="font:inherit;font-size:.85rem;padding:.15rem .3rem;min-height:28px;border:1px solid currentColor;border-radius:.3rem;background:transparent;color:inherit;cursor:pointer">📋</button>
+            </p>
             ${c.alias ? `<p class="sheet-alias">${escapeHtml(c.alias)}</p>` : ''}
           </header>
           ${progression(c)}
