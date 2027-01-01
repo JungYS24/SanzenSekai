@@ -30,6 +30,7 @@ function renderLine(line) {
       : line.speaker === 'oracle-bloesar' ? '#c6a0ff'
       : line.speaker === 'undertaker-heart' ? '#ffad67'
       : line.speaker === 'raphaela' ? '#f5a4cf'
+      : line.speaker === 'lapis-log' ? '#f3d477'
       : line.speaker === 'elunas' || line.speaker === 'gel-cipher' ? '#bce98c' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
     return `<blockquote class="log-line dialogue${speaker}"${colorStyle}>${body}</blockquote>`;

@@ -328,6 +328,8 @@ const DRAGON_GOLD_POUCH = {"id":"erosion-dragon-gold-pouch","name":"금화 주�
 const KING_EAGLE_TALON = { id: 'king-eagle-talon', name: '왕독수리 발톱', prefix: '초', grade: '희귀', slot: '재료', desc: '적명 그라니칸 경계지대에 서식하는 왕독수리의 발톱이다.' };
 const SPARK_GAUNTLET = { id: 'spark-gauntlet', name: '찌릿 건틀렛', grade: '서사', slot: '주무기', desc: '[히든 무구 · 일속성] 역사로 전해 내려오는 용비늘 무구를 본떠 만든 푸른 밀랍색 보형 건틀렛. 안정적인 착용감을 주며 ATK +6 / 민첩 +6을 부여한다. 공격할 때 낮은 확률로 장갑에 푸른 번개가 일어나 같은 턴에 한 번 더 공격할 수 있다.', statBonuses: { 공격력: 6, 민첩: 6 } };
 const HOPELESS_BLUE_EARLIP = { id: 'hopeless-blue-earlip', name: '호프리스 블루 이어립', prefix: '초', grade: '전설', slot: '장신구', desc: '뫼비우스 문양의 귀걸이. MP +8 / 행운 +8. [태그: ♾️호프리스] 아군 전열에서 위아래에 있는 아군의 렌을 모두 소모해 그중 한 명을 부활시키고 내 렌을 모두 회복한다. 재사용 대기 8일.', statBonuses: { 마력: 8, 행운: 8 } };
+const DEATH_BINDING_COLLAR = { id: 'death-binding-collar', name: '사목줄', grade: '서사', slot: '주술 도구', desc: '대상이 스스로 목줄을 채우면 사속박 주술이 성립한다. 그 목줄을 염원의 끈으로 당기면 사속박 대상은 사망한다.' };
+const AQUILA_INSIGNIA_HELM = { id: 'aquila-insignia-helm', name: '아퀼라 훈낭투구', prefix: '준', grade: '서사', slot: '투구', desc: '아퀼라 공국의 독수리 훈장이 새겨진 투구.' };
 const DEATH_GOD_NOTE = { id: 'death-god-note', name: '사신의 쪽찌', slot: '쪽지', desc: '장의사 하트가 건넨 쪽지. 돈신과 극조의 위치 및 사역 비법이 적혀 있다.' };
 const ASH_STAFF = { id: 'ash-staff', name: '재의 지팡이', prefix: '초', grade: '희귀', slot: '보조무기', desc: '회색빛이 감도는 메탈 지팡이. 내부에 주사사 오펠이 직접 설계한 마법진이 새겨져 사용자의 마력을 끌어올린다. [언커먼] ATK +6 / 마력 +6.', statBonuses: { 공격력: 6, 마력: 6 } };
 const DAWN_WEAVER_GAUNTLET = { id: 'dawn-weaver-gauntlet', name: '여명을 엮는 건틀릿', grade: '전설', slot: '주무기', desc: '새벽빛이 손등의 금실을 따라 흐르는 건틀릿. ATK +10 / 민첩 +4.', statBonuses: { 공격력: 10, 민첩: 4 } };
@@ -358,9 +360,9 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 100, remainingStatPoints: 4, shillings: 30, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, ASH_STAFF, FINALITY_DRAGON_EYE, SPARK_GAUNTLET, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
+  yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 30, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, ASH_STAFF, FINALITY_DRAGON_EYE, SPARK_GAUNTLET, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 100, remainingStatPoints: 0, shillings: 724, items: [RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 724, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -368,7 +370,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 8, items: [RENJAN_BOX, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 8, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -669,7 +671,7 @@ export function createDefaultState() {
         armor: ASHEN_SHROUD,
         shillings: 391,
         wings: CLOUD_SEA_WINGS,
-        inventory: [...[BLUE_HAZE_CORE, BLACKSTONE_SCALE_ARMOR, EROSION_HEART_STONE, ABYSS_CLAW_KNUCKLES].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [...[BLUE_HAZE_CORE, BLACKSTONE_SCALE_ARMOR, EROSION_HEART_STONE, ABYSS_CLAW_KNUCKLES].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -801,6 +803,8 @@ export function createDefaultState() {
       KING_EAGLE_TALON,
       SPARK_GAUNTLET,
       DEATH_GOD_NOTE,
+      DEATH_BINDING_COLLAR,
+      AQUILA_INSIGNIA_HELM,
       EROSION_REVERSE_SCALE,
       BLUE_HAZE_CORE,
       GNISILA_BLACK_PLUME,
@@ -8207,6 +8211,110 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "extra-dimensional-aquila-threshold",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "아퀼라 공국의 문턱",
+        "date": "여신력 1788년 3월 7일",
+        "participants": [
+          "이미스",
+          "필립스",
+          "얄타퀴드"
+        ],
+        "cast": [
+          "아퀼라 공국 순찰 기사단",
+          "왕성 근위병들 (문지기장 사망)",
+          "왕궁 암습부대 (전멸)",
+          "후궁 8명 및 시중들"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 무대 — 설원 → 아퀼라 공국 성문 → 왕성 내부(시장 골목) → 대공의 성채 정문 → 왕궁 중앙 회랑 → 알현실 → 지하 금고"
+          },
+          {
+            "type": "heading",
+            "text": "1. 아퀼라 공국 입성과 20실링의 통행료"
+          },
+          {
+            "type": "narration",
+            "text": "매서운 눈보라 속에서 독수리 문양의 깃발을 내건 아퀼라 공국 왕성 앞에 도달한 일행은, ‘폭룡왕’을 언급했다가 영웅 사칭으로 오인받아 기사단의 창끝에 포위됐다."
+          },
+          {
+            "type": "narration",
+            "text": "이미스가 헌금 명목으로 20실링을 건네자, 선두 기사는 어색하게 헛기침을 하며 “조용히 지나가도록”이라며 길을 비켜 주었다."
+          },
+          {
+            "type": "narration",
+            "text": "성 내부로 들어서며 혹한을 벗어난 일행은 “가장 중요한 건 벨스고르만이 알고 있을 것”이라는 이미스의 말과 함께 시장 골목을 지나 대공의 성채 정문으로 향했다."
+          },
+          {
+            "type": "heading",
+            "text": "2. 찢긴 신분과 10년 전쟁의 이질적인 역사"
+          },
+          {
+            "type": "narration",
+            "text": "왕성 정문을 지키던 근위병들이 독수리가 그려진 대공의 훈패를 요구하자, 이미스는 금빛 구형 통행패를 내보였으나 근위병은 이를 가짜라며 바닥에 무자비하게 내쳐 버렸다."
+          },
+          {
+            "type": "narration",
+            "text": "근위병의 입에서 이 세계의 기묘한 역사가 드러났다. 그니스는 십년전쟁 막에 간악한 마도왕 필립스 프리오와 함께 여신의 제단에 봉인되었다는 것이다."
+          },
+          {
+            "type": "narration",
+            "text": "이에 필립스가 스스로 자신의 본명을 밝히자, 근위병들은 극형을 선고하며 체포 명령을 내렸다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 정문 붕괴와 왕궁 내부의 암습"
+          },
+          {
+            "type": "narration",
+            "text": "창끝이 조여 오는 일촉즉발의 순간, 얄타퀴드가 문지기장의 머리를 단숨에 물어뜯어 버렸다. 공포에 질린 문지기사들은 창을 버리고 도주했으며, 주변 시민들 역시 아비규환에 빠졌다."
+          },
+          {
+            "type": "narration",
+            "text": "텅 빈 정문을 넘어 왕궁 중앙 회랑에 들어서자, 기묘한 정적을 깨고 천장과 회랑 사방에서 화살비와 포탄을 동반한 집중 암습이 쏟아졌다."
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 「잿더미업화」와 이미스의 「폭풍검룡쌍풍」이 연계되며, 화약 연기와 화살비를 집어삼킨 불길의 용권이 암습부대 전체를 도륙하여 회랑은 순식간에 피투성이가 됐다."
+          },
+          {
+            "type": "heading",
+            "text": "4. 텅 빈 옥좌와 지하 금고의 개방"
+          },
+          {
+            "type": "narration",
+            "text": "참극 끝에 완전히 열린 알현실의 대공 옥좌는 텅 비어 있었으며, 내부에 남아 있던 후궁 8명과 시중들, 근위 기사들은 바깥의 폭음과 참상에 질려 사시나무 떨듯 벌벌 떨고 있었다."
+          },
+          {
+            "type": "narration",
+            "text": "완전히 굴복한 기사들은 공포에 후들거리며 옥좌 뒤편의 숨겨진 장치를 열어, 일행을 아퀼라 공국의 지하 금고로 인도했다."
+          },
+          {
+            "type": "narration",
+            "text": "허나 이미스는 모두 가지려는 탐욕을 부리다가 결국 기류가 끊겼다."
+          },
+          {
+            "type": "heading",
+            "text": "결과 및 단서 요약"
+          },
+          {
+            "type": "narration",
+            "text": "소모 재화 — 성문 통과용 헌금 20실링."
+          },
+          {
+            "type": "narration",
+            "text": "세계관 단서 — 꿈속의 아퀼라 공국에서 그니스와 마도왕 필립스 프리오는 십년전쟁 막에 여신의 제단에 봉인된 존재로 기록되어 있다."
+          },
+          {
+            "type": "narration",
+            "text": "현재 위치 및 다음 행보 — 아퀼라 왕궁 지하 금고 진입 완료. 대공 벨스고르의 행방과 금고 안의 기록·보물을 확인할 차례다."
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-twisted-mercy",
         "date": "여신력 1788년 1월 16일 낮 5시",
         "category": "evening-primrose",
@@ -9331,6 +9439,318 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "잔류 인원: 얄타퀴드, 필립스 (기류가 아득해지며 다른 공간으로 전이되는 중)."
+          }
+        ]
+      },
+      {
+        "id": "crescent-cloak-thief",
+        "category": "crescent-company",
+        "chapter": "여담",
+        "session": "망토 도둑",
+        "participants": [
+          "라피스",
+          "얄타퀴드 (얄)",
+          "조커"
+        ],
+        "cast": [
+          "겔 사이퍼 (연두색 머리 · 검은 망토의 마족 소녀)"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 장소 — 그라니칸 사막, 붉은 슈겐문 포털 내부"
+          },
+          {
+            "type": "heading",
+            "text": "슈겐 앞 — 조커와의 조우 & 두 번째 수수께끼"
+          },
+          {
+            "type": "narration",
+            "text": "그라니칸 사막의 슈겐문 앞에서 라피스가 합류했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“일을 처리하느라 조금 늦었습니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "“괜찮습니다… 음 이곳은 그라니칸이군요. 저 문이… 슈겐이라는 것일까요?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "“먼저 말씀드리자면 저는…… 음… 데블다이스를 찾는 걸 도와드릴 순 없습니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "“데블다이스는 만라의 장난에 불과합니다. 그것은 가장 효과적으로 귀인을 혼멸시키는 도구이기 때문입니다.”"
+          },
+          {
+            "type": "narration",
+            "text": "다시 룬음이 울리며 “나는 누구일까?”라는 바다거북 수프 수수께끼가 출제됐다. 신격 여부를 묻는 질문이 대기 중이었다. 만라와 오펠은 일행이 이미 만났으므로 제외됐고, 코사키는 육갑악마에 속해 제외됐다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "“하, 어려운 문제네요… 이거”"
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 정답이 데블 다이스임을 간파하고 들어선다."
+          },
+          {
+            "type": "heading",
+            "text": "1. 다시 마주한 수호자"
+          },
+          {
+            "type": "narration",
+            "text": "두 사람이 개척왕의 위엄을 두르고 다시 모습을 드러내자, 겔 사이퍼는 미간을 잔뜩 구기며 혀를 찼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“하, 또 온 거야? 지긋지긋한 녀석들!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“너. 다이스의 현신화 인거지?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“...”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“말했잖아, 내가 몸에 지니고 있지도 않다고! 만라님께서 직접 금지하신 걸 자꾸 기어들어 와서 들쑤시려는 거야? 대체 얼마나 질겨야 성이 차는 건데!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“그럼 어딨는데. 비켜봐.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“그래 데블다이스는 악마 그 자체지.. 그것을 소유하게 되는 것 만으로.. 악마와 계약하게 된 셈이니깐.... 귀인여. 네놈 손아귀에 신의 권능이 잡힌다고 생각해봐”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“미안하지만. 다이스가 정말 필요해. 손을 대고 싶지 않지만 이러면 어쩔 수 없어.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“며칠이나 버틸 수 있을거라 생각해?···”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“무거운 운명을 짊어지고 사는 건 익숙해. 다이스 따위. 그저 욕망 덩어리일 뿐이야”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“...흐음...”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“주고싶어도 줄 수 있는 권한이 나한테 없다고!!!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“나한테 오지말고 귀인이라면 고대신 만라님을 직접뵙고 달라고 간청해봐!!! 그게 빠르겠다!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“그니까 그게 어딨는지 어떻게 얻는지 말해봐 그럼. 마지막이야 겔 사이퍼”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“큿흠...모른다고......! 꺼지라고 제발!!”"
+          },
+          {
+            "type": "heading",
+            "text": "2. 결박과 위협 — 안와에 닿은 손길"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“그렇구나. 알았어 대화는 끝이야. 이정도면 정말 기회를 많이 준 거야.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“죽이라는건가.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“하고 싶은대로 하시죠.”"
+          },
+          {
+            "type": "narration",
+            "text": "겔 사이퍼는 저항하지 않고 순순히 묶인 채 이를 갈았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“하고싶은 대로 해봐. 조금이라도 나에게 위해를 가하는 순간. 사술이 발동될거니깐”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“아아 그래, 마침 안구가 부족하였었지.”"
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드는 겔의 오른쪽 안와에 오른손을 가져다 댔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“뭐하는 거야?!!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“다이스를 안 주면 어떻게 될지는 상상하는 대로겠지.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“아닐지도.”"
+          },
+          {
+            "type": "narration",
+            "text": "겁에 질린 겔 사이퍼의 눈에 눈물이 고였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“기회는 지금이야. 못 본척 떨어뜨려.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“으윽····”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“우린 주워갈게 그럼”"
+          },
+          {
+            "type": "narration",
+            "text": "손이 안와에 닿지 않자 겔은 눈을 끔뻑이며 숨을 골랐다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“음·····”"
+          },
+          {
+            "type": "heading",
+            "text": "3. 룬의 침묵과 벗겨진 망토"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“···아 하나 묻지. 정말로 그대가 데블 다이스를 소지중인가?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“이게 시험이라면 따라줘야지.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“없다고 몇번 말해!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "“그럼 위치를 아는가?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“그런데 왜 여길 지키고 있지? 저 룬은?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“몰라! 만라님이 아시겠지. 나는 만라인의 명을 따라 여기서 그 다이스를 지키고 있는 거 뿐이야”"
+          },
+          {
+            "type": "narration",
+            "text": "라피스가 직접 룬에 손을 대 보았으나 아무 반응이 없었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“먼저 시작한거다..?”"
+          },
+          {
+            "type": "narration",
+            "text": "이어진 소동 속에서 라피스가 겔 사이퍼의 망토를 벗기자 그녀가 비명을 질렀다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“이 변태같은 녀석이 !!”"
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드는 말없이 라피스를 경멸 섞인 눈빛으로 바라보았다. 라피스는 망토를 겔 사이퍼에게 돌려주었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“할 건 해야겠지 그럼.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“......💢”"
+          },
+          {
+            "type": "narration",
+            "text": "겔 사이퍼는 분노를 삼키며 망토를 받아 다시 목에 걸었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "lapis-log",
+            "text": "“잠깐. 망토 가운데 장식을 줘.”"
+          },
+          {
+            "type": "heading",
+            "text": "4. 사술의 폭주와 전투 개시"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“싫어 꺼져!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "gel-cipher",
+            "text": "“死ね”"
+          },
+          {
+            "type": "narration",
+            "text": "겔 사이퍼는 이번엔 라피스와 얄타퀴드에게 동시에 사술을 걸었다. 두 사람은 산화했다."
           }
         ]
       }
