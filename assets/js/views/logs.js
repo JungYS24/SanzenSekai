@@ -38,8 +38,8 @@ function renderLine(line) {
       : line.speaker === 'odon' ? '#ee5a9d'
       : line.speaker === 'mahara' ? '#b5b5bf'
       : line.speaker === 'pig-heart' ? '#ff737e'
-      : line.speaker === 'lapis-log' ? '#f3d477'
-      : line.speaker === 'elunas' || line.speaker === 'gel-cipher' ? '#bce98c' : '';
+      : line.speaker === 'lapis-log' || line.speaker === 'vesgor-aquila' ? '#f3d477'
+      : line.speaker === 'elunas' || line.speaker === 'gel-cipher' || line.speaker === 'imis-aquila' ? '#bce98c' : '';
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
     return `<blockquote class="log-line dialogue${speaker}"${colorStyle}>${body}</blockquote>`;
   }

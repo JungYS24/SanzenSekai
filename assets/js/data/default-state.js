@@ -8609,6 +8609,321 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "extra-dimensional-aquila-threshold-ii",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "아퀼라 공국의 문턱 II",
+        "participants": [
+          "이미스(폭룡왕)",
+          "필립스(마도왕 필립스 프리오)",
+          "얄타퀴드"
+        ],
+        "cast": [
+          "벨스고르 아퀼라 대공(베르헴공)",
+          "베르헴 경",
+          "호위병들",
+          "조커"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "주요 무대: 삼천세계(막대한 금고 각성) → 아퀼라 공국 대공 알현실(대면 장소) → 아퀼라 공국 비밀 지하실(스틱스 격납고)"
+          },
+          {
+            "type": "heading",
+            "text": "1. 폭룡왕 이미스와 마도왕 필립스, 그리고 칼부림"
+          },
+          {
+            "type": "narration",
+            "text": "아퀼라 공국의 지하 금고에서 깨어났으나 현세의 재물은 삼천세계로 가져올 수 없음을 확인한 일행 앞에, 아퀼라 공국의 주인 벨스고르 아퀼라 대공이 모습을 드러냈다."
+          },
+          {
+            "type": "narration",
+            "text": "이미스가 스스로를 폭룡왕이라 밝히자 대공은 반가워하며 이쿼시스를 건넸고, 이미스는 한 모금 깊게 빨아들인 뒤 호탕하게 웃으며 단도직입적으로 핵심을 꺼냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "imis-aquila",
+            "text": "\"고맙다네, 스읍… 후우… 하하하! 좋구먼! …단도직입적으로 말하지. 그니스가 살아있다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"이런 미친, 그니스는 분명 봉인되었소이다! 어째서 살아있는 것이오?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"그니스가 살아있다면, 이 몸도 살아있겠지.\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스가 자신의 정체(필립스 프리오)를 드러내자, 대공의 태도가 순식간에 얼어붙었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"당신은… 마도왕!\""
+          },
+          {
+            "type": "narration",
+            "text": "(태우던 이쿼시스를 바닥에 떨구고 칼을 받아 들며)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"당장 장검을 가져와라! 내 오늘 네놈을 처죽이고 마도국을 해방시키리라!\""
+          },
+          {
+            "type": "narration",
+            "text": "대공이 곧바로 필립스의 목을 치려 하자 이미스가 앞을 막아서며 검을 받아 냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "imis-aquila",
+            "text": "\"그만하라, 이 자는 이제 우리의 동료다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"폭룡왕이시여, 저 놈은 이 대륙의 원수이나이다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"고맙소, 폭룡왕… 일단 얘기를 들어줄 수 있겠나.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 필립스의 사죄와 대공의 조건"
+          },
+          {
+            "type": "narration",
+            "text": "분노를 삼킨 대공 앞에서 필립스는 자신의 과오를 인정하며 무릎을 꿇고 진심을 전했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"분명 그렇다——, 대공의 말이 맞다. 하지만… 나 필립스는 삼천세계를 구하기 위한 귀인으로 선별되었다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...필립스 내 형제가 무슨 일을 하였는지 모르나\" / \"지금의 필립스는 충분히, 아니 더욱 많이 고통을 받고 있네.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"예전의 과오에 대해서 모두 미안하다네. 내가 정말 잘못했다네.\" (아퀼라의 앞에 무릎을 꿇는다) / \"하지만… 또 한 세계를 이 대륙처럼 학살의 현장이 되는 걸 막기 위해서 이 곳에 왔소.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...\""
+          },
+          {
+            "type": "narration",
+            "text": "대공은 긴 한숨 끝에 필립스를 일으켜 세웠다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"후우. 용서는 그대의 과욕으로 고통받은 마도국 백성들에게 비시오.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"알겠소이다.\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 거대한 기계병기신 ‘스틱스’와 3초의 기동"
+          },
+          {
+            "type": "narration",
+            "text": "대공은 일행을 비밀 지하실로 안내해, 공국의 수호자이자 거대한 기계병기신 ‘스틱스’를 보여 줬다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"어떤가, 형제여. 인공신의 자태가.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...\" / \"묘하게 익숙하고, 웅장하군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"공국의 수호자, 위대한 스틱스는 현재 마도공학자들에 의해 철저히 관리되고 있소이다.\" / (이쿼시스에 다시 불을 붙이며) \"동력원으로는 대륙의 전력을 모두 끌어모아도 부족하오.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...그러한가?\""
+          },
+          {
+            "type": "narration",
+            "text": "여신을 참살할 방도조차 현실적으로 어렵다고 토로하던 대공은, 그니스가 살아 있다는 필립스의 확답에 묘안을 떠올렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"그곳에 그니스가 살아있다 했소?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"그렇다, 그니스가 살아있다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"그니스 놈의 마력파편이면 스틱스가 가동될 수 있을 것이오! 내가 이 생각을 못 했군!\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스가 그니실라의 검은 깃결을 꺼내어 보이자, 대공은 흥분을 감추지 못하며 베르헴 경에게 깃결을 스틱스에 넣으라고 명했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"이건 어떤가.\" (그니실라의 검은 깃결을 꺼낸다)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"오염은 걱정 말게, 이중 차단기로 공국에 반하는 물질과 사념은 모두 방출할 것이니.\" / \"이건!!!!\" / \"여봐라 베르헴 경! 이걸 스틱스에 넣어보아라!\""
+          },
+          {
+            "type": "dialogue",
+            "text": "베르헴 경: \"예… 알겠나이다…\""
+          },
+          {
+            "type": "narration",
+            "text": "깃결이 동력 코어에 들어가자 스틱스의 두 눈이 번쩍 뜨여졌으나, 기동음은 고작 3초 만에 맥없이 잦아들며 다시 빛을 잃고 정지했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "imis-aquila",
+            "text": "\"아쉽군, 아지랑이의 그림자로 되겠나.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"스틱스가 눈을 뜨는 경이로운 광경이 이리도 끝나다니!! 망할!\" (깊은 분노를 내뱉는다) / \"그치만 가능성을 보았소.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"으음, 청염은 어떤가.\" (그니실라의 검은 깃결을 다시 추출한다)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"아무래도 소용없을 거요. 그니스의 파편을 당장 내가 가져와야겠...\""
+          },
+          {
+            "type": "dialogue",
+            "text": "\"그대도 삼천세계로 올 수 있으면 좋겠군\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"아니면 스틱스 대신 말리놀제는 어떻소? 이것도 우리의 강력한 비대칭전력…\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 차원문의 개방과 조커의 등장"
+          },
+          {
+            "type": "narration",
+            "text": "바로 그때, 지하실 한가운데에 차원문이 열리며 기묘한 사내—조커가 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "imis-aquila",
+            "text": "\"누구인가. 정체와 소속을 밝혀라.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "\"🃏 접니다… 흐음… 아무래도… 새로운 귀인이 필요하던 참이였긴 합니다… 으음…\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...조커.\" / \"또 보는군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "imis-aquila",
+            "text": "\"조커인가.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"조커시여!!!\""
+          },
+          {
+            "type": "narration",
+            "text": "조커는 심각한 소식과 함께 벨스고르 대공에게 시선을 돌렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "\"🃏 … 오늘 라피스 군의 육이 소멸당해… 기류가 불안정해…\" / (벨스고르를 쳐다보며) \"🃏 음 절 아십니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"조커여, 아퀼라 대공이라면 강한 전력이 될 거네.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "\"🃏... 오늘 라피스군의 육이 소멸당해... 기류가 불안정해 귀인은 12명이여야만 해요...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "vesgor-aquila",
+            "text": "\"라피스, 내 형제 말인가? 루크에 이어 그도 죽었단 말인가!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "\"🃏 아무튼.... 저자를 삼천에 데려가는 게 어떨까요... 물론 육은... 라피스의 것을 써야 될테지만.. 피가 섞였으니 적응은 잘될 겁니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "joker",
+            "text": "\"🃏 문제는 이 사람... 귀인이 되기엔 좀... 맛이간거 같은데 괜찮으려나요??\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "imis-aquila",
+            "text": "\"뭐 맛이 갔다고 해도, 세계를 구하기 위해서 학살자인 필립스도 참여한다만 뭐가 더 문제인가.\""
+          },
+          {
+            "type": "heading",
+            "text": "결과 및 핵심 단서 요약"
+          },
+          {
+            "type": "result",
+            "text": "스틱스 가동 실험: 그니실라의 검은 깃결 투입 시 3초간 점등(기동) 후 정지. 완전 가동에는 더 강한 그니스의 마력파편이 필요함."
+          },
+          {
+            "type": "result",
+            "text": "신규 전력 언급: 스틱스 외에 아퀼라 공국의 강력한 비대칭 전력으로 ‘말리놀제’가 거론됨."
+          },
+          {
+            "type": "result",
+            "text": "중대 변동 사항: 조커의 등장과 함께 라피스의 육(肉)이 소멸되어 기류가 불안정해졌다는 소식이 전해짐."
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-six-eyed-master",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
