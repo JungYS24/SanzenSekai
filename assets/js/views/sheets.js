@@ -181,11 +181,11 @@ export function renderSheets(q) {
   );
 
   document.getElementById('charList').innerHTML = list.map(c => `
-    <button type="button" class="char-list-item record-select ${c.id === activeCharId ? 'active' : ''}" data-action="select-char" data-id="${escapeHtml(c.id)}" aria-pressed="${c.id === activeCharId}" aria-label="${escapeHtml(c.name + ' · ' + c.role + ' · ' + formatCombatStats(c))}">
+    <button type="button" class="char-list-item record-select ${c.id === activeCharId ? 'active' : ''}" data-action="select-char" data-id="${escapeHtml(c.id)}" aria-pressed="${c.id === activeCharId}" aria-label="${escapeHtml(c.name + ' · ' + c.role + ' · ' + (c.soulDestroyed ? '혼멸상태' : formatCombatStats(c)))}">
       ${c.avatar ? `<span class="roster-art"><img class="roster-avatar" src="${escapeHtml(c.avatar)}" alt="" loading="lazy" />${c.symbol ? `<span class="roster-symbol" aria-hidden="true">${escapeHtml(c.symbol)}</span>` : ''}</span>` : ''}
       <span class="roster-label">
         <span class="name">${escapeHtml(c.name)}</span>
-        <span class="role">${escapeHtml(c.role)}</span>
+        <span class="role">${c.soulDestroyed ? '🔒 혼멸상태' : escapeHtml(c.role)}</span>
       </span>
     </button>
   `).join('') || '<p class="empty">캐릭터가 없습니다.</p>';
@@ -197,6 +197,22 @@ export function renderSheets(q) {
     return;
   }
   detail.dataset.charId = c.id;
+  if (c.soulDestroyed) {
+    detail.innerHTML = `
+      <article class="character-record">
+        <div class="sheet-identity">
+          <div class="sheet-art" style="position:relative">
+            <div style="filter:grayscale(1) brightness(.42)">${portrait(c)}</div>
+            <strong style="position:absolute;inset:0;display:grid;place-items:center;color:#ff9ca5;text-shadow:0 2px 8px #000;font-size:clamp(1rem,4vw,1.6rem)">[ 혼멸상태 ]</strong>
+          </div>
+          <div class="sheet-summary">
+            <header class="sheet-heading"><h2>${escapeHtml(c.name)}</h2></header>
+            <p class="lock-label">🔒 캐릭터 시트 잠김</p>
+          </div>
+        </div>
+      </article>`;
+    return;
+  }
   detail.innerHTML = `
     <article class="character-record">
       <div class="sheet-identity">
