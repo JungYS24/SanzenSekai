@@ -370,7 +370,7 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 40, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 15, experience: 100, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, MOON_SHADOW_EARRING, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 254, items: [ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
@@ -536,6 +536,8 @@ export function createDefaultState() {
         "stats": [29, 34, 13, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
+        leftEye: '사안(死眼)',
+        resonanceAwakened: true,
         purpose: "찬란한 그믐달을 다시 보는 것",
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 30,
@@ -544,7 +546,7 @@ export function createDefaultState() {
         role: '만월의 계약자',
         symbol: '🌌',
         level: 6,
-        experience: 65,
+        experience: 165,
         remainingStatPoints: 10,
         avatar: 'assets/img/characters/portraits/ren-kakura.jpg',
         blessings: '만월의 아르카나',
@@ -566,6 +568,7 @@ export function createDefaultState() {
         "blessings": "[ 사신 신탁 ]",
         "weapon": GOLDEN_APOCALYPSE,
         leftEye: "각룡적안 (크리티컬 100%)",
+        rightEye: "심안(心眼)",
         "subWeapon": ORACLE_BONE_TABLET,
         "stats": [12, 34, 36, 1, 0, 17],
         "purpose": "신위에 오르는 것, 즉 신이 되는 것.",
@@ -679,17 +682,17 @@ export function createDefaultState() {
         armor: FROST_SCALE_SHROUD,
         shillings: 16,
         wings: CLOUD_SEA_WINGS,
-        inventory: [{ ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [{ ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
-        currentHP: 49,
-        maxHP: 49,
-        combatAttack: 17,
+        currentHP: 52,
+        maxHP: 52,
+        combatAttack: 20,
         level: 13,
         experience: 20,
         remainingStatPoints: 10,
-        stats: [21, 15, 20, 16, 19, 24],
+        stats: [24, 18, 20, 16, 19, 24],
         weapon: ICE_MOON_RELIQUARY_TACHI
       })
     ].map(character => ({
@@ -8323,6 +8326,245 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "현재 위치 및 다음 행보 — 아퀼라 왕궁 지하 금고 진입 완료. 대공 벨스고르의 행방과 금고 안의 기록·보물을 확인할 차례다."
+          }
+        ]
+      },
+      {
+        "id": "extra-dimensional-six-eyed-master",
+        "category": "extra-dimensional",
+        "chapter": "비차원 여담",
+        "session": "여섯 눈의 주인",
+        "date": "여신력 1788년 3월 8일 밤",
+        "participants": [
+          "디컴벨 벤 아스란",
+          "렌 카쿠라",
+          "만월(스페이드 잭)"
+        ],
+        "cast": [],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 언더왈츠, 누각 저택 4층 총통 집무실"
+          },
+          {
+            "type": "heading",
+            "text": "1. 총통과의 조우와 야망"
+          },
+          {
+            "type": "narration",
+            "text": "누각 저택 4층의 문을 열고 들어선 아스란과 렌 카쿠라는 달빛이 스며드는 집무실에서 만월(스페이드 잭)을 마주했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"당신이 만월이었군요. 반갑습니다, 저는 디컴벨 벤 아스란 입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"제 동료이자...\""
+          },
+          {
+            "type": "narration",
+            "text": "만월은 넥타이를 조금 풀고 목을 긁었다. 이내 탁자 위 양주가 든 유리잔을 달빛에 데우더니 한 모금 마신다."
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"믿을 만한 사람입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"벤이라면.... 왕족이겠군.... 환영하다, 점복과 아르카나의 세계에 온 것을\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"마치 어디선가 마주친 것 같은 기분이 드는군..... 뭐 되었도다....\""
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"......\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"짐에겐 한 가지 야망이 있다.....\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"어떤가? ··· 그리고 혼란스러울 삼천의 정점에 서서 혼란을 수습해주고 ··· 다시 이 언더왈츠에 돌아오도록 하지. 그 수습 이후 ··· 삼천의 왕좌에는 그대가 앉거라... 디컴베루요....\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"원한다면 렌, 자네도 왕후가 되어 삼천을 통치하여도 좋다네 ···· 어떤가... 짐의 야망이... 어떻다고 생각하나 ···\""
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"훌륭한 야망이라 생각하옵니다. 제 한 몸 불사지르는 한이 있더라도 꼭 이뤄드리겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"하하하하 ··· 신세계는 반드시 온다 ··· 그러기엔 카쿠라 ···· 자네 혼자의 힘으로는 무리일지도 모르...\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 만월의 계약과 저항하는 번개 문양"
+          },
+          {
+            "type": "narration",
+            "text": "아스란이 힘을 청하자, 만월은 그를 계약자로 삼아 자신의 힘을 내리려 했다."
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"...마법이든, 아이템이든, 뭐든 좋습니다. 당신의 힘을 내려주시죠.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"훗 좋다 ·· 짐과 계약이라도 맺겠다는 것인가.... 너를 만월의 계약자로 칭하며 나의 힘을 선사해주마 ···\""
+          },
+          {
+            "type": "narration",
+            "text": "잭은 아스란을 향해 손아귀를 펼쳤다. 그때 아스란의 이마 속 번개 문양이 붉은 빛을 반짝이며 저항한다."
+          },
+          {
+            "type": "combat",
+            "text": "(만월 주사위 1~4 → 2)"
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \". . . 어리석은 · · · 불빛이....\""
+          },
+          {
+            "type": "narration",
+            "text": "만월의 손아귀에서 강대한 월광이 반짝거린다."
+          },
+          {
+            "type": "combat",
+            "text": "(만월 주사위 1~9999 → 402)"
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"......💢\""
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"흐음...\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"........ 그대에게 힘을 주는 것은 조금 어렵겠군. 그렇다면 제군들이여.... '나의 눈'을 주겠도다\""
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"눈이라면?\""
+          },
+          {
+            "type": "narration",
+            "text": "스페이드 잭은 서서히 안대를 풀었다."
+          },
+          {
+            "type": "heading",
+            "text": "3. 눈의 육식(肉植) — 심안과 사안"
+          },
+          {
+            "type": "narration",
+            "text": "안대 너머로 드러난 권능에 따라 두 사람에게 각각 다른 안구가 부여되었다."
+          },
+          {
+            "type": "narration",
+            "text": "4. 사안(死眼) — 응시만으로 생명력을 강탈하는 '시선의 사형집행자' (렌 카쿠라 · 좌안)"
+          },
+          {
+            "type": "narration",
+            "text": "5. 심안(心眼) — 내면 관통. 거짓을 꿰뚫고 진심을 파헤치며, 역이용 (아스란 · 우안)"
+          },
+          {
+            "type": "narration",
+            "text": "은빛 달빛이 고요히 내려앉은 총통 집무실 안, 잠시 멎어 있던 정적이 섬뜩한 기류와 함께 팽팽하게 갈라진다. 아스란의 오른눈에 자리 잡은 눈동자가 모든 색채를 지워 내듯 새하얗게 물들어 가며 순백의 안광을 띤 심안(心眼)이 깨어났고, 거의 같은 찰나 곁에 선 렌 카쿠라의 왼눈 깊은 곳에서도 불길하고 사특한 빛이 번뜩이며 사안(死眼)의 서늘한 살기가 퍼져 나갔다."
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"신기한 눈을 가지고 계셨군요.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"심안을 사용하면 ·· 말하는 상대의 진위를 정확히 파악할 수 있다... 사안을 사용하면 눈에 보이는 대상을 즉사시킬 수 있다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"두 안구 모두 적용되는 상대가 가진 렌의 총량에 따라 발동 여부가 결정된다... 그러니.... 렌의 수행도 동반해야 할 것이다 ····\""
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"알겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"카쿠라... 제군은 아직 렌도 공명도 깨우치지 않은 듯 하군 ···\""
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"신중하게 사용해야겠군요, 눈빛 하나로 그 사람의 인생을 정하는거...\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 금지된 술식 '이형'과 공명의 각성"
+          },
+          {
+            "type": "narration",
+            "text": "렌 카쿠라가 눈을 감고 달빛 물결에 사력을 집중하자, 금지된 술식이 집무실을 뒤흔들었다."
+          },
+          {
+            "type": "combat",
+            "text": "(렌 주사위 1~6 → 6)"
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"가구를 붙잡아라!!!!!!!!!!\""
+          },
+          {
+            "type": "narration",
+            "text": "집무실 바닥에 길게 번진 은빛 달빛의 물결에 모든 사력을 쏟아 집중한다. 사안이 남긴 서늘한 잔광이 닫힌 눈꺼풀 아래에서 고요히 소용돌이치며, 흐르는 달빛의 파동과 공명하기 시작한다. 금지된 술식 '이형'이 집무실 한가운데에서 깨어나자, 공간의 이음새가 찢어지는 듯한 묵직한 진동과 함께 총통 집무실 전체가 사납게 뒤흔들어진다."
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"가구를 붙잡습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"짐과 같은 '이형 술식'이니라...... 컨트롤하는 것은 불가능에 가까우나 ··· 그 잠재성은 우주와 성질이 같지\""
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"위험한 겁니까?\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"당연하지 ···!! 방금 시공이 뒤틀린 것을 느끼지 못했더냐?!\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"어서 공명을 깨우쳐라 ···· 그렇지 않으면 ·· 그 이형을 감당하지 못한 채.... 숙명을 이루지 못하고 사망할 게야 ··\""
+          },
+          {
+            "type": "dialogue",
+            "text": "렌: \"흐으음... 알겠습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "렌이 공명을 깨우치려 집중하자, 주사위의 흐름마저 비틀리는 기현상이 일어났다."
+          },
+          {
+            "type": "dialogue",
+            "text": "아스란: \"주사위를 속이다니...\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"잘했다 ·· 그 사안과 함께라면... 그 이형을 컨트롤할 수도 있겠지 ··\""
+          },
+          {
+            "type": "dialogue",
+            "text": "만월: \"그대들의 눈의 힘이라면 ·· 주사위뿐이 아니지 .... 신을 속이는 것 역시 가능하겠지\""
+          },
+          {
+            "type": "narration",
+            "text": "부서진 파편처럼 바닥에 흩어져 있던 은빛 광채들이 한 줄기의 맑고 묵직한 파동으로 솟구쳐 오르더니, 이내 아스란의 곁에 서 있던 렌 카쿠라의 전신을 부드럽고도 압도적인 달빛의 장막으로 휘감기 시작했다. 방금 전까지 금지된 술식 ‘이형’을 토해 내며 사납게 일렁이던 검붉은 기운과 사안의 서늘한 살기가, 쏟아져 내리는 거대한 달빛의 물결 아래 소리 없이 씻겨 나가며 고요히 공명했다."
           }
         ]
       },
