@@ -339,6 +339,7 @@ const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', des
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
 const WHITE_SPORE_CRYSTAL = {"id":"white-spore-crystal","name":"백포자 결정","grade":"희귀","slot":"강화재료","desc":"하얀 포자가 굳어 이루어진 결정.","source":"뿌리의 추억"};
+const FROST_SCALE_SHROUD = { id: 'frost-scale-shroud', name: '서리비늘 수의', prefix: '초', grade: '서사', slot: '갑옷', desc: '검은 비늘 갑주와 잿빛 수의에 서리 진주와 침룡의 심장석을 융합한 갑옷. HP +15 / 마력 +7 / 민첩 +3.', statBonuses: { 체력: 15, 마력: 7, 민첩: 3 } };
 const ASHEN_SHROUD = {"id":"ashen-spirit-shroud","name":"식신 잿빛 수의","grade":"서사","slot":"갑옷","desc":"식신의 재가 스며든 회색 갑주. HP +10 / 마력 +3.","statBonuses":{"체력":10,"마력":3},"source":"뿌리의 추억"};
 const FROZEN_ROOT_CORE = {"id":"frozen-root-core","name":"동결뿌리 심핵","grade":"초희귀","slot":"강화재료","desc":"동결된 뿌리의 중심에서 수습한 영기 결정.","source":"뿌리의 추억"};
 const MYCELIUM_SACHET = {"id":"mycelium-sachet","name":"균사체 향낭","grade":"희귀","slot":"재료","desc":"은은한 버섯 향을 풍기는 균사체를 담은 향낭.","source":"뿌리의 추억"};
@@ -362,7 +363,7 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 30, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, ASH_STAFF, FINALITY_DRAGON_EYE, SPARK_GAUNTLET, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, MANA_ABSORPTION_STONE, FROST_MOON_BLADE, OFFICIAL_PASS, FRESH_BREAD, PURPLE_MANA_STONE, CONDENSED_EROSION_BLOOD, EARTH_SAP] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 724, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 724, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -492,7 +493,7 @@ export function createDefaultState() {
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: MUNOE_DAGGER,
-        "skills": "특수스킬 · 잿더미가 되어라!! (강화)\n[과부하 광역기] [화염 추가 데미지 2]\n그을린 양피지 강화 (마력 판정 14): 전투당 첫 적중에 화염 추가 피해 +2.\n\n청염의 잔화 (월속 강화)\n중급 청염·월속 공격 · MP 7\n청염을 한 점에 모아 대상 1기에게 쏜다. 적중하면 잔화가 남아 대상의 다음 턴 시작에 추가 피해 2를 준다.\n낡은 달빛 양피지 강화 (마력 판정 7): 기존 청염에 월속성을 가미한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.\n\n진리의 백염\n[전용술식]\n전용 화염술식\n필립스가 자신을 불태워 만들어 낸 불꽃. 스스로 진리에 다가가 화염의 핵심을 깨닫고 얻은 필립스만의 술식으로, 영혼의 본질을 태울 수 있다.",
+        "skills": "진리의 백염 · 잿더미의 심판\n[전용술식]\n화성급 화염·월속성 광역 술식 · 렌 18\n자신에게서 깨우친 백염을 청염에 실어 적진 최대 3기를 휩쓴다. 적중하면 화염 피해를 주고 영혼의 본질에 푸른 잔화를 새겨, 대상의 다음 두 턴 시작마다 추가 화염 피해 2를 준다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT, SHADOW_RING],
         "stats": [11, 17, 24, 4, 10, 17]
@@ -524,7 +525,7 @@ export function createDefaultState() {
         helmet: SHADOW_THUNDER_RING,
         accessories: [ABYSS_STAR_RING, MAGPIE_OATH_RING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
-        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가의 칼날 (패시브 · 강화)\n[태그: 수완가의 칼날]\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.",
+        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가 칼날\n패시브 · 강화\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다. 전투 중 공격이 적중할 때마다 치명타율과 행운 가중치에 각각 고정 수치 +0.1이 누적된다. 각 추가 보정의 최대치는 +3.0이며 전투가 끝나면 초기화된다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
         "stats": [29, 34, 13, 20, 5, 10]
@@ -599,7 +600,7 @@ export function createDefaultState() {
         },
         armor: STARLIT_CROSS_ARMOR,
         familiar: GOLDEN_WORLD_SCARAB,
-        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡(花龍)의 숨결 · 홍련화\n중급 꽃 마호 · MP 8\n붉은 연꽃잎을 전방 부채꼴로 흩뿌려 범위 안의 적에게 피해를 준다. 적중한 적 1기에게 꽃잎이 달라붙어 다음 턴 시작에 추가 피해 2를 준다.\n\n화룡(花龍)의 날개 · 꽃잎의 품\n중급 꽃 보호 마호 · MP 8\n겹겹의 꽃잎으로 자신 또는 아군 1명을 감싼다. 대상의 다음 턴 종료 전 처음 받는 피해를 5 줄이고, 근접 공격으로 보호막을 발동시킨 적에게 가시가 튀어 피해 2를 준다.",
+        "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡(花龍)의 숨결 · 홍련화\n중급 꽃 마호 · MP 8\n붉은 연꽃잎을 전방 부채꼴로 흩뿌려 범위 안의 적에게 피해를 준다. 적중한 적 1기에게 꽃잎이 달라붙어 다음 턴 시작에 추가 피해 2를 준다.\n\n화룡(花龍)의 날개 · 꽃잎의 품\n중급 꽃 보호 마호 · MP 8\n겹겹의 꽃잎으로 자신 또는 아군 1명을 감싼다. 대상의 다음 턴 종료 전 처음 받는 피해를 5 줄이고, 근접 공격으로 보호막을 발동시킨 적에게 가시가 튀어 피해 2를 준다.\n\n화룡(花龍)의 맺힌 향\n중급 꽃 교란 마호 · MP 7\n꽃향기로 적 1기를 교란한다. 적중하면 대상의 다음 집중 판정에 −2를 부여한다.",
         "blessings": "고대신의 가호 / 여신의 저주",
         weapon: GOBLIN_SCARLET_LETTERS,
         "stats": [
@@ -668,10 +669,10 @@ export function createDefaultState() {
         subWeapon: ASH_STAFF,
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
-        armor: ASHEN_SHROUD,
+        armor: FROST_SCALE_SHROUD,
         shillings: 16,
         wings: CLOUD_SEA_WINGS,
-        inventory: [...[FROST_MOON_BLADE, BLUE_RELIQUARY_DAGGER, BLUE_HAZE_CORE, BLACKSTONE_SCALE_ARMOR, EROSION_HEART_STONE, ABYSS_CLAW_KNUCKLES].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [...[FROST_MOON_BLADE, BLUE_RELIQUARY_DAGGER, BLUE_HAZE_CORE, ABYSS_CLAW_KNUCKLES].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -680,8 +681,8 @@ export function createDefaultState() {
         combatAttack: 9,
         level: 13,
         experience: 20,
-        remainingStatPoints: 24,
-        stats: [13, 7, 20, 16, 13, 16],
+        remainingStatPoints: 10,
+        stats: [13, 7, 20, 16, 19, 24],
         weapon: COMMON_WEAPONS.find(item => item.name === '지팡이')
       })
     ].map(character => ({
@@ -697,6 +698,7 @@ export function createDefaultState() {
       INCENSE_GREAVES,
       SPORE_ENGRAVING,
       ASHEN_SHROUD,
+      FROST_SCALE_SHROUD,
       MAHARA_SEAL_TALISMAN,
       WORN_PRAYER_BEADS,
       RED_FEATHER_CHARM,
