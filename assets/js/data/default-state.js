@@ -340,6 +340,17 @@ const ASH_STAFF = { id: 'ash-staff', name: '재의 지팡이', prefix: '초', gr
 const DAWN_WEAVER_GAUNTLET = { id: 'dawn-weaver-gauntlet', name: '여명을 엮는 건틀릿', grade: '전설', slot: '주무기', desc: '새벽빛이 손등의 금실을 따라 흐르는 건틀릿. ATK +10 / 민첩 +4.', statBonuses: { 공격력: 10, 민첩: 4 } };
 const MOONLIGHT_OBSIDIAN_LANTERN = { id: 'moonlight-obsidian-lantern', name: '월광 흑요등', grade: '전설', slot: '보조무기', desc: '흑요석 틈새로 은빛 불꽃을 피워 올리는 등잔. 마력 +10 / 지능 +4.', statBonuses: { 마력: 10, 지능: 4 } };
 const GOLDEN_SPEAR_HERO_WEIGHT = { id: 'golden-spear-hero-weight', name: '금창용사의 무게', grade: '전설', slot: '장신구', desc: '용사의 견장에 재료의 기운을 융합해 후각을 시각·후각·미각·촉각·청각으로 확장했다. ATK +8 / 행운 +4 / 체력 +4. [태그: 용사의 오감] 착용자는 희미한 흔적, 기척, 진동과 잔류 기운을 오감으로 감지하고 방향을 가늠할 수 있다.', statBonuses: { 공격력: 8, 행운: 4, 체력: 4 } };
+const SEVERANCE_SHARD = {"id":"severance-shard","name":"삭흔의 조각","prefix":"초","grade":"서사","slot":"강화재료","desc":"삭흔검에서 떨어져 나온 조각. 참격 무구의 강화에 쓰인다."};
+const PLATINUM_LAW_SHARD = {"id":"platinum-law-shard","name":"백금 율법의 파편","grade":"서사","slot":"강화재료","desc":"백금빛 율법이 새겨진 파편. 결계와 정화 장비의 재료로 쓰인다."};
+const WITHERED_BLESSED_ROSE = {"id":"withered-blessed-rose","name":"💐시든 지복자의 장미꽃","prefix":"준","grade":"서사","slot":"재료","desc":"시들어도 옅은 성력이 남아 있는 장미꽃."};
+const SLOTH_ENGRAVING = {"id":"sloth-engraving","name":"나태의 각인","grade":"서사","slot":"각인석","desc":"나태의 기운을 품은 일회용 각인석. 둔화 효과를 지닌 장비의 강화에 쓰인다."};
+const COLD_TEAR_PENDANT = {"id":"cold-tear-pendant","name":"식어버린 눈물 팬던트","prefix":"초","grade":"서사","slot":"장신구","desc":"차갑게 굳은 눈물 한 방울을 품은 팬던트. 장착 시 마력 +5 / 지능 +3.","statBonuses":{"마력":5,"지능":3}};
+const PRIMUM_MOBILE_COG = {"id":"primum-mobile-cog","name":"원동천의 톱니","grade":"서사","slot":"강화재료","desc":"원동천의 기구를 돌리던 은빛 톱니. 기계 장비의 강화에 쓰인다."};
+const SILENT_HYMN_SCORE = {"id":"silent-hymn-score","name":"침묵성가 악보","prefix":"준","grade":"서사","slot":"악보","desc":"소리 대신 마력의 흐름으로 읽는 성가 악보."};
+const PRIMUM_MOBILE_HEART = {"id":"primum-mobile-heart","name":"원동천의 심장","prefix":"초","grade":"서사","slot":"강화재료","desc":"원동천의 기구에 동력을 공급하던 심장석."};
+const TRIA_BOX = {"id":"tria-box","name":"💐트리아 박스","prefix":"초","grade":"서사","slot":"가챠","desc":"엘루나스의 아이템 하나를 가져온다."};
+const REWARD_GOLD_POUCH = {"id":"reward-gold-pouch","name":"금화주머니","grade":"희귀","slot":"재화 주머니","desc":"금화가 든 주머니. 금액은 개봉할 때 확인한다."};
+const LIMELIGHT_ELIXIR = {"id":"limelight-elixir","name":"🩵각광의 영약","prefix":"준","grade":"서사","slot":"비약","desc":"옅은 푸른빛이 감도는 영약."};
 const RENJAN_BOX = { id: 'renjan-box', name: '렌쟌박스', slot: '상자', desc: '비차원의 무언가를 품은 궤짝' };
 
 const SPORE_ENGRAVING = {"id":"spore-engraving","name":"포자의 각인","grade":"초희귀","slot":"각인석","desc":"장비에 포자의 문양을 새기는 일회용 각인석.","source":"뿌리의 추억"};
@@ -366,18 +377,18 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 217, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
-  'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [GOLDEN_ROD, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 911, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  yaldabaoth: { level: 16, experience: 280, remainingStatPoints: 4, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  'lapis-aquila': { level: 14, experience: 275, remainingStatPoints: 6, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, GOLDEN_ROD, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 15, experience: 280, remainingStatPoints: 0, shillings: 911, items: [SLOTH_ENGRAVING, TRIA_BOX, AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 100, remainingStatPoints: 6, shillings: 698, items: [ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 0, shillings: 188, items: [YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  aslan: { level: 15, experience: 220, remainingStatPoints: 6, shillings: 698, items: [COLD_TEAR_PENDANT, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  jubin: { level: 16, experience: 140, remainingStatPoints: 0, shillings: 188, items: [LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 317, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 507, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 196, items: [AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 700, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 11, experience: 285, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 14, experience: 330, remainingStatPoints: 4, shillings: 196, items: [TRIA_BOX, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 13, experience: 310, remainingStatPoints: 6, shillings: 700, items: [SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -691,7 +702,7 @@ export function createDefaultState() {
         armor: FROST_SCALE_SHROUD,
         shillings: 204,
         wings: CLOUD_SEA_WINGS,
-        inventory: [{ ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [...[PLATINUM_LAW_SHARD, WITHERED_BLESSED_ROSE, REWARD_GOLD_POUCH].map(item => ({ ...item, quantity: 1 })), { ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -699,7 +710,7 @@ export function createDefaultState() {
         maxHP: 52,
         combatAttack: 20,
         level: 13,
-        experience: 20,
+        experience: 140,
         remainingStatPoints: 10,
         stats: [24, 18, 20, 16, 19, 24],
         weapon: ICE_MOON_RELIQUARY_TACHI
@@ -817,6 +828,8 @@ export function createDefaultState() {
       GOLDEN_SPEAR_CHAIN,
       BARDBOLR_MASK,
       KURURU_DICE,
+      PLATINUM_LAW_SHARD,
+      WITHERED_BLESSED_ROSE,
       RESONANCE_EQUIPMENT_BOX,
       WHITE_WING_HELM,
       FEATHER_LEGGINGS,
