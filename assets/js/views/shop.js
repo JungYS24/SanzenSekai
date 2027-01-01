@@ -16,7 +16,7 @@ const SHOPS = [
       'dawn-weaver-gauntlet': 640
     },
     specials: [
-      { name: '렌쟌박스', prefix: '준', grade: '전설', slot: '상자', desc: '비차원의 무언가를 품은 궤짝', price: 300, stock: 3 }
+      { name: '렌쟌박스', prefix: '준', grade: '전설', slot: '상자', desc: '비차원의 무언가를 품은 궤짝', price: 300, stock: 2 }
     ]
   },
   {

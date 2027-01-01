@@ -54,6 +54,7 @@ const GOLDEN_APOCALYPSE = { id: 'golden-apocalypse', name: '금제의 묵시록'
 const NIGHT_OWL_BADGE = { id: 'night-owl-badge', name: '밤올빼미 뱃지', prefix: '준', grade: '희귀', slot: '장신구', desc: "밤올빼미가 새겨진 뱃지. 지능 +2 / 행운 +1.", statBonuses: { 지능: 2, 행운: 1 } };
 const HERO_SHOULDER = { id: 'hero-shoulder', name: '용사의 어깨 (改)', prefix: '초', grade: '서사', slot: '장신구', desc: "용사가 어깨에 걸치는 장신구. HP +12 / 공격력 +4. [태그: 용사의 냄새]", statBonuses: { 체력: 12, 공격력: 4 } };
 
+const BLOOD_LOTUS_SPEAR = { id: 'blood-lotus-spear', name: '적련(赤蓮)의 혈염창(血)', prefix: '준', grade: '전설', slot: '주무기', desc: '창자루를 따라 핏빛 연꽃 문양이 새겨져 있으며, 휘두를 때마다 서늘한 쇠 냄새와 함께 검붉은 아지랑이가 허공을 가른다. 출혈 상태인 적에게 가하는 피해 ×1.5. ATK +4 / 민첩 +4.', statBonuses: { 공격력: 4, 민첩: 4 } };
 const JAEWOL_SWORD = { id: 'jaewol-cheongeom', name: '재월천검', grade: '서사', statBonuses: { 공격력: 7, 민첩: 3 }, slot: '주무기', desc: '공격력 +7, 민첩 +3, 월속성 가중치 +4.' };
 const WHITE_MASK = { id: 'white-face-mask', name: '백면가면', grade: '희귀', slot: '투구', desc: "얼굴을 가리는 흰 가면. 지능 +1.", statBonuses: { 지능: 1 } };
 const SMOKE_BOMB = { id: 'smoke-bomb', name: '연막탄', slot: '소모품', desc: '연기를 퍼뜨려 시야를 가리는 소모품.' };
@@ -367,7 +368,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 20, remainingStatPoints: 8, shillings: 124, items: [DEATH_GOD_NOTE, ANCIENT_TRANSIT_TOME, DRAGON_GOLD_POUCH, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 308, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 14, experience: 150, remainingStatPoints: 4, shillings: 8, items: [RENJAN_BOX, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 218, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, YAKSHA_DAGGER, RENJAN_BOX, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -501,7 +502,7 @@ export function createDefaultState() {
         accessories: [SILVER_TALON_PENDANT, CHRISTMAS_STAR_BROOCH],
         boots: UNRAVELED_WOOL_SOCKS,
         role: '꿈꾸는 학자',
-        "skills": "현자의 지식꾸러미\n원하는 주제를 생각한 후 지능 굴림 주사위를 굴려 현자의 지식을 5분 동안 가져온다.\n\n그리옌트 예티\n상급 빙속성 소환수 · MP 17\n거대한 설인을 소환한다. 설인은 빠르게 달려가 적진 위로 뛰어올라 광역 빙속성 피해를 준다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.\n\n현자의 해부학\n중급\n수술, 인체 연구 및 접합 시술이 가능하다.",
+        "skills": "그리옌트 예티\n상급 빙속성 소환수 · MP 17\n거대한 설인을 소환한다. 설인은 빠르게 달려가 적진 위로 뛰어올라 광역 빙속성 피해를 준다.\n\n서리 문답\n중급 빙속성 마호 · MP 6\n대상 1기의 발밑에 서리 룬을 새긴다. 다음 턴 종료 전 대상이 처음으로 주문을 시전하거나 자발적으로 움직이면 룬이 깨지며 빙속성 피해 4를 준다.\n\n현자의 해부학 · 생체 도감\n융합 스킬 · 해부학\n지능 판정에 성공하면 대상의 해부 구조와 손상 부위에 관한 현자의 지식을 5분 동안 불러온다. 이 지식으로 수행하는 인체 연구·수술·접합 시술의 첫 판정에 +2를 받는다.",
         "subWeapon": WORN_STAFF,
         "avatar": "assets/img/characters/portraits/bloesar-renew.webp",
         "blessings": "[ 사신 신탁 ]",
@@ -582,7 +583,7 @@ export function createDefaultState() {
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, GOLDEN_SPEAR_HERO_WEIGHT, SILVER_TALON_PENDANT],
         familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
-        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n검버섯 주박\n중급 주술 · MP 6\n검버섯 주령이 대상 1기의 그림자에 주력의 실을 얽는다. 판정에 성공하면 대상은 다음 턴까지 이동·회피 관련 민첩 판정에 −2를 받는다.\n\n머쉬룸펀쳐\n주술 공격 · 주력 5\n건틀릿에 주령버섯을 피워내 대상 1기에게 일격을 날린다.\n\n드림 포자\n중급 꿈 주술 · 주력 7\n꿈의 포자를 흩뿌려 시야 내 적 1기를 몽롱하게 만든다. 판정에 성공하면 대상의 다음 명중 판정에 −2를 부여한다. 이미 잠든 대상에게 사용하면 잠을 깨우지 않고 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n몽환 주박\n융합 꿈 주술 · 주력 10\n건틀릿에 검버섯 주령을 피워 적 1기를 타격하고 꿈의 포자로 그림자를 얽는다. 명중하면 대상의 다음 명중 판정과 다음 이동·회피 관련 민첩 판정에 각각 −2를 부여한다. 잠든 대상에게는 타격을 생략하고 잠을 깨우지 않은 채 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
         "stats": [20, 23, 17, 4, 18, 0],
         "purpose": "즐기기 위해서."
       }),
@@ -647,12 +648,13 @@ export function createDefaultState() {
         purpose: '태어날 때부터 명을 따르며 살아왔다. 가문에 대한 충성심은 크지 않으며, 기회가 닿으면 가문을 벗어나 자유롭게 세상을 누비고 소소한 즐거움을 누리는 것이 목표다.',
         equipment: {
           ...createEmptyEquip(),
-          mainWeapon: toEquipmentSlot(JAEWOL_SWORD),
+          mainWeapon: toEquipmentSlot(BLOOD_LOTUS_SPEAR),
+          subWeapon: toEquipmentSlot(JAEWOL_SWORD),
           helmet: toEquipmentSlot(GOBLIN_CAP)
         },
         skills: "월검류 7형 하현내리치기 (改)\n비파 스택을 추가하고 월속 검기를 흩뿌린다. 비파를 소지한 채 하현을 내려치면 대상에게 잔여 마력을 투사한다. 투사 위력 = 잔여 마력 × 1.3 × 월계 가중치.\n\n월검류 8형 · 월영반섬\n중급 월속 검술 · MP 6\n월령을 칼날에 감아 옆으로 비껴선 뒤 대상 1기를 벤다. 대상이 직전에 자신을 공격했다면 명중 판정 +2.\n\n월검류 9형 · 만월횡단\n상급 월속 검술 · MP 9\n만월 모양의 검기를 가로로 휘둘러 전방의 적 최대 2기에게 월속성 피해를 준다. 비파 스택 1개를 소모하면 적중한 대상 중 1기를 한 걸음 밀어낸다.\n\n달빛이 굽이치는 파도 (改)\n월성급 월속 검술 · 렌 16\n달빛을 실은 거대한 파도로 전방의 적 최대 3기를 벤다. 각 대상에게 월속 피해 ×1.5를 주고, 대상의 방어 보정 중 절반을 무시한다. 다음 턴 시작 시 파도가 되돌아와 첫 타격에 적중한 적을 한 번 더 베며, 첫 타격의 판정값으로 피해 ×0.75를 준다. 되돌아오는 파도에는 턴과 렌을 추가로 소모하지 않는다.\n\n월영무애(月影無碍)\n[전용술식]\n전용 증폭 술식\n공격력, 체력, 민첩, 마력, 행운, 지능을 모두 합산하여 공격·방어·회피를 비롯한 모든 행동 판정에 활용한다. 특정 능력치에 구애받지 않고 자신의 모든 힘을 원하는 행동에 쏟아붓는다. 달의 그림자처럼 무엇에도 얽매이지 않고, 스스로 선택한 길을 나아가기 위한 술식이다.",
         shillings: 30,
-        inventory: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
+        inventory: [RENJAN_BOX, WHITE_MASK, SLOW_WALKERS_SHOES, MAHARA_SEAL_TALISMAN, SMOKE_BOMB, OLD_INFORMANT_SEAL, MAGPIE_WIRE, CHRISTMAS_SUGAR_RIBBON]
           .map(item => ({ ...item, quantity: item === SMOKE_BOMB || item === RENJAN_BOX ? 2 : 1 }))
       }),
       createFirstPlayer('beatrice', '베아트리체', {
@@ -660,14 +662,14 @@ export function createDefaultState() {
         resonanceAwakened: true,
         purpose: "명왕님의 명을 따라 삼천의 종막을 걷는 것",
         blessings: "개척왕의 가호 / 환신의 신탁",
-        skills: '얼다바람 (改)\n중급 빙속마호 · MP 10\n얼음 결정이 섞인 찬바람을 넓은 부채꼴로 일으켜 범위 안의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 자기 턴이 끝날 때까지 이동·회피 관련 민첩 판정에 −3을 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안 (改)\n패시브 · 빙속성 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적이 자신을 공격하면 빙결·동상 여부와 관계없이 피해 처리 직후 마력 굴림으로 카운터를 판정할 수 있다. 성공하면 공격자에게 굴린 값만큼 빙속성 피해를 준다.\n\n삼천대세계(三千大世界)\n[전용술식]\n전용 이형술식\n속성 ─ 화염(火炎) · 빙결(氷結)\n상극에 위치한 화염과 빙결의 극의를 하나로 집약하여 삼세(三世)에 걸친 삼라만상을 베어내는 복합 술식.\n발동과 동시에 시전자의 마력에 비례하여 하늘의 절반이 붉은 겁화로 물들고 나머지 절반이 백은의 서리로 뒤덮인다. 세 차례에 걸쳐 공격하며, 마지막에는 두 세계가 맞닿는 경계에서 모든 것을 종결하는 일섬을 그린다. 시전자의 힘이 충분하다면 개념과 공간, 저 너머의 지평선마저 베어 낸다.\n시언 ─ “과거는 재가 되고, 미래는 얼어붙으니. 남겨진 현재마저 산산이 부서지리라.”',
+        skills: '얼다바람 (改)\n중급 빙속마호 · MP 10\n얼음 결정이 섞인 찬바람을 넓은 부채꼴로 일으켜 범위 안의 적에게 빙속성 피해를 준다. 적중한 대상은 다음 자기 턴이 끝날 때까지 이동·회피 관련 민첩 판정에 −3을 받는다. 같은 효과는 중첩되지 않는다.\n\n눈꽃의 치유\n빙속 치유·진정기\n얼다바람을 응용해 눈꽃으로 상처를 감싸고 열기를 식혀 대상의 상태를 안정시킨다.\n\n빙안즈리\n패시브 · 빙속성 기백 · HP +15\n라운드당 한 번, 시야에 들어온 취약 상태의 적 1기에게 동상을 부여한다. 적에게 공격받으면 피해 처리 직후, 공격자의 빙결·동상 여부와 관계없이 라운드당 한 번 빙속성 기백으로 자동 반격한다. 별도 카운터 성공 판정이나 턴 소모 없이 렌 주사위를 굴려 나온 값만큼 빙속성 피해를 준다.\n\n삼천대세계(三千大世界)\n[전용술식]\n전용 이형술식\n속성 ─ 화염(火炎) · 빙결(氷結)\n상극에 위치한 화염과 빙결의 극의를 하나로 집약하여 삼세(三世)에 걸친 삼라만상을 베어내는 복합 술식.\n발동과 동시에 시전자의 마력에 비례하여 하늘의 절반이 붉은 겁화로 물들고 나머지 절반이 백은의 서리로 뒤덮인다. 세 차례에 걸쳐 공격하며, 마지막에는 두 세계가 맞닿는 경계에서 모든 것을 종결하는 일섬을 그린다. 시전자의 힘이 충분하다면 개념과 공간, 저 너머의 지평선마저 베어 낸다.\n시언 ─ “과거는 재가 되고, 미래는 얼어붙으니. 남겨진 현재마저 산산이 부서지리라.”',
         subWeapon: BLUE_RELIQUARY_DAGGER,
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: ASHEN_SHROUD,
-        shillings: 191,
+        shillings: 391,
         wings: CLOUD_SEA_WINGS,
-        inventory: [...[BLUE_HAZE_CORE, BLACKSTONE_SCALE_ARMOR, EROSION_HEART_STONE, ABYSS_CLAW_KNUCKLES, DRAGON_GOLD_POUCH].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [...[BLUE_HAZE_CORE, BLACKSTONE_SCALE_ARMOR, EROSION_HEART_STONE, ABYSS_CLAW_KNUCKLES].map(item => ({ ...item, quantity: 1 })), { ...GOBLIN_DUMPLING, quantity: 5 }, ...[RENJAN_BOX, FROST_PEARL_BOOTS, KURURU_DICE, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
@@ -850,6 +852,7 @@ export function createDefaultState() {
       KARBIN_GAUNTLETS,
       JUBIN_REWARD,
       JAEWOL_SWORD,
+      BLOOD_LOTUS_SPEAR,
       WHITE_MASK,
       PLATINUM_ARMOR,
       SMOKE_BOMB,
