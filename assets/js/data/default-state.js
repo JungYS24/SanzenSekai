@@ -460,8 +460,9 @@ export function createDefaultState() {
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
-      createFirstPlayer('lapis-aquila', '라피스 아퀼라', {
-        soulDestroyed: true,
+      createFirstPlayer('lapis-aquila', '벨스고르 아퀼라', {
+        role: '전생했더니 친척형제몸인건에 대하여',
+        avatar: 'assets/img/characters/portraits/vesgor-aquila.webp',
         khpBonus: 5,
         resonanceAwakened: true,
         purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
