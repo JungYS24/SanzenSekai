@@ -250,6 +250,7 @@ const EARTH_SAP = {"id":"earth-sap","name":"대지 수액","prefix":"","grade":"
 const COOL_BEAK = {"id":"cool-beak","name":"서늘한 부리","prefix":"","grade":"희귀","slot":"재료","desc":"차가운 바람의 기운이 남은 무영학의 부리.","source":"나가숲의 세 영수"};
 const ROTTED_PEARL_PENDANT = {"id":"rotted-pearl-pendant","name":"썩은 진주 팬던트","prefix":"","grade":"희귀","slot":"장신구","source":"나가숲의 세 영수", desc: "탁해진 진주에 나가의 옅은 영기가 남아 있다. 마력 +2 / 행운 +1.", statBonuses: { 마력: 2, 행운: 1 } };
 const FROST_REPOSE_SOCKS = { id: 'frost-repose-socks', name: '서리영면 버선', prefix: '준', grade: '전설', slot: '신발', desc: '지능 +7 / 마력 +7 / HP +7. 종종 적을 잠듦 상태로 만든다.', statBonuses: { 지능: 7, 마력: 7, 체력: 7 } };
+const MOONWALK_SHOES = { id: 'moonwalk-shoes', name: '달걸음 신발', grade: '희귀', slot: '신발', desc: '도망 판정에 고정 수치 +1. 민첩 +3 / HP +1.', statBonuses: { 민첩: 3, 체력: 1 } };
 const FROST_PEARL_BOOTS = { id: 'frost-pearl-boots', name: '서리 진주 장화', prefix: '준', grade: '서사', slot: '신발', desc: '눈꽃 정령석과 진주를 얼음 꽃잎 장화에 융합해 지능 +4 / 마력 +4를 얻고, 전투당 첫 빙속성 공격 적중 시 추가 피해 +1을 준다.', statBonuses: { 지능: 4, 마력: 4 }, source: '얼음 꽃잎 장화 강화' };
 const ICE_PETAL_BOOTS = {"id":"ice-petal-boots","name":"얼음 꽃잎 장화","prefix":"초","grade":"희귀","slot":"신발","source":"나가숲의 세 영수", desc: "얼음 꽃잎으로 장식한 장화로, 눈과 얼음 위에서 발을 디디기 쉽다. 민첩 +3 / HP +2.", statBonuses: { 민첩: 3, 체력: 2 } };
 const SNOW_SPIRIT_STONE = {"id":"snow-spirit-stone","name":"눈꽃 정령석","prefix":"","grade":"희귀","slot":"재료","desc":"눈꽃처럼 갈라진 결정에 냉기가 깃들어 있다.","source":"나가숲의 세 영수"};
@@ -365,18 +366,18 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 30, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 16, experience: 160, remainingStatPoints: 4, shillings: 217, items: [AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, DRAGON_BLOOD_BOOTS, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 14, experience: 155, remainingStatPoints: 6, shillings: 321, items: [{ ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 724, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 15, experience: 160, remainingStatPoints: 0, shillings: 911, items: [AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...DRAGON_GOLD_POUCH, quantity: 2 }, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, PALE_MOONLIGHT_CHEST, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 15, experience: 100, remainingStatPoints: 6, shillings: 510, items: [ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 20, remainingStatPoints: 0, shillings: 0, items: [YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  aslan: { level: 15, experience: 100, remainingStatPoints: 6, shillings: 698, items: [ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  jubin: { level: 16, experience: 20, remainingStatPoints: 0, shillings: 188, items: [YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 135, remainingStatPoints: 0, shillings: 17, items: [TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
-  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 320, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 8, items: [AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 513, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  bloesar: { level: 11, experience: 165, remainingStatPoints: 2, shillings: 507, items: [EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
+  'phillips-prio': { level: 14, experience: 210, remainingStatPoints: 4, shillings: 196, items: [AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 13, experience: 190, remainingStatPoints: 6, shillings: 700, items: [EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -538,12 +539,13 @@ export function createDefaultState() {
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         weapon: ARCANA_DECK,
+        boots: MOONWALK_SHOES,
         leftEye: '사안(死眼)',
         resonanceAwakened: true,
         purpose: "찬란한 그믐달을 다시 보는 것",
         accessories: [LITTLE_DEVIL_BADGE],
         shillings: 330,
-        inventory: [{ ...RENJAN_BOX, quantity: 1 }, { ...RESONANCE_EQUIPMENT_BOX, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...KARBIN_CHEST, quantity: 1 }, { ...MINER_GOGGLES_LENS, quantity: 1 }, { ...SARONITE, quantity: 2 }],
+        inventory: [{ ...RESONANCE_EQUIPMENT_BOX, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...KARBIN_CHEST, quantity: 1 }, { ...MINER_GOGGLES_LENS, quantity: 1 }, { ...SARONITE, quantity: 2 }],
         armor: PLATINUM_ARMOR,
         role: '만월의 계약자',
         symbol: '🌌',
@@ -684,7 +686,7 @@ export function createDefaultState() {
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: FROST_SCALE_SHROUD,
-        shillings: 16,
+        shillings: 204,
         wings: CLOUD_SEA_WINGS,
         inventory: [{ ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
@@ -728,6 +730,7 @@ export function createDefaultState() {
       ROTTED_PEARL_PENDANT,
       ICE_PETAL_BOOTS,
       FROST_PEARL_BOOTS,
+      MOONWALK_SHOES,
       FROST_REPOSE_SOCKS,
       GOLDEN_WORLD_SCARAB,
       SHADOWLESS_TAIL_HAT,
