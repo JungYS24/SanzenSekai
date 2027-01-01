@@ -9759,6 +9759,343 @@ export function createDefaultState() {
             "text": "겔 사이퍼는 이번엔 라피스와 얄타퀴드에게 동시에 사술을 걸었다. 두 사람은 산화했다."
           }
         ]
+      },
+      {
+        "id": "crescent-red-eye-transplant",
+        "category": "crescent-company",
+        "chapter": "여담",
+        "session": "적안 이식수술",
+        "date": "여신력 1788년 3월 7일 오후",
+        "participants": [
+          "하트",
+          "블뢰사르",
+          "얄(얄타퀴드)",
+          "한때 염왕이라 불렸던 사내(디컴벨 벤 아스란)"
+        ],
+        "cast": [],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "장소: 장의사 지하 수술방"
+          },
+          {
+            "type": "heading",
+            "text": "1. 하트의 등장과 대면"
+          },
+          {
+            "type": "narration",
+            "text": "오리박스를 둘러쓰고 정장에 핏자국이 묻은 채 하트가 수술방 안으로 들어왔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아, 블뢰사르군 잘했습니다. 새로운 사신 사도들을 모셔온 건 가요?\""
+          },
+          {
+            "type": "narration",
+            "text": "그는 가장 가까운 탁자에 앉아 탁자 위에 놓인 이쿼시스 하나를 물었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"확답하기에는 무리가 있습니다. 하트님.\""
+          },
+          {
+            "type": "narration",
+            "text": "하트는 탁자 위에 놓인 격자신문을 펼쳐 읽어 내렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"한쪽은 엘루나스를 구한 영웅, 다른 쪽은 그란디스를 구한 왕자 맞지요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"... 디컴벨 벤 아스란... 우린 구면이었을까요? 오래전 일이라 가물가물하네요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"예. 맞습니다.\" (정중하게 하트의 질문에 답한다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"저를 처음 보는 것처럼 말씀하시는군요. 시간이 그렇게 오래 지났나요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\".... 이마에 새겨진 그 붉은 벼락 문양도 세월이 지나 많이 흐려졌군요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"뇌왕을 다시 만났다면 그 인장을 다시 찍어냈으면 좋았을 터입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"..... 쓰읍... 후우\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"안구이식이 목적이죠?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"맞습니다.\" (각룡적안을 꺼내 유리병에 눈알을 조심히 넣는다.)"
+          },
+          {
+            "type": "narration",
+            "text": "하트는 유리병에 담긴 눈알을 이리저리 살펴보다가 이내 다시 탁자에 올려두고, 읽고 있던 격자신문을 펼쳤다. 그리고 피고 있던 이쿼시스를 담뱃재에 털고 새로 한 개비를 문 뒤, 일행에게도 양재갑을 겨눠 보였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"쓰읍 후우..... 좋습니다.. 천천히 말해보시죠. 제루만... 아 그리고 적안이라... 어울리네요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"이쿼시스 피시는 분 계십니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"...끊었습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"저는 비흡연자입니다.\""
+          },
+          {
+            "type": "heading",
+            "text": "2. 수술 준비와 각룡적안 이식"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"제루만군... 음 그대의 .... 상태를 볼때는 ... 그래도 .... 혈제급 스킬 하나정도는 전수해드릴 수 있을 거 같긴하네요 ··· 뭐 따로 원하는 방면의 스킬이 있으신 겁니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"그럼 일단 수술부터 시작해볼까요?\""
+          },
+          {
+            "type": "narration",
+            "text": "그는 가볍게 하얀 장갑을 낀 손으로 양제 소파 먼지를 털어냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"여기 누우면 됩니다. 아스란\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "(귓속말) \"아무 통증도 없을거야 그러니깐 긴장 풀어\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"저는 각룡적안의 잠재력을 끌어올리기 위해 두 명을 데려온 건데... 혼자 집도하십니까?\" (하트가 가리킨 곳에 눕는다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"흐음...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아하 뭐 그래요. 그럼 수술을 집도할 동안 제 등을 손으로 대고 계세요 두분\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"미약하게 렌을 흘려주시면 됩니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "하트는 품에서 손수건을 꺼내 서서히 식칼을 닦았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"알겠습니다.\" (하트의 등에 손을 올리고, 렌을 흘려넣는다.)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"알겠습니다. 하트님.\" (그의 등에 손을 대며)"
+          },
+          {
+            "type": "combat",
+            "text": "[렌 굴림] 얄님이 주사위를 던졌습니다. (1~33)"
+          },
+          {
+            "type": "narration",
+            "text": "수술이 끝나고 하트는 기존 염왕의 좌안을 유리병에 잘 넣어 블뢰사르에게 넘겼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"성공이군요 다행입니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "어떠한 거부 반응도, 찢어질 듯한 격통도, 핏줄을 타고 역류하는 부작용도 없었다. 이식된 각룡의 적안(赤眼)은 마치 본래부터 아스란의 것이었던 것처럼 안와에 완벽하게 접합되어, 서늘하고도 선명한 빛을 머금은 채 조용히 자리를 잡았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아 그리고 까먹었네 ··· 사신의 신탁 수용을 먼저 받아야 했는데 ··.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"구 염왕의 좌안은 제가 잘 양도 받았습니다.\" (소지품에 넣으며)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"아쉽게도 개화는 안 됐군요.\""
+          },
+          {
+            "type": "heading",
+            "text": "3. 사신 신탁 수용과 제안"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아스란 각룡의 적안도 잘 접합된 김에 모든 가호를 내려두고 , 사신 신탁을 수용하시겠습니까?... 보상으로 제가 소지한 장비중에 하나를 선물로 드리죠\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"물론 수용하겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"그리고 좋아요 제루만군.. 그대도 모든 가호를 내려두고 사신신탁을 수용한다면.. 혈제급. 죽음계통의 혈계를 전수해드리죠\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "aslan-log",
+            "text": "\"모든 가호를 내려두고요?\""
+          },
+          {
+            "type": "combat",
+            "text": "[투표] 모든 가호를 내려두고 사신신탁 — 수용: 1 / 얄타퀴드: 0 (얄님 투표 완료)"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...모든 가호라...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"그 소녀를 해치지 않고 데블다이스를 안전하게 확보할 방법을 알려드리죠 물론 혈제와 함께 말입니다. 마지막 제안입니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"하하하하하.... 역시\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...형제와 정복왕님께 큰 결례이나...\" / \"한 소녀를 죽이기엔.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"그 정복왕은 그저 당신들을 장기말로 밖에 여기지 않아요 저의 한 배를 타게 되신걸 경하드리지요\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "oracle-bloesar",
+            "text": "\"형제가 되신걸 환영합니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"제한 몸 희생해야겠지요.\" / \"정복왕의 분노를 받더라도... 나아가야할테니\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"아라라...정복왕과의 대담은 끝난 걸까요?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...죄를 짓는 기분이군요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"그래도 걱정하지 말아요, 사신 신탁과 함께라면 적어도 네임드는 당신을 죽이거나 혼멸할 수 없으니깐 안심하세요\""
+          },
+          {
+            "type": "heading",
+            "text": "4. 죽음의 혈계 전수 시험"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"죽음의 혈계를 전수해드리겠습니다. 아주 간단합니다. 육면체 주사위 4번을 굴려 4를 한번이라도 등단시키면 됩니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"알겠습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\"만약 실패하신다면.. 아직 렌이나 공명그릇이 부족한겁니다.. 엘루나스에서 혈신까지 하셨으니.. 잠재성은 충분하다고 생각들어요\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"굴리도록하지요.\""
+          },
+          {
+            "type": "combat",
+            "text": "[주사위 판정 — 죽음의 혈계 전수 (1~6, 4회 중 '4' 1회 이상)]"
+          },
+          {
+            "type": "combat",
+            "text": "1차 시도: 3"
+          },
+          {
+            "type": "combat",
+            "text": "2차 시도: 1"
+          },
+          {
+            "type": "narration",
+            "text": "결국 실패."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"제가 부족하니, 더욱 정진할수밖에.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "undertaker-heart",
+            "text": "\" 🫀 레벨 30이 되면 다시 저를 찾아오십시오.. 그땐 혈신을 전수해드리죠 · · ·. \""
+          }
+        ]
       }
     ]
   };

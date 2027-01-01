@@ -26,7 +26,7 @@ function renderLine(line) {
       : line.speaker === 'kuring' ? '#d6baff'
       : line.speaker === 'beatrice' ? '#ffbed9'
       : line.speaker === 'bloesar' ? '#91d6ff'
-      : line.speaker === 'oracle-jubin' ? '#ddb994'
+      : line.speaker === 'oracle-jubin' || line.speaker === 'aslan-log' ? '#ddb994'
       : line.speaker === 'oracle-bloesar' ? '#c6a0ff'
       : line.speaker === 'undertaker-heart' ? '#ffad67'
       : line.speaker === 'raphaela' ? '#f5a4cf'
