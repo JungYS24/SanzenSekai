@@ -15,6 +15,7 @@ const SHOPS = [
       'ash-staff': 165,
       'dawn-weaver-gauntlet': 640
     },
+    soldOutWikiIds: ['frost-pearl-boots'],
     specials: [
       { name: '렌쟌박스', prefix: '준', grade: '전설', slot: '상자', desc: '비차원의 무언가를 품은 궤짝', price: 300, stock: 2 }
     ]
@@ -68,7 +69,7 @@ export function renderShop(q = '') {
   const products = [
     ...Object.entries(shop.wikiPrices).flatMap(([id, price]) => {
       const item = catalog.get(id);
-      return item ? [{ ...item, price }] : [];
+      return item ? [{ ...item, price, soldOut: shop.soldOutWikiIds?.includes(id) }] : [];
     }),
     ...shop.specials
   ].filter(item => isShopGrade(item) &&
