@@ -7,6 +7,42 @@ function castRow(label, names) {
   return `<div class="log-cast-row"><span class="log-cast-label">${label}</span><div class="log-cast-names">${names.map(n => `<span>${escapeHtml(n)}</span>`).join('')}</div></div>`;
 }
 
+function speakerColorOf(speaker) {
+  return speaker === 'clovis' ? '#f5a4cf'
+    : speaker === 'doran' ? '#91d6ff'
+    : speaker === 'fragment-god' ? '#83baff'
+    : speaker === 'finale' || speaker === 'high-king' || speaker === 'bien-salmosa' ? '#b5b5bf'
+    : speaker === 'raid-finale' ? '#90d6a0'
+    : speaker === 'heretici' || speaker === 'kun-mostix' ? '#f3d477'
+    : speaker === 'covetgula' ? '#c6a0ff'
+    : speaker === 'alexsus' ? '#83baff'
+    : speaker === 'emprio' || speaker === 'phillips-apostles' ? '#fff'
+    : speaker === 'kuring' ? '#d6baff'
+    : speaker === 'beatrice' ? '#ffbed9'
+    : speaker === 'bloesar' ? '#91d6ff'
+    : speaker === 'oracle-jubin' || speaker === 'aslan-log' ? '#ddb994'
+    : speaker === 'oracle-bloesar' ? '#c6a0ff'
+    : speaker === 'undertaker-heart' ? '#ffad67'
+    : speaker === 'raphaela' ? '#f5a4cf'
+    : speaker === 'ren-six-eyes' ? '#d6baff'
+    : speaker === 'full-moon-six-eyes' ? '#ff737e'
+    : speaker === 'pig-jubin' ? '#c4976a'
+    : speaker === 'pig-beatrice' ? '#91d6ff'
+    : speaker === 'odon' ? '#ee5a9d'
+    : speaker === 'mahara' ? '#b5b5bf'
+    : speaker === 'pig-heart' || speaker === 'evil-afterimage' ? '#ff737e'
+    : speaker === 'lapis-log' || speaker === 'vesgor-aquila' ? '#f3d477'
+    : speaker === 'elunas' || speaker === 'gel-cipher' || speaker === 'imis-aquila' ? '#bce98c' : '';
+}
+
+// 지문 속에 섞인 대사(quotes)에 화자 색을 입힌다.
+function renderNarration(line) {
+  return (line.quotes || []).reduce((body, quote) => {
+    const text = escapeHtml(quote.text);
+    return body.replace(text, () => `<em style="color:${speakerColorOf(quote.speaker)}">${text}</em>`);
+  }, escapeHtml(line.text));
+}
+
 function renderLine(line) {
   const body = escapeHtml(line.text);
   if (line.type === 'image') return `<img class="log-image" src="${escapeHtml(line.src)}" alt="${body}" loading="lazy">`;
@@ -16,35 +52,11 @@ function renderLine(line) {
     const speaker = line.speaker === 'yaldabaoth' ? ' speaker-yaldabaoth'
       : line.speaker === 'clockmaker' ? ' speaker-clockmaker'
       : line.speaker === 'joker' ? ' speaker-joker' : '';
-    const speakerColor = line.speaker === 'clovis' ? '#f5a4cf'
-      : line.speaker === 'doran' ? '#91d6ff'
-      : line.speaker === 'fragment-god' ? '#83baff'
-      : line.speaker === 'finale' || line.speaker === 'high-king' ? '#b5b5bf'
-      : line.speaker === 'raid-finale' ? '#90d6a0'
-      : line.speaker === 'heretici' || line.speaker === 'kun-mostix' ? '#f3d477'
-      : line.speaker === 'covetgula' ? '#c6a0ff'
-      : line.speaker === 'alexsus' ? '#83baff'
-      : line.speaker === 'emprio' || line.speaker === 'phillips-apostles' ? '#fff'
-      : line.speaker === 'kuring' ? '#d6baff'
-      : line.speaker === 'beatrice' ? '#ffbed9'
-      : line.speaker === 'bloesar' ? '#91d6ff'
-      : line.speaker === 'oracle-jubin' || line.speaker === 'aslan-log' ? '#ddb994'
-      : line.speaker === 'oracle-bloesar' ? '#c6a0ff'
-      : line.speaker === 'undertaker-heart' ? '#ffad67'
-      : line.speaker === 'raphaela' ? '#f5a4cf'
-      : line.speaker === 'ren-six-eyes' ? '#d6baff'
-      : line.speaker === 'full-moon-six-eyes' ? '#ff737e'
-      : line.speaker === 'pig-jubin' ? '#c4976a'
-      : line.speaker === 'pig-beatrice' ? '#91d6ff'
-      : line.speaker === 'odon' ? '#ee5a9d'
-      : line.speaker === 'mahara' ? '#b5b5bf'
-      : line.speaker === 'pig-heart' ? '#ff737e'
-      : line.speaker === 'lapis-log' || line.speaker === 'vesgor-aquila' ? '#f3d477'
-      : line.speaker === 'elunas' || line.speaker === 'gel-cipher' || line.speaker === 'imis-aquila' ? '#bce98c' : '';
+    const speakerColor = speakerColorOf(line.speaker);
     const colorStyle = speakerColor ? ` style="color:${speakerColor}"` : '';
     return `<blockquote class="log-line dialogue${speaker}"${colorStyle}>${body}</blockquote>`;
   }
-  if (line.type === 'narration') return `<p class="log-paragraph">${body}</p>`;
+  if (line.type === 'narration') return `<p class="log-paragraph">${renderNarration(line)}</p>`;
   if (line.type === 'closing') return `<p class="log-closing">${body}</p>`;
   if (line.type === 'combat' || line.type === 'result' || line.type === 'loot') return `<div class="log-line ${escapeHtml(line.type)}">${body}</div>`;
   return `<div class="log-line ${escapeHtml(line.type)}">${body}</div>`;
