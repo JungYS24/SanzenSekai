@@ -7593,6 +7593,863 @@ export function createDefaultState() {
         ]
       },
       {
+        "id": "special-committee-fading-ember",
+        "category": "special-committee",
+        "chapter": "화신 부활 특위",
+        "session": "사그러든 불씨",
+        "participants": [],
+        "cast": [
+          "파편들의 신 · 그니실라",
+          "베아트리체",
+          "첫 번째 파편 · 에레티치",
+          "두 번째 파편 · 코벳굴라",
+          "종막"
+        ],
+        "lines": [
+          {
+            "type": "heading",
+            "text": "1. 심야의 밀담 — 돈신과 베아트리체, 그리고 강해지는 귀인들"
+          },
+          {
+            "type": "narration",
+            "text": "고요한 어둠이 내려앉은 파편들의 섬. 첫 번째 파편 에레티치의 조심스러운 물음에, 파편들의 신 · 그니실라는 대수롭지 않다는 듯 말을 돌리며 본론을 꺼냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“무슨 일이옵니까, 아버지여!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“아무것도 아니다……. 그래서, 베아트리체의 건은 잘 돼 가고 있느냐?”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치는 잠시 망설이다가 은밀히 첩보를 올렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“돈신도 그녀를 노리고 있는 것 같사옵니다.”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라의 낮고 서늘한 목소리가 어둠 속에서 한층 무겁게 가라앉았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“……제빨리 먼저 선수를 쳐라. 내 옛 동ㄹ…… 아니, 노예가 될 녀석을 그런 돼지에게 뺏기고는 싶지 않군……. 진심으로…….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“알겠나이다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“최대한 빨리다. 알겠더냐?”"
+          },
+          {
+            "type": "narration",
+            "text": "그러나 에레티치는 덤덤하게 뜻밖의 보고를 덧붙였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“헌데 본인은 GL이라 하옵니다.”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라의 미간이 미세하게 찌푸려졌으나, 이내 대수롭지 않다는 듯 일축했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“GL? 그게 무슨 의미지? 뭐 상관없다. 최대한 빨리다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“알겠사옵니다.”"
+          },
+          {
+            "type": "narration",
+            "text": "잠시의 정적. 새벽이 깊어 가던 시각, 그니실라의 낮은 한숨 소리가 섬의 정적을 다시 깼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“흐음…….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“무슨 일이옵니까?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그저 심심해서 그랬다. 이 밤에.”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치는 그 틈을 타 전황을 보고했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“아버지시여, 저들이 나날이 강해지고 있나이다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그렇구나. ……달리 다른 소식은?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“엠프리오의 승전보 외에는 없사옵니다.”"
+          },
+          {
+            "type": "heading",
+            "text": "2. 다시 납치된 소녀와 사라진 용옥"
+          },
+          {
+            "type": "narration",
+            "text": "이튿날 한낮, 파편들의 섬 위로 기이한 파동이 일며 베아트리체가 모습을 드러냈다. 두 번째 파편 코벳굴라가 해맑게 손을 흔들며 그녀를 반겼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "“어서 와!”"
+          },
+          {
+            "type": "narration",
+            "text": "베아트리체는 지긋지긋하다는 듯 한숨을 내쉬며 주변을 노려보았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“……내가 이럴 줄 알았어. 뻔히 녀석인 거 알 때 묻었어야 했는데.”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 비웃음을 머금고 다가섰다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“또 왔네? 이곳이 그렇게 좋은가?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“너가 납치했잖아, 이 자식아. ……종말도 라그니스도 아직인가, 그러면!”"
+          },
+          {
+            "type": "narration",
+            "text": "어둠 너머에서 지켜보던 그니실라가 조용히 입을 열었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“난 있다만.”"
+          },
+          {
+            "type": "narration",
+            "text": "그 목소리를 들은 순간, 베아트리체는 한 치의 망설임도 없이 바닥에 이동 마법진을 재빠르게 그려 탈출을 시도했다. 그러나 결과는 참담했다. 그녀는 여전히 섬 한복판에 발이 묶여 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“이런 빌어먹을! 왜 있어!!!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그야 내 섬이니깐 있지.”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 즉각 창을 고쳐 쥐며 재촉했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“아버지, 빨리 묶고 용옥을 꺼내는 것이 어떻습니까?”"
+          },
+          {
+            "type": "narration",
+            "text": "하지만 베아트리체는 여유롭게 입꼬리를 비틀어 올리며 받아쳤다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“하, 미안한데. 하트가 꺼내가서 너희 늦었어.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그래……. 일단 수갑 같은 것부터 있으면 채워라.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“어제 내가 주빈 기류에 가기 전에 왔었어야지.”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라는 눈썹 하나 까딱하지 않고 냉혹하게 중얼거렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그럼 하트를 죽이면 될 일이다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“뭣?”"
+          },
+          {
+            "type": "heading",
+            "text": "3. 수갑에 묶인 변수와 감시"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라의 명은 단호했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“우선 수갑부터 채우거라, 첫 아이야.”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 다가가 베아트리체의 손목에 차가운 수갑을 채웠다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“풀어, 이것들아!!!”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라는 결박된 베아트리체를 내려다보며 고개를 저었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“또 어디로 튈지 모르니, 내 직접 내 휘하에 두고 감시해야겠군. 아쉽게 됐구나, 아들아. 아쉽게도 노예로 쓰기에는 너무 변수 덩어리구나.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“그냥 혼멸시키죠?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“……그래. 그깟 귀인, 지금이라면 혼멸은 쉽다. 하지만 전에도 말했듯이, 계획에 의해서는 아직 이용할 구석이 있어서 말이다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“뜻대로 하시죠.”"
+          },
+          {
+            "type": "narration",
+            "text": "베아트리체는 묶인 손목을 들어 보이며 날카롭게 경고했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“야, 납치 과정 조커 기류로 다 전달됐거든?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그래서…… 수갑에 무력하게 묶여 본 감상은 어떤가? 베아트리체.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“돌아가기만 해 봐, 다 고발해 버리고 너 묻어 버릴 줄 알아!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“아쉽게도…… 한동안은 여기서 지내 줘야겠다, 베아트리체.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“신님 취향 더럽네란 감상평이 필요해?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“허…… 한결같은 태도군.”"
+          },
+          {
+            "type": "narration",
+            "text": "베아트리체가 작게 혀를 찼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“신님 취향 참 더럽네.”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라는 평소보다 한결 가벼운 어조로 농을 던졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“딱히 반항을 안 하는 것을 보면 너도 좋아하는 것 같다만?”"
+          },
+          {
+            "type": "narration",
+            "text": "베아트리체의 시선이 쓰레기를 보듯 차갑게 식었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“……….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "covetgula",
+            "text": "“어머머….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“허. 농이다, 농.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“안 되겠다, 최후의 수단으로 신고 버튼 눌러야지……” (속으로 이를 간다.)"
+          },
+          {
+            "type": "heading",
+            "text": "4. 결계 속의 독대 — 용옥의 진실과 질투의 파편"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라가 파편들을 향해 짧게 지시했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그 종막이 또 일을 가져오기 전에 휴식을 취할 거라면 취해라.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“남은 팔부신군들을 정리하겠습니다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그래. 죽이지는 말고 내 앞으로 데려와라.”"
+          },
+          {
+            "type": "narration",
+            "text": "잠시 뒤, 침묵을 깨고 베아트리체가 먼저 입을 열었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“… 하아, 좋아. 이리 묶여 있는 게 취향도 아니고, 서로 할 말은 많겠지? 우선 이거 풀고 한 시간 정도 독대할까나? 그쪽의 신님?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“좋다. 잠시 기다리거라.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“결계라도 쳐 봐.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그러지. 종막, 듣고 있나?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“아니, 네가 쳐야지 종막이 퍽이나 들어주겠다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“허. 그러지.”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라가 손짓하자, 두 사람을 감싸는 견고한 결계가 소리 없이 펼쳐졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“한 시간 독대도 허락 맡아야 해? 종막 따까리야?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“나름 협력 관계니 말이지.”"
+          },
+          {
+            "type": "narration",
+            "text": "결계 안의 소리가 완전히 차단되자, 그니실라는 천천히 베아트리체에게 다가가더니 아주, 아주 약하게 그녀의 머리 위로 주먹을 콩 하고 꽂아 넣었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“하아…… 대체……. 뭘 해야 그 위험한 용옥, 그걸 처먹을 생각을 한 거지? 베아트리체.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“주빈이라는 좋은 교과서를 보고.”"
+          },
+          {
+            "type": "narration",
+            "text": "결계 밖에서 지켜보던 종막의 시선 속에서, 그니실라는 어이없다는 듯하면서도 묘하게 므흣한 표정으로 베아트리체를 내려다보며 혀를 찼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그건 같은 귀인의 코어라 쳐도…… 그건 침식룡의 코어란 말이다. 제정신이더냐?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“뺏길 바엔 이러는 게 낫겠다 싶어서. 근데 이리 됐네.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“잠만, 뭐?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“아니, 치사하네. 네가 흡수하면 힘이고 왜 내가 흡수하면 그냥 돌덩이인 건데?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“크흠……. 그거야 내 파편이자 내 칠죄종이기도 하니 말이지.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“몰라, 영약 받고 적명 쪽에 팔아넘겼으니 알아서들 해. ……그런 거였어?!!!”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라는 가볍게 헛기침을 흘리며 화제를 돌렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그래서, 귀인들과는 잘 지내나? 옛 동료. 허. 그런 거지.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“아, 자됐다. 베이라거조 브대의바….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그건 내 파편을 직접 죽이는 일이니깐 말이지.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“역시 저 천사 놈 맞잖아!!!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“……그건 미안하게 된 일이군.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“내가 흡수한 건 무슨 파편인데, 칠죄종 중에서?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“질투다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“내가 흡수했다길래 색욕인 줄 알았는데 다행히 아니네. 무슨 권능이 깃들어 있었는데?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그건 나도 잘 모르겠군. 아마 내가 결국 권능을 정해야 생기는 것 같더군. 느낌상.”"
+          },
+          {
+            "type": "heading",
+            "text": "5. 상왕의 파편과 도둑맞은 거래"
+          },
+          {
+            "type": "narration",
+            "text": "잠시의 침묵 끝에, 베아트리체가 문득 떠오른 듯 물었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“맞다, 상왕은 어찌 된 거야?”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라가 손짓하자 허공에 상왕이 담긴 파편이 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“이건?”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“죽이지 않고 잘 살려 뒀으니 안심해라. 이 안에 있는 게 상왕이다.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“옥X강이야..? 이게 뭔데. 잠시 구경 좀 하게 넘겨 볼 수 있어? 어차피 나 묶여 있잖아.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“안 된다. 혹시 모르지 않나.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“아니, 다음 고유결계 마법에 참고 좀 하게. 에이, 마냥 적이라면 내가 너의 파편 위치까지 알려줬겠어? 그냥 어느 순간 알고 보니 나한테 없네~ 해 버리지.”"
+          },
+          {
+            "type": "narration",
+            "text": "잠시 고민하던 그니실라가 못 이기는 척 고개를 끄덕였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“……좋다. 그쪽에서 먼저 대가를 줬다면야. 다만, 넌 마력도 없고, 힘도 형편없으니 부술 생각은 접어 두거라.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“그리고 설령 도둑맞더라도 이 상황에서 도둑맞는 거면 그냥 선물로 줄 법하지 않아? 좋아, 그나저나 상왕이 그리 중요해?”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라는 상왕이 담긴 파편을 그녀에게 잠시 넘겨주며 나지막이 말했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“힘을 흡수해야 하니. 애초에 네게 여기서 도망칠 힘도, 권리도 없지만. 그렇지.”"
+          },
+          {
+            "type": "narration",
+            "text": "바로 그 순간이었다. 베아트리체의 입가에 얄밉도록 영리한 미소가 번졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "beatrice",
+            "text": "“그럼 이건 납치값하고 정보값으로 잘 받아 갈게?”"
+          },
+          {
+            "type": "narration",
+            "text": "그 말이 끝나기 무섭게, 그녀는 흩어진 기류에 몸을 맡기며 상왕이 담긴 파편을 품에 안은 채 뽕, 하고 흔적도 없이 사라져 버렸다."
+          },
+          {
+            "type": "heading",
+            "text": "6. 종막의 반역 — 불꽃을 거두는 손, 그리고 생투의 개막"
+          },
+          {
+            "type": "narration",
+            "text": "정적이 내려앉은 파편들의 섬. 텅 빈 허공을 응시하던 그니실라의 침묵을 깬 것은, 뒤편에서 낮게 혀를 차는 종막의 서늘한 조소였다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“…….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“……이 정도면 지능이 없는 게 아니라…… 일부러 훼방을 놓는 거 같은데 말이지.”"
+          },
+          {
+            "type": "narration",
+            "text": "그 조소가 닿자, 그니실라의 어깨가 떨리더니 이내 섬 전체를 뒤흔들 듯한 광기 어린 웃음이 터져 나왔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“크흐흑……! 크하하하하학!!!!! 좋다! 선전포고로 받아들이마! 그 유치한 선전포고로!”"
+          },
+          {
+            "type": "narration",
+            "text": "그때였다. 어둠 속에서 종막이 서서히 손아귀를 펼쳤다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“하하……! 종막이여……. 기습을 할 준비를 하자꾸나.”"
+          },
+          {
+            "type": "narration",
+            "text": "소란을 감지한 첫 번째 파편 에레티치가 군단원들을 대동하고 달려왔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“아버지…….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“내가 이런 치욕을 당해 버린 것도 오랜만이군. 베아트리체……. 좋다. 이번에는 붙잡으면 노예로 마음껏 부려라. 내 허락하마.”"
+          },
+          {
+            "type": "narration",
+            "text": "그러나 종막의 차가운 시선은 베아트리체가 아닌, 오직 그니실라에게 꽂혀 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“그니실라, 아니 솔로몬. 당신은 신(이 될 자격이)…… (이유는 없다.)”"
+          },
+          {
+            "type": "narration",
+            "text": "그때, 그니실라를 두르던 푸른 불꽃이 서서히 종막의 손아귀 속으로 거두어지기 시작했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“거부한다.”"
+          },
+          {
+            "type": "narration",
+            "text": "종막의 명령이 서늘하게 허공을 갈랐다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“창을 들어라, 에레티치.”"
+          },
+          {
+            "type": "narration",
+            "text": "금쇄창을 든 첫 번째 파편 에레티치가 군단원들과 함께 다시 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“아버지.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“에레티치, 전부 죽여라.”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“호오…… 나름대로 마력을 지녔단 건가요?”"
+          },
+          {
+            "type": "narration",
+            "text": "그러나 에레티치의 창끝이 향한 곳은 종막이 아니었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“종막이시여, 저놈을 붙잡으소서.”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 창을 고쳐 쥐고는 곧장 창조주 그니실라를 향해 「플레어 슬래쉬」를 시전했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“아니, 멍청한 네놈은 아무것도 이루지 못할 거다…… 이쯤에서 죽어라…… 솔로몬 ㅌ.”"
+          },
+          {
+            "type": "combat",
+            "text": "[전투 개시 — 파편들의 섬]"
+          },
+          {
+            "type": "combat",
+            "text": "파편들의 신 · 그니실라: HP 189 / 404 · MP 444 → 「삼천대세계」 시전 (MP 50)"
+          },
+          {
+            "type": "combat",
+            "text": "첫번째 파편 · 에레티치: HP 789 / 789 → 「플레어 슬래쉬」 명중 (주사위 579 / 789)"
+          },
+          {
+            "type": "heading",
+            "text": "7. 생투와 꺼지지 않은 불씨"
+          },
+          {
+            "type": "narration",
+            "text": "거대한 화염의 참격이 파편들의 섬을 찢으며 그니실라의 몸을 깊게 베고 지나갔다. 치명상에 가까운 일격을 맞고도 비틀거리지 않은 그니실라는, 피와 재가 흩날리는 속에서 「삼천대세계」를 전개하며 거대한 반격을 터뜨렸다. 폭풍이 지나간 자리, 무적처럼 보이던 에레티치의 육신 또한 크게 무너져 내렸다."
+          },
+          {
+            "type": "narration",
+            "text": "그럼에도 첫 번째 파편의 오만함은 꺾이지 않았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“역시 무능하군. 제 손에 곱게 사라지시오!”"
+          },
+          {
+            "type": "narration",
+            "text": "에레티치가 「불의 심판」을 시전하며 다시금 쇄도해 왔으나, 거친 기세와 달리 창끝은 초라할 만큼 얕은 상처만을 남기고 빗겨 나갔다. 뒤편에서 팔짱을 끼고 지켜보던 종막이 혀를 차듯 나지막이 중얼거렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“에레티치여, 아버지를 고히 모셔 드려라…….”"
+          },
+          {
+            "type": "narration",
+            "text": "그니실라는 차갑게 식어 가는 눈동자로 자신을 배신한 아들을 내려다보았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“아들아. 너도 무능하구나.”"
+          },
+          {
+            "type": "narration",
+            "text": "그 말과 동시에, 그니실라의 손아귀에서 타오르던 청염이 「업화의 청염」이라는 거대한 검의 형태로 빚어져 허공을 갈랐다. 전방위의 모든 적을 베어 넘기는 네 번의 잔혹한 참격이 휘몰아치자, 첫 번째 파편의 입에서 비명이 터져 나왔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“끄아아아아악!!!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“경화해라, 에레티치! 한 번 더 공격해라!!!”"
+          },
+          {
+            "type": "narration",
+            "text": "종막의 다급한 외침 속에서 두 부자의 마지막 일격이 처절하게 엇갈렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“죽어라, 이 무능한 놈!!!!”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“다시 간다. …….”"
+          },
+          {
+            "type": "narration",
+            "text": "치열했던 생투(生鬪)의 끝은 허무할 만큼 잔인했다. 에레티치의 마지막 발악과 그니실라의 꺼져 가는 마력이 정면으로 충돌한 찰나, 마침내 종막의 차가운 권능이 그니실라의 숨통과 목소리마저 완전히 틀어막아 버렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“그래, 잘해 주었다…… 에레티치여…… 무능한 네 아비가 한 짓 중 가장 잘한 것은 너와 코벳굴라를 빚은 일이 될 것이다.”"
+          },
+          {
+            "type": "narration",
+            "text": "처절한 생투 끝에 마침내 두 거대한 존재가 무너져 내렸다. 피와 재, 그리고 식어 가는 청염의 불티들이 바람을 타고 흩날리던 짙은 정적 속에서 종막이 소리 없이 모습을 드러냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“……후후, 결국 이렇게 끝나는군…….”"
+          },
+          {
+            "type": "narration",
+            "text": "천천히, 그리고 거침없이 발걸음을 옮긴 종막은 쓰러져 숨을 헐떡이는 그니실라의 코앞까지 다가갔다. 한때 새로운 세상을 창조하겠다던 창조주의 초라한 최후를 내려다보는 종막의 눈동자 위로, 기괴하고도 짙은 환희가 어른거렸다."
+          },
+          {
+            "type": "narration",
+            "text": "우우우웅— 치이이이잉!!"
+          },
+          {
+            "type": "narration",
+            "text": "종막이 서늘한 손을 쓰러진 그니실라의 가슴팍 위로 내밀었다. 그 찰나, 그니실라의 육신과 파편 속에 깃들어 있던 압도적인 신격의 힘과 청염의 잔재가 거센 소용돌이가 되어 종막의 손끝으로 무섭게 빨려 들어가기 시작했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“흐흐…… 신의 힘이란 감당하기 힘들군…… 끅…… 부패했어도…… 신격이란 건가…… 끝까지 날 괴롭히는군!!!”"
+          },
+          {
+            "type": "narration",
+            "text": "거대한 권능을 억지로 집어삼키며 일그러진 웃음을 흘린 종막이, 쓰러진 에레티치를 향해 손을 뻗었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“에레티치여, 내게로 오라…… 나의 힘을 조금 나누어 받거라…….”"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "heretici",
+            "text": "“예, 종막이시여…… 아버지, 아버지의 뜻은 제가 이어받겠나이다.”"
+          },
+          {
+            "type": "narration",
+            "text": "모든 것이 끝난 것처럼 보였던 바로 그 순간, 잿더미의 가장 깊은 밑바닥에서 결코 완전히 꺼지지 않은 작은 불씨 하나가 낮고 서늘한 음성을 흘렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그런가?”"
+          },
+          {
+            "type": "narration",
+            "text": "종막의 얼굴이 처음으로 싸늘하게 굳었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“……아직도 살아 있단 말인가, 끈질기군…….”"
+          },
+          {
+            "type": "narration",
+            "text": "잿빛 어둠을 가르며 피어오른 작은 불씨가, 마치 원래 자신의 것이었던 권능을 되찾으러 온 주인처럼 종막이 에레티치에게 나누어 주려던 힘의 몫을 정면에서 거칠게 훔쳐 받았다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "fragment-god",
+            "text": "“그럼, 다시 돌려주시지.”"
+          }
+        ]
+      },
+      {
         "id": "extra-dimensional-clockmakers-nightmare",
         "category": "extra-dimensional",
         "chapter": "비차원 여담",
