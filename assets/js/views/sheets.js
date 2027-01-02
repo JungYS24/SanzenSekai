@@ -104,6 +104,7 @@ const SKILL_RANK_COLORS = {
 };
 
 const SKILL_ELEMENTS = [
+  [/사안\(蛇眼\)의 흘려베기|흑린만독참/, '나가검류', '#bc8cf2'],
   [/현자의 해부학/, '해부학', '#ef737b'],
   [/주력 마호진/, '주력', '#bc8cf2'],
   [/빙속|빙결/, '빙', '#8de0f5'],
@@ -118,7 +119,7 @@ const SKILL_ELEMENTS = [
 
 function skillCard({ name, description = '', grade, type, exclusive }) {
   const record = name + '\n' + description;
-  const rank = grade || record.match(/(?:초급|하급|중급|상급|성급|왕급|제급|신급)/)?.[0];
+  const rank = grade || record.match(/(?:초급|하급|중급|상급|성급|독왕급|왕급|제급|신급)/)?.[0];
   const elements = SKILL_ELEMENTS.filter(([pattern]) => pattern.test(record));
   const primary = elements[0];
   const color = SKILL_RANK_COLORS[rank] || '#fff';
