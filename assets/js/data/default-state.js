@@ -394,8 +394,10 @@ const MOSTIX_BEADS = {"id":"mostix-beads","name":"모스틱스의 염주목걸�
 
 const CALAMITY_RUNE = {"id":"calamity-rune","name":"재액의 룬","grade":"고대 ???","slot":"각인석 · 초위험군","desc":"[초위험군] 고유무기에 각인하면 절대 추출할 수 없으며, 무구는 갈수록 잠식된다. 양단 전위에 재액의 룬호를 상시 간이 전시한다. 해당 무구로 지고의 존재를 물리 타격할 때 주사위 값의 8양단 숫자값을 누적한다. 누적된 8이 8개에 이르면 지고의 존재를 8턴 동안 봉인한다."};
 
+const HALF_SKULL_SHOGUN_HELM = {"id":"half-skull-shogun-helm","name":"반골반와 군모","grade":"서사","slot":"투구","desc":"반은 해골 안와, 반은 검은 쇼군의 투구이다. 체력 +5 / 민첩 +2.","statBonuses":{"체력":5,"민첩":2}};
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 0, shillings: 217, items: [MOSTIX_BEADS, SEVERANCE_SHARD, SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 0, shillings: 127, items: [MOSTIX_BEADS, SEVERANCE_SHARD, SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, AURORA_WAVE_CLOAK, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 16, experience: 160, remainingStatPoints: 0, shillings: 641, items: [RENJAN_BOX, AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
@@ -405,7 +407,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [CALAMITY_RUNE, { ...SKILL_SCROLL_DEMON, quantity: 2 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 236, items: [{ ...TRIA_BOX, quantity: 1 }, MOSTIX_BELL, SAKAGEOREUK, AQUILA_INSIGNIA_HELM, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 236, items: [{ ...TRIA_BOX, quantity: 1 }, MOSTIX_BELL, SAKAGEOREUK, BLUE_DRAGON_EYE, CHARRED_PARCHMENT, OFFICIAL_PASS] },
   raphaela: { level: 14, experience: 165, remainingStatPoints: 8, shillings: 800, items: [MOSTIX_LUTE, SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, FRESH_BREAD] }
 };
 
@@ -528,7 +530,7 @@ export function createDefaultState() {
         weapon: BLUE_MOON_TACHI,
         boots: DRAGON_BLOOD_BOOTS,
         resonanceAwakened: true,
-        helmet: SHADOWLESS_TAIL_HAT,
+        helmet: HALF_SKULL_SHOGUN_HELM,
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: MUNOE_DAGGER,
@@ -894,6 +896,7 @@ export function createDefaultState() {
       BLUE_FLAME_DEATH_WINGS,
       GODDESS_MANA_CRYSTAL,
       CLOUD_SEA_WINGS,
+      HALF_SKULL_SHOGUN_HELM,
       MOSTIX_BELL,
       MOSTIX_LUTE,
       MOSTIX_BEADS,
