@@ -82,7 +82,7 @@ const SILVER_TALON_PENDANT = { id: 'silver-talon-pendant', name: '은갈퀴 팬�
 const SCORCHED_PARCHMENT = { id: 'scorched-parchment', name: '그을린 양피지 조각', slot: '단서', desc: '「동부 마허라의 달빛은, 아직 내 목숨을 베지 못했다.」' };
 
 const BONE_SEAL = {"id":"bone-king-skull-seal","name":"갑골왕 인두골 문장 인장","prefix":"준","grade":"전설","slot":"장신구", desc: "전투당 1회, 대상 1명의 서사침식 디버프 또는 저주 1개를 해제한다. 마력 +4 / 지능 +3.", statBonuses: { 마력: 4, 지능: 3 } };
-const MUNOE_DAGGER = { id: 'munoe-dagger', name: '무뇌단검', prefix: '초', grade: '서사', slot: '보조무기', desc: '공격력 +6.', statBonuses: { 공격력: 6 } };
+const MUNOE_DAGGER = { id: 'munoe-dagger', name: '무뇌단검', prefix: '초', grade: '서사', slot: '보조무기', desc: '공격력 +8 / 마력 +2. 암속성 계수 ×1.1.', statBonuses: { 공격력: 8, 마력: 2 } };
 const ICE_MOON_RELIQUARY_TACHI = { id: 'ice-moon-reliquary-tachi', name: '빙월사리도(氷月舍利刀)', prefix: '초', grade: '서사', slot: '주무기', desc: '태도. 칼등에는 청염의 사리단검에서 추출한 맑고 시퍼런 영혼의 구슬이 박혀 있다. 공격력 +10 / 마력 +4. 냉기 계열 판정 시 주사위 최소치 4를 보장한다.', statBonuses: { 공격력: 10, 마력: 4 } };
 const BLUE_RELIQUARY_DAGGER = {"id":"blue-flame-reliquary-dagger","name":"청염의 사리단검","prefix":"","grade":"서사","slot":"보조무기", desc: "턴당 1회 수속·영혼 계열 공격 피해 +2 또는 해당 계열 스킬의 회복량 +2. 공격력 +4.", statBonuses: { 공격력: 4 } };
 const OATH_ARMOR = {"id":"repose-oath-armor","name":"영면 서약 갑주","prefix":"준","grade":"서사","slot":"갑옷", desc: "물리 또는 죽음 속성 피해를 타격당 2 줄인다. 두 속성이 겹쳐도 한 번만 경감한다. HP +7.", statBonuses: { 체력: 7 } };
@@ -399,11 +399,11 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 598, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 598, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [{ ...SKILL_SCROLL_DEMON, quantity: 2 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 236, items: [MOSTIX_BELL, SAKAGEOREUK, GOLDEN_ROD, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 236, items: [MOSTIX_BELL, SAKAGEOREUK, AQUILA_INSIGNIA_HELM, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 14, experience: 165, remainingStatPoints: 8, shillings: 800, items: [MOSTIX_LUTE, SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, FRESH_BREAD] }
 };
 
@@ -495,7 +495,7 @@ export function createDefaultState() {
         khpBonus: 5,
         resonanceAwakened: true,
         purpose: "누구에게도 휘둘리지 않는 고고한 의지를 가진 자가 되는 것",
-        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n[전용술식]\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.\n\n백색전류\n뇌속성 회복·랭크업 스킬\n대상 1기에게 새하얀 번류를 흘려보내 체력을 회복시키고, 3턴 동안 대상의 공격력과 치명타율을 랭크업한다.',
+        skills: '의지좌표고정 (패시브 · 강화)\n기억 소실, 정신 지배, 세뇌, 인격 개변에 완전히 저항한다.\n\n의지좌표고정 · 의지의 닻\n액티브 · MP 8 · 전투당 1회\n시야 내 아군 1명의 의지를 고정해 기억 소실, 정신 지배, 세뇌, 인격 개변 중 이미 걸린 효과 하나를 해제한다. 대상은 다음 자기 턴이 끝날 때까지 이 네 가지 효과에 저항한다.\n\n좌표 전송\n차원이동형 스킬\n대상 최대 2명을 지정한 좌표로 이동시킨다.\n\n발산조식: 심판자의 번류창\n[전용술식]\n번개를 손끝에 모아 기다란 창으로 빚고, 힘을 한 점에 응축한 뇌격을 투척한다. 적 1기에게 방어력을 무시하는 치명적인 일격을 가해 마비시키며, 창에 찔린 적은 3턴 동안 출혈 상태가 된다.\n\n발산조식: 뇌류의 호막\n상급 뇌속성 방어술 · MP 9\n번류를 펼쳐 자신 또는 아군 1명을 감싼다. 대상이 다음 자기 턴이 끝나기 전에 처음 받는 피해를 6 줄인다. 근접 공격으로 호막을 발동시킨 적에게 뇌속성 피해 3을 준다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.\n\n백색전류\n뇌속성 회복·랭크업 스킬\n대상 1기에게 새하얀 번류를 흘려보내 체력을 회복시키고, 3턴 동안 대상의 공격력과 치명타율을 랭크업한다.\n\n나가검류 — 사안(蛇眼)의 흘려베기\n상급\n상대의 검기를 정면으로 부딪치지 않고 늪의 물안개처럼 스치며 흘려보낸 뒤, 비늘이 열리는 찰나의 빈틈을 두 갈래의 시퍼런 검기로 꿰뚫는다.',
         armor: PLATINUM_ARMOR,
         "blessings": "뇌왕과 환신의 가호",
         weapon: LIGHTNING_ROD,
@@ -562,7 +562,7 @@ export function createDefaultState() {
         helmet: SHADOW_THUNDER_RING,
         accessories: [ABYSS_STAR_RING, MAGPIE_OATH_RING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
-        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속 가중치 1.2배\n공격 대상을 자유롭게 지정한다. 대상을 정확히 2기 지정하면 풍속성 공격력에 1.2배를 적용한다. 검격으로 쌓아 올린 두 개의 폭풍으로 지정한 대상을 벤다. 다음 턴에 같은 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가 칼날\n패시브 · 강화\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다. 전투 중 공격이 적중할 때마다 치명타율과 행운 가중치에 각각 고정 수치 +0.1이 누적된다. 각 추가 보정의 최대치는 +3.0이며 전투가 끝나면 초기화된다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.\n\n바람걸음\n중급 풍속성 이동술 · 렌 6\n기류를 타고 가까운 발판으로 이동한다. 이 이동 중 낙하 피해를 받지 않으며 착지 소리를 줄인다.",
+        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속 가중치 1.2배\n공격 대상을 자유롭게 지정한다. 대상을 정확히 2기 지정하면 풍속성 공격력에 1.2배를 적용한다. 검격으로 쌓아 올린 두 개의 폭풍으로 지정한 대상을 벤다. 다음 턴에 같은 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가 칼날\n패시브 · 강화\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다. 전투 중 공격이 적중할 때마다 치명타율과 행운 가중치에 각각 고정 수치 +0.1이 누적된다. 각 추가 보정의 최대치는 +3.0이며 전투가 끝나면 초기화된다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.\n\n바람걸음\n중급 풍속성 이동술 · 렌 6\n기류를 타고 가까운 발판으로 이동한다. 이 이동 중 낙하 피해를 받지 않으며 착지 소리를 줄인다.\n\n나가검류 극의 — 독왕 · 흑린만독참(黑鱗萬毒斬)\n독왕급\n낮은 호흡으로 전신의 기운과 맹독을 검신 한 점에 응축해 쏘아내며, 맞닿는 순간 흑룡의 비늘처럼 뻗어나가는 독기가 적의 방어와 기세를 통째로 집어삼킨다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
         "stats": [29, 34, 15, 20, 5, 10]
@@ -592,6 +592,7 @@ export function createDefaultState() {
         }]
       }),
       createFirstPlayer('aslan', '아스란', {
+        khpBonus: 5,
         helmet: DUCK_PRINT_BOX,
         legs: ELECTRIC_PANTS,
         resonanceAwakened: true,
@@ -632,7 +633,7 @@ export function createDefaultState() {
         "weapon": KARBIN_GAUNTLETS,
         "accessories": [HORO_SORCERY_NECKLACE, GOLDEN_SPEAR_HERO_WEIGHT, SILVER_TALON_PENDANT],
         familiar: { name: '식신 마허라', desc: '🔪KHP 350' },
-        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n몽환 주박 (改 · 강화)\n융합 꿈 주술 · 주력 10\n건틀릿에 검버섯 주령을 피워 적 1기를 타격하고 꿈의 포자로 그림자를 얽는다. 명중하면 대상의 다음 명중 판정과 다음 이동·회피 관련 민첩 판정에 각각 −4을 부여한다. 잠든 대상에게는 타격을 생략하고 잠을 깨우지 않은 채 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.",
+        "skills": "용사의 냄새 (패시브 · 강화)\n추적이 용이해진다.\n\n몽환 주박 (改 · 강화)\n융합 꿈 주술 · 주력 10\n건틀릿에 검버섯 주령을 피워 적 1기를 타격하고 꿈의 포자로 그림자를 얽는다. 명중하면 대상의 다음 명중 판정과 다음 이동·회피 관련 민첩 판정에 각각 −4을 부여한다. 잠든 대상에게는 타격을 생략하고 잠을 깨우지 않은 채 꿈에서 단서 하나를 엿볼 수 있다.\n\n주력 마호진\n차원이동형 주술\n주력이 깃든 마호진을 바닥에 소환한다. 한 번 가 본 곳이라면 즉시 차원진을 열어 이동할 수 있다. 거리에 따라 MP를 소모한다.\n\n전용 소환 술식 · 홍룡(虹龍)\n[전용술식]\n백색주력을 품은 홍룡을 전장에 소환한다.\n\n나가사술 · 보랏빛 사안(紫霧邪眼)\n중급\n비연의 보랏빛 향 연기와 주술 부적을 피워 올려 시야와 기척을 흐리고, 연기를 마신 적에게 일시적인 혼란과 약화된 독기 상태를 부여한다.",
         "stats": [20, 23, 17, 4, 18, 8],
         "purpose": "즐기기 위해서."
       }),
