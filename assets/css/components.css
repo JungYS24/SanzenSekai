@@ -1,0 +1,156 @@
+/* ==========================================================
+   components.css — 버튼, 패널, 카드, 배지, 모달 등
+   ========================================================== */
+.btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover { background: var(--bg-card-hover); border-color: var(--crimson-bright); }
+.btn-primary { background: var(--crimson); border-color: var(--crimson-bright); color: #fff; font-weight: 500; }
+.btn-primary:hover { background: var(--crimson-bright); }
+.btn-danger { color: #fda4af; }
+.btn-danger:hover { background: #3a0c17; }
+
+.mini-btn {
+  min-width: 26px; height: 26px; padding: 0 6px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: #fff; border-radius: 4px; cursor: pointer; font-size: 12px;
+}
+.mini-btn:hover { background: var(--crimson); }
+
+.hero-banner {
+  position: relative;
+  padding: 32px;
+  border-radius: 10px;
+  background: linear-gradient(125deg, rgba(185, 28, 52, 0.28) 0%, rgba(18, 11, 14, 0.92) 55%, rgba(9, 6, 7, 0.98) 100%);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.hero-eyebrow { font-size: 11px; letter-spacing: 0.22em; color: var(--crimson-bright); text-transform: uppercase; margin-bottom: 8px; font-weight: 700; font-family: var(--font-display); }
+.hero-banner h2 { font-family: var(--font-serif); font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+.hero-banner p { color: var(--text-muted); max-width: 620px; font-size: 14px; margin-bottom: 16px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--crimson);
+  border-radius: 8px;
+  padding: 20px;
+}
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+.panel-title { font-family: var(--font-serif); font-size: 17px; font-weight: 600; }
+.panel-title.lg { font-size: 22px; }
+
+.timeline-item {
+  display: block;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--crimson);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+.timeline-item:hover { background: var(--bg-card-hover); }
+.timeline-meta { font-size: 11px; color: var(--crimson-bright); margin-bottom: 4px; }
+.timeline-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.timeline-title small { font-size: 12px; color: var(--text-dim); font-weight: 400; }
+.timeline-desc { font-size: 13px; color: var(--text-muted); }
+
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-subtitle.first { margin-top: 0; }
+.sub-panel { background: var(--bg-well); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 12px; }
+.sub-panel-label { display: block; font-size: 11.5px; color: var(--crimson-bright); font-weight: 600; margin-bottom: 4px; }
+
+/* 아이템 등급 배지 */
+.rarity-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+.r-일반 { color: var(--rarity-common); }
+.r-희귀 { color: var(--rarity-rare); }
+.r-서사 { color: var(--rarity-epic); }
+.r-전설 { color: var(--rarity-legend); }
+.r-신화 { color: var(--rarity-mythic); }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filter-chip {
+  padding: 6px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.filter-chip.active { border-color: var(--crimson-bright); background: var(--crimson-dim); color: #fff; }
+
+/* 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 2, 4, 0.78);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--crimson-bright);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-header h3 { font-family: var(--font-serif); font-size: 18px; }
+.modal-close { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+.modal-close:hover { color: #fff; }
+.modal-body { display: flex; flex-direction: column; gap: 10px; }
+.modal-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* 토스트 */
+.toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1100;
+  background: var(--bg-panel); border: 1px solid var(--border); border-left: 3px solid var(--crimson-bright);
+  padding: 10px 16px; border-radius: 6px; font-size: 13px;
+  opacity: 0; transform: translateY(8px); transition: all 0.2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
