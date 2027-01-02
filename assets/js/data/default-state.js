@@ -388,8 +388,12 @@ const MINER_PICK_HEAD = { id: 'troll-miner-pick-head', name: '트롤 광부의 �
 const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의 녹슨 쇠고리', grade: '일반', slot: '재료', desc: '채굴장 바닥에서 수습한 쇠고리. 금속 부품을 수리할 때 쓰인다.' };
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
+const MOSTIX_BELL = {"id":"mostix-bell","name":"모스틱스의 금종","prefix":"준","grade":"전설","slot":"보조무기","desc":"행운 +7 / 민첩 +1. [태그: 황금의 경종] 행운 갈무리에서 7이 등단하면 77실링이 등단한다.","statBonuses":{"행운":7,"민첩":1}};
+const MOSTIX_LUTE = {"id":"mostix-lute","name":"모스틱스의 비파","prefix":"준","grade":"전설","slot":"보조무기","desc":"행운 +7 / 체력 +1. [태그: 황금의 경종] 행운 갈무리에서 7이 등단하면 77실링이 등단한다.","statBonuses":{"행운":7,"체력":1}};
+const MOSTIX_BEADS = {"id":"mostix-beads","name":"모스틱스의 염주목걸이","prefix":"준","grade":"전설","slot":"장신구 · 목걸이","desc":"행운 +7 / 렌 +1. [태그: 황금의 경종] 행운 갈무리에서 7이 등단하면 77실링이 등단한다.","statBonuses":{"행운":7,"마력":1}};
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 8, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 8, shillings: 217, items: [MOSTIX_BEADS, SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, AURORA_WAVE_CLOAK, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
   imis: { level: 16, experience: 160, remainingStatPoints: 0, shillings: 941, items: [SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
@@ -399,8 +403,8 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [BLOOD_MARKED_CHALICE, LIMELIGHT_ELIXIR, JUBIN_REWARD, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 196, items: [SAKAGEOREUK, GOLDEN_ROD, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 14, experience: 165, remainingStatPoints: 8, shillings: 700, items: [SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 196, items: [MOSTIX_BELL, SAKAGEOREUK, GOLDEN_ROD, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 14, experience: 165, remainingStatPoints: 8, shillings: 700, items: [MOSTIX_LUTE, SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -887,6 +891,9 @@ export function createDefaultState() {
       BLUE_FLAME_DEATH_WINGS,
       GODDESS_MANA_CRYSTAL,
       CLOUD_SEA_WINGS,
+      MOSTIX_BELL,
+      MOSTIX_LUTE,
+      MOSTIX_BEADS,
       THORNBUTTERFLY_PENDANT,
       SKILL_ENHANCEMENT_BOOK,
       KOBOLD_CANDLE,
