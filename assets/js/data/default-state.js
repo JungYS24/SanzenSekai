@@ -389,9 +389,9 @@ const MINER_CHAIN_LINK = { id: 'troll-miner-chain-link', name: '트롤 광부의
 const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광부의 그을린 고글 렌즈', grade: '희귀', slot: '재료', desc: '돌가루가 밴 고글 렌즈. 탐색 도구를 만드는 데 쓰인다.' };
 
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 17, experience: 160, remainingStatPoints: 6, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 8, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, AURORA_WAVE_CLOAK, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 16, experience: 160, remainingStatPoints: 2, shillings: 941, items: [SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 16, experience: 160, remainingStatPoints: 0, shillings: 941, items: [SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
@@ -399,8 +399,8 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [BLOOD_MARKED_CHALICE, LIMELIGHT_ELIXIR, JUBIN_REWARD, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 16, experience: 10, remainingStatPoints: 4, shillings: 196, items: [SAKAGEOREUK, GOLDEN_ROD, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
-  raphaela: { level: 14, experience: 110, remainingStatPoints: 8, shillings: 700, items: [SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
+  'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 196, items: [SAKAGEOREUK, GOLDEN_ROD, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  raphaela: { level: 14, experience: 165, remainingStatPoints: 8, shillings: 700, items: [SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
 // GM이 지정한 퍼스트 귀인 칭호. 미지정 인물은 기존 칭호를 유지합니다.
@@ -529,7 +529,7 @@ export function createDefaultState() {
         "skills": "진리의 백염 · 잿더미의 심판\n[전용술식]\n화성급 화염·월속성 광역 술식 · 렌 18\n자신에게서 깨우친 백염을 청염에 실어 적진 최대 3기를 휩쓴다. 적중하면 화염 피해를 주고 영혼의 본질에 푸른 잔화를 새겨, 대상의 다음 두 턴 시작마다 추가 화염 피해 2를 준다.\n\n아공간 전개 · 만라의 요람 卍喇の 揺籃 (改)\n아공간 전개 · 개전 시 렌 최소 38 소모\n주사윗값에 8이 포함되어야 개전할 수 있다.\n아공간이 유지되는 동안 범위 내 적에게 황금빛과 청염으로 상시 타격을 가한다. 영역 안에서 청염 타격을 받은 적은 다음 자기 턴 시작에 추가 화염 피해 3을 받는다. 이 잔화는 중첩되지 않는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT, SHADOW_RING],
-        "stats": [11, 17, 28, 4, 10, 17]
+        "stats": [11, 17, 32, 4, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         resonanceAwakened: true,
@@ -561,7 +561,7 @@ export function createDefaultState() {
         "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속 가중치 1.2배\n공격 대상을 자유롭게 지정한다. 대상을 정확히 2기 지정하면 풍속성 공격력에 1.2배를 적용한다. 검격으로 쌓아 올린 두 개의 폭풍으로 지정한 대상을 벤다. 다음 턴에 같은 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가 칼날\n패시브 · 강화\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다. 전투 중 공격이 적중할 때마다 치명타율과 행운 가중치에 각각 고정 수치 +0.1이 누적된다. 각 추가 보정의 최대치는 +3.0이며 전투가 끝나면 초기화된다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.\n\n바람걸음\n중급 풍속성 이동술 · 렌 6\n기류를 타고 가까운 발판으로 이동한다. 이 이동 중 낙하 피해를 받지 않으며 착지 소리를 줄인다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
-        "stats": [29, 34, 13, 20, 5, 10]
+        "stats": [29, 34, 15, 20, 5, 10]
       }),
       createFirstPlayer('ren-kakura', '렌 카쿠라', {
         weapon: ARCANA_DECK,
@@ -3084,6 +3084,551 @@ export function createDefaultState() {
           {
             "type": "narration",
             "text": "이윽고 매캐한 연기가 가라앉은 폐허 위로 마력 마법진이 개전되며 제8번대의 호인 레이바라와 샹그리아 사사라키, 그리고 붉은 뇌전을 흩뿌리는 제4번대 뇌신 쿠지야 아쿠사베가 급히 당도했으나—무너져 내린 백궁과 잿더미가 된 마당 위에는 이미 모든 상황이 종료된 뒤의 참혹한 정적만이 감돌고 있었다."
+          }
+        ]
+      },
+      {
+        "id": "act-3-chapter-0-empty-heaven",
+        "category": "main",
+        "act": "3막",
+        "chapterNumber": 0,
+        "chapter": "제3막 0장",
+        "session": "11인의 공천명(空天名)",
+        "date": "여신력 1788년 3월 10일 오후",
+        "participants": [
+          "라파엘라",
+          "필립스",
+          "얄타퀴드"
+        ],
+        "cast": [
+          "쿤 모스틱스"
+        ],
+        "lines": [
+          {
+            "type": "narration",
+            "text": "라파엘라가 먼저 정신을 차리며 나직하게 주변을 불렀다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"으, 정신이 들어 다들?\""
+          },
+          {
+            "type": "narration",
+            "text": "그녀의 물음에 시야를 뜬 이들의 눈앞을 가득 채운 것은 오직 황금이었다. 사방이 온통 눈이 부실 만큼 찬란한 황금빛으로 물들어 있었다. 발밑을 디디고 선 매끄러운 바닥도, 저 높이 치솟아 끝이 보이지 않는 거대한 기둥도, 허공을 가로지르는 난간과 벽면마저 티끌 하나 없는 순금으로 빚어져 있었다. 어디선가 쏟아져 내리는 정체 모를 빛을 받아 사방의 표면이 쉴 새 없이 광택을 뿜어내며 세 사람의 윤곽과 라파엘라의 순백의 날개를 비추고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...금빛이군.\""
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트가 낮게 중얼거렸고, 곁에 있던 필립스 역시 눈을 찌푸리며 탄성을 흘렸다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"눈이 부시군...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"......온통 황금이야.\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라의 중얼거림 뒤로, 몸을 일으킨 얄다바오트가 다시금"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"너무 눈부시군...\""
+          },
+          {
+            "type": "narration",
+            "text": "하고 읊조렸다. 그 광경을 둘러보던 필립스가 불현듯 한 사람을 떠올린 듯 말했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"황금이라면 이미스가 좋아할 거 같은데.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"아마 환장했을걸......\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라가 작게 대꾸했다. 잠깐의 정적 속에서, 얄다바오트의 공명하던 심지도, 필립스의 손등 위 검은 인장도, 라파엘라가 쥔 천사의 등불도 이곳의 거대하고 고요한 황금빛 질서 앞에서 숨을 죽인 듯 고요히 맥동했다."
+          },
+          {
+            "type": "narration",
+            "text": "파닥, 파닥."
+          },
+          {
+            "type": "narration",
+            "text": "그 눈이 부신 황금빛 정적 속에서, 라파엘라의 곁에 머물던 하얀 나비가 투명한 날개를 힘차게 파닥거렸다. 마치 오랜만의 기척을 반기듯, 혹은 어딘가로 인도하듯 날아오르는 나비를 따라 일행이 발걸음을 옮겼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"이 소린....\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라는 나비를 따라가며 홀린 듯 중얼거렸다. 필립스 역시 말없이 일행과 나비의 뒤를 쫓았다."
+          },
+          {
+            "type": "narration",
+            "text": "딩—. 딩, 딩, 딩."
+          },
+          {
+            "type": "narration",
+            "text": "바로 그 너머, 끝없이 이어진 황금 기둥들과 눈부신 광택이 부서지는 저 앞의 공간에서, 맑고도 서늘한 비파 소리가 공기를 가르며 고요히 울려 퍼지기 시작했다. 라파엘라가 천천히 서늘한 음색을 가르며 앞으로 나아갔고, 곧 마주친 존재를 향해 필립스가 경계심을 담아 물었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"거기 누구십니까...?\""
+          },
+          {
+            "type": "narration",
+            "text": "그곳에는 황금으로 축조된 가면을 쓴 파계승, 태초의 바드가 자리하고 있었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"잘 당도했구나... 플레이어들이여... 이곳은 레전드리.. 기원의 차원이다...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...당신은... 누구신지요?...\""
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트의 물음에, 라파엘라도 눈을 이리저리 굴려대며 우물쭈물하다 입을 열었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"기원의......, 차원?\""
+          },
+          {
+            "type": "narration",
+            "text": "대화가 이어지자, 필립스는 현 상황을 알리기 위해 본론을 꺼냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"11인의 공천명 중 그니스가 삼천 세계를 파괴시키려 하고 있습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"호오.. 그니스를 아는가.....\""
+          },
+          {
+            "type": "narration",
+            "text": "황금 가면의 바드는 흥미롭다는 듯 말을 이었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"역시... 그녀석의 본질은 파괴·방화·혼돈이니라... 모든 것을 재로 돌려보내는 것이 빨간 색력이 품은... 핵이니라....\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"——그니스를 막고 싶습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 단호한 선언에 바드는 슥 일행을 둘러보더니, 라파엘라를 보며 말했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"너는 분홍의 색력.\""
+          },
+          {
+            "type": "narration",
+            "text": "그리고는 필립스에게 시선을 옮겼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"자넨 흑색 아니면 백색이겠군.\""
+          },
+          {
+            "type": "narration",
+            "text": "그때, 얄다바오트가 조심스럽게 정정했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...제가 본 그니스는... 청색이었습니다. 청염이었습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"하필이면 지금의 그니스는... 청염의 힘을 손에 넣었습니다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"..........?!\""
+          },
+          {
+            "type": "narration",
+            "text": "바드의 기색이 순간 흔들렸다. 라파엘라가 거들었고, 필립스는 한숨을 삼켰다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"맞아요. 청염의 힘을 손에 넣었어요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"그를 어떻게 막아내야할지...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그 자가 진정 그니스가 맞더냐... 공천명은 오직 하나의 색에서 태어난 자들.... 다른 색을 가지는 것은.... 하데스만의 권능인데....\""
+          },
+          {
+            "type": "narration",
+            "text": "태초의 바드는 잠시 말을 멈추고 조용히 명상에 잠겼다. 깊은 침묵 끝에 그가 낮고 무거운 음성을 뱉었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"......그니스의 기척이 사라졌군..... 그니스는 죽었다...... 그리고 그 힘은... 다른 누군가가 쥐고 있구나...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...그 말은 지금의 청색의 그니스가... 그 힘을 지니고 있단 뜻입니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"설마... 종막이 쥐고 있다는 겁니까?\""
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트와 필립스의 잇따른 물음에 바드는 조용히 고개를 저었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"....나는 너희 차원에 대해 잘 알지 못한다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"이런, 더 심각해진 걸까.\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라의 우려 속에서 바드는 색력(色の力), 곧 이 세계를 지탱하는 근원의 힘에 대해 입을 열었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"...허나 레전드리와 11인의... 색의 힘, 이로노 치카라..... 색력.. 세키레키....\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"그렇다면 청색을 막을 수 있는 힘은 어떤 것입니까.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"레전드리의 강자들은 본디... 스스로가 가지고 태어나는 하나의 색에 집중한다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"색력에 대해 알려주시기를...\""
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트의 청과 고개를 끄덕이며 경청하는 라파엘라를 보며 바드는 설명을 이었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"열한 가지의 색이 있다. 새하얀 힘은 모두가 사용하며, 어두운 힘은 그 누구도 사용할 수 없지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"색력에 대해 배우겠습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 말에 바드가 청색을 막는 힘은 연두와 초록이라고 짚어 주자, 라파엘라는 조용히 되뇌었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"연두와 초록.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"색력을 깨우치는 데 도움을 줄 수는 있다... 하지만 내가 일깨워 줄 수 있는 것은 노란색뿐...\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...그렇군요.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"음... 이로노 치카라는 어떤 것입니까.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"이로노 치카라. 색력이다.\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 물음에 얄다바오트가 즉각 짚어 주자, 바드는 만족스러운 듯 응수했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그래 이해가 빠르군....\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"고맙군, 형제여. 노랑의 힘은 빛입니까?\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"금속, 낙뢰일 것 같군.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"황금?\""
+          },
+          {
+            "type": "narration",
+            "text": "세 사람의 추측이 오가자 바드는 순금빛 가면 너머로 묵직한 위엄을 흘리며 답했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그러하다.. 노랑이 상징하는 것은 황금, 태양, 빛, 번개 등등 다양하지.. 이 여러 차원의 모든 노란색의 힘은 본디 나로서 시작한 것이야....\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"아주 강력한 힘을 가지셨군요.\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스는 겉으로는 예를 갖추면서도, 속으로는 청염뿐만 아니라 만라의 요람을 잘 다룰 수 있을지 기대감을 품었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"그렇구나......\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라가 고개를 끄덕이는 사이, 얄다바오트가 다음 질문을 던졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"...다른 공천명들에 대해 알려주실 수 있으십니까?...\""
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트의 물음에, 황금 가면의 바드는 순금빛 가면 너머로 낮은 울림을 흘리며 이야기를 이어 갔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그다음은 너희도 알겠듯이…… 그니스……. 적색의 공천명이다. 불꽃과 날벼락의 신을 자처하기도 했지…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"지하……라…….\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스가 낮게 읊조리자, 바드는 말을 멈추지 않고 다음 이름들을 차례로 짚어 나갔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그리고…… 하늘색을 담당하는 자는 헤르메스·마하비트다…… 공천명 중 가장 막내이지……. 그 자는 천사들의 시초이기도 하지. 하늘을 자유로이 누비는 스카이워커이다…….\""
+          },
+          {
+            "type": "narration",
+            "text": "잠시 숨을 고른 바드의 목소리에 옅은 한탄과 어이없음이 묻어났다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"공천명은 모두 강하지만…… 위력과 거리가 먼 자도 존재하지. 바로 디오니소스·주파이다. 보라색을 담당하는 그에겐 술과 독, 오염의 주관이 있으나…… 백날 천날 술만 퍼붓고 있어서 그의 별명은 '태초의 주정뱅이'이니라…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"으.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"흥미롭군요.\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라가 작게 신음했고, 얄다바오트가 흥미를 드러내는 사이 바드는 더욱 깊고 무거운 이야기를 꺼냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그리고…… 파문당한 공천명이 존재하지…… 바로 싱이다……. 그 자는 새하얀 힘의 근원이지만…… 셀 브레이커는 모두가 사용할 수 있는 하양을 색력의 범위에서 제외시켰다.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"공천명의 힘은 대단하군요…… 백색의 힘은 도대체 무엇이었기에.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"시그 싱…….\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스와 얄다바오트가 그 이름을 되뇌자, 바드가 묵직하게 말을 이었다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그래서 싱은 파문당해, 차원의 틈 밖으로 밀려났지…… 그 뒤론 XY·'갓·세븐'들 같은 자들의 무기를 빚는 일에만 집중하는 팔자가 되었지.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"확실히 대단하네. 어디서 들어 본 이름 같기도 하고.\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"XY와 갓 세븐들이라?\""
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라와 얄다바오트의 호기심 어린 물음에, 바드는 고개를 끄덕이며 마지막 공천명의 이름을 꺼냈다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"그러하다. 그리고…… 다른 공천명들에 대해 더 설명해 주지…… 연두색의 아르테미스는 태초의 아처이며 달의 여신이란 칭호도 있지. ……그리고…….\""
+          },
+          {
+            "type": "narration",
+            "text": "더 많은 진실이 풀려 나오려던 바로 그때, 필립스가 조급한 기색으로 말을 잘랐다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"슬슬 색력을 배워야 될 거 같습니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "그 말이 떨어지기가 무섭게, 눈부신 황금 바닥을 디디고 선 일행의 발이 서서히 가루처럼 사라지기 시작했다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"이 무슨…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"하아…… 이야기에 너무 많이 시간을 썼군…….\""
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트가 당황했고 필립스가 짧게 탄식하자, 바드의 다급한 목소리가 황금의 공간을 가르며 울려 퍼졌다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"타차원의 아이들아…… 색력을 깨우치려면…… 그 색의 핵심인 천명을 만나거라……!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raphaela",
+            "text": "\"분홍색은 뭔데!\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "yaldabaoth",
+            "text": "\"적색은…… 죽었으니…….\""
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"공천명을 만나려면 어떻게 해야 합니까. 특히 흑색의 공천명을 만나려면 말입니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "다급한 물음들이 엇갈리는 가운데, 쿤 모스틱스는 헤어지기에 앞서 눈부신 황금빛 광택이 일렁이는 허공 속에서 마지막 정중한 합장을 올렸다. 그리고는 품에 안고 있던 자신의 물건들을 꺼내어 세 사람에게 차례로 건네주었다."
+          },
+          {
+            "type": "narration",
+            "text": "라파엘라에게 자신의 비파를."
+          },
+          {
+            "type": "narration",
+            "text": "얄타퀴드에게 오랜 세월 손때가 묻어 묵직한 기운을 품은 자신의 염주 목걸이를."
+          },
+          {
+            "type": "narration",
+            "text": "필립스에게 짧고도 깊은 울림을 머금은 자신의 종(鐘)을."
+          },
+          {
+            "type": "narration",
+            "text": "얄다바오트가 말없이 물건을 정중히 받았고, 각각의 유품이 세 사람의 손바닥에 안착하는 순간 티끌 하나 없던 순금빛 가면 위로 잔잔한 빛의 파문이 스쳐 지나갔다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "phillips-apostles",
+            "text": "\"감사하옵니다.\""
+          },
+          {
+            "type": "narration",
+            "text": "필립스의 마지막 인사가 울리자, 황금 가면의 바드는 멀어져 가는 세 사람을 향해 나직한 작별의 말을 남겼다."
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kun-mostix",
+            "text": "\"……또, 이야기를 나누러 찾아오거라…… 난 이 공간에서 연주를 하고 있을 터이니…….\""
+          },
+          {
+            "type": "narration",
+            "text": "그 잔향과 함께, 파도처럼 일렁이는 황금빛 물결 속에서 라파엘라의 정신이 서서히 몽롱해져 갔다."
           }
         ]
       },
