@@ -391,12 +391,12 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 17, experience: 160, remainingStatPoints: 6, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, AURORA_WAVE_CLOAK, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 16, experience: 160, remainingStatPoints: 2, shillings: 941, items: [SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, SKILL_ENHANCEMENT_BOOK, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 16, experience: 160, remainingStatPoints: 2, shillings: 941, items: [SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 598, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [BLOOD_MARKED_CHALICE, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [BLOOD_MARKED_CHALICE, LIMELIGHT_ELIXIR, JUBIN_REWARD, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 16, experience: 10, remainingStatPoints: 4, shillings: 196, items: [SAKAGEOREUK, GOLDEN_ROD, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
@@ -558,7 +558,7 @@ export function createDefaultState() {
         helmet: SHADOW_THUNDER_RING,
         accessories: [ABYSS_STAR_RING, MAGPIE_OATH_RING, TIGER_SASH],
         armor: PLATINUM_ARMOR,
-        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속·풍속 가중치 1.2배\n대상 2기를 반드시 지정한다. 검격으로 쌓아 올린 두 개의 폭풍을 적진에 날려 지정한 두 대상을 벤다. 다음 턴에 같은 두 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가 칼날\n패시브 · 강화\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다. 전투 중 공격이 적중할 때마다 치명타율과 행운 가중치에 각각 고정 수치 +0.1이 누적된다. 각 추가 보정의 최대치는 +3.0이며 전투가 끝나면 초기화된다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.\n\n바람걸음\n중급 풍속성 이동술 · 렌 6\n기류를 타고 가까운 발판으로 이동한다. 이 이동 중 낙하 피해를 받지 않으며 착지 소리를 줄인다.",
+        "skills": "쌍룡검풍 (雙龍劍風) (改)\n성급 월속성·풍속성 검술 · 월속 가중치 1.2배\n공격 대상을 자유롭게 지정한다. 대상을 정확히 2기 지정하면 풍속성 공격력에 1.2배를 적용한다. 검격으로 쌓아 올린 두 개의 폭풍으로 지정한 대상을 벤다. 다음 턴에 같은 대상을 자동으로 한 번 더 양단하며, 이때 굴린 주사위 값을 이전 턴의 주사위 값에 합산한다.\n\n수완가 칼날\n패시브 · 강화\n보유 실링의 50%만큼 추가 공격속도를 얻는다. 계산에 반영하는 실링은 최대 500이다. 전투 중 공격이 적중할 때마다 치명타율과 행운 가중치에 각각 고정 수치 +0.1이 누적된다. 각 추가 보정의 최대치는 +3.0이며 전투가 끝나면 초기화된다.\n\n역린의 식갑\n랭크업 스킬\n피부를 역린으로 휘감아 방어력과 물리 타격력을 크게 높인다.\n\n용검류 - 용탄건곤\n[전용술식]\n전용 증폭술식\n여의주의 힘과 폭룡왕의 마력으로 신체를 극한까지 강화한다. 용이 우주를 삼킨 듯 힘이 극에 달하면서 신체가 경화된다.\n\n바람걸음\n중급 풍속성 이동술 · 렌 6\n기류를 타고 가까운 발판으로 이동한다. 이 이동 중 낙하 피해를 받지 않으며 착지 소리를 줄인다.",
         "blessings": "뇌왕과 마신의 가호 / 아기곰자리의 가호",
         "weapon": KATANA_SAKURAI,
         "stats": [29, 34, 13, 20, 5, 10]
@@ -622,7 +622,7 @@ export function createDefaultState() {
         traits: "행운 가중치 보너스 — 행운 판정 결과에 1.10배를 적용한다.",
         avatar: 'assets/img/characters/portraits/jubin-dragon.webp',
         armor: PLATINUM_ARMOR,
-        "subWeapon": JUBIN_REWARD,
+        "subWeapon": YAKSHA_DAGGER,
         "currentHP": 14,
         "blessings": "[ 사신 신탁 ]",
         "weapon": KARBIN_GAUNTLETS,
