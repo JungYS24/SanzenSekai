@@ -721,7 +721,7 @@ export function createDefaultState() {
         armor: FROST_SCALE_SHROUD,
         shillings: 124,
         wings: CLOUD_SEA_WINGS,
-        inventory: [{ ...REWARD_GOLD_POUCH, quantity: 1 }, { ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [{"id":"high-king-soul-fragment","name":"상왕의 편린","grade":"???","slot":"파편","desc":"그니실라가 앗아간 상왕의 혼이 담긴 파편이다.","quantity":1}, { ...REWARD_GOLD_POUCH, quantity: 1 }, { ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
