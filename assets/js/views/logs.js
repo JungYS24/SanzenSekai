@@ -9,6 +9,7 @@ function castRow(label, names) {
 
 function renderLine(line) {
   const body = escapeHtml(line.text);
+  if (line.type === 'image') return `<img class="log-image" src="${escapeHtml(line.src)}" alt="${body}" loading="lazy">`;
   if (line.type === 'heading') return `<h4 class="log-section-heading">${body}</h4>`;
   if (line.type === 'subheading') return `<h5 class="log-result-heading">${body}</h5>`;
   if (line.type === 'dialogue') {
