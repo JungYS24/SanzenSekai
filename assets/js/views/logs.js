@@ -21,7 +21,7 @@ function renderLine(line) {
       : line.speaker === 'fragment-god' ? '#83baff'
       : line.speaker === 'finale' || line.speaker === 'high-king' ? '#b5b5bf'
       : line.speaker === 'raid-finale' ? '#90d6a0'
-      : line.speaker === 'heretici' ? '#f3d477'
+      : line.speaker === 'heretici' || line.speaker === 'kun-mostix' ? '#f3d477'
       : line.speaker === 'covetgula' ? '#c6a0ff'
       : line.speaker === 'alexsus' ? '#83baff'
       : line.speaker === 'emprio' || line.speaker === 'phillips-apostles' ? '#fff'
