@@ -299,7 +299,7 @@ const SAKAGEOREUK = {"id":"sakageoreuk","name":"사카거륵","prefix":"초","gr
 const BLOOD_MARKED_CHALICE = {"id":"blood-marked-chalice","name":"《핏빛 문양의 은제 성배》","slot":"골동품","desc":"핏빛 문양이 새겨진 고대의 은제 성배. 담긴 액체의 마력과 독성을 감별하며, 강한 마력이 담긴 액체를 부으면 문양이 붉게 빛난다. 전투 중 사용 불가. 특정 의식이나 연금술의 매개체로 쓸 수 있다."};
 const WHITE_DEER_WINGS = {"id":"white-deer-wings","name":"백록익(白鹿翼)","prefix":"준","grade":"전설","slot":"날개","desc":"순수한 영기(靈氣)를 깃털 끝에 엮어 빚은 한 쌍의 날개. 펼칠 때마다 은빛 이슬이 흩날리며 서사침식의 탁한 기운을 밀어낸다. 체력 +5 / 민첩 +5 / 마력 +5.","statBonuses":{"체력":5,"민첩":5,"마력":5}};
 
-const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金)의 운해익(雲海翼)', prefix: '준', grade: '전설', slot: '날개', desc: '순백의 금합(金合) 깃털을 엮어 빚은 한 쌍의 날개. 펼칠 때마다 맑은 종소리와 함께 은빛 안개가 흩어진다. 회피 주사위 최솟값 3. [태그: 정화의 깃결] 전투당 1회, 아군 1명에게 걸린 해로운 효과를 해제한다.' };
+const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金)의 운해익(雲海翼) (改)', prefix: '준', grade: '전설', slot: '날개', desc: '순백의 금합(金合) 깃털을 엮어 빚은 한 쌍의 날개. 펼칠 때마다 맑은 종소리와 함께 은빛 안개가 흩어진다. 회피 주사위 최솟값 3. [태그: 정화의 깃결] 전투당 1회, 아군 1명에게 걸린 해로운 효과를 해제한다. 민첩 +2 / 마력 +2.', statBonuses: { 민첩: 2, 마력: 2 } };
 const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서. MP +3.', statBonuses: { 마력: 3 } };
 const WHITE_MOON_BOOTS = { id: 'white-moon-boots', name: '조운(潮雲) 백월화(白月靴)', prefix: '준', grade: '전설', slot: '신발', desc: '민첩 +7 / 월속성 계수 ×1.3. [태그: 잔광 도약] 엄청난 높이까지 뛰어오른다. [가벼운 착지]', statBonuses: { 민첩: 7 } };
 const GODDESS_MANA_CRYSTAL = { id: 'goddess-mana-crystal', name: '여신 마력결정', grade: '???', slot: '재료', desc: '샤리아의 통증을 담은 결정.' };
@@ -395,7 +395,7 @@ const FIRST_PLAYER_REWARDS = {
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
-  aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 698, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
+  aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 598, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [BLOOD_MARKED_CHALICE, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
@@ -594,7 +594,7 @@ export function createDefaultState() {
         familiar: { name: '킹 아그라타', desc: '♟️KHP8/8' },
         accessories: [COLD_TEAR_PENDANT, MOON_SHADOW_EARRING, VIOLET_AFTERGLOW_RING],
         armor: PLATINUM_ARMOR,
-        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류 (改)\n마력 6 이상을 원하는 만큼 소모해 대상 1기에게 불안정한 류를 투사한다. 적중 시 소모한 MP 3마다 즉발 피해에 +1을 더한다(최대 +5). 대상은 다음 2턴 동안 자기 턴 시작 시 잔류 파동으로 피해 2를 받는다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n공간 이동 범위가 넓어져, 이미 가본 곳뿐 아니라 미답사 지역의 좌표도 지정해 관문을 열 수 있다. 지능 굴림 10 이상의 판정이 필요하다.\n\n렌 지배 술식 - 마도형이학 조형가 (改)\n[전용술식]\n패시브\n마력의 미세한 떨림까지 감응하며, 이를 뜻대로 다스리는 지배력을 얻는다. 술식과 주문, 온갖 마법은 눈에 담는 것만으로 그 이치를 읽는다. 술식 역산과 해주, 마법의 연구 및 창조 판정에 가산점을 얻는다. 마력 운용 계열 판정의 주사위 최소치는 4다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.\n\n백색전류\n뇌속성 회복·랭크업 스킬\n대상 1기에게 새하얀 번류를 흘려보내 체력을 회복시키고, 3턴 동안 대상의 공격력과 치명타율을 랭크업한다.",
+        "skills": "[노멀 스킬 · 필수조건 마도서 사구]\n「불의 길이여 빛을 밝히리」\n불꽃 로드를 직선으로 투사해 같은 이름의 적들에게 같은 피해를 줍니다. 화염 속성으로 1.4배의 추가 누적 피해를 주며, 화상 상태의 적을 종종 처형합니다.\n\n불안정한 류 (改)\n마력 6 이상을 원하는 만큼 소모해 대상 1기에게 불안정한 류를 투사한다. 적중 시 소모한 MP 3마다 즉발 피해에 +1을 더한다(최대 +5). 대상은 다음 2턴 동안 자기 턴 시작 시 잔류 파동으로 피해 2를 받는다.\n\n백색관문 (강화)\n상급 차원이동형 마호 · MP 미정\n공간 이동 범위가 넓어져, 이미 가본 곳뿐 아니라 미답사 지역의 좌표도 지정해 관문을 열 수 있다. 지능 굴림 10 이상의 판정이 필요하다.\n\n렌 지배 술식 - 마도형이학 조형가 (改)\n[전용술식]\n패시브\n마력의 미세한 떨림까지 감응하며, 이를 뜻대로 다스리는 지배력을 얻는다. 술식과 주문, 온갖 마법은 눈에 담는 것만으로 그 이치를 읽는다. 술식 역산과 해주, 마법의 연구 및 창조 판정에 가산점을 얻는다. 마력 운용 계열 판정의 주사위 최소치는 5다.\n\n호완절권\n물리 공격\n적 1기를 향해 마법 방어력을 관통하는 정권을 내지른다.\n\n백색전류\n뇌속성 회복·랭크업 스킬\n대상 1기에게 새하얀 번류를 흘려보내 체력을 회복시키고, 3턴 동안 대상의 공격력과 치명타율을 랭크업한다.",
         "currentHP": 10,
         "blessings": "[ 사신 신탁 ]",
         "weapon": GOLDEN_APOCALYPSE,
@@ -715,9 +715,9 @@ export function createDefaultState() {
         accessories: [JUBIN_REWARD, BLUE_FEATHER_EARRING, NIGHT_OWL_BADGE],
         boots: FROST_PEARL_BOOTS,
         armor: FROST_SCALE_SHROUD,
-        shillings: 204,
+        shillings: 124,
         wings: CLOUD_SEA_WINGS,
-        inventory: [...[PLATINUM_LAW_SHARD, WITHERED_BLESSED_ROSE, REWARD_GOLD_POUCH].map(item => ({ ...item, quantity: 1 })), { ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
+        inventory: [{ ...REWARD_GOLD_POUCH, quantity: 1 }, { ...COMMON_WEAPONS.find(item => item.name === '지팡이'), quantity: 1 }, { ...GOBLIN_DUMPLING, quantity: 5 }, ...[DEATH_BINDING_COLLAR, CHRISTMAS_STAR_LANTERN, CHRISTMAS_SUGAR_RIBBON, CRUMPLED_CHRISTMAS_TAG, SHARED_CLUE].map(item => ({ ...item, quantity: 1 })), { ...SKILL_SCROLL_DEMON, quantity: 3 }],
         avatar: 'assets/img/characters/portraits/beatrice.webp',
         role: '아수라 5번대 제 5석',
         symbol: '🎀',
