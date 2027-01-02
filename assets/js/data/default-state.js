@@ -392,15 +392,17 @@ const MOSTIX_BELL = {"id":"mostix-bell","name":"모스틱스의 금종","prefix"
 const MOSTIX_LUTE = {"id":"mostix-lute","name":"모스틱스의 비파","prefix":"준","grade":"전설","slot":"보조무기","desc":"행운 +7 / 체력 +1. [태그: 황금의 경종] 행운 갈무리에서 7이 등단하면 77실링이 등단한다.","statBonuses":{"행운":7,"체력":1}};
 const MOSTIX_BEADS = {"id":"mostix-beads","name":"모스틱스의 염주목걸이","prefix":"준","grade":"전설","slot":"장신구 · 목걸이","desc":"행운 +7 / 렌 +1. [태그: 황금의 경종] 행운 갈무리에서 7이 등단하면 77실링이 등단한다.","statBonuses":{"행운":7,"마력":1}};
 
+const CALAMITY_RUNE = {"id":"calamity-rune","name":"재액의 룬","grade":"고대 ???","slot":"각인석 · 초위험군","desc":"[초위험군] 고유무기에 각인하면 절대 추출할 수 없으며, 무구는 갈수록 잠식된다. 양단 전위에 재액의 룬호를 상시 간이 전시한다. 해당 무구로 지고의 존재를 물리 타격할 때 주사위 값의 8양단 숫자값을 누적한다. 누적된 8이 8개에 이르면 지고의 존재를 8턴 동안 봉인한다."};
+
 const FIRST_PLAYER_REWARDS = {
-  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 8, shillings: 217, items: [MOSTIX_BEADS, SEVERANCE_SHARD, SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
+  yaldabaoth: { level: 18, experience: 15, remainingStatPoints: 0, shillings: 217, items: [MOSTIX_BEADS, SEVERANCE_SHARD, SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
   'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, AURORA_WAVE_CLOAK, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 16, experience: 160, remainingStatPoints: 0, shillings: 941, items: [AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  imis: { level: 16, experience: 160, remainingStatPoints: 0, shillings: 641, items: [RENJAN_BOX, AQUILA_INSIGNIA_HELM, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 598, items: [{ ...TRIA_BOX, quantity: 2 }, HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [{ ...TRIA_BOX, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 2 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [CALAMITY_RUNE, { ...SKILL_SCROLL_DEMON, quantity: 2 }, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
   'phillips-prio': { level: 16, experience: 65, remainingStatPoints: 0, shillings: 236, items: [{ ...TRIA_BOX, quantity: 1 }, MOSTIX_BELL, SAKAGEOREUK, AQUILA_INSIGNIA_HELM, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
@@ -484,7 +486,7 @@ export function createDefaultState() {
         "skills": "적혈포식 (改)\n혈속성\n대상 1기의 살점을 물어뜯고 자신의 체력을 회복한다. 이미 출혈 중인 대상에게 적중하면 추가 혈속성 피해 3을 주고 자신의 KHP를 3 더 회복한다.\n\n영혼을 가르는 낫질\n이 공격으로 적을 마무리하면 다음 공격에서 판정 데미지 +10을 가산한다.\n\n혈류창조 (改)\n혈속성 공예 스킬 · 강화\n혈류를 재료에 깃들여 혈속성 장비를 제작하거나 손상된 혈속성 장비를 수복한다. 장비를 합성할 때 주조 재료의 효과 하나를 골라 완성품에 계승할 수 있다. 창조한 물건에 혈속성 계수 ×1.1을 부여할 수 있다.\n\n혈흔 역류\n중급 혈속 공격 · MP 7\n대상 1기의 혈흔에 공명해 혈속성 피해를 준다. 출혈 중인 대상에게 적중하면 추가 피해 +2와 자신 HP 2 회복을 얻는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n청혈의 속박\n중급 혈속성·청염 마호 · MP 8\n혈류에 청염을 실어 대상 1기에게 혈속성 피해를 준다. 적중한 대상은 다음 턴이 끝날 때까지 자발적으로 이동할 수 없다.\n\n아랫것들의 군주 (改)\n[전용술식]\n패시브형 · 전용 소환술식\n해악·유해조수로 지정된 작은 생물들을 대규모로 소환하거나 조종한다. 대표적으로 바퀴벌레, 파리, 나방, 구더기, 모기가 이에 해당한다.\n\n그릇된 자의 낙인\n렌 20 소모\n모든 적에게 그릇된 자의 낙인을 씌운다. 각 적은 D2에서 2가 나오면 낙인을 회피한다. 낙인에 걸린 대상은 모든 물리 타격에 강한 추가 피해를 받는다.\n\n핏빛 응고막\n중급 혈속성 방어기 · 렌 7\n자신 또는 아군 1명에게 응고된 혈기의 막을 씌운다. 다음 턴이 끝나기 전 처음 받는 피해를 5 줄인다.",
         "currentHP": 16,
         "blessings": "[ 사신 신탁 ]",
-        "stats": [20, 20, 20, 8, 15, 24],
+        "stats": [20, 20, 20, 16, 15, 24],
         "purpose": "얄다바오트라는 존재의 완성과 신보다도 높은 곳을 향하는 것이지요. 진리, 진실에 도달하는 것입니다.",
         "statMethod": "D20 굴리기"
       }),
