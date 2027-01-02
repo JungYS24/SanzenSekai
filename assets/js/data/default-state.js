@@ -8448,6 +8448,20 @@ export function createDefaultState() {
             "type": "dialogue",
             "speaker": "fragment-god",
             "text": "“그럼, 다시 돌려주시지.”"
+          },
+          {
+            "type": "narration",
+            "text": "그러다 결국 그니실라는 종막에 의해 영구히 섬에서 추방되었다. 그리고 종막은 그니실라의 모든 힘을 흡수하였다."
+          },
+          {
+            "type": "image",
+            "src": "assets/img/logs/fading-ember-finale.webp",
+            "text": "푸른 불길에 휩싸여 손을 뻗은 종막"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "raid-finale",
+            "text": "“훌륭하다.. 이게 정녕 신의 힘인가...”"
           }
         ],
         "date": "여신력 1788년 3월 10일 아침"
