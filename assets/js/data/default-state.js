@@ -389,7 +389,7 @@ const FIRST_PLAYER_REWARDS = {
   jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [{ ...RENJAN_BOX, quantity: 2 }, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
   clovis: { level: 12, experience: 265, remainingStatPoints: 0, shillings: 317, items: [RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 11, experience: 285, remainingStatPoints: 0, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 14, experience: 410, remainingStatPoints: 4, shillings: 196, items: [TRIA_BOX, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 14, experience: 410, remainingStatPoints: 0, shillings: 196, items: [TRIA_BOX, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 13, experience: 310, remainingStatPoints: 6, shillings: 700, items: [SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -519,7 +519,7 @@ export function createDefaultState() {
         "skills": "진리의 백염 · 잿더미의 심판\n[전용술식]\n화성급 화염·월속성 광역 술식 · 렌 18\n자신에게서 깨우친 백염을 청염에 실어 적진 최대 3기를 휩쓴다. 적중하면 화염 피해를 주고 영혼의 본질에 푸른 잔화를 새겨, 대상의 다음 두 턴 시작마다 추가 화염 피해 2를 준다.\n\n아공간 전개 · 만라의 요람 卍喇の 揺籃\n아공간 전개 · 개전 시 렌 최소 38 소모\n주사윗값에 8이 포함되어야 개전할 수 있다.\n아공간이 유지되는 동안 범위 내 적에게 황금빛과 청염으로 상시 타격을 가한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT, SHADOW_RING],
-        "stats": [11, 17, 24, 4, 10, 17]
+        "stats": [11, 17, 28, 4, 10, 17]
       }),
       createFirstPlayer('bloesar', '블뢰사르', {
         resonanceAwakened: true,
@@ -680,7 +680,7 @@ export function createDefaultState() {
         symbol: '🏐',
         currentHP: 30,
         currentMP: 20,
-        stats: { 체력: 30, 공격력: 35, 마력: 20, 민첩: 17, 행운: 3, 지능: 9 },
+        stats: { 체력: 33, 공격력: 38, 마력: 20, 민첩: 17, 행운: 3, 지능: 9 },
         purpose: '태어날 때부터 명을 따르며 살아왔다. 가문에 대한 충성심은 크지 않으며, 기회가 닿으면 가문을 벗어나 자유롭게 세상을 누비고 소소한 즐거움을 누리는 것이 목표다.',
         equipment: {
           ...createEmptyEquip(),
