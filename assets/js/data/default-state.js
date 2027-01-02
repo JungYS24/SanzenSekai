@@ -291,6 +291,14 @@ const FOAM_BLADE_PART = {"id":"foam-blade-part","name":"거품의 삭","prefix":
 const ELECTRIC_PANTS = {"id":"electric-pants","name":"일렉싯 팬츠","prefix":"초","grade":"희귀","slot":"바지","desc":"전격 피격 내성 30%. 체력 +4 / 마력 +2.","statBonuses":{"체력":4,"마력":2}};
 const BLUE_MOON_TACHI = {"id":"blue-moon-tachi","name":"청염(靑炎)을 베는 태도 — 벽월(碧月)","prefix":"준","grade":"전설","slot":"주무기 · 도검","desc":"공격력 +3. 공격 주사위 최솟값 3. [태그: 청염의 잔화] 명중 시 대상에게 푸른 불씨를 남겨, 다음 1~2턴 동안 지속적인 추가 피해를 주고 정신 간섭·저주 저항을 약화시킨다.","statBonuses":{"공격력":3}};
 const ASH_CROW_WINGS = {"id":"ash-crow-wings","name":"회명(灰冥) 까마귀 날개","prefix":"준","grade":"전설","slot":"날개","desc":"민첩 +7. 공중 기동 및 은신·기습·민첩 판정 +3. [태그: 잿빛 장막]","statBonuses":{"민첩":7}};
+const THORNBUTTERFLY_PENDANT = {"id":"thornbutterfly-pendant","name":"자애(慈愛)의 가시나비 펜던트","prefix":"준","grade":"전설","slot":"장신구 · 목걸이","desc":"평소에는 차분한 백옥빛을 띠지만, 악마나 침식의 기운이 다가오면 미세하게 떨리며 길을 비춘다. 행운 +7 / 마력 +7.","statBonuses":{"행운":7,"마력":7}};
+const SKILL_ENHANCEMENT_BOOK = {"id":"skill-enhancement-book","name":"스킬강화의 서","grade":"서사","slot":"소모품","desc":"[D12] 특정 스킬을 더 나은 방면으로 강화한다. 12: 각성 / 11~9: 대성공 / 7~6: 성공 / 5~2: 실패 / 1: 스킬 소멸."};
+const KOBOLD_CANDLE = {"id":"kobold-candle","name":"양초","grade":"일반","slot":"전리품","desc":"코볼트 광부가 광물 채집 시 사용하는 촛농이다. 부싯돌로 불을 붙이면 주변 3피트를 밝힌다."};
+const BLACK_HEAVEN_LEGGINGS = {"id":"black-heaven-leggings","name":"흑천하갑","grade":"서사","slot":"바지","desc":"[레벨 제한 6] 검은 잣천을 두른 철제 바지. 마력 내성 0.4, 마법 피격 소량 내성, 주문력 증가 0.4. 체력 +8 / 마력 −4 / 공격력 +4.","statBonuses":{"체력":8,"마력":-4,"공격력":4}};
+const SAKAGEOREUK = {"id":"sakageoreuk","name":"사카거륵","prefix":"초","grade":"전설","slot":"전투보조","desc":"턴을 소모하지 않고 사카거륵을 현현한다. 시전 즉시 공간을 사바세계로 규정하고 아군이 사바의 영향을 받지 않게 한다."};
+const BLOOD_MARKED_CHALICE = {"id":"blood-marked-chalice","name":"《핏빛 문양의 은제 성배》","slot":"골동품","desc":"핏빛 문양이 새겨진 고대의 은제 성배. 담긴 액체의 마력과 독성을 감별하며, 강한 마력이 담긴 액체를 부으면 문양이 붉게 빛난다. 전투 중 사용 불가. 특정 의식이나 연금술의 매개체로 쓸 수 있다."};
+const WHITE_DEER_WINGS = {"id":"white-deer-wings","name":"백록익(白鹿翼)","prefix":"준","grade":"전설","slot":"날개","desc":"순수한 영기(靈氣)를 깃털 끝에 엮어 빚은 한 쌍의 날개. 펼칠 때마다 은빛 이슬이 흩날리며 서사침식의 탁한 기운을 밀어낸다. 체력 +5 / 민첩 +5 / 마력 +5.","statBonuses":{"체력":5,"민첩":5,"마력":5}};
+
 const CLOUD_SEA_WINGS = { id: 'white-gold-cloud-sea-wings', name: '백금(白金)의 운해익(雲海翼)', prefix: '준', grade: '전설', slot: '날개', desc: '순백의 금합(金合) 깃털을 엮어 빚은 한 쌍의 날개. 펼칠 때마다 맑은 종소리와 함께 은빛 안개가 흩어진다. 회피 주사위 최솟값 3. [태그: 정화의 깃결] 전투당 1회, 아군 1명에게 걸린 해로운 효과를 해제한다.' };
 const GOBLIN_SCARLET_LETTERS = { id: 'goblin-scarlet-letters', name: '도깨비 주홍글씨', prefix: '초', grade: '희귀', slot: '주무기 · 마도서', desc: '도깨비의 주홍빛 글귀가 새겨진 마도서. MP +3.', statBonuses: { 마력: 3 } };
 const WHITE_MOON_BOOTS = { id: 'white-moon-boots', name: '조운(潮雲) 백월화(白月靴)', prefix: '준', grade: '전설', slot: '신발', desc: '민첩 +7 / 월속성 계수 ×1.3. [태그: 잔광 도약] 엄청난 높이까지 뛰어오른다. [가벼운 착지]', statBonuses: { 민첩: 7 } };
@@ -382,16 +390,16 @@ const MINER_GOGGLES_LENS = { id: 'troll-miner-goggles-lens', name: '트롤 광�
 
 const FIRST_PLAYER_REWARDS = {
   yaldabaoth: { level: 17, experience: 160, remainingStatPoints: 6, shillings: 217, items: [SEVERANCE_SHARD, AQUILA_INSIGNIA_HELM, { ...KING_EAGLE_TALON, quantity: 2 }, FINALITY_DRAGON_EYE, DOTORI_DIE, { ...GOBLIN_DUMPLING, quantity: 8 }, OFFICIAL_PASS, FRESH_BREAD] },
-  'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, GOLDEN_ROD, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
-  imis: { level: 16, experience: 160, remainingStatPoints: 2, shillings: 941, items: [SLOTH_ENGRAVING, TRIA_BOX, AQUILA_INSIGNIA_HELM, RENJAN_BOX, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
+  'lapis-aquila': { level: 15, experience: 75, remainingStatPoints: 8, shillings: 321, items: [PRIMUM_MOBILE_COG, { ...REWARD_GOLD_POUCH, quantity: 2 }, AURORA_WAVE_CLOAK, { ...KING_EAGLE_TALON, quantity: 2 }, RONERO_HOLOMATIC, KNOWLEDGE_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 3 }, KIDNAPPER_HEART_CORE, MOONLIGHT_PARCHMENT, KARBIN_EMBER_GLASS, CHRISTMAS_COOKIE, WINTER_STAR_FEATHER, LAVA_SHELL, OFFICIAL_PASS, FRESH_BREAD, MAGPIE_WIRE] },
+  imis: { level: 16, experience: 160, remainingStatPoints: 2, shillings: 941, items: [SLOTH_ENGRAVING, AQUILA_INSIGNIA_HELM, SKILL_ENHANCEMENT_BOOK, KOBOLD_CANDLE, BLACK_HEAVEN_LEGGINGS, { ...GOBLIN_DUMPLING, quantity: 7 }, { ...SKILL_SCROLL_DEMON, quantity: 4 }, { ...CENTURY_ROOT, quantity: 3 }, KURING_DIAL, STARLIGHT_SILVER_GLOVES, MELTED_STAR_CANDY, DAWN_COMPASS, GOLDEN_PASS, RED_EROSION_ASH, RED_KEY_FRAGMENT, OFFICIAL_PASS, 
     FRESH_BREAD,
     { id: 'spice-powder', name: '향신가루', slot: '재료', desc: '음식에 향과 맛을 더하는 가루.' }
   ] },
   aslan: { level: 16, experience: 100, remainingStatPoints: 8, shillings: 698, items: [HITOGAMI, { ...RENJAN_BOX, quantity: 1 }, BONE_CLOAK, ASURA_ELIXIR, NIGHT_OWL_BADGE, HONEY_LANCE, GOLD_SPIRIT_SHARD, { ...SKILL_SCROLL_DEMON, quantity: 2 }, MOONLIGHT_PARCHMENT, SHUGEN_RAG_CHARM, UNDERWORLD_ROYAL_SEAL_FRAGMENT, WHITE_JADE_NOTEBOOK, THUNDER_CORE, TIGER_SASH, OFFICIAL_PASS, FRESH_BREAD, SHARED_CLUE, { ...SARONITE, quantity: 2 }] },
-  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [{ ...RENJAN_BOX, quantity: 2 }, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
-  clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, RESONANCE_EQUIPMENT_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
+  jubin: { level: 16, experience: 180, remainingStatPoints: 0, shillings: 188, items: [BLOOD_MARKED_CHALICE, LIMELIGHT_ELIXIR, YAKSHA_DAGGER, ANCIENT_TRANSIT_TOME, { ...GOBLIN_DUMPLING, quantity: 5 }, { ...SARONITE, quantity: 1 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, GOLD_SPIRIT_SHARD, BABY_LOTUS_FLOWER, SPORE_ENGRAVING, OFFICIAL_PASS] },
+  clovis: { level: 13, experience: 65, remainingStatPoints: 0, shillings: 17, items: [DRAGON_BLESSING_BROTH, DARK_DRAGON_EYE, RENJAN_BOX, { ...SKILL_SCROLL_DEMON, quantity: 3 }, TEGACHEOL_WATCH, SKELETAL_REINS, OFFICIAL_PASS] },
   bloesar: { level: 12, experience: 85, remainingStatPoints: 2, shillings: 507, items: [PRIMUM_MOBILE_HEART, EPIC_DEMON_SCROLL, BLACK_FLAME_ENGRAVING, EROSION_ASH, { ...RENJAN_BOX, quantity: 2 }, { ...SKILL_SCROLL_DEMON, quantity: 3 }, WHITE_SPORE_CRYSTAL, GIANT_SPINE, COIL_SINEW, ONI_LIGAMENT, BLUE_EMBER_BONE] },
-  'phillips-prio': { level: 16, experience: 10, remainingStatPoints: 4, shillings: 196, items: [TRIA_BOX, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, { ...SKILL_SCROLL_DEMON, quantity: 3 }, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
+  'phillips-prio': { level: 16, experience: 10, remainingStatPoints: 4, shillings: 196, items: [SAKAGEOREUK, GOLDEN_ROD, REWARD_GOLD_POUCH, AQUILA_INSIGNIA_HELM, SPARK_GAUNTLET, { ...KING_EAGLE_TALON, quantity: 2 }, GNISILA_BLACK_PLUME, WHITE_DRAGON_FANG, { ...GOBLIN_DUMPLING, quantity: 7 }, BLUE_DRAGON_EYE, TEGACHEOL_WATCH, CHRISTMAS_SUGAR_RIBBON, WANING_MOON_HOURGLASS, CHARRED_PARCHMENT, { ...WISP_BOTTLES, quantity: 3 }, OFFICIAL_PASS] },
   raphaela: { level: 14, experience: 110, remainingStatPoints: 8, shillings: 700, items: [SILENT_HYMN_SCORE, REWARD_GOLD_POUCH, EROSION_REVERSE_SCALE, HAZE_BREATH_BOTTLE, { ...RENJAN_BOX, quantity: 2 }, WHITE_WING_HELM, { ...SKILL_SCROLL_DEMON, quantity: 3 }, { ...MYCELIUM_SACHET, quantity: 3 }, { ...MUSHROOM_EXTRACT, quantity: 3 }, COOL_BEAK, AURORA_WAVE_STAR_LAMP, WORN_JINGLE_BELL, PURPLE_MANA_STONE, GUARDIAN_CLOAK, EMBER_FLINT, { ...INCENSE_PILLS, quantity: 5 }, FRESH_BREAD] }
 };
 
@@ -488,7 +496,7 @@ export function createDefaultState() {
         "blessings": "뇌왕과 환신의 가호",
         weapon: LIGHTNING_ROD,
         subWeapon: { ...KURURU_DICE, bound: true },
-        wings: AURORA_WAVE_CLOAK,
+        wings: WHITE_DEER_WINGS,
         helmet: SHADOW_THUNDER_RING,
         "accessories": [BLUE_FEATHER_EARRING, TIGER_SASH],
         familiar: { name: '🪺 푸르른 아기룡 에리스', desc: 'HP 10/10 · 대지의 가호' },
@@ -518,7 +526,7 @@ export function createDefaultState() {
         purpose: "아내와 아이를 되찾는 것",
         armor: PLATINUM_ARMOR,
         subWeapon: MUNOE_DAGGER,
-        "skills": "진리의 백염 · 잿더미의 심판\n[전용술식]\n화성급 화염·월속성 광역 술식 · 렌 18\n자신에게서 깨우친 백염을 청염에 실어 적진 최대 3기를 휩쓴다. 적중하면 화염 피해를 주고 영혼의 본질에 푸른 잔화를 새겨, 대상의 다음 두 턴 시작마다 추가 화염 피해 2를 준다.\n\n아공간 전개 · 만라의 요람 卍喇の 揺籃\n아공간 전개 · 개전 시 렌 최소 38 소모\n주사윗값에 8이 포함되어야 개전할 수 있다.\n아공간이 유지되는 동안 범위 내 적에게 황금빛과 청염으로 상시 타격을 가한다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.",
+        "skills": "진리의 백염 · 잿더미의 심판\n[전용술식]\n화성급 화염·월속성 광역 술식 · 렌 18\n자신에게서 깨우친 백염을 청염에 실어 적진 최대 3기를 휩쓴다. 적중하면 화염 피해를 주고 영혼의 본질에 푸른 잔화를 새겨, 대상의 다음 두 턴 시작마다 추가 화염 피해 2를 준다.\n\n아공간 전개 · 만라의 요람 卍喇の 揺籃 (改)\n아공간 전개 · 개전 시 렌 최소 38 소모\n주사윗값에 8이 포함되어야 개전할 수 있다.\n아공간이 유지되는 동안 범위 내 적에게 황금빛과 청염으로 상시 타격을 가한다. 영역 안에서 청염 타격을 받은 적은 다음 자기 턴 시작에 추가 화염 피해 3을 받는다. 이 잔화는 중첩되지 않는다.\n\n진리의 전도자 (패시브)\n기본 지능 +3. 지능 판정에 +4를 받는다.\n\n명상\n강화 스킬\n정신을 집중해 자신의 공격 랭크와 방어 랭크를 각각 한 단계 올린다.\n\n슬라이딩\n물리 회피·반격기\n적이 공격 주사위를 굴릴 때 즉시 민첩 주사위를 굴린다. 회피에 성공하면 공격에서 빠져나온 뒤 그대로 유영하듯 이동해 공격한 적에게 물리 타격을 가한다.\n\n무음 절개\n중급 물리 단검술\n무뇌단검으로 적 1기의 빈틈을 노려 벤다. 직전 적의 공격을 슬라이딩으로 회피했다면, 이번 절개의 명중 판정에 +2를 받는다.\n\n판넬 오브 팬텀\n마력 소모: 8의 양의 배수\n여덟 개의 영엄을 품은 단검을 공중에 소환해 한 점에 꽂는다.",
         "blessings": "복왕의 혈맹사도 / 화신의 가호",
         "accessories": [FIDELITY_SILVER_RING, SILVER_TALON_PENDANT, SHADOW_RING],
         "stats": [11, 17, 28, 4, 10, 17]
@@ -635,6 +643,7 @@ export function createDefaultState() {
         },
         armor: STARLIT_CROSS_ARMOR,
         familiar: GOLDEN_WORLD_SCARAB,
+        accessories: [THORNBUTTERFLY_PENDANT],
         "skills": "엑스트라 힐링 Extra Healing\n마력을 소모하여 동료 1인의 체력을 회복시켜준다.\n\n고룡의 문헌\n지능 굴림을 통해 10분 동안 모든 고대어, 룬어, 고대 지식, 용언과 관련된 현상을 능숙하게 이해할 수 있다.\n\n화룡(花龍)의 숨결 · 홍련화\n중급 꽃 마호 · MP 8\n붉은 연꽃잎을 전방 부채꼴로 흩뿌려 범위 안의 적에게 피해를 준다. 적중한 적 1기에게 꽃잎이 달라붙어 다음 턴 시작에 추가 피해 2를 준다.\n\n화룡(花龍)의 날개 · 꽃잎의 품\n중급 꽃 보호 마호 · MP 8\n겹겹의 꽃잎으로 자신 또는 아군 1명을 감싼다. 대상의 다음 턴 종료 전 처음 받는 피해를 5 줄이고, 근접 공격으로 보호막을 발동시킨 적에게 가시가 튀어 피해 2를 준다.\n\n화룡(花龍)의 맺힌 향\n중급 꽃 교란 마호 · MP 7\n꽃향기로 적 1기를 교란한다. 적중하면 대상의 다음 집중 판정에 −2를 부여한다.\n\n도깨비 요술\n왕급 · 액티브 · 렌 소모: 스스로 정함\n공명(共鳴)과 지배 술식을 매개로 현실과 환상, 생과 사의 경계에 틈을 벌려 주홍빛 문장의 닻을 움켜쥔다. 도깨비불과 강력한 주술을 강제로 현현시켜 전장을 지배하며, 적에게 정신 공격을 걸거나 세뇌시킬 수 있다.\n\n안티테제 — 굴종의 성역\n[전용술식]\n전용 지배술식 · Antithesis — Sanctuary of Submission · 렌 소모 40\n시전자의 사력이 주변으로 퍼져 나가며 굴종의 성역을 형성한다. 대상의 발밑에서 명계의 사슬이 솟아나 사지를 휘감고, 강제로 지면을 향해 끌어당긴다. 사슬에 속박된 대상은 자신의 의지와 관계없이 여신 앞에 엎드린 자세로 굴복한다. 속박이 유지되는 동안 이동과 행동이 제한되고 모든 공격과 스킬 사용이 봉쇄된다. 속박 중 대상이 기절하거나 사망하면, 대상의 영혼을 거두어 자신의 권속으로 편입시키는 시도를 한다.\n시언: \"감히 여신의 성역에서 고개를 들지 말라. 죽음조차 그대를 자유롭게 하지 못할 것이니\"",
         "blessings": "고대신의 가호 / 여신의 저주",
         weapon: GOBLIN_SCARLET_LETTERS,
@@ -878,6 +887,13 @@ export function createDefaultState() {
       BLUE_FLAME_DEATH_WINGS,
       GODDESS_MANA_CRYSTAL,
       CLOUD_SEA_WINGS,
+      THORNBUTTERFLY_PENDANT,
+      SKILL_ENHANCEMENT_BOOK,
+      KOBOLD_CANDLE,
+      BLACK_HEAVEN_LEGGINGS,
+      SAKAGEOREUK,
+      BLOOD_MARKED_CHALICE,
+      WHITE_DEER_WINGS,
       GOBLIN_SCARLET_LETTERS,
       BLUE_DRAGON_EYE,
       SLOW_WALKERS_SHOES,
